@@ -2,6 +2,17 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-11-30: Chaos Breaker
+
+- **Chaos Breaker** (Type X, 2004, `chaosbreaker`), the first game on Taito's own engine,
+  runs on macOS: attract mode, coin / start, How to Play, character and order select,
+  fights with working input, the test menu; Metal and GL draw the same frames. It needed
+  two Win32 calls (`SystemParametersInfoA`'s work area, `SearchPathA`); Direct3D 8 runs
+  over D3D9 as for KOF MI Regulation A, and the I/O board is JVS on COM2.
+- Its panel is BlazBlue's (A B C D on SHOT1-4), so it joins that family in `padmap.c`, the
+  core's stick presets and the launcher's layouts. KOF '98 UM FE, added earlier today,
+  was missing from the core's KOF stick preset.
+
 ## 2026-11-30: The King of Fighters '98 Ultimate Match Final Edition; BMP files in D3DX
 
 - **KOF '98 UM Final Edition** (NESiCAxLive, `kof98umfe`) runs: attract mode, the test

@@ -423,6 +423,12 @@ static void ClientToScreen(X2Cpu *c) { RET(1); } /* the client area starts at th
 static void GetSystemMetrics(X2Cpu *c) {         /* SM_CXSCREEN / SM_CYSCREEN: the game window fills it */
     RET(ARG(0) == 0 ? window_w : ARG(0) == 1 ? window_h : 0);
 }
+/* (action, uiParam, pvParam, fWinIni): SPI_GETWORKAREA is the screen, as GetSystemMetrics says;
+   other settings (screen saver, ...) are accepted and ignored */
+static void SystemParametersInfoA(X2Cpu *c) {
+    if (ARG(0) == 0x30 && ARG(2)) put_rect(ARG(2), window_w, window_h); /* SPI_GETWORKAREA */
+    RET(1);
+}
 static void FillRect(X2Cpu *c) { RET(1); } /* GDI painting of a window D3D covers */
 static void CharUpperA(X2Cpu *c) {         /* a character in the low word, or a string converted in place */
     u32 a = ARG(0);
@@ -551,6 +557,7 @@ const X2Hle x2_hle_user32[] = {
     {"GetWindowRect", GetWindowRect, 2},
     {"ClientToScreen", ClientToScreen, 2},
     {"GetSystemMetrics", GetSystemMetrics, 1},
+    {"SystemParametersInfoA", SystemParametersInfoA, 4},
     {"FillRect", FillRect, 3},
     {"CharUpperA", CharUpperA, 1},
     {"GetMessageA", GetMessageW, 4},

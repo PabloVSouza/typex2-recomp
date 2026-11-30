@@ -21,6 +21,7 @@ const catalog: GameInfo[] = [
   { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "Type X2", year: 2012, publisher: "Atlus", layouts: gok },
   { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "Type X2", year: 2011, publisher: "SNK Playmore", layouts: kof },
   { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "Type X2", year: 2011, publisher: "SNK Playmore", layouts: kof },
+  { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", layouts: bb },
 ];
 const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, log_level: 0, touch: 0, touch_buttons: "", env: "" };
 const entry = (id: string, state: "none" | "ready" | "stale") => ({

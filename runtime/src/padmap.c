@@ -25,9 +25,11 @@ static const struct {
 
 static const char *game_id(void) { return x2_game && x2_game->id ? x2_game->id : ""; }
 static bool is_sse(void) { return !strcmp(game_id(), "sse"); }
-/* BlazBlue CT and CS share the panel: buttons A B C D on cabinet SHOT1-4;
+/* BlazBlue CT and CS share the panel: buttons A B C D on cabinet SHOT1-4 (Chaos Breaker too);
  * Samurai Shodown EoD has the same four, called A B C R */
-static bool is_blazblue(void) { return !strcmp(game_id(), "bbcs") || !strcmp(game_id(), "bbct") || is_sse(); }
+static bool is_blazblue(void) {
+    return !strcmp(game_id(), "bbcs") || !strcmp(game_id(), "bbct") || !strcmp(game_id(), "chaosbreaker") || is_sse();
+}
 /* Goketsuji Ichizoku: KOF's cabinet layout (SHOT1 SHOT2 over SHOT4 SHOT5) with punches above kicks */
 static bool is_goketsuji(void) { return !strcmp(game_id(), "goketsuji"); }
 /* KOF 2002 UM (NESiCAxLive) has A B C D on cabinet SHOT1-4 in a row, not KOF XII's 1 4 2 5 */

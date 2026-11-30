@@ -589,6 +589,31 @@ static void GetFullPathNameA(X2Cpu *c) {
         RET(n + 1);
     }
 }
+/* (path, file, extension, buffer length, buffer, &file part): only the given folder, or the
+   current one, is searched (Chaos Breaker looks up its own files) */
+static void SearchPathA(X2Cpu *c) {
+    char name[1024], hp[1024], out[1024];
+    const char *dir = ARG(0) ? GSTR(ARG(0)) : ".", *file = GSTR(ARG(1));
+    const char *base = strrchr(file, '\\') ? strrchr(file, '\\') + 1 : file;
+    snprintf(name, sizeof name, "%s\\%s%s", dir, file, ARG(2) && !strchr(base, '.') ? GSTR(ARG(2)) : "");
+    x2_host_path(name, hp, sizeof hp);
+    if (access(hp, F_OK)) {
+        x2_set_last_error(2); /* ERROR_FILE_NOT_FOUND */
+        RET(0);
+        return;
+    }
+    u32 n = full_path(name, out, sizeof out);
+    if (ARG(3) <= n) {
+        RET(n + 1);
+        return;
+    }
+    strcpy(GSTR(ARG(4)), out);
+    if (ARG(5)) {
+        char *s = strrchr(GSTR(ARG(4)), '\\');
+        WR32(ARG(5), s ? ARG(4) + (u32)(s + 1 - GSTR(ARG(4))) : ARG(4));
+    }
+    RET(n);
+}
 static void GetFullPathNameW(X2Cpu *c) {
     char in[1024], out[1024];
     full_path(WARG(0, in), out, sizeof out);
@@ -664,7 +689,7 @@ static u32 find_first(const char *guest, u32 data, bool wide) {
     if (!f->d || !find_next(f, data)) {
         if (f->d) closedir(f->d);
         free(f);
-        x2_set_last_error(ERROR_FILE_NOT_FOUND);
+        x2_set_last_error(2); /* ERROR_FILE_NOT_FOUND */
         return INVALID_HANDLE;
     }
     return x2_handle_new(H_FIND, f, close_find);
@@ -993,6 +1018,7 @@ const X2Hle x2_hle_k32_file[] = {
     {"GetCurrentDirectoryA", GetCurrentDirectoryA, 2},
     {"SetCurrentDirectoryA", SetCurrentDirectoryA, 1},
     {"GetFullPathNameA", GetFullPathNameA, 4},
+    {"SearchPathA", SearchPathA, 6},
     {"FindFirstFileA", FindFirstFileA, 2},
     {"FindNextFileA", FindNextFileA, 2},
     {"FindClose", FindClose, 1},
