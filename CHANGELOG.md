@@ -13,7 +13,8 @@ games are recompiled on your computer from your own files.
   attract mode, the test menu, team select and fights on macOS, and fights at 60 fps in the
   Android app. Not played by hand yet.
 - **New game: Chaos Breaker** (Type X, 2004): attract mode, the test menu, character
-  select and fights on macOS. Pads get BlazBlue's button layout (A B C D in a row). Not
+  select and fights on macOS, and fights at 60 fps in the Android app. Pads get BlazBlue's
+  button layout (A B C D in a row). Not
   played by hand yet.
 - **RetroArch:** KOF '98 UM Final Edition gets the KOF 8-button stick preset like the
   other KOF games.

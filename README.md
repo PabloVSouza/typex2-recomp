@@ -82,7 +82,7 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 | Gouketsuji Ichizoku Matsuri Senzo Kuyou | fights at 60 fps (scripted) | ✅ | [page](docs/Game-Gouketsuji-Matsuri.md) |
 | The King of Fighters 2002 Unlimited Match | fights at 60 fps (scripted) | ✅ | [page](docs/Game-KOF-2002-UM.md) |
 | The King of Fighters '98 Ultimate Match Final Edition | fights at 60 fps (scripted) | ✅ | [page](docs/Game-KOF-98-UM-FE.md) |
-| Chaos Breaker | not tested yet | ✅ | [page](docs/Game-Chaos-Breaker.md) |
+| Chaos Breaker | fights at 60 fps (scripted) | ✅ | [page](docs/Game-Chaos-Breaker.md) |
 
 ✅ playable start to finish. Android is tested on a Samsung Galaxy Tab A11
 (Helio G99, Mali-G57), where these games run at 60 fps. The status of every

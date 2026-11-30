@@ -46,7 +46,7 @@ Mali-G57 MC2) for Android.
 | Gouketsuji Ichizoku Matsuri Senzo Kuyou | Type X2 (NESiCAxLive) | 2012 | `goketsuji` | Playable | Fights at 60 fps (scripted) | not tested | [Gouketsuji Matsuri](Game-Gouketsuji-Matsuri.md) |
 | The King of Fighters 2002 Unlimited Match | Type X2 (NESiCAxLive) | 2011 | `kof2002um` | Playable | Fights at 60 fps (scripted) | not tested | [KOF 2002 UM](Game-KOF-2002-UM.md) |
 | The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Playable | Fights at 60 fps (scripted) | not tested | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
-| Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | not tested yet | not tested yet | [Chaos Breaker](Game-Chaos-Breaker.md) |
+| Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | Fights at 60 fps (scripted) | not tested | [Chaos Breaker](Game-Chaos-Breaker.md) |
 
 Every supported game ships in the same RetroArch core and the same Android
 app. Both identify the game from its executable (`game.exe`, or `launcher.exe`
