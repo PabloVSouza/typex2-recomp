@@ -7,6 +7,15 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **New game: The King of Fighters '98 Ultimate Match Final Edition** (NESiCAxLive):
+  attract mode, the test menu, team select and fights on macOS, and fights at 60 fps in the
+  Android app. Not played by hand yet.
+- **KOF 2002 UM no longer crashes in attract mode.** After about two and a half minutes
+  of attract mode the game stopped: its logo screens are BMP files, which weren't
+  loaded. BMP images now load.
+
 ## 0.7.6 - 2026-11-28
 
 - **Android exports without git.** Exporting game packs or the RetroArch core failed with

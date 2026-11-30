@@ -1,4 +1,4 @@
-/* Image decoding for D3DX: PNG (all color types, 1-16 bit, interlaced) via zlib. */
+/* Image decoding for D3DX: PNG (all color types, 1-16 bit, interlaced) via zlib; uncompressed BMP. */
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
@@ -150,5 +150,42 @@ u8 *x2_decode_png(const u8 *p, size_t n, u32 *ow, u32 *oh, bool *has_alpha) {
     *ow = w;
     *oh = h;
     *has_alpha = ctype == 4 || ctype == 6 || has_trns;
+    return rgba;
+}
+
+static u32 le32(const u8 *p) { return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24; }
+
+/* Uncompressed Windows bitmaps (BI_RGB): 8-bit palettized, 24 and 32 bits, bottom-up or top-down.
+ * KOF '98 UM Final Edition loads its logo screens from 24-bit BMPs. */
+u8 *x2_decode_bmp(const u8 *p, size_t n, u32 *ow, u32 *oh) {
+    if (n < 54 || p[0] != 'B' || p[1] != 'M') return NULL;
+    u32 off = le32(p + 10), hdr = le32(p + 14);
+    if (hdr < 40 || 14 + (size_t)hdr > n) return NULL;
+    int32_t sw = (int32_t)le32(p + 18), sh = (int32_t)le32(p + 22);
+    u32 bpp = (u32)(p[28] | p[29] << 8), comp = le32(p + 30), ncolors = le32(p + 46);
+    if (comp != 0 || (bpp != 8 && bpp != 24 && bpp != 32) || sw <= 0 || sh == 0) return NULL;
+    u32 w = (u32)sw, h = (u32)(sh < 0 ? -sh : sh);
+    if (w > 16384 || h > 16384) return NULL;
+    size_t stride = ((size_t)w * bpp / 8 + 3) & ~(size_t)3;
+    if (off > n || stride * h > n - off) return NULL;
+    const u8 *pal = p + 14 + hdr;
+    if (bpp == 8) {
+        if (!ncolors || ncolors > 256) ncolors = 256;
+        if ((size_t)(pal - p) + ncolors * 4 > n) return NULL;
+    }
+    u8 *rgba = malloc((size_t)w * h * 4);
+    for (u32 y = 0; y < h; y++) {
+        const u8 *src = p + off + stride * (sh > 0 ? h - 1 - y : y); /* positive height: bottom-up */
+        u8 *dst = rgba + (size_t)y * w * 4;
+        for (u32 x = 0; x < w; x++, dst += 4) {
+            const u8 *c = bpp == 8 ? (src[x] < ncolors ? pal + src[x] * 4 : pal) : src + x * (bpp / 8);
+            dst[0] = c[2]; /* stored B, G, R */
+            dst[1] = c[1];
+            dst[2] = c[0];
+            dst[3] = 255;
+        }
+    }
+    *ow = w;
+    *oh = h;
     return rgba;
 }

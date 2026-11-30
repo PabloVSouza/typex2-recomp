@@ -29,6 +29,7 @@ game comes as a pack (`x2-<size>-<entry>.so`) built on a computer.
 | Samurai Shodown: Edge of Destiny | `sse` | fights run on macOS and Android (HD mode from the JVS feature list order, `.X` stage meshes, toon shading, shadow maps); in the launcher; Android runs it in SD (`X2_HD`) at 60 fps |
 | Gouketsuji Ichizoku Matsuri Senzo Kuyou | `goketsuji` | playable on macOS (NESiCAxLive build: iDmacDrv32 I/O board, ID3DXSprite / ID3DXFont, setjmp / longjmp task exits, Shift-JIS); Android app and RetroArch: scripted fights at 60 fps (backbuffer at 1x, the core's replay thread, its frame limiter off in the core); not played by hand yet |
 | The King of Fighters 2002 Unlimited Match | `kof2002um` | playable on macOS (NESiCAxLive: an emulated nesys client on its pipe, the NESiCA card reader on JVS, Shift-JIS); Android app and RetroArch: scripted fights at 60 fps; not played by hand yet |
+| The King of Fighters '98 Ultimate Match Final Edition | `kof98umfe` | playable on macOS (NESiCAxLive like KOF 2002 UM: same I/O, nesys client and Shift-JIS; D3DX reads BMP logos); Android app: scripted fights at 60 fps (RetroArch not tested); not played by hand yet |
 
 Every game in the maintainer's collection is playable except Samurai Shodown: Edge of Destiny, in progress.
 

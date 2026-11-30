@@ -584,7 +584,7 @@ u32 x2_d3d9_texture_levels(u32 tex);
 #define F_DXT5 0x35545844u
 
 typedef struct {
-    u32 w, h, levels, fmt, file_format; /* D3DXIFF_*: PNG 3, DDS 4 */
+    u32 w, h, levels, fmt, file_format; /* D3DXIFF_*: BMP 0, PNG 3, DDS 4 */
     const u8 *level_data[16];
     u32 level_pitch[16];
     u32 faces;                  /* 6 for a DDS cube map */
@@ -640,12 +640,8 @@ static bool parse_dds(const u8 *p, size_t n, Image *im) {
     return mips > 0;
 }
 
-static bool parse_png(const u8 *p, size_t n, Image *im) {
-    u32 w, h;
-    bool alpha;
-    u8 *rgba = x2_decode_png(p, n, &w, &h, &alpha);
-    if (!rgba) return false;
-    /* RGBA bytes -> A8R8G8B8 (B,G,R,A in memory), then a box-filtered mip chain */
+/* decoded RGBA bytes (freed here) -> A8R8G8B8 (B,G,R,A in memory), then a box-filtered mip chain */
+static void image_from_rgba(Image *im, u8 *rgba, u32 w, u32 h, bool alpha, u32 file_format) {
     u32 levels = 1;
     for (u32 m = w > h ? w : h; m > 1; m >>= 1) levels++;
     size_t total = 0;
@@ -678,8 +674,30 @@ static bool parse_png(const u8 *p, size_t n, Image *im) {
         }
     }
     im->owned = buf;
-    im->w = w; im->h = h; im->levels = levels; im->fmt = alpha ? F_A8R8G8B8 : F_X8R8G8B8; im->file_format = 3;
+    im->w = w;
+    im->h = h;
+    im->levels = levels;
+    im->fmt = alpha ? F_A8R8G8B8 : F_X8R8G8B8;
+    im->file_format = file_format;
+}
+static bool parse_png(const u8 *p, size_t n, Image *im) {
+    u32 w, h;
+    bool alpha;
+    u8 *rgba = x2_decode_png(p, n, &w, &h, &alpha);
+    if (!rgba) return false;
+    image_from_rgba(im, rgba, w, h, alpha, 3 /* D3DXIFF_PNG */);
     return true;
+}
+static bool parse_bmp(const u8 *p, size_t n, Image *im) {
+    u32 w, h;
+    u8 *rgba = x2_decode_bmp(p, n, &w, &h);
+    if (!rgba) return false;
+    image_from_rgba(im, rgba, w, h, false, 0 /* D3DXIFF_BMP */);
+    return true;
+}
+/* the file formats D3DX reads that the games use: DDS, PNG, BMP */
+static bool parse_image(const u8 *p, size_t n, Image *im) {
+    return parse_dds(p, n, im) || parse_png(p, n, im) || parse_bmp(p, n, im);
 }
 
 static u32 texture_from_image(u32 dev, const Image *im, u32 w, u32 h, u32 levels, u32 usage, u32 fmt, u32 pool,
@@ -728,13 +746,15 @@ static void write_info(u32 info, const Image *im) {
 static u32 create_from_memory(u32 dev, const u8 *data, size_t n, u32 w, u32 h, u32 levels, u32 usage, u32 fmt,
                               u32 pool, u32 colorkey, u32 info, u32 pp_tex) {
     Image im = {0};
-    if (!parse_dds(data, n, &im) && !parse_png(data, n, &im)) {
+    if (!parse_image(data, n, &im)) {
         x2_log("d3dx9: unsupported image file (%02x %02x %02x %02x, %zu bytes)", n > 0 ? data[0] : 0, n > 1 ? data[1] : 0,
                n > 2 ? data[2] : 0, n > 3 ? data[3] : 0, n);
         return 0x88760B59u; /* D3DXERR_INVALIDDATA */
     }
     X2_TRACE("d3dx9: image %ux%u fmt %u levels %u (%zu bytes, %s)", im.w, im.h, im.fmt, im.levels, n,
-             im.file_format == 4 ? "dds" : "png");
+             im.file_format == 4   ? "dds"
+             : im.file_format == 3 ? "png"
+                                   : "bmp");
     write_info(info, &im);
     u32 tex = 0;
     u32 hr = texture_from_image(dev, &im, w, h, levels, usage, fmt, pool, colorkey, &tex);
@@ -759,7 +779,7 @@ static void D3DXCreateCubeTextureFromFileInMemoryEx(X2Cpu *c) {
     Image im = {0};
     const u8 *data = X2P(ARG(1));
     size_t n = ARG(2);
-    if (!parse_dds(data, n, &im) && !parse_png(data, n, &im)) {
+    if (!parse_image(data, n, &im)) {
         x2_log("d3dx9: unsupported cube image file (%zu bytes)", n);
         RET(0x88760B59u);
         return;

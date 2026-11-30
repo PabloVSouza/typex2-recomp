@@ -2,6 +2,25 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-11-30: The King of Fighters '98 Ultimate Match Final Edition; BMP files in D3DX
+
+- **KOF '98 UM Final Edition** (NESiCAxLive, `kof98umfe`) runs: attract mode, the test
+  menu, the NESiCA prompt, mode / member / order select and fights on macOS (Metal and
+  GL), and a scripted fight at 60 fps in the Android app (Vulkan, about 3 ms of game work
+  a frame). It is built like KOF 2002 UM and needed no new I/O: the FAST I/O board
+  (`iDmacDrv32.dll`) for the controls, the NESiCA card reader on COM2, the nesys pipe
+  client. Its Japanese text needed code page 932, as the other NESiCAxLive games.
+- **BMP files in D3DX** (`image.c`: uncompressed 8, 24 and 32 bits). The attract mode
+  crashed after about two and a half minutes on a call through address 0x410: the game
+  loads its logo screens from 24-bit BMPs with `D3DXCreateTextureFromFileExA` and adds
+  each result to a list without checking it, from an uninitialised variable. The failed
+  loads put a stale pointer there, a palette texture the game released again later. KOF
+  2002 UM loads the same files and had the same crash in attract mode (now fixed); KOF MI
+  Regulation A, the other game with BMP names, loads them itself (frames unchanged).
+- Found on the way: `X2_SHOT` keeps the game running after the last frame unless
+  `X2_SHOT_EXIT=1` is set, and a run stopped with SIGTERM logs `ExitProcess(0)`; neither
+  is the game quitting.
+
 ## 2026-11-26: Empty texture slots read transparent black (BlazBlue CT's Bang stage)
 
 - **Black shapes on Bang's stage** (issue #7): the temple, the foreground posts and

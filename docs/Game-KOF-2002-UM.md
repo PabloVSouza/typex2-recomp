@@ -51,6 +51,11 @@ test switch (F2, or hold Select). [Controls](Controls.md).
   with `IsDBCSLeadByte` and drawn character by character with
   `GetGlyphOutlineA`. The game sees code page 932, as on the cabinet's
   Japanese Windows (`cp932.c`).
+- **BMP logos.** The attract mode loads its logo screens from 24-bit BMPs with
+  `D3DXCreateTextureFromFileExA`. D3DX read only DDS and PNG until 0.7.7: the
+  failed loads left stale texture pointers in the game's list, and the attract
+  mode crashed after about two and a half minutes (found with KOF '98 UM Final
+  Edition, built the same way: [its page](Game-KOF-98-UM-FE.md)).
 
 ## Known issues
 

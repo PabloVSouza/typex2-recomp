@@ -16,7 +16,9 @@ u32 x2_acp(void) {
     if (!acp) {
         const char *e = getenv("X2_ACP");
         const char *id = x2_game && x2_game->id ? x2_game->id : "";
-        acp = e && *e ? (u32)atoi(e) : (!strcmp(id, "kof2002um") || !strcmp(id, "goketsuji")) ? 932 : 1252;
+        acp = e && *e                                                                              ? (u32)atoi(e)
+              : (!strcmp(id, "kof2002um") || !strcmp(id, "goketsuji") || !strcmp(id, "kof98umfe")) ? 932
+                                                                                                   : 1252;
         if (acp == 932) x2_log("code page: 932 (Shift-JIS)");
     }
     return acp;

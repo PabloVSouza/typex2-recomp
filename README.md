@@ -58,6 +58,9 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
   <tr>
     <td align="center"><a href="docs/Game-Gouketsuji-Matsuri.md"><img src="docs/images/goketsuji.jpg" width="280" alt="Gouketsuji Ichizoku Matsuri Senzo Kuyou"></a><br><sub>Gouketsuji Ichizoku Matsuri Senzo Kuyou</sub></td>
     <td align="center"><a href="docs/Game-KOF-2002-UM.md"><img src="docs/images/kof2002um.jpg" width="280" alt="The King of Fighters 2002 Unlimited Match"></a><br><sub>The King of Fighters 2002 Unlimited Match</sub></td>
+    <td align="center"><a href="docs/Game-KOF-98-UM-FE.md"><img src="docs/images/kof98umfe.jpg" width="280" alt="The King of Fighters '98 Ultimate Match Final Edition"></a><br><sub>The King of Fighters '98 Ultimate Match Final Edition</sub></td>
+  </tr>
+  <tr>
     <td align="center"><a href="docs/Launcher.md"><img src="docs/images/launcher-library.jpg" width="280" alt="The launcher's library"></a><br><sub>The launcher</sub></td>
   </tr>
 </table>
@@ -77,6 +80,7 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 | Samurai Shodown: Edge of Destiny | fights run, 60 fps (SD mode) | arcade runs (scripted) | [page](docs/Game-Samurai-Shodown-EoD.md) |
 | Gouketsuji Ichizoku Matsuri Senzo Kuyou | fights at 60 fps (scripted) | ✅ | [page](docs/Game-Gouketsuji-Matsuri.md) |
 | The King of Fighters 2002 Unlimited Match | fights at 60 fps (scripted) | ✅ | [page](docs/Game-KOF-2002-UM.md) |
+| The King of Fighters '98 Ultimate Match Final Edition | fights at 60 fps (scripted) | ✅ | [page](docs/Game-KOF-98-UM-FE.md) |
 
 ✅ playable start to finish. Android is tested on a Samsung Galaxy Tab A11
 (Helio G99, Mali-G57), where these games run at 60 fps. The status of every
