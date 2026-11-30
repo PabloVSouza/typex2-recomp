@@ -775,6 +775,11 @@ u32 x2_d3d9_cube_level(u32 tex, u32 face, u32 level);
 /* (pDevice, pSrcData, SrcDataSize, Size, MipLevels, Usage, Format, Pool, Filter,
  *  MipFilter, ColorKey, pSrcInfo, pPalette, ppCubeTexture). A 2D image fills
  * all six faces. */
+/* volume textures are not supported yet: the load fails (Persona 4 Arena, investigating) */
+static void D3DXCreateVolumeTextureFromFileInMemoryEx(X2Cpu *c) {
+    x2_log("d3dx9: D3DXCreateVolumeTextureFromFileInMemoryEx (%u bytes): volume textures not supported", ARG(2));
+    RET(0x88760B59u);
+}
 static void D3DXCreateCubeTextureFromFileInMemoryEx(X2Cpu *c) {
     Image im = {0};
     const u8 *data = X2P(ARG(1));
@@ -1055,6 +1060,7 @@ const X2Hle x2_hle_d3dx9[] = {
     {"D3DXCompileShader", D3DXCompileShader, 10},
     {"D3DXAssembleShader", D3DXAssembleShader, 7},
     {"D3DXCreateCubeTextureFromFileInMemoryEx", D3DXCreateCubeTextureFromFileInMemoryEx, 14},
+    {"D3DXCreateVolumeTextureFromFileInMemoryEx", D3DXCreateVolumeTextureFromFileInMemoryEx, 16},
     {"D3DXMatrixMultiply", D3DXMatrixMultiply, 3},
     {"D3DXVec4Transform", D3DXVec4Transform, 3},
     {"D3DXMatrixScaling", D3DXMatrixScaling, 4},

@@ -24,6 +24,7 @@ static const FakeModule fake_modules[] = {
     {"d3dx9_31.dll", 0x4A200000u},   {"d3dx9_36.dll", 0x4A300000u}, {"d3dx9d_36.dll", 0x4A400000u},
     {"msvcr80.dll", 0x78130000u},    {"d3dx9_29.dll", 0x4A500000u}, {"d3dx9_39.dll", 0x4A600000u},
     {"idmacdrv32.dll", 0x4A700000u}, {"d3dx9_42.dll", 0x4A800000u}, {"d3dx9d_42.dll", 0x4A900000u},
+    {"d3dx9_40.dll", 0x4AA00000u},
 };
 
 static const char *base_name(const char *p) {

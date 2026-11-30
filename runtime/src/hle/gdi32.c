@@ -344,7 +344,16 @@ static void DeleteDC(X2Cpu *c) { RET(1); }
 static void GetObjectA(X2Cpu *c) { RET(0); }
 static void GetDIBits(X2Cpu *c) { RET(0); }
 
+/* (file, flags, reserved): a private font file. Text uses the system fonts by face name
+   (font_*.c), so the file is not loaded; a face it named falls back to a system font. */
+static void AddFontResourceExA(X2Cpu *c) {
+    x2_log("gdi: font file %s not loaded (system fonts stand in)", GSTR(ARG(0)));
+    RET(1);
+}
+static void RemoveFontResourceExA(X2Cpu *c) { RET(1); }
 const X2Hle x2_hle_gdi32[] = {
+    {"AddFontResourceExA", AddFontResourceExA, 3},
+    {"RemoveFontResourceExA", RemoveFontResourceExA, 3},
     {"GetDeviceCaps", GetDeviceCaps, 2},
     {"CreateCompatibleDC", CreateCompatibleDC, 1},
     {"DeleteDC", DeleteDC, 1},

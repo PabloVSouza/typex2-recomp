@@ -437,3 +437,96 @@ const X2Hle x2_hle_advapi32[] = {
     {"CryptImportKey", CryptImportKey, 6},
     {NULL, NULL, 0},
 };
+
+/* ---- crypt32: base64 strings (Persona 4 Arena) ---------------------------------------- */
+#define CRYPT_STRING_BASE64 1u
+#define CRYPT_STRING_NOCRLF 0x40000000u
+static const char b64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+/* (data, size, flags, out string or NULL, &chars): CRLF after every 64 characters and at the
+   end unless CRYPT_STRING_NOCRLF; the count is with the NUL when sizing, without it after */
+static void CryptBinaryToStringA(X2Cpu *c) {
+    u32 n = ARG(1), flags = ARG(2), out = ARG(3), pcch = ARG(4);
+    if ((flags & 0xFFFF) != CRYPT_STRING_BASE64 || !pcch) {
+        RET(0);
+        return;
+    }
+    bool crlf = !(flags & CRYPT_STRING_NOCRLF);
+    u32 chars = (n + 2) / 3 * 4, len = chars + (crlf ? (chars + 63) / 64 * 2 : 0);
+    if (!out) {
+        WR32(pcch, len + 1);
+        RET(1);
+        return;
+    }
+    if (RD32(pcch) < len + 1) {
+        x2_set_last_error(234);
+        RET(0);
+        return;
+    } /* ERROR_MORE_DATA */
+    const u8 *p = X2P(ARG(0));
+    u32 o = out, col = 0;
+    for (u32 i = 0; i < n; i += 3) {
+        u32 v = (u32)p[i] << 16 | (i + 1 < n ? (u32)p[i + 1] << 8 : 0) | (i + 2 < n ? p[i + 2] : 0);
+        u32 used = n - i >= 3 ? 4 : n - i + 1; /* characters carrying data: 4, 3 or 2 */
+        for (u32 k = 0; k < 4; k++) WR8(o++, (u8)(k < used ? b64[v >> (18 - 6 * k) & 63] : '='));
+        if (crlf && (col += 4) == 64) {
+            WR8(o++, '\r');
+            WR8(o++, '\n');
+            col = 0;
+        }
+    }
+    if (crlf && col) {
+        WR8(o++, '\r');
+        WR8(o++, '\n');
+    }
+    WR8(o, 0);
+    WR32(pcch, o - out);
+    RET(1);
+}
+static int b64_val(u8 ch) {
+    const char *s = ch ? strchr(b64, ch) : NULL;
+    return s ? (int)(s - b64) : -1;
+}
+/* (string, length or 0, flags, out or NULL, &size, &skipped, &flags used): whitespace is skipped,
+   '=' ends the data */
+static void CryptStringToBinaryA(X2Cpu *c) {
+    u32 s = ARG(0), len = ARG(1), out = ARG(3), pcb = ARG(4);
+    u32 kind = ARG(2) & 0xFFFF; /* BASE64, BASE64_ANY or ANY: plain base64 (no PEM header lines) */
+    if (kind != CRYPT_STRING_BASE64 && kind != 6 && kind != 7) {
+        RET(0);
+        return;
+    }
+    if (!len) len = (u32)strlen(GSTR(s));
+    u32 acc = 0, bits = 0, n = 0, cap = out && pcb ? RD32(pcb) : 0;
+    for (u32 i = 0; i < len; i++) {
+        u8 ch = RD8(s + i);
+        if (ch == '=') break;
+        int v = b64_val(ch);
+        if (v < 0) {
+            if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') continue;
+            x2_set_last_error(13); /* ERROR_INVALID_DATA */
+            RET(0);
+            return;
+        }
+        acc = acc << 6 | (u32)v;
+        if ((bits += 6) >= 8) {
+            bits -= 8;
+            if (out && n < cap) WR8(out + n, (u8)(acc >> bits));
+            n++;
+        }
+    }
+    if (pcb) WR32(pcb, n);
+    if (ARG(5)) WR32(ARG(5), 0);
+    if (ARG(6)) WR32(ARG(6), CRYPT_STRING_BASE64);
+    if (out && n > cap) {
+        x2_set_last_error(234);
+        RET(0);
+        return;
+    }
+    RET(1);
+}
+const X2Hle x2_hle_crypt32[] = {
+    {"CryptBinaryToStringA", CryptBinaryToStringA, 5},
+    {"CryptStringToBinaryA", CryptStringToBinaryA, 7},
+    {NULL, NULL, 0},
+};
