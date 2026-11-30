@@ -2,6 +2,18 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-11-30: XACT 3 (Persona 4 Arena, in progress)
+
+- **XACT 3** (`hle/xact.c`): Persona 4 Arena's sound engine, created through COM. It reads
+  the global settings (categories, variables), sound banks (simple and complex cues, sounds,
+  tracks, play-wave events, wave and sound variations) and in-memory wave banks (MS ADPCM and
+  PCM), and mixes the cues' voices into the DirectSound output. Layouts follow FAudio's FACT.
+  Not yet: RPC curves, DSP, transitions, volume / pitch events, notifications, streaming banks.
+- **Persona 4 Arena** gets past its sound start-up and its NESiCAxLive boot: the global-IP
+  reply now carries status 1 and an address (the game checks it). It stops at a task that
+  builds an XML request with MSXML 4, which the runtime lacks; next is finding the reply that
+  makes it go offline instead, as KOF 2002 UM does without a card.
+
 ## 2026-11-30: Chaos Breaker
 
 - **Chaos Breaker** (Type X, 2004, `chaosbreaker`), the first game on Taito's own engine,

@@ -582,6 +582,12 @@ static void CoCreateInstance(X2Cpu *c) {
         RET(0);
         return;
     }
+    if (RD32(g) == 0x94c1affau) { /* CLSID_XACTEngine (XACT 3.3) */
+        extern u32 x2_xact_create(void);
+        WR32(ARG(4), x2_xact_create());
+        RET(0);
+        return;
+    }
     if (RD32(g) == 0xe436ebb3u) { /* CLSID_FilterGraph */
         extern u32 x2_dshow_create_graph(void);
         WR32(ARG(4), x2_dshow_create_graph());

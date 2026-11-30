@@ -51,6 +51,7 @@ add_library(x2rt_common OBJECT
   src/hle/k32_misc.c
   src/hle/idmac.c
   src/hle/nesys.c
+  src/hle/xact.c
   src/hle/d3dx_sprite.c
   src/hle/d3dx_font.c
   src/com.c

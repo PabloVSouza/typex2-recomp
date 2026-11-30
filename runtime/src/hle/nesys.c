@@ -5,6 +5,7 @@
  * would mean the client went away). Without the pipe KOF 2002 UM retries forever.
  *
  * Replies: the requests of the boot sequence, with zeroed payloads (below). */
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -115,6 +116,13 @@ static void command(Nesys *p, u32 cmd, const u8 *data, u32 n) {
                 memcpy(started + 0x480, &n_blob, 4);
                 memcpy(started + 0x484, blob, n_blob);
                 reply(p, 0x107, started, 0x484 + n_blob);
+                return;
+            }
+            if (cmd == 0x15) { /* global IP: status (1 = ok), a second word, the address text (Persona
+                                  4 Arena checks the status; KOF 2002 UM does not read it) */
+                static u8 ip[0x28] = {1};
+                snprintf((char *)ip + 8, 32, "192.168.1.2");
+                reply(p, answers[i].type, ip, sizeof ip);
                 return;
             }
             reply(p, answers[i].type, zero, answers[i].len);

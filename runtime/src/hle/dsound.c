@@ -11,8 +11,9 @@
 #include <unistd.h>
 
 #include "../com.h"
-#include "dsound.h"
 #include "../video.h"
+#include "dsound.h"
+#include "xact.h"
 
 #define DS_OK 0u
 #define DSERR_INVALIDPARAM 0x80070057u
@@ -150,6 +151,7 @@ void x2_dsound_mix(float *out, u32 frames, u32 rate) {
     }
     pthread_mutex_unlock(&ds_lock);
     x2_video_mix(out, frames, rate); /* movie soundtracks */
+    x2_xact_mix(out, frames, rate);  /* XACT cues (Persona 4 Arena) */
 }
 
 /* ---- IDirectSoundBuffer8 ---------------------------------------------- */
