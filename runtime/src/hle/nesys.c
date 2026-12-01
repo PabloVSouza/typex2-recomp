@@ -110,9 +110,14 @@ static void command(Nesys *p, u32 cmd, const u8 *data, u32 n) {
             if (first) x2_log("nesys: request %#x: %s", cmd, answers[i].what);
             if (cmd == 1) { /* the blob: "key=value,..." text; the game looks up card_id: empty, no card (a
                                card id leads KOF 2002 UM into XML requests through MSXML 4, which we lack) */
-                static const char blob[] = "card_id=";
-                static u8 started[0x484 + sizeof blob];
-                u32 n_blob = sizeof blob - 1;
+                /* Persona 4 Arena takes the key itself as a card (and goes to MSXML): no card_id there, but
+                   one key, as its lookup cannot search an empty list */
+                bool p4u = x2_game && x2_game->id && !strcmp(x2_game->id, "p4u");
+                const char *blob = p4u ? "status=0" : "card_id=";
+                static u8 started[0x484 + 16];
+                u32 n_blob = (u32)strlen(blob);
+                /* Persona 4 Arena also wants the status record's first word above 0 (KOF 2002 UM keeps 0) */
+                started[0] = p4u ? 1 : 0;
                 memcpy(started + 0x480, &n_blob, 4);
                 memcpy(started + 0x484, blob, n_blob);
                 reply(p, 0x107, started, 0x484 + n_blob);
@@ -125,9 +130,20 @@ static void command(Nesys *p, u32 cmd, const u8 *data, u32 n) {
                 reply(p, answers[i].type, ip, sizeof ip);
                 return;
             }
-            reply(p, answers[i].type, zero, answers[i].len);
+            /* Persona 4 Arena's libnesys reads a status first in each reply (1 = ok, as for the network
+               settings); KOF 2002 UM's ignores the payloads, which stay zero */
+            static u8 ok[0x484] = {1};
+            bool p4u = x2_game && x2_game->id && !strcmp(x2_game->id, "p4u");
+            reply(p, answers[i].type, p4u && answers[i].len >= 4 ? ok : zero, answers[i].len);
             return;
         }
+    if (cmd == 2 && x2_game && x2_game->id && !strcmp(x2_game->id, "p4u")) {
+        /* the card state: Persona 4 Arena waits after the hello until a reply (0x101, 0x102 or 0x106)
+           clears it; 0x106 carries no payload. It then plays offline ("NESiCA can't be used") */
+        if (first) x2_log("nesys: request 0x2: card state, none (reply 0x106)");
+        reply(p, 0x106, NULL, 0);
+        return;
+    }
     if (first) x2_log("nesys: request %#x (%u bytes) not answered", cmd, n);
 }
 

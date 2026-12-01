@@ -9,10 +9,12 @@ Milestones, newest first. `git log` has the details.
   tracks, play-wave events, wave and sound variations) and in-memory wave banks (MS ADPCM and
   PCM), and mixes the cues' voices into the DirectSound output. Layouts follow FAudio's FACT.
   Not yet: RPC curves, DSP, transitions, volume / pitch events, notifications, streaming banks.
-- **Persona 4 Arena** gets past its sound start-up and its NESiCAxLive boot: the global-IP
-  reply now carries status 1 and an address (the game checks it). It stops at a task that
-  builds an XML request with MSXML 4, which the runtime lacks; next is finding the reply that
-  makes it go offline instead, as KOF 2002 UM does without a card.
+- **Persona 4 Arena** gets past its sound start-up and its NESiCAxLive boot and plays its
+  attract mode offline ("NESiCA can't be used"): its libnesys reads a status first in each
+  reply (1 = ok: hello, global IP, network settings), takes a `card_id` key as a card (which
+  leads to MSXML 4), and after the hello waits for the card state, request 0x2, answered with
+  reply 0x106 (no card). Coin and start work; character select loads its files but draws only
+  its overlay so far.
 
 ## 2026-11-30: Chaos Breaker
 

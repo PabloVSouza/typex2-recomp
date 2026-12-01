@@ -467,7 +467,9 @@ static u32 wait_many(u32 n, const u32 *hs, bool all, u32 ms) {
     for (u32 i = 0; i < n && i < 64; i++)
         if (hs[i] < 0xFFFFFFFEu && !x2_handle_get(hs[i], H_FREE)) {
             static int said;
-            if (!said++) x2_log("wait on %08x, which is no object: WAIT_FAILED (logged once)", hs[i]);
+            if (!said++)
+                x2_log("wait on %08x, which is no object: WAIT_FAILED (logged once; called from %08x)", hs[i],
+                       x2_self ? RD32(x2_self->cpu.esp) : 0);
             x2_set_last_error(6); /* ERROR_INVALID_HANDLE */
             return 0xFFFFFFFFu;   /* WAIT_FAILED */
         }
