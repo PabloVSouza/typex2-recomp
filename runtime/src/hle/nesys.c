@@ -93,8 +93,10 @@ static const struct {
     const char *what;
 } answers[] = {
     {0x01, 0x107, 0x484, "hello: started (event 1)"}, /* 0x78-byte status, 0x408-byte block, empty blob */
-    /* Persona 4 Arena logs P4U_INCOME_* at start and end */
-    {0x04, 0x124, 8, "log entry (event 0x26)"},
+    /* Persona 4 Arena sends it at game start (its task 2, waiting for event 0x1e) */
+    {0x04, 0x110, 0, "game start (event 0x1e)"},
+    /* and its income log (P4U_INCOME_*: task 6-8, event 0x26; 8 bytes, a status first) */
+    {0x1d, 0x124, 8, "income log (event 0x26)"},
     {0x15, 0x11d, 0x28, "global IP (event 0x11)"},
     {0x17, 0x11f, 0xe8, "network settings (event 0x14)"},
     {0x18, 0x120, 0x21, "version (event 0xe)"},
@@ -103,13 +105,20 @@ static const struct {
     {0x20, 0x125, 0, "income mode (event 0x27)"},
 };
 static void command(Nesys *p, u32 cmd, const u8 *data, u32 n) {
-    (void)data;
+
     static u8 seen[256];
     bool first = !seen[cmd & 0xff]++;
     for (size_t i = 0; i < sizeof answers / sizeof *answers; i++)
         if (answers[i].request == cmd) {
             static u8 zero[0x484];
             if (first) x2_log("nesys: request %#x: %s", cmd, answers[i].what);
+            if (cmd == 0x1d) { /* the reply carries the request's first 8 bytes back: the game compares
+                                  them with what it sent (Persona 4 Arena's income log) */
+                u8 echo[8] = {0};
+                memcpy(echo, data, n < 8 ? n : 8);
+                reply(p, answers[i].type, echo, sizeof echo);
+                return;
+            }
             if (cmd == 1) { /* the blob: "key=value,..." text; the game looks up card_id: empty, no card (a
                                card id leads KOF 2002 UM into XML requests through MSXML 4, which we lack) */
                 /* Persona 4 Arena takes the key itself as a card (and goes to MSXML): no card_id there, but

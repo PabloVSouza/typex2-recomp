@@ -13,8 +13,14 @@ Milestones, newest first. `git log` has the details.
   attract mode offline ("NESiCA can't be used"): its libnesys reads a status first in each
   reply (1 = ok: hello, global IP, network settings), takes a `card_id` key as a card (which
   leads to MSXML 4), and after the hello waits for the card state, request 0x2, answered with
-  reply 0x106 (no card). Coin and start work; character select loads its files but draws only
-  its overlay so far.
+  reply 0x106 (no card). Coin and start work, and character select shows (roster, profiles,
+  timer) once two more requests are answered: game start (0x4, reply 0x110) and the income
+  log (0x1d, reply 0x124 echoing the request's first 8 bytes); its scene waits for an empty
+  NESiCA task queue. `CreateFontA` makes a real font (it was a stand-in handle, which left
+  `GetGlyphOutline` without a font and the game with a `bad_alloc`).
+- **Stops at the fight:** the character scripts are TXAC-encrypted, and this dump has no
+  `TypeXmulti/txac` key (KOF XIII Climax's key does not open them). Also open: character select
+  ignores the scripted A presses (its controls come from the iDmac board).
 
 ## 2026-11-30: Chaos Breaker
 

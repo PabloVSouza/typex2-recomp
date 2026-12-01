@@ -321,7 +321,14 @@ static void GetGlyphOutlineA(X2Cpu *c) {
     }
     GetGlyphOutlineW(c);
 }
-static void CreateFontA(X2Cpu *c) { RET(0x00040040u); }
+/* (height, width, escapement, orientation, weight, italic, underline, strikeout, charset, out precision,
+   clip precision, quality, pitch and family, face): a real font, as CreateFontIndirectA makes (Persona
+   4 Arena draws its menu text with one; a stand-in handle left GetGlyphOutline without a font) */
+static void CreateFontA(X2Cpu *c) {
+    char face[33] = "";
+    if (ARG(13)) snprintf(face, sizeof face, "%.32s", GSTR(ARG(13)));
+    RET(create_font((s32)ARG(0), (s32)ARG(4), face));
+}
 static void GetDeviceCaps(X2Cpu *c) {
     switch (ARG(1)) {
         case 8: RET(1920); break;   /* HORZRES */
