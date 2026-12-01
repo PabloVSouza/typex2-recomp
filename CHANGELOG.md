@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## 0.7.7 - 2026-12-01
+## 0.8.0 - 2026-12-01
 
 - **New game: The King of Fighters '98 Ultimate Match Final Edition** (NESiCAxLive):
   attract mode, the test menu, team select and fights on macOS, and fights at 60 fps in the
