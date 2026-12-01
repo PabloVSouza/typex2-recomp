@@ -31,7 +31,7 @@ game comes as a pack (`x2-<size>-<entry>.so`) built on a computer.
 | The King of Fighters 2002 Unlimited Match | `kof2002um` | playable on macOS (NESiCAxLive: an emulated nesys client on its pipe, the NESiCA card reader on JVS, Shift-JIS); Android app and RetroArch: scripted fights at 60 fps; not played by hand yet |
 | The King of Fighters '98 Ultimate Match Final Edition | `kof98umfe` | playable on macOS (NESiCAxLive like KOF 2002 UM: same I/O, nesys client and Shift-JIS; D3DX reads BMP logos); Android app: scripted fights at 60 fps (RetroArch not tested); not played by hand yet |
 | Chaos Breaker | `chaosbreaker` | playable on macOS (Type X, 2004, Taito's own engine: D3D8 over D3D9 as KOF MI RA, JVS on COM2, BlazBlue's A-D panel); Android app: scripted fights at 60 fps (RetroArch not tested); not played by hand yet |
-| Persona 4 The Ultimate in Mayonaka Arena | `p4u` | playable on macOS (NESiCAxLive: XACT 3 sound in `hle/xact.c`, more nesys replies, TXAC data whose key the launcher fetches); Android not tested yet; not played by hand yet |
+| Persona 4 The Ultimate in Mayonaka Arena | `p4u` | playable on macOS (NESiCAxLive: XACT 3 sound in `hle/xact.c`, more nesys replies, TXAC data whose key the launcher fetches); Android app: fights at 60 fps (about 8.5 ms of game work); not played by hand yet |
 
 Every game in the maintainer's collection is playable except Samurai Shodown: Edge of Destiny, in progress.
 
