@@ -93,6 +93,7 @@ static const struct {
     const char *what;
 } answers[] = {
     {0x01, 0x107, 0x484, "hello: started (event 1)"}, /* 0x78-byte status, 0x408-byte block, empty blob */
+    {0x04, 0x124, 8, "log entry (event 0x26)"}, /* Persona 4 Arena logs P4U_INCOME_* at start and end */
     {0x15, 0x11d, 0x28, "global IP (event 0x11)"},
     {0x17, 0x11f, 0xe8, "network settings (event 0x14)"},
     {0x18, 0x120, 0x21, "version (event 0xe)"},
