@@ -47,6 +47,7 @@ Mali-G57 MC2) for Android.
 | The King of Fighters 2002 Unlimited Match | Type X2 (NESiCAxLive) | 2011 | `kof2002um` | Playable | Fights at 60 fps (scripted) | not tested | [KOF 2002 UM](Game-KOF-2002-UM.md) |
 | The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Playable | Fights at 60 fps (scripted) | not tested | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
 | Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | Fights at 60 fps (scripted) | not tested | [Chaos Breaker](Game-Chaos-Breaker.md) |
+| Persona 4 The Ultimate in Mayonaka Arena | Type X2 (NESiCAxLive) | 2012 | `p4u` | Playable | not tested yet | not tested yet | [Persona 4 Arena](Game-Persona-4-Arena.md) |
 
 Every supported game ships in the same RetroArch core and the same Android
 app. Both identify the game from its executable (`game.exe`, or `launcher.exe`
@@ -116,7 +117,7 @@ These builds may need a different loader than the disc / HDD releases above.
 | The King of Fighters XIII Climax | 2013 | Not started |
 | Magical Beat | 2012 | Not started |
 | Nitroplus Blasterz: Heroines Infinite Duel | 2015 | Not started |
-| Persona 4: The Ultimate in Mayonaka Arena | 2012 | Not started |
+| **Persona 4: The Ultimate in Mayonaka Arena** | 2012 | **Playable** on macOS (not played by hand yet) |
 | Persona 4: The Ultimax Ultra Suplex Hold | 2013 | Not started |
 | Psychic Force 2012 | 2012 | Not started |
 | Puzzle Bobble | 2012 | Not started |

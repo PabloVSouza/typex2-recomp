@@ -2,7 +2,7 @@
 
 Milestones, newest first. `git log` has the details.
 
-## 2026-11-30: XACT 3 (Persona 4 Arena, in progress)
+## 2026-12-01: Persona 4 The Ultimate in Mayonaka Arena; XACT 3
 
 - **XACT 3** (`hle/xact.c`): Persona 4 Arena's sound engine, created through COM. It reads
   the global settings (categories, variables), sound banks (simple and complex cues, sounds,
@@ -18,9 +18,13 @@ Milestones, newest first. `git log` has the details.
   log (0x1d, reply 0x124 echoing the request's first 8 bytes); its scene waits for an empty
   NESiCA task queue. `CreateFontA` makes a real font (it was a stand-in handle, which left
   `GetGlyphOutline` without a font and the game with a `bad_alloc`).
-- **Stops at the fight:** the character scripts are TXAC-encrypted, and this dump has no
-  `TypeXmulti/txac` key (KOF XIII Climax's key does not open them). Also open: character select
-  ignores the scripted A presses (its controls come from the iDmac board).
+- **Fights:** the character scripts are TXAC-encrypted and this dump has no
+  `TypeXmulti/txac` key (KOF XIII Climax's key does not open them). TeknoParrot / OpenParrot
+  and windowsarcadeloader carry the per-game service keys in their source; the project
+  stores none (the maintainer's decision): the launcher downloads OpenParrot's source at a
+  pinned commit, checks the key's SHA-256 and writes it into the game folder (`keys.rs`).
+  With it the fights run with their HUD, commentary and sound (up to 8 XACT voices).
+  Its panel is BlazBlue's (A B C D on SHOT1-4); Metal and GL draw character select alike.
 
 ## 2026-11-30: Chaos Breaker
 

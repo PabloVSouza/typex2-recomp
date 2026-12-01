@@ -546,7 +546,7 @@ static const struct {
     {" kof12 kof13 kof13cl kof98um kof98umfe kofmira kof2002um ",
      "l1=a,west=c,north=cd,r1=bcd,l2=b,south=d,east=ab,r2=abc"},
     {" ssf4ae ", "l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6"},
-    {" bbcs bbct sse chaosbreaker ", "l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234"},
+    {" bbcs bbct sse chaosbreaker p4u ", "l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234"},
     {" goketsuji ", "l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124"},
 };
 
@@ -554,7 +554,7 @@ static int game_family(void) {
     if (!game) return FAM_KOF;
     if (!strcmp(game->tables->id, "ssf4ae")) return FAM_SF4;
     if (!strcmp(game->tables->id, "bbcs") || !strcmp(game->tables->id, "bbct") || !strcmp(game->tables->id, "sse") ||
-        !strcmp(game->tables->id, "chaosbreaker"))
+        !strcmp(game->tables->id, "chaosbreaker") || !strcmp(game->tables->id, "p4u"))
         return FAM_BB;
     return FAM_KOF;
 }

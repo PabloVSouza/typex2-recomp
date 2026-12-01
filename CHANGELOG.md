@@ -15,6 +15,13 @@ games are recompiled on your computer from your own files.
 - **New game: Chaos Breaker** (Type X, 2004): attract mode, the test menu, character
   select and fights on macOS, and fights at 60 fps in the Android app. Pads get BlazBlue's
   button layout (A B C D in a row). Not played by hand yet.
+- **New game: Persona 4 The Ultimate in Mayonaka Arena** (NESiCAxLive): attract mode,
+  character select and fights with sound on macOS. Its data is encrypted with a key that
+  belongs to the cabinet, not to the game files: when you build it, the launcher downloads
+  the key from OpenParrot's public source into the game's `TypeXmulti` folder (copy that
+  folder along to Android). Not played by hand yet.
+- **XACT sound:** games using Microsoft's XACT 3 audio engine now have sound (Persona 4
+  Arena is the first).
 - **RetroArch:** KOF '98 UM Final Edition gets the KOF 8-button stick preset like the
   other KOF games.
 - **KOF 2002 UM no longer crashes in attract mode.** After about two and a half minutes
