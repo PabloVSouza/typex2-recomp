@@ -108,7 +108,8 @@ gets an entry per milestone. Update them with the README.
 * `launcher/`: the desktop app and the Android app (Tauri 2, React, Tailwind, shadcn/ui).
   Android: `src-tauri/gen/android` (committed; Tauri rewrites `app/build.gradle.kts` on each
   build, so our Gradle settings live in the root `build.gradle.kts`: SDL's activity and the
-  runtime's `x2app` output from `build-android/app`, `.dev` debug builds, release signing),
+  runtime's `x2app` output from `build-android/app`, `.dev` debug builds, release signing;
+  `app/src/debug/res` gives debug builds the name "Type X2 Dev" and an amber icon),
   `src-tauri/src/android.rs` (ROMs folder library, packs, `x2.env`, Play through JNI).
   `src-tauri/src/`: `games.rs` (supported games, identified by PE image size +
   entry; add new games there too), `recomp.rs` (build jobs: x2recomp, the game

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds install next to the release app: their own name and icon colour -->
+<resources>
+    <color name="ic_launcher_background_dev">#F5A524</color>
+    <string name="app_name">"Type X2 Dev"</string>
+    <string name="main_activity_title">"Type X2 Dev"</string>
+</resources>
