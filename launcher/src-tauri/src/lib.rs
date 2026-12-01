@@ -7,6 +7,7 @@ pub mod art;
 pub mod config;
 pub mod device;
 pub mod games;
+pub mod keys;
 pub mod kit;
 pub mod recomp;
 pub mod toolchain;

@@ -391,6 +391,9 @@ pub fn build_library(ctx: &Ctx, data: &Path, kit: &Kit, game: &Game, exe: &Path,
     }
     let cc = compiler(data, kit)?;
     let started = std::time::Instant::now();
+    if let Some(key) = crate::keys::ensure(game.id, exe)? {
+        ctx.log(&format!("decryption key written to {}", key.display()));
+    }
     let gen = generate(ctx, data, kit, game, exe)?;
     let dir = lib_dir(data, game.id);
     let obj = dir.join("obj");
@@ -568,6 +571,10 @@ pub fn export(ctx: &Ctx, data: &Path, kit: &Kit, target: &Target, games: &[(&'st
     let cmake = toolchain::cmake_bin(data).or_else(|| kit::which("cmake")).ok_or("CMake is missing: download it in Settings → Tools.")?;
     let ninja = toolchain::ninja_bin(data).or_else(|| kit::which("ninja")).ok_or("Ninja is missing: download it in Settings → Tools.")?;
     for (game, exe) in games {
+        // the key goes into the game folder, which the user copies to the device
+        if let Some(key) = crate::keys::ensure(game.id, exe)? {
+            ctx.log(&format!("decryption key written to {}", key.display()));
+        }
         generate(ctx, data, kit, game, exe)?;
     }
     let ids: Vec<&str> = games.iter().map(|(g, _)| g.id).collect();

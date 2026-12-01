@@ -51,6 +51,18 @@ It is a Tauri app (Rust back end, React front end) in `launcher/`.
 3. **Exports:** the project's own CMake build over the generated code
    (`-DX2_GAMES_DIR`, `-DX2_GAMES`). For Android it uses the NDK toolchain.
 
+### Decryption keys
+
+Some NESiCAxLive games encrypt data files (TXAC). On a cabinet, Taito's crypto
+service unwraps them with an RSA key the cabinet holds, so dumps of the game
+folder usually lack it; the runtime does the service's work with the key in
+`<game>/TypeXmulti/txac/*.key`. When a game that needs one (Persona 4 Arena) is
+built or exported and its folder has no key, the launcher downloads OpenParrot's
+public source at a pinned commit, takes the game's key from it, checks it against
+the SHA-256 stored in `keys.rs`, and writes it into that folder. The project
+itself contains no keys. Copy the whole game folder, `TypeXmulti` included, to an
+Android device.
+
 ## RetroArch on a computer
 
 The core holds no games until you build it: it is not an emulator that reads

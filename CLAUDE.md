@@ -70,7 +70,11 @@ gets an entry per milestone. Update them with the README.
   differ between them; what they draw and support may not.
 * **Never write into the user's game folders** (debug dumps, logs, test
   files). Use `$TMPDIR` / `/tmp` or the session scratchpad. The games' own
-  saves (`sv/`, `Ranking/`, ...) are the exception: the game writes them.
+  saves (`sv/`, `Ranking/`, ...) are the exception: the game writes them. So
+  are decryption keys the launcher fetches into `TypeXmulti/txac/` (`keys.rs`).
+* **No game keys in git.** Keys that decrypt game data (TXAC) are never stored
+  in the project, only their SHA-256: the launcher downloads them from
+  OpenParrot's public source when a game needs one (maintainer's decision).
 * **Run automated tests without audio**: `SDL_AUDIO_DRIVER=dummy`, plus
   `X2_NOPRESENT=1` for headless runs.
 * **Keep the docs current** with every user-visible change: the README (for
