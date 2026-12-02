@@ -6,7 +6,7 @@
 |---|---|
 | Board | Type X2, NESiCAxLive (SNK Playmore, 2011; this build: version 1.10, 2011/11/25) |
 | `games/` id | `kof98umfe` |
-| Status | **Playable** on macOS: attract mode, coin / start, the NESiCA prompt, How to Play, mode, member and order select, fights, the test menu. The Android app (Vulkan) runs a scripted fight at 60 fps on the test tablet (about 3 ms of game work a frame); RetroArch not tested yet. Not played by hand yet. |
+| Status | **Playable** on macOS and in the Android app: attract mode, coin / start, the NESiCA prompt, How to Play, mode, member and order select, fights, the test menu. Fights run at 60 fps on the test tablet (about 3 ms of game work a frame); RetroArch not tested yet. |
 | Executable | `game.exe` (TeknoParrot-format dumps work: the extra files in the folder are ignored) |
 
 ## Controls
@@ -37,5 +37,5 @@ pieces.
 
 ## Known issues
 
-- Not played by hand yet; on member select, scripted presses shorter than about
-  10 frames were missed (longer ones work): check quick taps when it is played.
+- On member select, scripted presses shorter than about
+  10 frames were missed (longer ones work).

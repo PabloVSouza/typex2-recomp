@@ -6,7 +6,7 @@
 |---|---|
 | Board | Type X2, NESiCAxLive (Atlus / Arc System Works; this build: version 1.03, 2012/9/20) |
 | `games/` id | `p4u` |
-| Status | **Playable** on macOS: attract mode with its movies, title, coin / start, character select, colour select, fights with sound, the test menu. The Android app (Vulkan) runs fights at 60 fps on the test tablet (about 8.5 ms of game work a frame); RetroArch not tested yet. Not played by hand yet. |
+| Status | **Playable** on macOS and in the Android app: attract mode with its movies, title, coin / start, character select, colour select, fights with sound, the test menu. Fights run at 60 fps on the test tablet (about 8.5 ms of game work a frame); RetroArch not tested yet. |
 | Executable | `game.exe` (TeknoParrot-format dumps work) |
 | Needs | its decryption key: the launcher fetches it into `TypeXmulti/txac/` ([Launcher](Launcher.md#decryption-keys)) |
 
@@ -42,7 +42,6 @@ Select). [Controls](Controls.md).
 
 ## Known issues
 
-- Not played by hand yet; the sound has not been listened to.
 - Its own fonts (FOT-NewRodinPro, FOT-Skip) are not in the dump: menu text uses
   a system font.
 - XACT: RPC curves, DSP effects and music transitions are not done yet.

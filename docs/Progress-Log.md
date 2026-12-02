@@ -2,6 +2,12 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-02: every game tested by hand on macOS and Android
+
+- The maintainer played every supported game on macOS and in the Android app, except
+  Samurai Shodown: Edge of Destiny (in progress); the docs drop the "scripted" and "not
+  played by hand yet" notes. RetroArch statuses are unchanged.
+
 ## 2026-12-01: Persona 4 The Ultimate in Mayonaka Arena; XACT 3
 
 - **XACT 3** (`hle/xact.c`): Persona 4 Arena's sound engine, created through COM. It reads

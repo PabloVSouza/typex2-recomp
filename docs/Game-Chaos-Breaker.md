@@ -6,7 +6,7 @@
 |---|---|
 | Board | Type X (Taito, 2004; this build: version 2.02A, 2004/12/07) |
 | `games/` id | `chaosbreaker` |
-| Status | **Playable** on macOS: attract mode, coin / start, How to Play, character and order select, fights, the test menu. The Android app (Vulkan) runs a scripted fight at 60 fps on the test tablet (about 2.5 ms of game work a frame); RetroArch not tested yet. Not played by hand yet. |
+| Status | **Playable** on macOS and in the Android app: attract mode, coin / start, How to Play, character and order select, fights, the test menu. Fights run at 60 fps on the test tablet (about 2.5 ms of game work a frame); RetroArch not tested yet. |
 | Executable | `game.exe` (the `dinput8.dll` and `Detoured.dll` some dumps carry are ignored) |
 
 ## Controls

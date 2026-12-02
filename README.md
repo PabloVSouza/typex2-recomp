@@ -78,13 +78,13 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 | BlazBlue: Continuum Shift | ✅ | ✅ | [page](docs/Game-BlazBlue-CS.md) |
 | BlazBlue: Calamity Trigger | ✅ | ✅ | [page](docs/Game-BlazBlue-CT.md) |
 | The King of Fighters '98 Ultimate Match | ✅ | ✅ | [page](docs/Game-KOF-98-UM.md) |
-| The King of Fighters Maximum Impact Regulation A | fights tested (scripted) | ✅ | [page](docs/Game-KOF-MI-Regulation-A.md) |
+| The King of Fighters Maximum Impact Regulation A | ✅ | ✅ | [page](docs/Game-KOF-MI-Regulation-A.md) |
 | Samurai Shodown: Edge of Destiny | fights run, 60 fps (SD mode) | arcade runs (scripted) | [page](docs/Game-Samurai-Shodown-EoD.md) |
-| Gouketsuji Ichizoku Matsuri Senzo Kuyou | fights at 60 fps (scripted) | ✅ | [page](docs/Game-Gouketsuji-Matsuri.md) |
-| The King of Fighters 2002 Unlimited Match | fights at 60 fps (scripted) | ✅ | [page](docs/Game-KOF-2002-UM.md) |
-| The King of Fighters '98 Ultimate Match Final Edition | fights at 60 fps (scripted) | ✅ | [page](docs/Game-KOF-98-UM-FE.md) |
-| Chaos Breaker | fights at 60 fps (scripted) | ✅ | [page](docs/Game-Chaos-Breaker.md) |
-| Persona 4 The Ultimate in Mayonaka Arena | fights at 60 fps (scripted) | ✅ | [page](docs/Game-Persona-4-Arena.md) |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | ✅ | ✅ | [page](docs/Game-Gouketsuji-Matsuri.md) |
+| The King of Fighters 2002 Unlimited Match | ✅ | ✅ | [page](docs/Game-KOF-2002-UM.md) |
+| The King of Fighters '98 Ultimate Match Final Edition | ✅ | ✅ | [page](docs/Game-KOF-98-UM-FE.md) |
+| Chaos Breaker | ✅ | ✅ | [page](docs/Game-Chaos-Breaker.md) |
+| Persona 4 The Ultimate in Mayonaka Arena | ✅ | ✅ | [page](docs/Game-Persona-4-Arena.md) |
 
 ✅ playable start to finish. Android is tested on a Samsung Galaxy Tab A11
 (Helio G99, Mali-G57), where these games run at 60 fps. The status of every

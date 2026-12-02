@@ -37,17 +37,17 @@ Mali-G57 MC2) for Android.
 | The King of Fighters XII | Type X2 | 2009 | `kof12` | Playable | Playable | Playable | [KOF XII](Game-KOF-XII.md) |
 | The King of Fighters XIII | Type X2 | 2010 | `kof13` | Playable | Playable | Playable | [KOF XIII](Game-KOF-XIII.md) |
 | The King of Fighters XIII Climax | Type X2 | 2012 | `kof13cl` | Playable | Playable | Playable | [KOF XIII Climax](Game-KOF-XIII-Climax.md) |
-| Super Street Fighter IV Arcade Edition | Type X2 | 2010 | `ssf4ae` | Playable | not tested | Playable | [SSF4 AE](Game-SSF4-AE.md) |
-| BlazBlue: Continuum Shift | Type X2 | 2009 | `bbcs` | Playable | not tested | Playable | [BlazBlue CS](Game-BlazBlue-CS.md) |
-| BlazBlue: Calamity Trigger | Type X2 | 2008 | `bbct` | Playable | not tested | Playable, issues | [BlazBlue CT](Game-BlazBlue-CT.md) |
-| The King of Fighters '98 Ultimate Match | Type X | 2008 | `kof98um` | Playable | Fights at 60 fps (scripted) | Playable | [KOF '98 UM](Game-KOF-98-UM.md) |
-| The King of Fighters: Maximum Impact Regulation A | Type X2 | 2007 | `kofmira` | Playable | Attract mode, 60 fps (not played yet) | Fights at 60 fps (scripted) | [KOF MI Regulation A](Game-KOF-MI-Regulation-A.md) |
+| Super Street Fighter IV Arcade Edition | Type X2 | 2010 | `ssf4ae` | Playable | Playable | Playable | [SSF4 AE](Game-SSF4-AE.md) |
+| BlazBlue: Continuum Shift | Type X2 | 2009 | `bbcs` | Playable | Playable | Playable | [BlazBlue CS](Game-BlazBlue-CS.md) |
+| BlazBlue: Calamity Trigger | Type X2 | 2008 | `bbct` | Playable | Playable | Playable, issues | [BlazBlue CT](Game-BlazBlue-CT.md) |
+| The King of Fighters '98 Ultimate Match | Type X | 2008 | `kof98um` | Playable | Playable | Playable | [KOF '98 UM](Game-KOF-98-UM.md) |
+| The King of Fighters: Maximum Impact Regulation A | Type X2 | 2007 | `kofmira` | Playable | Playable | Fights at 60 fps (scripted) | [KOF MI Regulation A](Game-KOF-MI-Regulation-A.md) |
 | Samurai Shodown: Edge of Destiny | Type X2 | 2008 | `sse` | Arcade runs (scripted: wins, losses, continue) | Fights run, 60 fps (SD mode) | Fights at 60 fps (scripted) | [Samurai Shodown EoD](Game-Samurai-Shodown-EoD.md) |
-| Gouketsuji Ichizoku Matsuri Senzo Kuyou | Type X2 (NESiCAxLive) | 2012 | `goketsuji` | Playable | Fights at 60 fps (scripted) | not tested | [Gouketsuji Matsuri](Game-Gouketsuji-Matsuri.md) |
-| The King of Fighters 2002 Unlimited Match | Type X2 (NESiCAxLive) | 2011 | `kof2002um` | Playable | Fights at 60 fps (scripted) | not tested | [KOF 2002 UM](Game-KOF-2002-UM.md) |
-| The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Playable | Fights at 60 fps (scripted) | not tested | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
-| Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | Fights at 60 fps (scripted) | not tested | [Chaos Breaker](Game-Chaos-Breaker.md) |
-| Persona 4 The Ultimate in Mayonaka Arena | Type X2 (NESiCAxLive) | 2012 | `p4u` | Playable | Fights at 60 fps (scripted) | not tested | [Persona 4 Arena](Game-Persona-4-Arena.md) |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | Type X2 (NESiCAxLive) | 2012 | `goketsuji` | Playable | Playable | not tested | [Gouketsuji Matsuri](Game-Gouketsuji-Matsuri.md) |
+| The King of Fighters 2002 Unlimited Match | Type X2 (NESiCAxLive) | 2011 | `kof2002um` | Playable | Playable | not tested | [KOF 2002 UM](Game-KOF-2002-UM.md) |
+| The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Playable | Playable | not tested | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
+| Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | Playable | not tested | [Chaos Breaker](Game-Chaos-Breaker.md) |
+| Persona 4 The Ultimate in Mayonaka Arena | Type X2 (NESiCAxLive) | 2012 | `p4u` | Playable | Playable | not tested | [Persona 4 Arena](Game-Persona-4-Arena.md) |
 
 Every supported game ships in the same RetroArch core and the same Android
 app. Both identify the game from its executable (`game.exe`, or `launcher.exe`
@@ -108,16 +108,16 @@ These builds may need a different loader than the disc / HDD releases above.
 | Elevator Action | 2014 | Not started |
 | EN-Eins Perfektewelt | 2012 | Not started |
 | Exception | 2011 | Not started |
-| **Gouketsuji Ichizoku Matsuri Senzo Kuyou** | 2012 | **Playable** (not played by hand yet) |
+| **Gouketsuji Ichizoku Matsuri Senzo Kuyou** | 2012 | **Playable** |
 | Homura | 2012 | Not started |
 | Hyper Street Fighter II: The Anniversary Edition | 2014 | Not started |
 | Ikaruga | 2013 | Not started |
-| **The King of Fighters '98 Ultimate Match Final Edition** | 2011 | **Playable** on macOS (not played by hand yet) |
-| **The King of Fighters 2002 Unlimited Match** | 2011 | **Playable** (not played by hand yet) |
+| **The King of Fighters '98 Ultimate Match Final Edition** | 2011 | **Playable** |
+| **The King of Fighters 2002 Unlimited Match** | 2011 | **Playable** |
 | The King of Fighters XIII Climax | 2013 | Not started |
 | Magical Beat | 2012 | Not started |
 | Nitroplus Blasterz: Heroines Infinite Duel | 2015 | Not started |
-| **Persona 4: The Ultimate in Mayonaka Arena** | 2012 | **Playable** on macOS (not played by hand yet) |
+| **Persona 4: The Ultimate in Mayonaka Arena** | 2012 | **Playable** |
 | Persona 4: The Ultimax Ultra Suplex Hold | 2013 | Not started |
 | Psychic Force 2012 | 2012 | Not started |
 | Puzzle Bobble | 2012 | Not started |
@@ -150,7 +150,7 @@ Type X with a stronger graphics card.
 |---|---|---|---|
 | Battle Gear 4 | Type X+ | 2005 | Not started |
 | Battle Gear 4 Tuned | Type X+ | 2006 | Not started |
-| **Chaos Breaker** | Type X | 2004 | **Playable** on macOS (not played by hand yet) |
+| **Chaos Breaker** | Type X | 2004 | **Playable** |
 | Giga Wing Generations | Type X | 2004 | Not started |
 | K-On! After School Rhythm Selection | Type X | 2013 | Not started |
 | **The King of Fighters '98 Ultimate Match** | Type X | 2008 | **Playable** |

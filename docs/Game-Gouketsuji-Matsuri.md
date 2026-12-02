@@ -6,7 +6,7 @@
 |---|---|
 | Board | Type X2, NESiCAxLive (Atlus / Noise Factory; this build: version 1.0.1, 2011/12/1) |
 | `games/` id | `goketsuji` |
-| Status | **Playable** on macOS: attract mode with its opening movie, coin / start, character select, fights with sound, and the test menu. The Android app and the RetroArch core run a scripted fight at 60 fps on the test tablet. Not played by hand yet. |
+| Status | **Playable** on macOS and in the Android app: attract mode with its opening movie, coin / start, character select, fights with sound, and the test menu. Fights run at 60 fps on the test tablet, in the app and in the RetroArch core (a scripted fight there). |
 | Executable | `Game.exe` (the runtime and the launcher find it whatever its case). |
 
 ## Controls
@@ -65,4 +65,3 @@ test menu, which is in Japanese. Layouts: [Controls](Controls.md).
 
 ## Known issues
 
-- Not played by hand yet.
