@@ -601,6 +601,20 @@ pub fn export(ctx: &Ctx, data: &Path, kit: &Kit, target: &Target, games: &[(&'st
             .arg("-DANDROID_ABI=arm64-v8a")
             .arg("-DANDROID_PLATFORM=android-33");
     }
+    // A core for this computer on Windows: CMake gets the MinGW clang games are built with
+    // (llvm-mingw is on no PATH, and LLVM's own clang targets MSVC); its bin folder joins the
+    // PATH for the archiver, nm and objcopy. Elsewhere CMake finds the system compiler.
+    let mut compiler_bin: Vec<PathBuf> = Vec::new();
+    if !target.android && cfg!(windows) {
+        let cc = toolchain::llvm(data)
+            .map(|l| l.clang)
+            .or_else(|| kit::cc().filter(|c| targets_mingw(c)))
+            .ok_or("No MinGW C compiler: download LLVM clang in Settings → Tools.")?;
+        let cxx = cc.with_file_name(format!("clang++{}", kit::EXE));
+        let slash = |p: &Path| p.display().to_string().replace('\\', "/");
+        cfg.arg(format!("-DCMAKE_C_COMPILER={}", slash(&cc))).arg(format!("-DCMAKE_CXX_COMPILER={}", slash(&cxx)));
+        compiler_bin.extend(cc.parent().map(Path::to_path_buf));
+    }
     // With the downloaded tools, the build sees them and the OS's base folders only (no user
     // PATH: nothing else installed on the computer is picked up). With system tools, the
     // usual places too, which apps started from the Finder do not get.
@@ -619,7 +633,12 @@ pub fn export(ctx: &Ctx, data: &Path, kit: &Kit, target: &Target, games: &[(&'st
             .collect()
     };
     let path = std::env::join_paths(
-        [ninja.parent().map(Path::to_path_buf), cmake.parent().map(Path::to_path_buf)].into_iter().flatten().chain(user).chain(base),
+        [ninja.parent().map(Path::to_path_buf), cmake.parent().map(Path::to_path_buf)]
+            .into_iter()
+            .flatten()
+            .chain(compiler_bin)
+            .chain(user)
+            .chain(base),
     )
     .map_err(|e| e.to_string())?;
     cfg.env("PATH", &path);

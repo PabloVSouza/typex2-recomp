@@ -21,7 +21,11 @@
  * RetroPad (per player): D-pad / left stick = joystick, Y B X A = A B C D
  * (KOF layout: bottom row A B, top row C D), L = button 5, R = button 6,
  * Start = start, Select = coin, L3 = test (service menu), R3 = service. */
+#ifdef _WIN32
+#include <dirent.h>
+#else
 #include <dlfcn.h>
+#endif
 #include <fcntl.h>
 #include <math.h>
 #include <stdio.h>
@@ -50,7 +54,16 @@
 #include "padmap.h"
 #include "x2_core_games.h" /* generated: x2_core_games[] = {name, tables} */
 
+#ifdef _WIN32 /* a DLL exports what is marked (retro_* through RETRO_API, and these) */
+#define EXPORT  __attribute__((dllexport))
+#define dlsym   x2_module_sym
+#define dlclose x2_module_free
+#define ENVIRON _environ
+#else
 #define EXPORT __attribute__((visibility("default")))
+extern char **environ;
+#define ENVIRON environ
+#endif
 
 static retro_environment_t environ_cb;
 static retro_video_refresh_t video_cb;
@@ -717,7 +730,11 @@ static void options_path(char *out, size_t n, bool make_dir) {
         return;
     }
     snprintf(out, n, "%s/typex2", sd);
+#ifdef _WIN32
+    if (make_dir) _mkdir(out);
+#else
     if (make_dir) mkdir(out, 0755);
+#endif
     size_t l = strlen(out);
     snprintf(out + l, n - l, "/%s.opt", game->tables->id);
 }
@@ -1052,50 +1069,90 @@ static char content_path[1100];   /* the current game's, for Reset */
 /* called on a fresh instance before retro_init: the logging and pinning are its loader's */
 EXPORT void retro_x2_instance(void) { is_instance = true; }
 
+#ifdef _WIN32
+#define INSTANCE_TMP "TEMP"
+
+/* A loaded DLL cannot be removed, so an instance's copy stays until a later session
+ * removes it (those still loaded refuse) */
+static void remove_old_copies(const char *tmp) {
+    static bool done;
+    if (done) return;
+    done = true;
+    DIR *d = opendir(tmp);
+    if (!d) return;
+    char path[1100];
+    for (struct dirent *e; (e = readdir(d));)
+        if (!strncmp(e->d_name, "typex2_libretro-", 16) && strstr(e->d_name, ".dll")) {
+            snprintf(path, sizeof path, "%s/%s", tmp, e->d_name);
+            unlink(path);
+        }
+    closedir(d);
+}
+#else
+#define INSTANCE_TMP "TMPDIR"
+#endif
+
 static void *open_instance(void) {
+    char self[1100];
+#ifdef _WIN32
+    if (!x2_module_path((void *)retro_init, self, sizeof self)) return NULL;
+#else
     Dl_info di;
     if (!dladdr((void *)retro_init, &di) || !di.dli_fname) return NULL;
+    snprintf(self, sizeof self, "%s", di.dli_fname);
+#endif
 #ifdef __ANDROID__
     android_dlextinfo ext = {.flags = ANDROID_DLEXT_FORCE_LOAD};
-    void *h = android_dlopen_ext(di.dli_fname, RTLD_NOW | RTLD_LOCAL, &ext);
+    void *h = android_dlopen_ext(self, RTLD_NOW | RTLD_LOCAL, &ext);
 #else
     /* the loader returns the loaded instance for the same file: load a copy (removed
-     * again once loaded) */
+     * again once loaded, except on Windows: see remove_old_copies) */
     static unsigned serial;
-    const char *tmp = getenv("TMPDIR");
+    const char *tmp = getenv(INSTANCE_TMP);
     if (!tmp || !*tmp) tmp = "/tmp";
-    const char *dot = strrchr(di.dli_fname, '.');
+#ifdef _WIN32
+    remove_old_copies(tmp);
+#endif
+    const char *dot = strrchr(self, '.');
     char path[1100];
     snprintf(path, sizeof path, "%s/typex2_libretro-%d-%u%s", tmp, (int)getpid(), ++serial, dot ? dot : "");
-    int in = open(di.dli_fname, O_RDONLY), out = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0700);
+    int in = open(self, O_RDONLY), out = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0700);
     bool ok = in >= 0 && out >= 0;
     char buf[1 << 16];
     for (ssize_t n; ok && (n = read(in, buf, sizeof buf)) != 0;) ok = n > 0 && write(out, buf, (size_t)n) == n;
     if (in >= 0) close(in);
     if (out >= 0) close(out);
+#ifdef _WIN32
+    void *h = ok ? x2_module_load(path) : NULL;
+#else
     void *h =
         ok ? dlopen(path, RTLD_NOW | RTLD_LOCAL) : NULL; // NOLINT(clang-analyzer-optin.taint.GenericTaint): our copy
     unlink(path);
 #endif
-    if (!h) x2_log("libretro: cannot load another instance of %s: %s", di.dli_fname, dlerror());
+#endif
+#ifdef _WIN32
+    if (!h) x2_log("libretro: cannot load another instance of %s (error %u)", self, x2_module_error());
+#else
+    if (!h) x2_log("libretro: cannot load another instance of %s: %s", self, dlerror());
+#endif
     return h;
 }
 
 /* The environment as it was before the first game, so one game's x2.env does not
  * carry over to the next */
 static void env_snapshot(void) {
-    extern char **environ;
+    char **env = ENVIRON;
     size_t n = 0;
-    while (environ[n]) n++;
+    while (env[n]) n++;
     env0 = calloc(n + 1, sizeof *env0);
-    for (size_t i = 0; i < n; i++) env0[i] = strdup(environ[i]);
+    for (size_t i = 0; i < n; i++) env0[i] = strdup(env[i]);
 }
 static void env_restore(void) {
-    extern char **environ;
+    char **env = ENVIRON;
     size_t n = 0;
-    while (environ[n]) n++;
+    while (env[n]) n++;
     char **names = calloc(n + 1, sizeof *names);
-    for (size_t i = 0; i < n; i++) names[i] = strndup(environ[i], strcspn(environ[i], "="));
+    for (size_t i = 0; i < n; i++) names[i] = strndup(env[i], strcspn(env[i], "="));
     for (size_t i = 0; i < n; i++) {
         unsetenv(names[i]);
         free(names[i]);
@@ -1180,6 +1237,9 @@ EXPORT void retro_init(void) {
 #endif
     /* Guest threads live as long as the process (they cannot be stopped), so
      * this library must never be unmapped under them: pin it. */
+#ifdef _WIN32
+    x2_module_pin((void *)retro_init);
+#else
     Dl_info di;
     if (dladdr((void *)retro_init, &di) && di.dli_fname) {
 #ifdef RTLD_NODELETE
@@ -1188,6 +1248,7 @@ EXPORT void retro_init(void) {
         dlopen(di.dli_fname, RTLD_NOW);
 #endif
     }
+#endif
 }
 
 EXPORT void retro_deinit(void) {
@@ -1240,6 +1301,10 @@ EXPORT bool retro_load_game(const struct retro_game_info *gi) {
     struct stat st;
     if (stat(dir, &st) == 0 && !S_ISDIR(st.st_mode)) {
         char *slash = strrchr(dir, '/');
+#ifdef _WIN32 /* RetroArch passes Windows paths with backslashes */
+        char *back = strrchr(dir, '\\');
+        if (back > slash) slash = back;
+#endif
         if (slash) *slash = 0;
     }
     char exe[1100];

@@ -8,6 +8,7 @@
 #include <io.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include <windows.h>
 
@@ -66,4 +67,33 @@ bool x2_disk_space(const char *dir, uint64_t *free_bytes, uint64_t *total_bytes)
     *total_bytes = total.QuadPart;
     return true;
 }
+
+char *strndup(const char *s, size_t n) {
+    size_t len = strnlen(s, n);
+    char *r = malloc(len + 1);
+    if (!r) return NULL;
+    memcpy(r, s, len);
+    r[len] = 0;
+    return r;
+}
+
+static HMODULE module_of(const void *addr) {
+    HMODULE m = NULL;
+    GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                       (LPCSTR)addr, &m);
+    return m;
+}
+bool x2_module_path(const void *addr, char *out, size_t n) {
+    HMODULE m = module_of(addr);
+    DWORD len = m ? GetModuleFileNameA(m, out, (DWORD)n) : 0;
+    return len > 0 && len < n;
+}
+void x2_module_pin(const void *addr) {
+    HMODULE m = NULL;
+    GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN, (LPCSTR)addr, &m);
+}
+void *x2_module_load(const char *path) { return (void *)LoadLibraryA(path); }
+void *x2_module_sym(void *module, const char *name) { return (void *)GetProcAddress((HMODULE)module, name); }
+void x2_module_free(void *module) { FreeLibrary((HMODULE)module); }
+unsigned x2_module_error(void) { return (unsigned)GetLastError(); }
 #endif

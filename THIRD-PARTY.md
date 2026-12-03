@@ -10,7 +10,8 @@ or link the following projects, under their own licenses.
 | [FFmpeg](https://ffmpeg.org) | game movies (WMV) | LGPL-2.1-or-later as built for Android (`tools/android/build_ffmpeg.sh`, no GPL parts); desktop builds use the platform's package, whose configuration may make it GPL |
 | [Capstone](https://github.com/capstone-engine/capstone) (5.0.1) | x86 disassembly in the recompiler | BSD-3-Clause |
 | [glslang](https://github.com/KhronosGroup/glslang) (16.6.0) | shader compilation for Vulkan | BSD-3-Clause, with parts under Apache-2.0 and other permissive licenses (see its `LICENSE.txt`) |
-| [stb_truetype](https://github.com/nothings/stb) (`runtime/src/third_party`) | font rendering on Android and Linux | public domain or MIT |
+| [stb_truetype](https://github.com/nothings/stb) (`runtime/src/third_party`) | font rendering on Android, Linux and Windows | public domain or MIT |
+| [zlib](https://zlib.net) (1.3.1) | PNG reading and writing; the system's when present, else built from its release (the launcher's Windows toolchain has none) | zlib |
 | [libretro API headers](https://github.com/libretro/RetroArch) (`runtime/src/libretro`) | the RetroArch core | MIT |
 | [Tauri](https://tauri.app) and the launcher's Rust crates and npm packages | the launcher and the Android app | mostly MIT and/or Apache-2.0 (see `launcher/src-tauri/Cargo.lock` and `launcher/package-lock.json`) |
 

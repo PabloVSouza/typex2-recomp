@@ -7,6 +7,15 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **The RetroArch core can be exported on Windows.** Export → *RetroArch core for this
+  computer* failed on Windows: CMake was not given the downloaded clang, the build needed a
+  zlib and a Vulkan SDK the computer doesn't have, and the core's RetroArch side had only
+  been written for macOS, Linux and Android. The export now builds `typex2_libretro.dll`
+  with the launcher's own tools (zlib is built from source, the desktop core needs no
+  Vulkan). Not tested in RetroArch on Windows yet: reports welcome.
+
 ## 0.8.1 - 2026-12-03
 
 - **Text on Windows; Persona 4 Arena no longer closes after Start there.** On Windows the

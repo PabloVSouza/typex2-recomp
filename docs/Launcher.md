@@ -130,7 +130,8 @@ stays in the launcher's data folder, apart from the exports the user makes.
 - **Windows:** builds in CI and plays games with `x2-player.exe`; one
   player's report so far (BlazBlue: Calamity Trigger,
   [#6](https://github.com/PabloVSouza/typex2-recomp/issues/6)). The RetroArch
-  core for this computer (`typex2_libretro.dll`) is untested.
+  core for this computer (`typex2_libretro.dll`) builds (up to 0.8.1 its export failed on
+  Windows); not run in RetroArch by us yet.
 - **Android:** the app is built in CI with Tauri (`launcher/src-tauri/gen/android`); on the device it hides Export and Build tools, and the game page shows the pack instead of the build.
 
 ## Developing

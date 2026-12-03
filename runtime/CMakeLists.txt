@@ -98,7 +98,26 @@ if(X2_ASAN)
 endif()
 
 find_package(Threads REQUIRED)
-find_package(ZLIB REQUIRED)
+find_package(ZLIB)
+if(NOT ZLIB_FOUND)
+  # no system zlib (the launcher's llvm-mingw on Windows has none): its release, built here.
+  # Its own CMakeLists needs a CMake older than 3.5, so only the sources are used.
+  include(FetchContent)
+  FetchContent_Declare(x2_zlib
+    URL https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
+    URL_HASH SHA256=9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    SOURCE_SUBDIR no-cmake)
+  FetchContent_MakeAvailable(x2_zlib)
+  set(z ${x2_zlib_SOURCE_DIR})
+  add_library(x2_zlib STATIC ${z}/adler32.c ${z}/compress.c ${z}/crc32.c ${z}/deflate.c ${z}/gzclose.c
+    ${z}/gzlib.c ${z}/gzread.c ${z}/gzwrite.c ${z}/inflate.c ${z}/infback.c ${z}/inftrees.c ${z}/inffast.c
+    ${z}/trees.c ${z}/uncompr.c ${z}/zutil.c)
+  set_target_properties(x2_zlib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  target_compile_options(x2_zlib PRIVATE -w)
+  target_include_directories(x2_zlib SYSTEM PUBLIC ${z})
+  add_library(ZLIB::ZLIB ALIAS x2_zlib)
+endif()
 target_link_libraries(x2rt_common PUBLIC Threads::Threads m ZLIB::ZLIB)
 if(X2_HAVE_FFMPEG)
   target_link_libraries(x2rt_common PUBLIC PkgConfig::FFMPEG)
@@ -116,10 +135,12 @@ endif()
 
 # ---- Vulkan (Android, Linux, Windows): shaders compiled to SPIR-V by glslang -------
 # its library only: no SPIRV-Tools, no standalone tools (those need Python).
-# Apple uses Metal (no MoltenVK).
+# Apple uses Metal (no MoltenVK). The desktop libretro core draws with GL only, so a core
+# export (X2_STANDALONE=OFF) needs no Vulkan SDK.
+option(X2_STANDALONE "Build the standalone executables / Android app (needs SDL3)" ON)
 option(X2_DESKTOP_VULKAN "Vulkan renderer in the standalone build on Linux and Windows" ON)
 set(X2_HAVE_VK OFF)
-if(ANDROID OR (X2_DESKTOP_VULKAN AND NOT APPLE))
+if(ANDROID OR (X2_DESKTOP_VULKAN AND X2_STANDALONE AND NOT APPLE))
   set(X2_HAVE_VK ON)
   if(NOT ANDROID)
     find_package(Vulkan REQUIRED)
@@ -146,7 +167,6 @@ endif()
 message(STATUS "x2: Vulkan renderer ${X2_HAVE_VK}")
 
 # ---- standalone runtime (SDL3) ------------------------------------------------
-option(X2_STANDALONE "Build the standalone executables / Android app (needs SDL3)" ON)
 if(X2_STANDALONE)
   if(ANDROID)
     # SDL ships its Android Java glue in the source tree; build it from source.
@@ -378,7 +398,14 @@ function(x2_add_libretro_core)
     string(APPEND h "extern const X2GameTables x2g_${g};\n")
     string(APPEND rows "    {\"${label}\", &x2g_${g}},\n")
     set(o ${CMAKE_BINARY_DIR}/libretro/x2core_${g}.o)
-    if(APPLE)
+    if(WIN32) # COFF: no partial link, the f_ symbols get the game's prefix (see the script)
+      set(o ${CMAKE_BINARY_DIR}/libretro/x2core_${g}.a)
+      get_filename_component(bin ${CMAKE_C_COMPILER} DIRECTORY)
+      find_program(X2_OBJCOPY NAMES llvm-objcopy objcopy HINTS ${bin} REQUIRED)
+      find_program(X2_NM NAMES llvm-nm nm HINTS ${bin} REQUIRED)
+      set(cmd ${CMAKE_COMMAND} -DGAME=${g} "-DOBJS=$<JOIN:$<TARGET_OBJECTS:x2gen_${g}>,|>" -DOUT=${o} -DNM=${X2_NM}
+        -DOBJCOPY=${X2_OBJCOPY} -DAR=${CMAKE_AR} -P ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/cmake/x2_core_game_coff.cmake)
+    elseif(APPLE)
       set(cmd ${CMAKE_LINKER} -r -o ${o} $<TARGET_OBJECTS:x2gen_${g}> -unexported_symbol "_f_*")
     else()
       find_program(X2_OBJCOPY NAMES llvm-objcopy objcopy HINTS ${ANDROID_TOOLCHAIN_ROOT}/bin REQUIRED)
@@ -416,14 +443,16 @@ function(x2_add_libretro_core)
   target_link_libraries(typex2_libretro PRIVATE $<LINK_LIBRARY:WHOLE_ARCHIVE,x2rt_retro>)
   if(APPLE)
     target_link_options(typex2_libretro PRIVATE "LINKER:-exported_symbol,_retro_*")
+  elseif(WIN32) # the DLL exports what is dllexport-marked: the retro_* entry points (RETRO_API, EXPORT)
+    # -static: winpthread inside the DLL (RetroArch ships no libwinpthread-1.dll); system DLLs stay imports
+    target_link_options(typex2_libretro PRIVATE "LINKER:--gc-sections" -static)
   else()
     set(vs ${CMAKE_BINARY_DIR}/libretro/exports.map)
     file(WRITE ${vs} "{ global: retro_*; local: *; };\n")
     target_link_options(typex2_libretro PRIVATE "LINKER:--version-script=${vs}" "LINKER:-Bsymbolic" "LINKER:--gc-sections")
-    if(NOT WIN32) # every allocation of the core through src/heap.c
-      target_link_options(typex2_libretro PRIVATE "LINKER:--wrap=malloc,--wrap=free,--wrap=calloc,--wrap=realloc"
-                          "LINKER:--wrap=posix_memalign,--wrap=strdup,--wrap=strndup,--wrap=vasprintf")
-    endif()
+    # every allocation of the core through src/heap.c
+    target_link_options(typex2_libretro PRIVATE "LINKER:--wrap=malloc,--wrap=free,--wrap=calloc,--wrap=realloc"
+                        "LINKER:--wrap=posix_memalign,--wrap=strdup,--wrap=strndup,--wrap=vasprintf")
     if(ANDROID AND CMAKE_STRIP) # debug info is ~90% of the file; RetroArch installs copy it
       add_custom_command(TARGET typex2_libretro POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:typex2_libretro> $<TARGET_FILE:typex2_libretro>.sym
                          COMMAND ${CMAKE_STRIP} --strip-unneeded $<TARGET_FILE:typex2_libretro> VERBATIM)

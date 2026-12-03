@@ -67,6 +67,8 @@ jobs:
         run: cmake -S . -B build -G Ninja
       - name: Build
         run: cmake --build build -- -k 0
+      - name: Build the libretro core's front end (the core itself needs games)
+        run: cmake --build build --target x2rt_retro
       - name: Smoke test
         run: test -f build/x2-player.exe && test -f build/recompiler/x2recomp.exe
       - name: Stage the launcher kit (as a release does)

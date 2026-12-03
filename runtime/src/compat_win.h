@@ -15,6 +15,8 @@ static inline int setenv(const char *name, const char *value, int overwrite) {
     if (!overwrite && getenv(name)) return 0;
     return _putenv_s(name, value);
 }
+static inline int unsetenv(const char *name) { return _putenv_s(name, ""); } /* an empty value removes it */
+char *strndup(const char *s, size_t n);
 static inline struct tm *localtime_r(const time_t *t, struct tm *r) { return localtime_s(r, t) ? NULL : r; }
 static inline struct tm *gmtime_r(const time_t *t, struct tm *r) { return gmtime_s(r, t) ? NULL : r; }
 static inline time_t timegm(struct tm *tm) { return _mkgmtime(tm); }
@@ -47,4 +49,12 @@ char *strcasestr(const char *haystack, const char *needle);
 
 /* free and total bytes of the volume holding dir; false if unknown */
 bool x2_disk_space(const char *dir, uint64_t *free_bytes, uint64_t *total_bytes);
+
+/* DLLs, as dladdr / dlopen / dlsym / dlclose (the libretro core's one instance per game) */
+bool x2_module_path(const void *addr, char *out, size_t n); /* the file of the DLL holding addr */
+void x2_module_pin(const void *addr);                       /* that DLL is never unloaded */
+void *x2_module_load(const char *path);
+void *x2_module_sym(void *module, const char *name);
+void x2_module_free(void *module);
+unsigned x2_module_error(void); /* GetLastError */
 #endif
