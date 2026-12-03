@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.8.1 - 2026-12-03
 
 - **Text on Windows; Persona 4 Arena no longer closes after Start there.** On Windows the
   runtime found no system font at all, so games drew no text, and Persona 4 Arena quit when
