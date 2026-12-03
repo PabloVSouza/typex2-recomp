@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Text on Windows; Persona 4 Arena no longer closes after Start there.** On Windows the
+  runtime found no system font at all, so games drew no text, and Persona 4 Arena quit when
+  it asked for a glyph after Start. It now uses Windows' own fonts (Yu Gothic, Meiryo or MS
+  Gothic for Japanese, Arial or Segoe UI for the rest).
+
 ## 0.8.0 - 2026-12-01
 
 - **New game: The King of Fighters '98 Ultimate Match Final Edition** (NESiCAxLive):

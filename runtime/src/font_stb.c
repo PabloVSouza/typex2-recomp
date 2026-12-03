@@ -1,7 +1,7 @@
-/* Portable font backend (Android, Linux) on stb_truetype.
+/* Portable font backend (Android, Linux, Windows) on stb_truetype.
  *
  * The games ask for Japanese faces (Fontworks FOT-Rodin family); any of them is
- * served by the first CJK system font stb_truetype can read (Android: the
+ * served by the first CJK system font stb_truetype can read (Windows: Yu Gothic, Meiryo; Android: the
  * vendor CJK font or Noto Serif CJK; Noto Sans CJK is CFF2, which stb cannot read),
  * with a Latin font as fallback for missing glyphs. X2_FONT=<file.ttf|.ttc|.otf>
  * overrides the search. Bold requests are emboldened (outlines grown like FreeType's
@@ -133,6 +133,24 @@ static void load_faces(void) {
     if (!(env && load_face(&faces[0], env, false)))
         for (size_t i = 0; i < sizeof cjk / sizeof cjk[0] && !faces[0].ok; i++) load_face(&faces[0], cjk[i], true);
     if (!faces[0].ok) scan_dir(&faces[0], "/system/fonts");
+#ifdef _WIN32
+    /* Windows' font folder: Yu Gothic ships with Windows 10 / 11, Meiryo and MS Gothic with
+     * its Japanese fonts; Arial or Segoe UI as the Latin fallback */
+    static const char *win_cjk[] = {"YuGothM.ttc", "YuGothR.ttc", "meiryo.ttc", "msgothic.ttc"};
+    static const char *win_latin[] = {"arial.ttf", "segoeui.ttf", "tahoma.ttf"};
+    const char *windir = getenv("WINDIR");
+    char wfonts[400], path[512];
+    snprintf(wfonts, sizeof wfonts, "%s\\Fonts", windir && *windir ? windir : "C:\\Windows");
+    for (size_t i = 0; i < sizeof win_cjk / sizeof win_cjk[0] && !faces[0].ok; i++) {
+        snprintf(path, sizeof path, "%s\\%s", wfonts, win_cjk[i]);
+        load_face(&faces[0], path, true);
+    }
+    if (!faces[0].ok) scan_dir(&faces[0], wfonts);
+    for (size_t i = 0; i < sizeof win_latin / sizeof win_latin[0] && !faces[1].ok; i++) {
+        snprintf(path, sizeof path, "%s\\%s", wfonts, win_latin[i]);
+        load_face(&faces[1], path, false);
+    }
+#endif
     if (!faces[0].ok) x2_log("font: no usable CJK font found (set X2_FONT); Japanese text will be missing");
     for (size_t i = 0; i < sizeof latin / sizeof latin[0] && !faces[1].ok; i++) load_face(&faces[1], latin[i], false);
     if (!faces[0].ok && !faces[1].ok) x2_log("font: no system font found (set X2_FONT); text will be missing");
