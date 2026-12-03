@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.8.2 - 2026-12-03
 
 - **The RetroArch core can be exported on Windows.** Export → *RetroArch core for this
   computer* failed on Windows: CMake was not given the downloaded clang, the build needed a
