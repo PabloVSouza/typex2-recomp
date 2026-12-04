@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.8.4 - 2026-12-04
 
 - **A lock deleted while held no longer comes back locked.** A Windows critical section the
   game deleted while a thread still held it had its lock reused, still locked, by the next one
