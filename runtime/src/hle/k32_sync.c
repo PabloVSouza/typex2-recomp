@@ -111,7 +111,22 @@ static void DeleteCriticalSection(X2Cpu *c) {
     u32 cs = ARG(0);
     pthread_mutex_lock(&cs_alloc_lock);
     u32 idx = RD32(cs + 0x10);
-    if (RD32(cs + 0x14) == CS_TAG && idx < ncs && ncs_free < MAX_CS) {
+    /* a section deleted while held keeps its mutex: recycled, it would come back locked for
+     * the next section created, whose first waiter would wait forever */
+    bool held = false;
+    if (RD32(cs + 0x14) == CS_TAG && idx < ncs) {
+        held = RD32(cs + 0x08) != 0 || pthread_mutex_trylock(&cs_mutex[idx]) != 0;
+        if (!held) pthread_mutex_unlock(&cs_mutex[idx]);
+        static bool warned;
+        if (held && !warned) {
+            warned = true;
+            x2_log("DeleteCriticalSection(%08x) while thread %u holds it: its mutex is not reused", cs,
+                   RD32(cs + 0x0C));
+        }
+    }
+    if (held) {
+        WR32(cs + 0x14, 0);
+    } else if (RD32(cs + 0x14) == CS_TAG && idx < ncs && ncs_free < MAX_CS) {
         cs_free[ncs_free++] = idx;
         WR32(cs + 0x14, 0);
     }

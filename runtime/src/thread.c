@@ -120,6 +120,17 @@ void x2_backtrace_all(void) {
         fputc('\n', stderr);
         fprintf(stderr, "[x2]   regs eax=%08x ecx=%08x edx=%08x ebx=%08x esi=%08x edi=%08x ebp=%08x\n", t->cpu.eax, t->cpu.ecx,
                 t->cpu.edx, t->cpu.ebx, t->cpu.esi, t->cpu.edi, t->cpu.ebp);
+        /* deadlocks: the section a thread waits for (and the owner the section records), and
+         * the ones it holds */
+        u32 bcs = __atomic_load_n(&t->ss_blocked_cs, __ATOMIC_ACQUIRE);
+        if (bcs)
+            fprintf(stderr, "[x2]   waiting for critical section %08x: owner thread %u, entered %u time(s)\n", bcs,
+                    RD32(bcs + 0x0C), RD32(bcs + 0x08));
+        if (t->ss_cs > 0) {
+            fprintf(stderr, "[x2]   holds %d critical section(s):", t->ss_cs);
+            for (int k = 0; k < t->ss_cs && k < 16; k++) fprintf(stderr, " %08x", t->ss_held[k]);
+            fputc('\n', stderr);
+        }
         x2_trace_dump(t, 64);
     }
 }

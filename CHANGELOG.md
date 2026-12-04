@@ -7,6 +7,16 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **A lock deleted while held no longer comes back locked.** A Windows critical section the
+  game deleted while a thread still held it had its lock reused, still locked, by the next one
+  created, so the first thread to wait on that one waited forever.
+- **Logs for stuck games:** with `X2_BT`, each thread's backtrace now lists the locks it holds
+  and the one it waits for, with that lock's owner. Investigating a hang of Super Street
+  Fighter IV AE at "Initializing..." on Linux
+  ([#11](https://github.com/PabloVSouza/typex2-recomp/issues/11)).
+
 ## 0.8.3 - 2026-12-04
 
 - **Linux: games start on Debian 13 and other distributions without Ubuntu's libraries.**

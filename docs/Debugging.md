@@ -116,7 +116,7 @@ RetroArch core takes `X2_RENDERER`, `X2_BB_SCALE`, `X2_FPS`, `X2_PAD`, `X2_TOUCH
 | `X2_PRIO=0` | ignore the game's SetThreadPriority (default: HIGHEST / TIME_CRITICAL threads get the fast cores) |
 | `X2_WORKERS=little` | keep other guest threads on the little cores |
 | CMake `-DX2_ASAN=ON` | AddressSanitizer on the runtime |
-| `X2_BT=<secs>` `X2_PEEK=addr,...` | periodic guest backtraces / memory peeks |
+| `X2_BT=<secs>` `X2_PEEK=addr,...` | periodic guest backtraces (with the critical sections each thread holds or waits for, and the waited one's owner) / memory peeks |
 | `X2_TRACE_READS=1` | log file reads (pipe offsets into `arc locate`) |
 | `X2_CALL="addr:args"` (+ `X2_POKE`, `X2_CALL_DELAY`) | call a guest function |
 | `X2_GIL=1` | serialize guest threads |
