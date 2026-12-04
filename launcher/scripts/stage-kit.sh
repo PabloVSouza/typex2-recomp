@@ -58,6 +58,12 @@ Linux)
         done
         patchelf --set-rpath '$ORIGIN/../lib' "$f" 2>/dev/null || echo "patchelf missing: $f keeps its RPATH"
     done
+    # a RUNPATH covers only the file's own dependencies: the copied libraries find theirs
+    # (FFmpeg's libssh-gcrypt, librist, ...) next to them, not on the system (Debian 13 has none)
+    for f in "$KIT"/lib/*; do
+        chmod u+w "$f"
+        patchelf --set-rpath '$ORIGIN' "$f" 2>/dev/null || echo "patchelf missing: $f keeps its RPATH"
+    done
     ;;
 MINGW*|MSYS*)
     # MSYS2 CLANG64: the import library game DLLs link against, and the DLLs the binaries

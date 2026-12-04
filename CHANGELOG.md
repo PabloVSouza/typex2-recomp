@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Linux: games start on Debian 13 and other distributions without Ubuntu's libraries.**
+  The launcher brings FFmpeg and the other libraries x2-player needs, but those libraries
+  looked for their own dependencies (such as `libssh-gcrypt-4`, which Debian 13 dropped) on
+  the system instead of next to them
+  ([#10](https://github.com/PabloVSouza/typex2-recomp/issues/10)).
+
 ## 0.8.2 - 2026-12-03
 
 - **The RetroArch core can be exported on Windows.** Export → *RetroArch core for this

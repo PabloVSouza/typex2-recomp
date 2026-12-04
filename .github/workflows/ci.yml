@@ -31,6 +31,15 @@ jobs:
         run: test -x build/x2-player && test -x build/recompiler/x2recomp
       - name: Stage the launcher kit (as a release does)
         run: launcher/scripts/stage-kit.sh build
+      - name: The kit's libraries resolve on Debian 13 (only its base system installed)
+        run: |
+          docker run --rm -v "$PWD/launcher/src-tauri/kit:/kit" debian:trixie sh -c '
+            apt-get update -qq && apt-get install -y -qq libx11-6 libxext6 libxrandr2 libxcursor1 libxi6 \
+              libxss1 libxfixes3 libxtst6 libgl1 libegl1 libasound2t64 libpulse0 libdbus-1-3 libudev1 \
+              libwayland-client0 libwayland-egl1 libwayland-cursor0 zlib1g >/dev/null
+            out=$(for f in /kit/bin/* /kit/lib/*; do ldd "$f"; done 2>&1)
+            if echo "$out" | grep "not found"; then exit 1; fi
+            echo ok'
 
   macos:
     runs-on: macos-latest
