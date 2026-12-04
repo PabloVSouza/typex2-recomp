@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.8.3 - 2026-12-04
 
 - **Linux: games start on Debian 13 and other distributions without Ubuntu's libraries.**
   The launcher brings FFmpeg and the other libraries x2-player needs, but those libraries
