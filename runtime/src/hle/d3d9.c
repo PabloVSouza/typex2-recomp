@@ -470,6 +470,231 @@ static void D_CreateCubeTexture(X2Cpu *c) {
     RET(D3D_OK);
 }
 
+/* ---- volume textures ----------------------------------------------------------
+ * Laid out like Texture up to `id` (SetTexture reads it through Texture). Each level
+ * keeps its texels in guest memory for LockBox; UnlockBox uploads the level slice by
+ * slice. The renderers keep volumes as BGRA8, RGBA16F or RGBA32F: other formats are
+ * converted here (Persona 4 Arena's volume textures are loaded once, at stage start). */
+typedef struct {
+    X2ComObj com;
+    Device *dev;
+    u32 fmt, w, h, levels, usage, pool;
+    GfxId id;
+    u32 depth;
+    u32 mem[16];
+} VolumeTexture;
+static u32 vt_volume, vt_volume8;
+/* gfx_texconv.c */
+u8 *gfx_dxt_decode(u32 fmt, const u8 *src, u32 w, u32 h);
+void gfx_expand16(u32 fmt, const u8 *src, u32 pitch, u32 w, u32 h, u8 *dst);
+
+static u32 vol_dim(u32 v, u32 l) { return v >> l ? v >> l : 1; }
+static enum GfxFormat vol_gfx_fmt(u32 f) {
+    switch (f) {
+    case D3DFMT_A16B16G16R16F: return GFX_FMT_RGBA16F;
+    case D3DFMT_A32B32G32R32F:
+    case D3DFMT_R32F: return GFX_FMT_RGBA32F;
+    default: return GFX_FMT_BGRA8;
+    }
+}
+/* one slice (w x h of format f, rows `pitch` apart) -> the renderer's format, tightly packed */
+static u8 *vol_convert(u32 f, const u8 *src, u32 pitch, u32 w, u32 h, u32 *out_pitch) {
+    if (f == D3DFMT_A16B16G16R16F || f == D3DFMT_A32B32G32R32F) {
+        *out_pitch = pitch;
+        return NULL;
+    } /* as is */
+    u32 n = w * h;
+    if (f == D3DFMT_R32F) { /* (r, 1, 1, 1), as D3D samples it */
+        float *o = malloc((size_t)n * 16);
+        for (u32 y = 0; y < h; y++)
+            for (u32 x = 0; x < w; x++) {
+                float *p = o + ((size_t)y * w + x) * 4;
+                memcpy(p, src + (size_t)y * pitch + x * 4, 4);
+                p[1] = p[2] = p[3] = 1.f;
+            }
+        *out_pitch = w * 16;
+        return (u8 *)o;
+    }
+    u8 *o = malloc((size_t)n * 4);
+    *out_pitch = w * 4;
+    enum GfxFormat g = gfx_fmt(f);
+    if (g == GFX_FMT_DXT1 || g == GFX_FMT_DXT3 || g == GFX_FMT_DXT5) {
+        u8 *rgba = gfx_dxt_decode(g, src, w, h); /* block rows are tightly packed in a level */
+        for (u32 i = 0; i < n; i++) {
+            o[i * 4] = rgba[i * 4 + 2];
+            o[i * 4 + 1] = rgba[i * 4 + 1];
+            o[i * 4 + 2] = rgba[i * 4];
+            o[i * 4 + 3] = rgba[i * 4 + 3];
+        }
+        free(rgba);
+        return o;
+    }
+    if (g == GFX_FMT_B5G6R5 || g == GFX_FMT_BGR5A1 || g == GFX_FMT_BGRA4) {
+        gfx_expand16(g, src, pitch, w, h, o);
+        if (f == D3DFMT_X1R5G5B5)
+            for (u32 i = 0; i < n; i++) o[i * 4 + 3] = 255;
+        return o;
+    }
+    for (u32 y = 0; y < h; y++) {
+        const u8 *s = src + (size_t)y * pitch;
+        u8 *d = o + (size_t)y * w * 4;
+        for (u32 x = 0; x < w; x++, d += 4) {
+            switch (f) {
+            case D3DFMT_A8:
+                d[0] = d[1] = d[2] = 0;
+                d[3] = s[x];
+                break;
+            case D3DFMT_L8:
+                d[0] = d[1] = d[2] = s[x];
+                d[3] = 255;
+                break;
+            case D3DFMT_A8L8:
+                d[0] = d[1] = d[2] = s[x * 2];
+                d[3] = s[x * 2 + 1];
+                break;
+            case D3DFMT_X8R8G8B8:
+                memcpy(d, s + x * 4, 3);
+                d[3] = 255;
+                break;
+            case D3DFMT_A8B8G8R8:
+                d[0] = s[x * 4 + 2];
+                d[1] = s[x * 4 + 1];
+                d[2] = s[x * 4];
+                d[3] = s[x * 4 + 3];
+                break;
+            default: memcpy(d, s + x * 4, 4); break; /* A8R8G8B8 */
+            }
+        }
+    }
+    return o;
+}
+/* the formats vol_convert handles (no half-float singles / pairs, no depth) */
+static bool vol_format_ok(u32 f) {
+    if (f == D3DFMT_A8B8G8R8) return true;
+    enum GfxFormat g = gfx_fmt(f);
+    return g != GFX_FMT_UNKNOWN && g != GFX_FMT_R16F && g != GFX_FMT_RG16F && g != GFX_FMT_D24S8 && g != GFX_FMT_D16;
+}
+static void vol_upload(VolumeTexture *t, u32 l) {
+    if (l >= t->levels || !t->mem[l]) return;
+    u32 w = vol_dim(t->w, l), h = vol_dim(t->h, l), dp = vol_dim(t->depth, l);
+    u32 pitch = pitch_of(t->fmt, w), slice = pitch * rows_of(t->fmt, h);
+    for (u32 z = 0; z < dp; z++) {
+        const u8 *src = X2P(t->mem[l] + z * slice);
+        u32 op;
+        u8 *cv = vol_convert(t->fmt, src, pitch, w, h, &op);
+        gfx_texture_upload(t->id, z << 4 | l, 0, 0, w, h, cv ? cv : src, op);
+        free(cv);
+    }
+}
+static void V_GetLevelDesc(X2Cpu *c) { /* D3DVOLUME_DESC: Format, Type, Usage, Pool, Width, Height, Depth */
+    VolumeTexture *t = COM_THIS(VolumeTexture);
+    u32 l = ARG(1), p = ARG(2);
+    if (l >= t->levels) {
+        RET(D3DERR_INVALIDCALL);
+        return;
+    }
+    WR32(p, t->fmt);
+    WR32(p + 4, 2 /* D3DRTYPE_VOLUME */);
+    WR32(p + 8, t->usage);
+    WR32(p + 12, t->pool);
+    WR32(p + 16, vol_dim(t->w, l));
+    WR32(p + 20, vol_dim(t->h, l));
+    WR32(p + 24, vol_dim(t->depth, l));
+    RET(D3D_OK);
+}
+static void V8_GetLevelDesc(X2Cpu *c) { /* D3D8: Format, Type, Usage, Pool, Size, Width, Height, Depth */
+    VolumeTexture *t = COM_THIS(VolumeTexture);
+    u32 l = ARG(1), p = ARG(2);
+    if (l >= t->levels) {
+        RET(D3DERR_INVALIDCALL);
+        return;
+    }
+    u32 w = vol_dim(t->w, l), h = vol_dim(t->h, l), dp = vol_dim(t->depth, l);
+    WR32(p, t->fmt);
+    WR32(p + 4, 2);
+    WR32(p + 8, t->usage);
+    WR32(p + 12, t->pool);
+    WR32(p + 16, pitch_of(t->fmt, w) * rows_of(t->fmt, h) * dp);
+    WR32(p + 20, w);
+    WR32(p + 24, h);
+    WR32(p + 28, dp);
+    RET(D3D_OK);
+}
+static void V_LockBox(X2Cpu *c) { /* (level, D3DLOCKED_BOX *{RowPitch, SlicePitch, pBits}, const D3DBOX *, flags) */
+    VolumeTexture *t = COM_THIS(VolumeTexture);
+    u32 l = ARG(1), out = ARG(2), box = ARG(3);
+    if (l >= t->levels || !t->mem[l]) {
+        RET(D3DERR_INVALIDCALL);
+        return;
+    }
+    u32 pitch = pitch_of(t->fmt, vol_dim(t->w, l)), slice = pitch * rows_of(t->fmt, vol_dim(t->h, l));
+    u32 at = t->mem[l];
+    if (box) { /* Left, Top, Right, Bottom, Front, Back; DXT addresses whole blocks */
+        u32 blk = is_block(t->fmt) ? 4 : 1;
+        at += RD32(box + 16) * slice + RD32(box + 4) / blk * pitch + RD32(box) / blk * bpp(t->fmt);
+    }
+    WR32(out, pitch);
+    WR32(out + 4, slice);
+    WR32(out + 8, at);
+    RET(D3D_OK);
+}
+static void V_UnlockBox(X2Cpu *c) {
+    VolumeTexture *t = COM_THIS(VolumeTexture);
+    if (ARG(1) >= t->levels) {
+        RET(D3DERR_INVALIDCALL);
+        return;
+    }
+    vol_upload(t, ARG(1));
+    RET(D3D_OK);
+}
+static void V_GetType(X2Cpu *c) { RET(4); /* D3DRTYPE_VOLUMETEXTURE */ }
+static void volume_free_guest(X2ComObj *o) {
+    VolumeTexture *t = (VolumeTexture *)o;
+    for (u32 l = 0; l < t->levels; l++) x2_heap_free(x2_process_heap(), t->mem[l]);
+}
+static void volume_destroy(X2ComObj *o) {
+    VolumeTexture *t = (VolumeTexture *)o;
+    gfx_texture_destroy(t->id);
+    free(t);
+}
+static u32 make_volume(Device *d, u32 w, u32 h, u32 depth, u32 levels, u32 usage, u32 fmt, u32 pool) {
+    if (!w || !h || !depth || !vol_format_ok(fmt)) {
+        x2_log("d3d9: volume texture %ux%ux%u format %08x not supported", w, h, depth, fmt);
+        return 0;
+    }
+    u32 max_levels = 1;
+    for (u32 m = w > h ? (w > depth ? w : depth) : (h > depth ? h : depth); m > 1; m >>= 1) max_levels++;
+    if (!levels || levels > max_levels) levels = max_levels;
+    if (levels > 16) levels = 16;
+    VolumeTexture *t = calloc(1, sizeof *t);
+    t->dev = d;
+    t->fmt = fmt;
+    t->w = w;
+    t->h = h;
+    t->depth = depth;
+    t->levels = levels;
+    t->usage = usage;
+    t->pool = pool;
+    t->id = new_id();
+    t->com.destroy = volume_destroy;
+    t->com.free_guest = volume_free_guest;
+    t->com.keep = true;
+    for (u32 l = 0; l < levels; l++) {
+        u32 lw = vol_dim(w, l), lh = vol_dim(h, l);
+        t->mem[l] = x2_galloc(pitch_of(fmt, lw) * rows_of(fmt, lh) * vol_dim(depth, l) + 16);
+    }
+    gfx_texture_create_volume(t->id, vol_gfx_fmt(fmt), w, h, depth, levels);
+    X2_TRACE("d3d9: volume texture %ux%ux%u levels %u fmt %08x", w, h, depth, levels, fmt);
+    return x2_com_wrap(&t->com, d->d3d8 ? vt_volume8 : vt_volume, "IDirect3DVolumeTexture9");
+}
+/* (Width, Height, Depth, Levels, Usage, Format, Pool, ppVolumeTexture, pSharedHandle) */
+static void D_CreateVolumeTexture(X2Cpu *c) {
+    Device *d = COM_THIS(Device);
+    u32 g = make_volume(d, ARG(1), ARG(2), ARG(3), ARG(4), ARG(5), ARG(6), ARG(7));
+    WR32(ARG(8), g);
+    RET(g ? D3D_OK : D3DERR_INVALIDCALL);
+}
+
 /* ---- vertex / index buffers ---------------------------------------------- */
 static void B_Lock(X2Cpu *c) {
     Buffer *b = COM_THIS(Buffer);
@@ -1454,6 +1679,23 @@ u32 x2_d3d9_cube_level(u32 tex, u32 face, u32 level) {
     CubeTexture *t = (CubeTexture *)x2_com_get(tex);
     return t && face < 6 && level < t->levels ? t->surf[face][level] : 0;
 }
+/* volume textures for D3DX: 0 if the format is not supported */
+u32 x2_d3d9_create_volume(u32 dev, u32 w, u32 h, u32 depth, u32 levels, u32 usage, u32 fmt, u32 pool) {
+    Device *d = (Device *)x2_com_get(dev);
+    return d ? make_volume(d, w, h, depth, levels, usage, fmt, pool) : 0;
+}
+/* a level's texels (guest address, rows `*pitch` apart, slices `*slice` apart); 0 if none */
+u32 x2_d3d9_volume_level(u32 tex, u32 level, u32 *pitch, u32 *slice) {
+    VolumeTexture *t = (VolumeTexture *)x2_com_get(tex);
+    if (!t || level >= t->levels) return 0;
+    *pitch = pitch_of(t->fmt, vol_dim(t->w, level));
+    *slice = *pitch * rows_of(t->fmt, vol_dim(t->h, level));
+    return t->mem[level];
+}
+void x2_d3d9_volume_upload(u32 tex, u32 level) {
+    VolumeTexture *t = (VolumeTexture *)x2_com_get(tex);
+    if (t) vol_upload(t, level);
+}
 u32 x2_d3d9_texture_levels(u32 tex) {
     Texture *t = (Texture *)x2_com_get(tex);
     return t ? t->levels : 0;
@@ -1562,7 +1804,7 @@ static void init_vtables(void) {
         M(SetGammaRamp, D_SetGammaRamp, 4),
         U(GetGammaRamp, 3),
         M(CreateTexture, D_CreateTexture, 9),
-        U(CreateVolumeTexture, 10),
+        M(CreateVolumeTexture, D_CreateVolumeTexture, 10),
         M(CreateCubeTexture, D_CreateCubeTexture, 8),
         M(CreateVertexBuffer, D_CreateVertexBuffer, 7),
         M(CreateIndexBuffer, D_CreateIndexBuffer, 7),
@@ -1683,6 +1925,22 @@ static void init_vtables(void) {
         M(AddDirtyRect, Res_Nop, 3),
     };
     vt_cube = x2_com_vtable("IDirect3DCubeTexture9", cube, sizeof cube / sizeof *cube);
+    static const X2Method vol[] = {
+        RESOURCE,
+        M(GetType, V_GetType, 1),
+        M(SetLOD, Res_Zero, 2),
+        M(GetLOD, Res_Zero, 1),
+        M(GetLevelCount, T_GetLevelCount, 1),
+        M(SetAutoGenFilterType, Res_Nop, 2),
+        U(GetAutoGenFilterType, 1),
+        M(GenerateMipSubLevels, Res_Nop, 1),
+        M(GetLevelDesc, V_GetLevelDesc, 3),
+        U(GetVolumeLevel, 3),
+        M(LockBox, V_LockBox, 5),
+        M(UnlockBox, V_UnlockBox, 2),
+        M(AddDirtyBox, Res_Nop, 2),
+    };
+    vt_volume = x2_com_vtable("IDirect3DVolumeTexture9", vol, sizeof vol / sizeof *vol);
 
     static const X2Method vb[] = {
         RESOURCE, M(GetType, Res_Zero, 1), M(Lock, B_Lock, 5), M(Unlock, B_Unlock, 1), M(GetDesc, B_GetDesc, 2),
@@ -2288,7 +2546,7 @@ static void init_vtables8(void) {
         M(SetGammaRamp, Res_Nop, 3),
         M(GetGammaRamp, Res_Nop, 2),
         M(CreateTexture, D_CreateTexture, 8),
-        U(CreateVolumeTexture, 9),
+        M(CreateVolumeTexture, D_CreateVolumeTexture, 9),
         M(CreateCubeTexture, D_CreateCubeTexture, 7),
         M(CreateVertexBuffer, D_CreateVertexBuffer, 6),
         M(CreateIndexBuffer, D_CreateIndexBuffer, 6),
@@ -2406,6 +2664,19 @@ static void init_vtables8(void) {
         M(AddDirtyRect, Res_Nop, 3),
     };
     vt_cube8 = x2_com_vtable("IDirect3DCubeTexture8", cube, sizeof cube / sizeof *cube);
+    static const X2Method vol[] = {
+        RESOURCE,
+        M(GetType, V_GetType, 1),
+        M(SetLOD, Res_Zero, 2),
+        M(GetLOD, Res_Zero, 1),
+        M(GetLevelCount, T_GetLevelCount, 1),
+        M(GetLevelDesc, V8_GetLevelDesc, 3),
+        U(GetVolumeLevel, 3),
+        M(LockBox, V_LockBox, 5),
+        M(UnlockBox, V_UnlockBox, 2),
+        M(AddDirtyBox, Res_Nop, 2),
+    };
+    vt_volume8 = x2_com_vtable("IDirect3DVolumeTexture8", vol, sizeof vol / sizeof *vol);
 }
 
 const X2Hle x2_hle_d3d8[] = {

@@ -146,7 +146,7 @@ static int64_t tex_estimate(const TexCreate *k) {
     u32 s = k->scale ? k->scale : GFX_SCALE_ONE;
     int64_t b = (int64_t)gfx_scaled(k->w, s) * gfx_scaled(k->h, s) * 4; /* DXT is decoded to RGBA8 */
     if (k->levels != 1) b = b * 4 / 3;
-    return k->cube ? b * 6 : b;
+    return k->cube ? b * 6 : k->depth ? b * k->depth : b;
 }
 static void *spare_main(void *arg) {
     (void)arg;
@@ -509,7 +509,8 @@ typedef struct {
     VkFormat vf;
     VkImageLayout layout;
     u32 fmt, w, h, levels, scale;
-    bool rt, depth, cube, vol, dxt, expand16;
+    bool rt, depth, cube, dxt, expand16;
+    u32 vol;         /* a 3D image: its depth in slices (0 = 2D or cube) */
     bool rgb565;     /* opaque DXT1, stored as RGB565: half the size and bandwidth (as gfx_gl.c) */
     bool swap_rb;    /* a BGRA render target stored as RGBA8: uploads swap red and blue */
     VkImageView *lv; /* per level and face, for dxt_decode (levels * faces) */
@@ -651,7 +652,7 @@ static VkImageView make_view(VTex *t, VkComponentMapping sw, VkImageAspectFlags 
     return v;
 }
 
-static VTex *tex_new(u32 fmt, u32 w, u32 h, u32 levels, bool rt, bool cube, u32 scale, bool vol, bool rgb565) {
+static VTex *tex_new(u32 fmt, u32 w, u32 h, u32 levels, bool rt, bool cube, u32 scale, u32 vol, bool rgb565) {
     VTex *t = calloc(1, sizeof *t);
     t->scale = scale ? scale : GFX_SCALE_ONE;
     t->fmt = fmt;
@@ -675,7 +676,7 @@ static VTex *tex_new(u32 fmt, u32 w, u32 h, u32 levels, bool rt, bool cube, u32 
     ci.flags = cube ? VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT : 0;
     ci.imageType = vol ? VK_IMAGE_TYPE_3D : VK_IMAGE_TYPE_2D;
     ci.format = t->vf;
-    ci.extent = (VkExtent3D){t->w, t->h, 1};
+    ci.extent = (VkExtent3D){t->w, t->h, vol ? vol : 1};
     ci.mipLevels = t->levels;
     ci.arrayLayers = cube ? 6 : 1;
     ci.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -735,7 +736,7 @@ static VTex *tex_get(GfxId id) { return id && id < MAX_IDS ? texs[id] : NULL; }
 static void do_tex_create(const TexCreate *k) {
     if (!k->id || k->id >= MAX_IDS) return;
     if (texs[k->id]) tex_free(texs[k->id]);
-    texs[k->id] = tex_new(k->fmt, k->w, k->h, k->levels, k->rt != 0, k->cube != 0, k->scale, false, false);
+    texs[k->id] = tex_new(k->fmt, k->w, k->h, k->levels, k->rt != 0, k->cube != 0, k->scale, k->depth, false);
     tex_created(k);
     texs[k->id]->id = k->id;
     static u32 tex_gen;
@@ -803,8 +804,9 @@ static void upload(VTex *t, u32 level, u32 face, u32 x, u32 y, u32 w, u32 h, con
     to_transfer_dst(t);
     VkBufferImageCopy c = {0};
     c.bufferOffset = off;
-    c.imageSubresource = (VkImageSubresourceLayers){VK_IMAGE_ASPECT_COLOR_BIT, level, face, 1};
-    c.imageOffset = (VkOffset3D){(s32)x, (s32)y, 0};
+    /* a volume has one layer: its "face" is the slice */
+    c.imageSubresource = (VkImageSubresourceLayers){VK_IMAGE_ASPECT_COLOR_BIT, level, t->vol ? 0 : face, 1};
+    c.imageOffset = (VkOffset3D){(s32)x, (s32)y, t->vol ? (s32)face : 0};
     c.imageExtent = (VkExtent3D){w, h, 1};
     vkCmdCopyBufferToImage(cmd, fs->ring, t->img, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &c);
     t->used = cur_serial;
@@ -819,7 +821,7 @@ static void tex_upload_now(const TexUpload *k) {
             x2_log("vulkan: upload tex %u fmt %u level %u %ux%u at %u,%u pitch %u (%u bytes)", k->id, t->fmt, k->level,
                    k->w, k->h, k->x, k->y, k->pitch, k->bytes);
     }
-    if (t->fmt == GFX_FMT_DXT1 && !t->uploaded && !t->cube) {
+    if (t->fmt == GFX_FMT_DXT1 && !t->uploaded && !t->cube && !t->vol) {
         static int on = -1;
         if (on < 0) on = !getenv("X2_DXT565") || atoi(getenv("X2_DXT565")) != 0;
         if (on && !gfx_dxt1_has_alpha((const u8 *)(k + 1), k->bytes)) { /* never used yet: new storage */
@@ -836,7 +838,7 @@ static void tex_upload_now(const TexUpload *k) {
      * the rest reads as zero, as in D3D, GL and Metal, not as whatever a freed texture left in the
      * memory (stray marks around the letters, different every run) */
     if (t->layout == VK_IMAGE_LAYOUT_UNDEFINED && !t->rt) {
-        u32 lv = t->cube ? (k->level & 15) : k->level;
+        u32 lv = t->cube || t->vol ? (k->level & 15) : k->level;
         u32 lw = t->w >> lv ? t->w >> lv : 1, lh = t->h >> lv ? t->h >> lv : 1;
         if (k->x || k->y || k->w < lw || k->h < lh) {
             transition(t, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
@@ -853,8 +855,10 @@ static void tex_upload_now(const TexUpload *k) {
         }
     }
     t->uploaded = true;
-    u32 level = t->cube ? (k->level & 15) : k->level, face = t->cube ? k->level >> 4 : 0;
-    if (level >= t->levels || face >= 6) return;
+    /* face: a cube face, or a volume's slice (upload() turns it into a z offset) */
+    u32 level = t->cube || t->vol ? (k->level & 15) : k->level, face = t->cube || t->vol ? k->level >> 4 : 0;
+    if (t->vol && level < t->levels && face >= (t->vol >> level ? t->vol >> level : 1)) return;
+    if (level >= t->levels || (face >= 6 && !t->vol)) return;
     /* DXT rectangles cover whole blocks: decode at the block-rounded size, copy what fits */
     u32 w = k->w, h = k->h;
     if (t->dxt) {
@@ -2276,8 +2280,9 @@ static void draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
                 tx = tex_ready(tx);
                 tx->sampled = true;
             }
-            /* a texture of another type than the sampler reads black, as in GL (no 3D textures exist) */
-            VTex *use = tx && ty != 4 && tx->cube == (ty == 3) ? tx : black[ty == 3 ? 1 : ty == 4 ? 2 : 0];
+            /* a texture of another type than the sampler reads black, as in GL */
+            bool match = tx && (ty == 4 ? tx->vol != 0 : !tx->vol && tx->cube == (ty == 3));
+            VTex *use = match ? tx : black[ty == 3 ? 1 : ty == 4 ? 2 : 0];
             /* a depth texture on a pixel 2D sampler: a shadow map (sm3_glsl.c x2_t2d) */
             bool shadow_bit = pass_i && sh->info.samplers_shadow & (1u << i) && use == tx && tx->depth;
             if (shadow_bit) shadow |= 1u << i;

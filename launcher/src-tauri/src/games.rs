@@ -19,6 +19,7 @@ pub struct Game {
     /// `games/<id>` in the repository; also the build folder's name.
     pub id: &'static str,
     pub title: &'static str,
+    /// Shown on the game's card and page: the board, or the network for NESiCAxLive titles (Type X2 hardware)
     pub board: &'static str,
     pub year: u16,
     pub publisher: &'static str,
@@ -62,11 +63,11 @@ pub const GAMES: &[Game] = &[
     Game { id: "kof98um", title: "The King of Fighters '98 Ultimate Match", board: "Type X", year: 2008, publisher: "SNK Playmore", size: 0x18e5000, entry: 0x5b5250, layouts: KOF },
     Game { id: "kofmira", title: "The King of Fighters: Maximum Impact Regulation A", board: "Type X2", year: 2007, publisher: "SNK Playmore", size: 0x1c3b000, entry: 0x79aba1, layouts: KOF },
     Game { id: "sse", title: "Samurai Shodown: Edge of Destiny", board: "Type X2", year: 2008, publisher: "SNK Playmore", size: 0x3344000, entry: 0x4d9fa0, layouts: SSE },
-    Game { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "Type X2", year: 2012, publisher: "Atlus", size: 0x106a6000, entry: 0x40390a, layouts: GOKETSUJI },
-    Game { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "Type X2", year: 2011, publisher: "SNK Playmore", size: 0xbe3b000, entry: 0x776987, layouts: KOF },
-    Game { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "Type X2", year: 2011, publisher: "SNK Playmore", size: 0x1a0c000, entry: 0x41f546, layouts: KOF },
+    Game { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0x106a6000, entry: 0x40390a, layouts: GOKETSUJI },
+    Game { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0xbe3b000, entry: 0x776987, layouts: KOF },
+    Game { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0x1a0c000, entry: 0x41f546, layouts: KOF },
     Game { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", size: 0x1c9000, entry: 0x447091, layouts: BLAZBLUE },
-    Game { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "Type X2", year: 2012, publisher: "Atlus", size: 0xdd3000, entry: 0x5c11ca, layouts: BLAZBLUE },
+    Game { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0xdd3000, entry: 0x5c11ca, layouts: BLAZBLUE },
 ];
 
 impl Game {

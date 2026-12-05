@@ -2,6 +2,16 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-05: volume textures
+
+- **Volume (3D) textures** in all three renderers (GL `GL_TEXTURE_3D`, Metal `MTLTextureType3D`,
+  Vulkan 3D images), D3D9 / D3D8 `CreateVolumeTexture` (LockBox, UnlockBox, GetLevelDesc) and
+  D3DX's `D3DXCreateVolumeTextureFromFileInMemoryEx`. Uploads address slice z of level l as
+  `z << 4 | l`, as cube faces do; the front end converts volumes to BGRA8 (or keeps RGBA16F /
+  RGBA32F), so the renderers handle no compressed or 16-bit 3D formats. Persona 4 Arena loads
+  one (128×128×8 DXT1) for some stages and crashed there without it
+  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)).
+
 ## 2026-12-02: every game tested by hand on macOS and Android
 
 - The maintainer played every supported game on macOS and in the Android app, except

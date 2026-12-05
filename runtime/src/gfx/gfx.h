@@ -65,6 +65,9 @@ void gfx_texture_create_scaled(GfxId id, enum GfxFormat fmt, uint32_t w, uint32_
                                uint32_t scale);
 /* cube map; uploads address face f (+X -X +Y -Y +Z -Z), level l as level (f << 4 | l) */
 void gfx_texture_create_cube(GfxId id, enum GfxFormat fmt, uint32_t size, uint32_t levels);
+/* volume texture: BGRA8, RGBA16F or RGBA32F (the front end converts other formats); uploads
+ * address slice z, level l as level (z << 4 | l), one slice each */
+void gfx_texture_create_volume(GfxId id, enum GfxFormat fmt, uint32_t w, uint32_t h, uint32_t depth, uint32_t levels);
 void gfx_texture_upload(GfxId id, uint32_t level, uint32_t x, uint32_t y, uint32_t w, uint32_t h, const void *data,
                         uint32_t pitch);
 void gfx_texture_destroy(GfxId id);

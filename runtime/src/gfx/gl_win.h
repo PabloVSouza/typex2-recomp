@@ -90,8 +90,10 @@
     X(glStencilMask) \
     X(glStencilOp) \
     X(glTexImage2D) \
+    X(glTexImage3D) \
     X(glTexParameteri) \
     X(glTexSubImage2D) \
+    X(glTexSubImage3D) \
     X(glUniform1f) \
     X(glUniform1i) \
     X(glUniform1iv) \
@@ -195,8 +197,10 @@ X2_GL_FUNCS(X)
 #define glStencilMask x2p_glStencilMask
 #define glStencilOp x2p_glStencilOp
 #define glTexImage2D x2p_glTexImage2D
+#define glTexImage3D x2p_glTexImage3D
 #define glTexParameteri x2p_glTexParameteri
 #define glTexSubImage2D x2p_glTexSubImage2D
+#define glTexSubImage3D x2p_glTexSubImage3D
 #define glUniform1f x2p_glUniform1f
 #define glUniform1i x2p_glUniform1i
 #define glUniform1iv x2p_glUniform1iv

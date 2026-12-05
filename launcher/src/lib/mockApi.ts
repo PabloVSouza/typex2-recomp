@@ -18,11 +18,11 @@ const catalog: GameInfo[] = [
   { id: "kof98um", title: "The King of Fighters '98 Ultimate Match", board: "Type X", year: 2008, publisher: "SNK Playmore", layouts: kof },
   { id: "kofmira", title: "The King of Fighters: Maximum Impact Regulation A", board: "Type X2", year: 2007, publisher: "SNK Playmore", layouts: kof },
   { id: "sse", title: "Samurai Shodown: Edge of Destiny", board: "Type X2", year: 2008, publisher: "SNK Playmore", layouts: sse },
-  { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "Type X2", year: 2012, publisher: "Atlus", layouts: gok },
-  { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "Type X2", year: 2011, publisher: "SNK Playmore", layouts: kof },
-  { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "Type X2", year: 2011, publisher: "SNK Playmore", layouts: kof },
+  { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: gok },
+  { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", layouts: kof },
+  { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", layouts: kof },
   { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", layouts: bb },
-  { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "Type X2", year: 2012, publisher: "Atlus", layouts: bb },
+  { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: bb },
 ];
 const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, log_level: 0, touch: 0, touch_buttons: "", env: "" };
 const entry = (id: string, state: "none" | "ready" | "stale") => ({

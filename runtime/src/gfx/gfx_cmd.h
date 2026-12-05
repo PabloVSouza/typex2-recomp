@@ -32,7 +32,11 @@ typedef struct Frame {
 } Frame;
 
 /* scale: the allocated size over the size the game sees, in 1/256 (GFX_SCALE_ONE = the same) */
-typedef struct { GfxId id; u32 fmt, w, h, levels, rt, scale, cube; } TexCreate;
+/* depth: slices of a volume texture (0 = 2D or cube); its uploads address slice z, level l as (z << 4 | l) */
+typedef struct {
+    GfxId id;
+    u32 fmt, w, h, levels, rt, scale, cube, depth;
+} TexCreate;
 static inline u32 gfx_scaled(u32 v, u32 scale) {
     u32 r = (u32)(((u64)v * scale + GFX_SCALE_ONE / 2) / GFX_SCALE_ONE);
     return r ? r : 1;

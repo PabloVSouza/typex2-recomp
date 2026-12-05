@@ -23,6 +23,7 @@ typedef struct {
     u32 alloc;        /* levels with storage (bit per level); plain textures get it lazily */
     struct Pending *pend; /* deferred uploads, oldest first */
     bool cube;        /* GL_TEXTURE_CUBE_MAP: levels per face */
+    u32 vol;          /* GL_TEXTURE_3D: its depth in slices (0 = not a volume) */
     bool rgb565;      /* DXT1 without punch-through alpha, decoded to 16 bits (no S3TC) */
     bool dxt_seen;    /* storage for a CPU-decoded DXT1 texture has been chosen */
     bool bgra_swizzle; /* BGRA8 stored as uploaded (B in red): sampling swaps it back */
@@ -116,7 +117,9 @@ static void tex_gl_format(const Tex *t, GLint *ifmt, GLenum *fmt, GLenum *type, 
  * X2_DXT565=0 keeps RGBA8. */
 static u32 level_dim(u32 v, u32 l) { return v >> l ? v >> l : 1; }
 
-static GLenum tex_target(const Tex *t) { return t->cube ? GL_TEXTURE_CUBE_MAP : GL_TEXTURE_2D; }
+static GLenum tex_target(const Tex *t) {
+    return t->cube ? GL_TEXTURE_CUBE_MAP : t->vol ? GL_TEXTURE_3D : GL_TEXTURE_2D;
+}
 
 /* give every level that has none an (undefined) storage, except `skip`; for a
  * cube map, all six faces of the level */
@@ -151,14 +154,25 @@ static void do_tex_create(const TexCreate *k) {
     t->levels = k->levels;
     t->depth = k->fmt == GFX_FMT_D24S8 || k->fmt == GFX_FMT_D16;
     t->cube = k->cube != 0;
+    t->vol = k->depth;
     GLenum target = tex_target(t);
     glGenTextures(1, &t->tex);
     glBindTexture(target, t->tex);
     /* Plain textures get storage on their first upload: a whole-level upload
      * then allocates once instead of twice (KOF XIII creates ~4000 sprite
      * sheets at once when a fight loads). Render targets need it now, and cube
-     * maps (whose faces arrive one by one) get it up front. */
-    if (k->rt || t->depth || t->cube) tex_alloc_levels(t, ~0u);
+     * maps (whose faces arrive one by one) get it up front, as do volumes (slice by slice). */
+    if (t->vol) {
+        GLint ifmt;
+        GLenum fmt, type;
+        bool bgra, native;
+        tex_gl_format(t, &ifmt, &fmt, &type, &bgra, &native);
+        for (u32 l = 0; l < t->levels && l < 16; l++)
+            glTexImage3D(GL_TEXTURE_3D, (GLint)l, ifmt, (GLsizei)level_dim(t->w, l), (GLsizei)level_dim(t->h, l),
+                         (GLsizei)level_dim(t->vol, l), 0, fmt, type, NULL);
+        t->alloc = (1u << (t->levels < 16 ? t->levels : 16)) - 1;
+    } else if (k->rt || t->depth || t->cube)
+        tex_alloc_levels(t, ~0u);
     glTexParameteri(target, GL_TEXTURE_MAX_LEVEL, (GLint)k->levels - 1);
     glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -180,6 +194,21 @@ static void do_tex_create(const TexCreate *k) {
 static void do_tex_upload(const TexUpload *k) {
     Tex *t = k->id < MAX_IDS ? texs[k->id] : NULL;
     if (!t) return;
+    if (t->vol) { /* one slice: BGRA8 (swizzled on sampling, as 2D) or float, never converted */
+        u32 l = k->level & 15, z = k->level >> 4, bw, bpp = gfx_fmt_block_bytes(t->fmt, &bw);
+        if (l >= t->levels || z >= level_dim(t->vol, l)) return;
+        GLint ifmt;
+        GLenum fmt, type;
+        bool bgra, native;
+        tex_gl_format(t, &ifmt, &fmt, &type, &bgra, &native);
+        glBindTexture(GL_TEXTURE_3D, t->tex);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint)(k->pitch / bpp));
+        glTexSubImage3D(GL_TEXTURE_3D, (GLint)l, (GLint)k->x, (GLint)k->y, (GLint)z, (GLsizei)k->w, (GLsizei)k->h, 1,
+                        fmt, type, k + 1);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        return;
+    }
     u32 level = t->cube ? (k->level & 15) : k->level, face = t->cube ? k->level >> 4 : 0;
     if (level >= 16 || face >= 6) return;
     {
@@ -796,7 +825,7 @@ void gfx_gl_texture_info(GfxId id, u32 *fmt, u32 *w, u32 *h, u32 *levels) {
 void gfx_gl_dump_texture(GfxId id) {
     Tex *t = id < MAX_IDS ? texs[id] : NULL;
     if (!t || t->depth) return;
-    if (t->cube || !(t->alloc & 1)) return;
+    if (t->cube || t->vol || !(t->alloc & 1)) return;
     if (t->pend) pend_flush(t);
     u8 *px = malloc((size_t)t->w * t->h * 4);
 #ifndef X2_GLES

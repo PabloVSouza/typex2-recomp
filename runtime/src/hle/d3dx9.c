@@ -588,6 +588,7 @@ typedef struct {
     const u8 *level_data[16];
     u32 level_pitch[16];
     u32 faces;                  /* 6 for a DDS cube map */
+    u32 depth;                  /* slices of a DDS volume texture (0 or 1: 2D) */
     const u8 *face_data[6][16]; /* per face (DDS) */
     u8 *owned; /* decoded pixels to free */
 } Image;
@@ -629,13 +630,17 @@ static bool parse_dds(const u8 *p, size_t n, Image *im) {
     for (u32 fc = 0; fc < faces; fc++)
         for (u32 l = 0; l < mips; l++) {
             u32 sz = fmt_pitch(f, lv(w, l)) * fmt_rows(f, lv(h, l));
-            if (d + sz > p + n) { mips = l; break; }
+            if (d + (size_t)sz * lv(depth, l) > p + n) {
+                mips = l;
+                break;
+            }
             im->face_data[fc][l] = d;
             if (fc == 0) im->level_data[l] = d;
             im->level_pitch[l] = fmt_pitch(f, lv(w, l));
             d += (size_t)sz * lv(depth, l);
         }
     im->faces = faces;
+    im->depth = depth;
     im->w = w; im->h = h; im->levels = mips ? mips : 1; im->fmt = f; im->file_format = 4;
     return mips > 0;
 }
@@ -772,14 +777,64 @@ static void D3DXCreateTextureFromFileInMemoryEx(X2Cpu *c) {
 u32 x2_d3d9_create_cube(u32 dev, u32 size, u32 levels, u32 usage, u32 fmt, u32 pool);
 u32 x2_d3d9_cube_level(u32 tex, u32 face, u32 level);
 
+u32 x2_d3d9_create_volume(u32 dev, u32 w, u32 h, u32 depth, u32 levels, u32 usage, u32 fmt, u32 pool);
+u32 x2_d3d9_volume_level(u32 tex, u32 level, u32 *pitch, u32 *slice);
+void x2_d3d9_volume_upload(u32 tex, u32 level);
+
+/* (pDevice, pSrcData, SrcDataSize, Width, Height, Depth, MipLevels, Usage, Format, Pool,
+ *  Filter, MipFilter, ColorKey, pSrcInfo, pPalette, ppVolumeTexture). The file's size and
+ * mip chain are kept (no resampling, no mips made for volumes); a 2D image is one slice.
+ * Persona 4 Arena loads volumes at the start of a stage. */
+static void D3DXCreateVolumeTextureFromFileInMemoryEx(X2Cpu *c) {
+    Image im = {0};
+    if (!parse_image(X2P(ARG(1)), ARG(2), &im)) {
+        x2_log("d3dx9: unsupported volume image file (%u bytes)", ARG(2));
+        RET(0x88760B59u); /* D3DXERR_INVALIDDATA */
+        return;
+    }
+    u32 depth = im.depth ? im.depth : 1, levels = ARG(6), fmt = ARG(8);
+    if (fmt == 0 || fmt == D3DX_FROM_FILE) fmt = im.fmt;
+    bool block_src = im.fmt == F_DXT1 || im.fmt == F_DXT3 || im.fmt == F_DXT5;
+    bool block_dst = fmt == F_DXT1 || fmt == F_DXT3 || fmt == F_DXT5;
+    if (block_dst != block_src || (block_src && fmt != im.fmt)) fmt = im.fmt; /* no (re)compression */
+    if (levels == 0 || levels >= D3DX_FROM_FILE || levels > im.levels) levels = im.levels;
+    static bool logged; /* the first one, then with -vv */
+    if (!logged)
+        x2_log("d3dx9: volume texture %ux%ux%u format %08x, %u level(s)", im.w, im.h, depth, im.fmt, im.levels);
+    else
+        X2_TRACE("d3dx9: volume image %ux%ux%u fmt %08x levels %u -> fmt %08x", im.w, im.h, depth, im.fmt, im.levels,
+                 fmt);
+    logged = true;
+    u32 tex = x2_d3d9_create_volume(ARG(0), im.w, im.h, depth, levels, ARG(7), fmt, ARG(9));
+    if (!tex) {
+        free(im.owned);
+        RET(0x8876086Cu); /* D3DERR_INVALIDCALL */
+        return;
+    }
+    for (u32 l = 0; l < levels; l++) {
+        u32 pitch, slice, mem = x2_d3d9_volume_level(tex, l, &pitch, &slice);
+        u32 w = lv(im.w, l), h = lv(im.h, l), src_slice = im.level_pitch[l] * fmt_rows(im.fmt, h);
+        for (u32 z = 0; mem && z < lv(depth, l); z++)
+            if (!x2_blit(fmt, X2P(mem + z * slice), pitch, w, h, im.fmt, im.level_data[l] + (size_t)z * src_slice,
+                         im.level_pitch[l], w, h, ARG(12))) {
+                x2_log("d3dx9: cannot convert volume texture %08x -> %08x", im.fmt, fmt);
+                break;
+            }
+        x2_d3d9_volume_upload(tex, l);
+    }
+    if (ARG(13)) {
+        write_info(ARG(13), &im);
+        WR32(ARG(13) + 8, depth);
+        WR32(ARG(13) + 20, 4); /* D3DRTYPE_VOLUMETEXTURE */
+    }
+    free(im.owned);
+    WR32(ARG(15), tex);
+    RET(0);
+}
+
 /* (pDevice, pSrcData, SrcDataSize, Size, MipLevels, Usage, Format, Pool, Filter,
  *  MipFilter, ColorKey, pSrcInfo, pPalette, ppCubeTexture). A 2D image fills
  * all six faces. */
-/* volume textures are not supported yet: the load fails (Persona 4 Arena, investigating) */
-static void D3DXCreateVolumeTextureFromFileInMemoryEx(X2Cpu *c) {
-    x2_log("d3dx9: D3DXCreateVolumeTextureFromFileInMemoryEx (%u bytes): volume textures not supported", ARG(2));
-    RET(0x88760B59u);
-}
 static void D3DXCreateCubeTextureFromFileInMemoryEx(X2Cpu *c) {
     Image im = {0};
     const u8 *data = X2P(ARG(1));

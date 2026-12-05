@@ -106,3 +106,7 @@ this `game.exe` does not run.
   time on the test tablet, so fights mostly hold 60 fps and dip during the
   large animations (the round start). `X2_SCENE_SCALE=0.75` renders the 3D
   scene at 75% (HUD at full size): 12.7 ms, 60 fps throughout.
+- **Cutscene sound** (reported on Linux,
+  [#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)): in arcade mode
+  the dialogue of the cutscene after the second stage cuts out and comes back when
+  the fight starts. Not reproduced yet.

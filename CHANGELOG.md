@@ -7,6 +7,16 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Persona 4 Arena no longer crashes at the start of some stages.** The TV studio stage
+  (and any other that uses one) loads a volume (3D) texture, which the runtime did not
+  support: the load failed and the game crashed when it used the texture
+  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)). Volume textures now work
+  in all three renderers.
+- **The launcher shows NESiCAxLive games as NESiCAxLive** (Persona 4 Arena, Gouketsuji,
+  KOF 2002 UM, KOF '98 UM FE) instead of Type X2, the hardware they run on.
+
 ## 0.8.4 - 2026-12-04
 
 - **A lock deleted while held no longer comes back locked.** A Windows critical section the

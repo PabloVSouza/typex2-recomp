@@ -66,6 +66,7 @@ typedef struct {
     id<MTLTexture> tex;
     u32 fmt, w, h, levels, scale; /* w, h: allocated size (scale x the game's) */
     bool rt, depth, cube, expand16;
+    u32 vol;    /* a 3D texture: its depth in slices (0 = 2D or cube) */
     bool fresh; /* never rendered to: its first pass clears it (GL hands out zeroed storage, Metal does not) */
     u64 used;   /* last command buffer that read or wrote it */
 } MTex;
@@ -284,12 +285,17 @@ static void do_tex_create(const TexCreate *k) {
     t->rt = k->rt != 0;
     t->depth = k->fmt == GFX_FMT_D24S8 || k->fmt == GFX_FMT_D16;
     t->cube = k->cube != 0;
+    t->vol = k->depth;
     t->expand16 = is16(k->fmt);
     t->fresh = t->rt || t->depth;
     MTLPixelFormat pf = mtl_format(k->fmt);
     MTLTextureDescriptor *d =
         t->cube ? [MTLTextureDescriptor textureCubeDescriptorWithPixelFormat:pf size:t->w mipmapped:NO]
                 : [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:pf width:t->w height:t->h mipmapped:NO];
+    if (t->vol) {
+        d.textureType = MTLTextureType3D;
+        d.depth = t->vol;
+    }
     d.mipmapLevelCount = t->levels;
     d.usage = MTLTextureUsageShaderRead | (t->rt || t->depth ? MTLTextureUsageRenderTarget : 0);
     d.storageMode = t->rt || t->depth ? MTLStorageModePrivate : MTLStorageModeShared;
@@ -334,7 +340,10 @@ static void do_tex_destroy(GfxId id) {
 static void do_tex_upload(const TexUpload *k) {
     MTex *t = tex_get(k->id);
     if (!t || !t->tex) return;
-    u32 level = t->cube ? (k->level & 15) : k->level, face = t->cube ? k->level >> 4 : 0;
+    /* a cube face is a slice; a volume slice is a z offset in slice 0 */
+    u32 level = t->cube || t->vol ? (k->level & 15) : k->level, face = t->cube ? k->level >> 4 : 0;
+    u32 z = t->vol ? k->level >> 4 : 0;
+    if (t->vol && z >= (t->vol >> level ? t->vol >> level : 1)) return;
     if (level >= t->levels || face >= 6) return;
     const u8 *data = (const u8 *)(k + 1);
     u32 pitch = k->pitch, bytes = k->bytes;
@@ -355,7 +364,7 @@ static void do_tex_upload(const TexUpload *k) {
     } else if (is_dxt(t->fmt)) {
         pitch = (k->w + 3) / 4 * (t->fmt == GFX_FMT_DXT1 ? 8 : 16);
     }
-    MTLRegion r = MTLRegionMake2D(k->x, k->y, k->w, k->h);
+    MTLRegion r = MTLRegionMake3D(k->x, k->y, z, k->w, k->h, 1);
     if (t->rt || !gpu_idle_for(t->used)) {
         /* the GPU may still read it (or will, earlier in this frame): copy in command order,
          * from rows packed tightly into the ring (the game's pitch may be wider, and its last
@@ -376,12 +385,12 @@ static void do_tex_upload(const TexUpload *k) {
                           toTexture:t->tex
                    destinationSlice:face
                    destinationLevel:level
-                  destinationOrigin:MTLOriginMake(k->x, k->y, 0)];
+                  destinationOrigin:MTLOriginMake(k->x, k->y, z)];
             [b endEncoding];
             t->used = cur_serial;
         }
     } else {
-        [t->tex replaceRegion:r mipmapLevel:level slice:face withBytes:data bytesPerRow:pitch bytesPerImage:0];
+        [t->tex replaceRegion:r mipmapLevel:level slice:face withBytes:data bytesPerRow:pitch bytesPerImage:t->vol ? pitch * k->h : 0];
     }
     (void)bytes;
     free(tmp);
@@ -1341,8 +1350,9 @@ static void draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
             if (!(sh->info.samplers_used & (1u << i))) continue;
             int ty = sh->info.samp_type[i];
             MTex *tx = tex_get(st->tex[i]);
-            /* a texture of another type than the sampler reads black, as in GL (no 3D textures exist) */
-            id<MTLTexture> mt = tx && tx->tex && ty != 4 && tx->cube == (ty == 3) ? tx->tex
+            /* a texture of another type than the sampler reads black, as in GL */
+            bool match = tx && tx->tex && (ty == 4 ? tx->vol != 0 : !tx->vol && tx->cube == (ty == 3));
+            id<MTLTexture> mt = match ? tx->tex
                                                                                   : black[ty == 3   ? 1
                                                                                           : ty == 4 ? 2
                                                                                                     : 0];
@@ -1518,7 +1528,7 @@ bool gfx_mtl_init(void *metal_layer, u32 w, u32 h) {
                 bytesPerRow:4
               bytesPerImage:4];
     [td release];
-    TexCreate fb = {0, GFX_FMT_BGRA8, w, h, 1, 1, 1, 0};
+    TexCreate fb = {0, GFX_FMT_BGRA8, w, h, 1, 1, 1, 0, 0};
     MTex *saved = texs[0];
     do_tex_create(&fb); /* id 0: never a game id */
     fallback_bb = *texs[0];

@@ -113,7 +113,7 @@ void gfx_texture_create_scaled(GfxId id, enum GfxFormat fmt, uint32_t w, uint32_
     pthread_mutex_lock(&rec_lock);
     if (id < (1u << 20)) tex_fmt[id] = fmt;
     TexCreate *k = emit(C_TEX_CREATE, sizeof(TexCreate));
-    *k = (TexCreate){id, fmt, w, h, levels, rt, scale ? scale : GFX_SCALE_ONE, 0};
+    *k = (TexCreate){id, fmt, w, h, levels, rt, scale ? scale : GFX_SCALE_ONE, 0, 0};
     if (gfx_tex_create_hook) gfx_tex_create_hook(k);
     pthread_mutex_unlock(&rec_lock);
 }
@@ -122,7 +122,15 @@ void gfx_texture_create_cube(GfxId id, enum GfxFormat fmt, uint32_t size, uint32
     pthread_mutex_lock(&rec_lock);
     if (id < (1u << 20)) tex_fmt[id] = fmt;
     TexCreate *k = emit(C_TEX_CREATE, sizeof(TexCreate));
-    *k = (TexCreate){id, fmt, size, size, levels, 0, GFX_SCALE_ONE, 1};
+    *k = (TexCreate){id, fmt, size, size, levels, 0, GFX_SCALE_ONE, 1, 0};
+    if (gfx_tex_create_hook) gfx_tex_create_hook(k);
+    pthread_mutex_unlock(&rec_lock);
+}
+void gfx_texture_create_volume(GfxId id, enum GfxFormat fmt, uint32_t w, uint32_t h, uint32_t depth, uint32_t levels) {
+    pthread_mutex_lock(&rec_lock);
+    if (id < (1u << 20)) tex_fmt[id] = fmt;
+    TexCreate *k = emit(C_TEX_CREATE, sizeof(TexCreate));
+    *k = (TexCreate){id, fmt, w, h, levels, 0, GFX_SCALE_ONE, 0, depth ? depth : 1};
     if (gfx_tex_create_hook) gfx_tex_create_hook(k);
     pthread_mutex_unlock(&rec_lock);
 }

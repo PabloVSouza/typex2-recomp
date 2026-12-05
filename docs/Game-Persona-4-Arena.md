@@ -39,6 +39,10 @@ Select). [Controls](Controls.md).
   handle left `GetGlyphOutline` without one and the game threw `bad_alloc`),
   base64 in `crypt32.dll`, private font files (`AddFontResourceExA`: the game's
   Rodin and Skip fonts are not in the folder, system fonts stand in).
+- **Volume textures** (`D3DXCreateVolumeTextureFromFileInMemoryEx`, a 128×128×8 DXT1
+  file): some stages load one, the TV studio among them. Before volumes were
+  supported the load failed and the game crashed when it used the texture, at the
+  start of the stage ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)).
 
 ## Known issues
 
