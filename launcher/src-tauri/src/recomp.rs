@@ -14,7 +14,7 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::fs;
-use std::io::{BufRead, BufReader, Read};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -123,7 +123,7 @@ impl Ctx {
             .map(|s| {
                 let tx = tx.clone();
                 std::thread::spawn(move || {
-                    for line in BufReader::new(s).lines().map_while(std::result::Result::ok) {
+                    for line in crate::output_lines(s) {
                         let _ = tx.send(line);
                     }
                 })

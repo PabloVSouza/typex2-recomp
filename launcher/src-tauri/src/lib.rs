@@ -28,6 +28,16 @@ use tauri::Emitter;
 
 type Result<T> = std::result::Result<T, String>;
 
+/// A child's output, line by line, until it closes. Games print Shift-JIS text (KOF '98 UM at
+/// member select): invalid UTF-8 is replaced, not an error, or the reader would stop, the pipe
+/// fill up and the game block on its next write.
+pub fn output_lines(stream: impl Read) -> impl Iterator<Item = String> {
+    BufReader::new(stream).split(b'\n').map_while(std::result::Result::ok).map(|l| {
+        let line = String::from_utf8_lossy(&l);
+        line.strip_suffix('\r').unwrap_or(&line).to_string()
+    })
+}
+
 struct Running {
     game: String,
     child: Child,
@@ -384,7 +394,7 @@ fn launch_desktop(app: AppHandle, state: &AppState, config: &Config, entry: Game
     {
         let app = app.clone();
         std::thread::spawn(move || {
-            for line in BufReader::new(stream).lines().map_while(std::result::Result::ok) {
+            for line in output_lines(stream) {
                 let _ = app.emit("game-output", line);
             }
         });
@@ -488,4 +498,19 @@ pub fn run() {
         })
         .run(tauri::generate_context!())
         .expect("error while running the launcher");
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn output_lines_survive_invalid_utf8() {
+        // KOF '98 UM's member select line (Shift-JIS), then more output
+        let out: &[u8] = b"before\r\n\x92\x95K KO 0,KO\x95\x89\x82 0\r\nafter\nlast";
+        let lines: Vec<String> = super::output_lines(out).collect();
+        assert_eq!(lines.len(), 4);
+        assert_eq!(lines[0], "before");
+        assert!(lines[1].contains("K KO 0,KO"));
+        assert_eq!(lines[2], "after");
+        assert_eq!(lines[3], "last");
+    }
 }

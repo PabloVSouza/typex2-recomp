@@ -60,6 +60,9 @@ X2_PAD=l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6
 ## Known issues
 
 - With OpenGL (`X2_RENDERER=gl`) a few stages are GPU-bound at 50-55 fps on the Galaxy Tab A11 (Mali-G57 MC2).
+- Only the final version (2012, 1.1) is supported. Early builds such as v1.0 Export encrypt
+  their data files (TXAC) with a key the launcher doesn't fetch, and stop at
+  "Initializing..." ([#11](https://github.com/PabloVSouza/typex2-recomp/issues/11)).
 - Link play is off: this is the stand-alone build.
 - The opening movie's separate English audio track is not in this build's files.
 - RetroArch on Android: MP+MK (Focus Attack) and throws need RetroArch's *Input Block Timeout*

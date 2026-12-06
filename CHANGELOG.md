@@ -7,6 +7,15 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Games no longer freeze when started from the launcher after printing Japanese text.** The
+  launcher stopped reading a game's output at the first line that wasn't UTF-8 (KOF '98 UM
+  prints Shift-JIS at member select); the game then froze the next time it wrote, for instance
+  at SAVE&EXIT in its test menu
+  ([#14](https://github.com/PabloVSouza/typex2-recomp/issues/14)). The output is now read
+  whatever its encoding.
+
 ## 0.8.5 - 2026-12-06
 
 - **Persona 4 Arena no longer crashes at the start of some stages.** The TV studio stage

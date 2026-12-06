@@ -2,6 +2,16 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-06: the launcher reads game output whatever its encoding
+
+- **Games froze when started from the launcher** once they printed a line that wasn't UTF-8:
+  the launcher read their output with Rust's `lines()`, which fails on invalid UTF-8, and
+  `map_while(Ok)` ended the reader. Nothing drained the pipe after that, so the game blocked
+  on a later write. KOF '98 UM prints Shift-JIS at member select and froze at SAVE&EXIT in its
+  test menu ([#14](https://github.com/PabloVSouza/typex2-recomp/issues/14)); started from a
+  shell, it never did. `output_lines` (`lib.rs`) replaces invalid bytes instead, for the game
+  and for the build tools.
+
 ## 2026-12-06: Gouketsuji's streamed sound
 
 - **DirectSound buffers whose size isn't whole frames** play as a ring of bytes: Gouketsuji
