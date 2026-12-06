@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.8.5 - 2026-12-06
 
 - **Persona 4 Arena no longer crashes at the start of some stages.** The TV studio stage
   (and any other that uses one) loads a volume (3D) texture, which the runtime did not
