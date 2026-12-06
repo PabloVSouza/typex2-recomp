@@ -47,6 +47,13 @@ test menu, which is in Japanese. Layouts: [Controls](Controls.md).
   shared memory and `HKLM\SOFTWARE\TAITO\NESiCAxLive`; with none of them it
   plays with its defaults. File mappings and the wide registry calls are
   implemented for it.
+- **Sound buffers as byte rings.** The music and voices stream in 22050-byte
+  chunks into DirectSound buffers of 56447 bytes (16-bit stereo) and 14111
+  bytes (16-bit mono), sizes that aren't whole frames, at offsets wrapped by
+  the buffer size. After each wrap the frames start a few bytes further on;
+  `hle/dsound.c` follows that (`phase`) and reads frames across the end of
+  the buffer. Reading them from frame-aligned offsets played as broadband
+  noise ([#13](https://github.com/PabloVSouza/typex2-recomp/issues/13)).
 - **Settings.** `Debug.ini` is read (and written by the test menu) with
   `GetPrivateProfileIntW` / `WritePrivateProfileStringW`.
 - **Case.** The game asks for `data\effect\...` in its `Data/Effect` folder:

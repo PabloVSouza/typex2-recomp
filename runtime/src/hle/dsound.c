@@ -37,6 +37,7 @@ typedef struct Buf {
     s32 volume, pan;    /* hundredths of dB */
     bool playing, looping;
     double pos;         /* play cursor in bytes */
+    u32 phase;          /* frames start at offsets = phase (mod block): moves when the size isn't whole frames */
     Notify notify[64];
     u32 nnotify;
     u32 notify_obj;
@@ -69,7 +70,12 @@ static void advance(Buf *b, double bytes) {
         else hit = n->offset >= old || n->offset < np - b->size;
         if (hit) x2_event_set(n->event);
     }
-    if (wrapped && b->looping) np = fmod(np, (double)b->size);
+    if (wrapped && b->looping) {
+        /* the buffer is a ring of bytes: Gouketsuji streams into 56447-byte stereo buffers, so after a wrap
+         * the frames start 3 bytes earlier */
+        b->phase = (b->phase + b->block - b->size % b->block) % b->block;
+        np = fmod(np, (double)b->size);
+    }
     b->pos = np;
 }
 
@@ -117,14 +123,18 @@ void x2_dsound_mix(float *out, u32 frames, u32 rate) {
         double step = (double)b->freq / rate;
         const u8 *base = X2P(b->mem);
         for (u32 f = 0; f < frames && b->playing; f++) {
-            u32 frame = (u32)(b->pos / b->block);
-            u32 off = frame * b->block;
-            if (off + b->block > b->size) off = 0;
+            u32 p = (u32)b->pos, off = (p + b->size - (p + b->block - b->phase) % b->block) % b->size;
+            const u8 *src = base + off;
+            u8 wrap[16]; /* a frame across the end of the ring */
+            if (off + b->block > b->size) {
+                for (u32 i = 0; i < sizeof wrap; i++) wrap[i] = i < b->block ? base[(off + i) % b->size] : 0;
+                src = wrap;
+            }
             float l, r;
             if (b->bits == 16 && b->channels >= 4) {
                 /* WAVE channel order FL FR [C LFE] BL BR...: fold to stereo (SSF4 AE mixes into 5.1) */
                 s16 ch[8] = {0};
-                memcpy(ch, base + off, (b->channels < 8 ? b->channels : 8) * 2);
+                memcpy(ch, src, (b->channels < 8 ? b->channels : 8) * 2);
                 const float k = 0.7071f;
                 if (b->channels == 4) {
                     l = (ch[0] + k * ch[2]) / 32768.f;
@@ -135,14 +145,14 @@ void x2_dsound_mix(float *out, u32 frames, u32 rate) {
                 }
             } else if (b->bits == 16) {
                 s16 s0, s1;
-                memcpy(&s0, base + off, 2);
+                memcpy(&s0, src, 2);
                 s1 = s0;
-                if (b->channels > 1) memcpy(&s1, base + off + 2, 2);
+                if (b->channels > 1) memcpy(&s1, src + 2, 2);
                 l = s0 / 32768.f;
                 r = s1 / 32768.f;
             } else {
-                l = (base[off] - 128) / 128.f;
-                r = b->channels > 1 ? (base[off + 1] - 128) / 128.f : l;
+                l = (src[0] - 128) / 128.f;
+                r = b->channels > 1 ? (src[1] - 128) / 128.f : l;
             }
             out[2 * f] += l * gain * pl;
             out[2 * f + 1] += r * gain * pr;
@@ -304,6 +314,7 @@ static void B_SetCurrentPosition(X2Cpu *c) {
     BUF;
     pthread_mutex_lock(&ds_lock);
     b->pos = b->size ? ARG(1) % b->size : 0;
+    b->phase = b->block ? (u32)b->pos % b->block : 0; /* the game writes whole frames from here */
     pthread_mutex_unlock(&ds_lock);
     RET(DS_OK);
 }
@@ -344,10 +355,18 @@ static void DS_CreateSoundBuffer(X2Cpu *c) {
     b->channels = 2;
     b->bits = 16;
     b->rate = 44100;
+    u32 tag = 1;
     if (wfx) {
+        tag = RD16(wfx);
         b->channels = RD16(wfx + 2);
         b->rate = RD32(wfx + 4);
         b->bits = RD16(wfx + 14);
+        static bool warned;
+        if (tag != 1 && !warned) {
+            warned = true;
+            x2_log("dsound: buffer format tag %04x (%u ch %u Hz %u bit, block %u): mixed as PCM", tag, b->channels,
+                   b->rate, b->bits, RD16(wfx + 12));
+        }
     }
     b->block = (u16)(b->channels * b->bits / 8);
     if (!b->block) b->block = 4;
@@ -446,11 +465,13 @@ typedef struct {
     double pos;
     Notify notify[64];
     u32 nnotify;
+    u8 phase;
 } SsBuf;
 void x2_dsound_ss_save(X2SsBuf *sb) {
     pthread_mutex_lock(&ds_lock);
     for (Buf *b = buffers; b; b = b->next) {
-        SsBuf s = {b->com.guest, b->freq, b->volume, b->pan, b->playing, b->looping, b->pos, {{0}}, b->nnotify};
+        SsBuf s = {b->com.guest, b->freq, b->volume, b->pan,     b->playing,
+                   b->looping,   b->pos,  {{0}},     b->nnotify, b->phase};
         memcpy(s.notify, b->notify, sizeof s.notify);
         X2_SS_PUT(sb, s);
     }
@@ -472,6 +493,7 @@ bool x2_dsound_ss_load(X2SsBuf *sb) {
         b->playing = s.playing;
         b->looping = s.looping;
         b->pos = s.pos;
+        b->phase = s.phase;
         memcpy(b->notify, s.notify, sizeof b->notify);
         b->nnotify = s.nnotify;
         pthread_mutex_unlock(&ds_lock);

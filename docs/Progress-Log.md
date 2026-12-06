@@ -2,6 +2,15 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-06: Gouketsuji's streamed sound
+
+- **DirectSound buffers whose size isn't whole frames** play as a ring of bytes: Gouketsuji
+  streams 22050-byte chunks into 56447-byte 16-bit stereo buffers at offsets taken modulo the
+  size, so each wrap moves where frames start (by 3 bytes there). The mixer tracks that phase
+  and reads frames across the end of the buffer; frame-aligned reads had turned the music into
+  noise after the first wrap ([#13](https://github.com/PabloVSouza/typex2-recomp/issues/13)).
+  Buffers of whole frames (every other game) read exactly as before.
+
 ## 2026-12-05: volume textures
 
 - **Volume (3D) textures** in all three renderers (GL `GL_TEXTURE_3D`, Metal `MTLTextureType3D`,

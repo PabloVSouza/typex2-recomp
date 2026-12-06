@@ -14,6 +14,10 @@ games are recompiled on your computer from your own files.
   support: the load failed and the game crashed when it used the texture
   ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)). Volume textures now work
   in all three renderers.
+- **Gouketsuji's music no longer turns into noise.** The game streams its music and voices
+  into sound buffers whose size isn't a whole number of samples; after each pass through the
+  buffer the samples started on a different byte than the runtime read them from, which
+  played as a loud hiss ([#13](https://github.com/PabloVSouza/typex2-recomp/issues/13)).
 - **The launcher shows NESiCAxLive games as NESiCAxLive** (Persona 4 Arena, Gouketsuji,
   KOF 2002 UM, KOF '98 UM FE) instead of Type X2, the hardware they run on.
 
