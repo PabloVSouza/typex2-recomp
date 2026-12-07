@@ -150,11 +150,11 @@ static void present_image(GLuint tex, u32 tw, u32 th) {
     glClearColor(0, 0, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
     if (!tex || !tw || !th) return;
-    /* A 4:3 image (KOF XIII Climax's 640x480 mode) carries a 16:9 picture with
-     * bars: show only that band, then letterbox to the game's aspect ratio */
+    /* A 4:3 image with a widescreen picture between bars (KOF XIII Climax's 640x480 mode):
+     * show only that band, then letterbox to the game's aspect ratio */
     float v0 = 0, v1 = 1, ih = (float)th;
-    if (tw * 3 == th * 4 && x2_game_letterboxed()) {
-        ih = (float)(tw * 9 / 16);
+    if (x2_picture_height((u32)tw, (u32)th) != (u32)th) {
+        ih = (float)x2_picture_height((u32)tw, (u32)th);
         v0 = ((float)th - ih) / 2 / (float)th;
         v1 = v0 + ih / (float)th;
     }
@@ -558,6 +558,19 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
     }
     x2_ov_api(use_metal ? X2_OV_METAL : use_vk ? X2_OV_VULKAN : X2_OV_GL);
     SDL_HideCursor();
+    /* X2_DISPLAY_MODE=640x480[@60]: full screen switches the display to that mode (a CRT at the
+     * game's resolution) instead of using the desktop's */
+    const char *dm = getenv("X2_DISPLAY_MODE");
+    int dw = 0, dh = 0;
+    float dhz = 0;
+    if (dm && sscanf(dm, "%dx%d@%f", &dw, &dh, &dhz) >= 2 && dw > 0 && dh > 0) {
+        SDL_DisplayMode mode;
+        if (SDL_GetClosestFullscreenDisplayMode(SDL_GetDisplayForWindow(win), dw, dh, dhz, false, &mode) &&
+            SDL_SetWindowFullscreenMode(win, &mode))
+            x2_log("full screen in display mode %dx%d@%.0f", mode.w, mode.h, mode.refresh_rate);
+        else
+            x2_log("no display mode near %s: %s", dm, SDL_GetError());
+    }
 
     /* audio is opened (and retried) off the main loop: CoreAudio calls can
      * block for a long time, e.g. while the session is locked */

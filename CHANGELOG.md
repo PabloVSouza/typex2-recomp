@@ -7,6 +7,18 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Resolution, aspect ratio and display mode settings for every game.** In the launcher, under
+  Display ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)):
+  - **Resolution**, for the games that have an SD mode (640×480) besides HD: SSF4 AE, both
+    BlazBlue, Samurai Shodown EoD, KOF XII and Persona 4 Arena. SSF4 AE, BlazBlue CT and
+    Samurai Shodown lay out a real 4:3 picture in it; the others draw their widescreen picture
+    between bars, and only that picture is shown. Also a RetroArch core option.
+  - **Aspect ratio**: the game's own, stretched to fill the screen, 4:3 or 16:9.
+  - **Full-screen display mode**: the display switches to that mode in full screen (640×480,
+    800×600, ... for a CRT) instead of keeping the desktop's.
+
 ## 0.8.6 - 2026-12-07
 
 - **Games no longer freeze when started from the launcher after printing Japanese text.** The

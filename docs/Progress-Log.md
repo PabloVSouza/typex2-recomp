@@ -2,6 +2,20 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-07: resolution, aspect ratio and display mode for every game
+
+- **SD modes.** Asked for 4:3 on a CRT ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)):
+  KOF XII picks 1280×720 or 640×480 from a byte of the I/O board's info (`0x6da3c4`), the same
+  feature-list order that switches Samurai Shodown EoD. `X2_HD=0` now applies to every game;
+  run on all 14, it gives 640×480 in SSF4 AE, both BlazBlue, KOF XII and Persona 4 Arena too.
+  SSF4 AE and BlazBlue CT lay out a 4:3 picture (BlazBlue crops its art's sides); KOF XII
+  draws its 16:9 picture between bars, BlazBlue CS and Persona 4 Arena a 5:3 one (as their
+  1280×768). `x2_picture_height` (`boot.c`) gives each front end that band, generalising KOF
+  XIII Climax's crop.
+- **Aspect and display mode.** `X2_ASPECT` (stretch, 4:3, 16:9) in `gfx_present_fit`, which the
+  three renderers share; `X2_DISPLAY_MODE` switches the display in full screen. The launcher
+  shows each game's resolutions (`games.rs`), the RetroArch core has a Resolution option.
+
 ## 2026-12-06: the launcher reads game output whatever its encoding
 
 - **Games froze when started from the launcher** once they printed a line that wasn't UTF-8:

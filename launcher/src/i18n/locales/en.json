@@ -119,7 +119,17 @@
       "touchButtonsCustom": "Custom",
       "touchSlotNone": "None",
       "touchSlot": "Touch button {{n}}",
-      "touchCustomText": "Two rows of four, as on screen: pick what each button presses."
+      "touchCustomText": "Two rows of four, as on screen: pick what each button presses.",
+      "resolution": "Resolution",
+      "resolutionText": "The resolution the game runs in. 640×480 is the game's own SD mode: some games lay out a 4:3 picture in it, others draw their widescreen picture between bars.",
+      "resolutionDefault": "Game default",
+      "aspect": "Aspect ratio",
+      "aspectText": "The picture's shape on screen. Stretch fills the whole screen.",
+      "aspectGame": "The game's own",
+      "aspectStretch": "Stretch to fill",
+      "displayMode": "Full-screen display mode",
+      "displayModeText": "Switches the display to this mode in full screen (a CRT, for instance), the closest it supports. Desktop keeps the display as it is.",
+      "displayModeDesktop": "Desktop"
     },
     "advanced": {
       "title": "Advanced",

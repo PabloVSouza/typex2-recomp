@@ -422,10 +422,29 @@ static int32_t parea[4]; /* x, y (top down), w, h; w = 0: the whole window */
 void gfx_set_present_area(int32_t x, int32_t y, int32_t w, int32_t h) {
     parea[0] = x, parea[1] = y, parea[2] = w, parea[3] = h;
 }
+/* X2_ASPECT: the picture's own shape (default), "stretch" to the whole window, or a shape "W:H" (4:3, 16:9) */
+static float aspect_setting(void) {
+    static float a = -1;
+    if (a < 0) {
+        const char *e = getenv("X2_ASPECT");
+        unsigned n, d;
+        a = 0;
+        if (e && !strcmp(e, "stretch"))
+            a = 1e9f; /* marks stretch */
+        else if (e && sscanf(e, "%u:%u", &n, &d) == 2 && n && d)
+            a = (float)n / (float)d;
+    }
+    return a;
+}
 void gfx_present_fit(uint32_t ww, uint32_t wh, float aspect, int32_t *x, int32_t *y, int32_t *w, int32_t *h) {
     int32_t ax = 0, ay = 0, aw = (int32_t)ww, ah = (int32_t)wh;
     if (parea[2] > 0 && parea[3] > 0 && parea[0] + parea[2] <= aw && parea[1] + parea[3] <= ah)
         ax = parea[0], ay = parea[1], aw = parea[2], ah = parea[3];
+    float set = aspect_setting();
+    if (set >= 1e9f)
+        aspect = (float)aw / (float)ah;
+    else if (set > 0)
+        aspect = set;
     int32_t vw = aw, vh = ah;
     if ((float)aw / (float)ah > aspect)
         vw = (int32_t)((float)ah * aspect);

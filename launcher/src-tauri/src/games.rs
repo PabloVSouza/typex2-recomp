@@ -29,6 +29,8 @@ pub struct Game {
     #[serde(skip)]
     pub entry: u32,
     pub layouts: &'static [Layout],
+    /// "WxH", the default first (see HD720)
+    pub resolutions: &'static [&'static str],
 }
 
 const DEFAULT: Layout = Layout { id: "default", label: "Game default", pad: "" };
@@ -53,21 +55,28 @@ const GOKETSUJI: &[Layout] = &[
     Layout { id: "stick-gok", label: "8-button stick (L1 / L2 rows): punches over kicks", pad: "l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124" },
 ];
 
+/// The resolutions a game can run in, its default first. Type X2 games with two run in SD (640x480)
+/// when the I/O board lists its coin inputs first (X2_HD=0, runtime/src/jvs.c).
+const HD720: &[&str] = &["1280x720", "640x480"];
+const HD768: &[&str] = &["1280x768", "640x480"];
+const ONLY768: &[&str] = &["1280x768"];
+const SD: &[&str] = &["640x480"];
+
 pub const GAMES: &[Game] = &[
-    Game { id: "kof12", title: "The King of Fighters XII", board: "Type X2", year: 2009, publisher: "SNK Playmore", size: 0x2ec000, entry: 0x5f120b, layouts: KOF },
-    Game { id: "kof13", title: "The King of Fighters XIII", board: "Type X2", year: 2010, publisher: "SNK Playmore", size: 0x3a7000, entry: 0x549992, layouts: KOF },
-    Game { id: "kof13cl", title: "The King of Fighters XIII Climax", board: "Type X2", year: 2012, publisher: "SNK Playmore", size: 0x2442000, entry: 0x521af3, layouts: KOF },
-    Game { id: "ssf4ae", title: "Super Street Fighter IV Arcade Edition", board: "Type X2", year: 2010, publisher: "Capcom", size: 0x7f4000, entry: 0x5e2719, layouts: SF4 },
-    Game { id: "bbcs", title: "BlazBlue: Continuum Shift", board: "Type X2", year: 2009, publisher: "Arc System Works", size: 0xc22000, entry: 0x557219, layouts: BLAZBLUE },
-    Game { id: "bbct", title: "BlazBlue: Calamity Trigger", board: "Type X2", year: 2008, publisher: "Arc System Works", size: 0x714000, entry: 0x4d703e, layouts: BLAZBLUE },
-    Game { id: "kof98um", title: "The King of Fighters '98 Ultimate Match", board: "Type X", year: 2008, publisher: "SNK Playmore", size: 0x18e5000, entry: 0x5b5250, layouts: KOF },
-    Game { id: "kofmira", title: "The King of Fighters: Maximum Impact Regulation A", board: "Type X2", year: 2007, publisher: "SNK Playmore", size: 0x1c3b000, entry: 0x79aba1, layouts: KOF },
-    Game { id: "sse", title: "Samurai Shodown: Edge of Destiny", board: "Type X2", year: 2008, publisher: "SNK Playmore", size: 0x3344000, entry: 0x4d9fa0, layouts: SSE },
-    Game { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0x106a6000, entry: 0x40390a, layouts: GOKETSUJI },
-    Game { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0xbe3b000, entry: 0x776987, layouts: KOF },
-    Game { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0x1a0c000, entry: 0x41f546, layouts: KOF },
-    Game { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", size: 0x1c9000, entry: 0x447091, layouts: BLAZBLUE },
-    Game { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0xdd3000, entry: 0x5c11ca, layouts: BLAZBLUE },
+    Game { id: "kof12", title: "The King of Fighters XII", board: "Type X2", year: 2009, publisher: "SNK Playmore", size: 0x2ec000, entry: 0x5f120b, layouts: KOF, resolutions: HD720 },
+    Game { id: "kof13", title: "The King of Fighters XIII", board: "Type X2", year: 2010, publisher: "SNK Playmore", size: 0x3a7000, entry: 0x549992, layouts: KOF, resolutions: ONLY768 },
+    Game { id: "kof13cl", title: "The King of Fighters XIII Climax", board: "Type X2", year: 2012, publisher: "SNK Playmore", size: 0x2442000, entry: 0x521af3, layouts: KOF, resolutions: SD },
+    Game { id: "ssf4ae", title: "Super Street Fighter IV Arcade Edition", board: "Type X2", year: 2010, publisher: "Capcom", size: 0x7f4000, entry: 0x5e2719, layouts: SF4, resolutions: HD720 },
+    Game { id: "bbcs", title: "BlazBlue: Continuum Shift", board: "Type X2", year: 2009, publisher: "Arc System Works", size: 0xc22000, entry: 0x557219, layouts: BLAZBLUE, resolutions: HD768 },
+    Game { id: "bbct", title: "BlazBlue: Calamity Trigger", board: "Type X2", year: 2008, publisher: "Arc System Works", size: 0x714000, entry: 0x4d703e, layouts: BLAZBLUE, resolutions: HD768 },
+    Game { id: "kof98um", title: "The King of Fighters '98 Ultimate Match", board: "Type X", year: 2008, publisher: "SNK Playmore", size: 0x18e5000, entry: 0x5b5250, layouts: KOF, resolutions: SD },
+    Game { id: "kofmira", title: "The King of Fighters: Maximum Impact Regulation A", board: "Type X2", year: 2007, publisher: "SNK Playmore", size: 0x1c3b000, entry: 0x79aba1, layouts: KOF, resolutions: SD },
+    Game { id: "sse", title: "Samurai Shodown: Edge of Destiny", board: "Type X2", year: 2008, publisher: "SNK Playmore", size: 0x3344000, entry: 0x4d9fa0, layouts: SSE, resolutions: HD720 },
+    Game { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0x106a6000, entry: 0x40390a, layouts: GOKETSUJI, resolutions: SD },
+    Game { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0xbe3b000, entry: 0x776987, layouts: KOF, resolutions: SD },
+    Game { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0x1a0c000, entry: 0x41f546, layouts: KOF, resolutions: SD },
+    Game { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", size: 0x1c9000, entry: 0x447091, layouts: BLAZBLUE, resolutions: SD },
+    Game { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0xdd3000, entry: 0x5c11ca, layouts: BLAZBLUE, resolutions: HD768 },
 ];
 
 impl Game {

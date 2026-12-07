@@ -8,6 +8,7 @@
 | `games/` id | `kof98umfe` |
 | Status | **Playable** on macOS and in the Android app: attract mode, coin / start, the NESiCA prompt, How to Play, mode, member and order select, fights, the test menu. Fights run at 60 fps on the test tablet (about 3 ms of game work a frame); RetroArch not tested yet. |
 | Executable | `game.exe` (TeknoParrot-format dumps work: the extra files in the folder are ignored) |
+| Resolutions | 640×480 |
 
 ## Controls
 

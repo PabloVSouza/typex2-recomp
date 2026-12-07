@@ -8,6 +8,7 @@
 | `games/` id | `ssf4ae` |
 | Status | **Playable** on macOS. **Playable** in RetroArch on Android: 60 fps with Vulkan (GPU about 12 ms a frame in fights on the Galaxy Tab A11). The Android app isn't tested. |
 | Executable | `game.exe` |
+| Resolutions | 1280×720 (HD); 640×480 (SD, a 4:3 picture) |
 
 ## Controls
 

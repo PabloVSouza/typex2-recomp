@@ -8,6 +8,7 @@
 | `games/` id | `kof12` |
 | Status | **Playable** on macOS, the Android app and RetroArch on Android |
 | Executable | `game.exe` (data in `gamediskimg.arc`, `media/`) |
+| Resolutions | 1280×720 (HD); 640×480 (SD: the 16:9 picture between bars) |
 
 ## Controls
 

@@ -118,7 +118,17 @@
       "touchButtonsCustom": "カスタム",
       "touchSlotNone": "なし",
       "touchSlot": "タッチボタン {{n}}",
-      "touchCustomText": "画面と同じ 4 個 × 2 段：各ボタンが押す内容を選びます。"
+      "touchCustomText": "画面と同じ 4 個 × 2 段：各ボタンが押す内容を選びます。",
+      "resolution": "解像度",
+      "resolutionText": "ゲームが動作する解像度。640×480 はゲーム自身の SD モードです。4:3 の画面を組むゲームもあれば、ワイド画面を黒帯の間に描くゲームもあります。",
+      "resolutionDefault": "ゲームの既定",
+      "aspect": "アスペクト比",
+      "aspectText": "画面上の映像の形。引き伸ばしは画面全体を埋めます。",
+      "aspectGame": "ゲーム本来",
+      "aspectStretch": "引き伸ばし",
+      "displayMode": "フルスクリーンの表示モード",
+      "displayModeText": "フルスクリーン時にディスプレイをこのモード（対応する最も近いもの）に切り替えます（ブラウン管モニターなど）。デスクトップはそのままにします。",
+      "displayModeDesktop": "デスクトップ"
     },
     "advanced": {
       "title": "詳細設定",

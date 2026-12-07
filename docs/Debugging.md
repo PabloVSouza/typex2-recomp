@@ -72,7 +72,7 @@ called from a QueryPerformanceCounter loop.
 
 Environment variables, read once at start. On Android put them in the game folder's
 `x2.env` (one `KEY=VALUE` per line); logs go to logcat with the tag `x2`. The
-RetroArch core takes `X2_RENDERER`, `X2_BB_SCALE`, `X2_FPS`, `X2_PAD`, `X2_TOUCH`,
+RetroArch core takes `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`, `X2_TOUCH`,
 `X2_TOUCH_BUTTONS` and `X2_LOG` from its Core Options instead of `x2.env`.
 
 | Variable | Effect |
@@ -124,7 +124,9 @@ RetroArch core takes `X2_RENDERER`, `X2_BB_SCALE`, `X2_FPS`, `X2_PAD`, `X2_TOUCH
 | `X2_VK_VALIDATE=1` | Vulkan, standalone player (Windows, Linux, the Android app): Khronos' validation layer with synchronisation validation, its messages in our log ("vulkan validation ..."; each message id at most 3 times, 500 in all). Needs the layer: on Windows / Linux the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home); on Android the debug app with `libVkLayer_khronos_validation.so` (Khronos' `android-binaries` release) copied into its data folder by `run-as` and `settings put global enable_gpu_debug_layers 1`, `gpu_debug_app com.typex2.recomp.dev`, `gpu_debug_layers VK_LAYER_KHRONOS_validation` (delete the three afterwards). Several times slower |
 | `X2_VSYNC=1` / `X2_NOPRESENT=1` | vsynced presentation / never present (headless runs, hidden window; add `SDL_AUDIO_DRIVER=dummy` for silence) |
 | `X2_BB_SCALE=n` | render the backbuffer at n× (default: the largest multiple fitting 1280×1024, so 640×480 games get 2×; Gouketsuji 1×, as it builds its sprites at its own resolution) |
-| `X2_HD=0` / `=1` | Samurai Shodown: Edge of Destiny in its SD mode (640×480, 4:3) or HD (1280×720); default HD, SD on Android. For SD the emulated I/O board lists its coin inputs first (the game takes HD from the first function in the feature list) |
+| `X2_HD=0` / `=1` | Type X2 games in their SD mode (640×480) or HD (1280×720 / 1280×768); default HD, except Samurai Shodown: Edge of Destiny on Android (SD). The games take HD from the first function in the I/O board's feature list, so for SD the emulated board lists its coin inputs first. SSF4 AE, BlazBlue CT and Samurai Shodown EoD lay out a 4:3 picture in SD; KOF XII (16:9), BlazBlue CS and Persona 4 Arena (5:3) draw their widescreen picture between bars, and the front ends show only that band (`x2_picture_height`). KOF XIII has only 1280×768, the other games only 640×480 |
+| `X2_ASPECT=stretch` / `4:3` / `16:9` | the picture's shape in the window: stretched to fill it, or a fixed shape; default the picture's own (all three renderers, `gfx_present_fit`; not the RetroArch core, where RetroArch's own aspect setting applies) |
+| `X2_DISPLAY_MODE=640x480[@60]` | full screen switches the display to the closest mode it has (a CRT at the game's resolution); default the desktop's mode |
 | `X2_SCENE_SCALE=<0.5-1>` | opt-in: render the game's own render targets and depth buffers (the 3D scene and its effects) at that fraction of their size, for less GPU work; those the size of the backbuffer (HUD, full-screen passes) and small ones keep theirs. Samurai Shodown EoD in HD on the test tablet: `0.75` holds 60 fps (GPU 12.7 ms against 16.5) |
 | `X2_NO_S3TC=1` | decode DXT textures on the CPU (default on GPUs without S3TC) |
 | `X2_FONT=file.ttc` | font for GDI text where CoreText is unavailable (default: Noto Sans CJK) |

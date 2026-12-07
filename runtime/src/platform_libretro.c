@@ -572,7 +572,7 @@ static int game_family(void) {
     return FAM_KOF;
 }
 
-enum { BASE_OPTIONS = 8, OPTIONS = BASE_OPTIONS + FAM_COUNT * 8 };
+enum { BASE_OPTIONS = 9, OPTIONS = BASE_OPTIONS + FAM_COUNT * 8 };
 static struct retro_core_option_definition opt_defs[OPTIONS + 1];
 static char slot_keys[FAM_COUNT * 8][24], slot_descs[FAM_COUNT * 8][48];
 
@@ -592,6 +592,13 @@ static void build_options(void) {
          "Takes effect when a game starts.",
          {{"auto", "Automatic"}, {"1", "Original"}, {"2", "2x"}, {"3", "3x"}, {"4", "4x"}, {NULL, NULL}},
          "auto"},
+        {"typex2_resolution",
+         "Resolution (next start)",
+         "SD runs Type X2 games that have one in their 640x480 mode (SSF4 AE, BlazBlue, Samurai Shodown EoD, KOF XII, "
+         "Persona 4 Arena): some lay out a 4:3 picture in it, others draw their widescreen picture between bars. "
+         "Takes effect when a game starts.",
+         {{"default", "Game default"}, {"hd", "HD"}, {"sd", "SD (640x480)"}, {NULL, NULL}},
+         "default"},
         {"typex2_fps",
          "FPS counter",
          "Game frames, frames shown and the game's work per frame, in a corner.",
@@ -694,6 +701,10 @@ static void apply_core_options(void) {
         unsetenv("X2_BB_SCALE");
     else
         setenv("X2_BB_SCALE", core_option("typex2_scale"), 1);
+    if (option_is("typex2_resolution", "default"))
+        unsetenv("X2_HD");
+    else
+        setenv("X2_HD", option_is("typex2_resolution", "sd") ? "0" : "1", 1);
     unsetenv("X2_PAD");
     if (option_is("typex2_layout", "stick") && game) {
         char key[40];
@@ -1594,8 +1605,8 @@ EXPORT void retro_run(void) {
         }
         u32 voh = vh;
         float a0 = 0, a1 = 1;
-        if (vw * 3 == vh * 4 && x2_game_letterboxed()) { /* as below: the 16:9 band of a 4:3 frame */
-            voh = vw * 9 / 16;
+        if (x2_picture_height(vw, vh) != vh) { /* as below: the picture band of a 4:3 frame */
+            voh = x2_picture_height(vw, vh);
             a0 = (float)((vh - voh) / 2) / (float)vh;
             a1 = a0 + (float)voh / (float)vh;
         }
@@ -1631,13 +1642,13 @@ EXPORT void retro_run(void) {
         }
     }
     if (!w || !h) { w = 1280; h = 720; }
-    /* A 4:3 frame (KOF XIII Climax's 640x480 mode) carries a 16:9 picture with
-     * bars above and below: output the 16:9 band so the frontend scales it to
+    /* A 4:3 frame (KOF XIII Climax's 640x480 mode) carries a widescreen picture with
+     * bars above and below: output that band so the frontend scales it to
      * the screen instead of letterboxing twice. */
     u32 oh = h;
     float v0 = 0, v1 = 1;
-    if (w * 3 == h * 4 && x2_game_letterboxed()) {
-        oh = w * 9 / 16;
+    if (x2_picture_height(w, h) != h) {
+        oh = x2_picture_height(w, h);
         v0 = (float)((h - oh) / 2) / (float)h;
         v1 = v0 + (float)oh / (float)h;
     }

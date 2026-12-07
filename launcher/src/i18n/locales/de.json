@@ -119,7 +119,17 @@
       "touchButtonsCustom": "Eigenes",
       "touchSlotNone": "Keine",
       "touchSlot": "Touch-Taste {{n}}",
-      "touchCustomText": "Zwei Reihen zu vier, wie auf dem Bildschirm: wähle, was jede Taste drückt."
+      "touchCustomText": "Zwei Reihen zu vier, wie auf dem Bildschirm: wähle, was jede Taste drückt.",
+      "resolution": "Auflösung",
+      "resolutionText": "Die Auflösung, in der das Spiel läuft. 640×480 ist der SD-Modus des Spiels: Manche Spiele bauen darin ein 4:3-Bild auf, andere zeichnen ihr Breitbild zwischen schwarzen Balken.",
+      "resolutionDefault": "Standard des Spiels",
+      "aspect": "Seitenverhältnis",
+      "aspectText": "Die Form des Bildes auf dem Bildschirm. Strecken füllt den ganzen Bildschirm.",
+      "aspectGame": "Das des Spiels",
+      "aspectStretch": "Strecken",
+      "displayMode": "Vollbild-Anzeigemodus",
+      "displayModeText": "Schaltet die Anzeige im Vollbild in diesen Modus (etwa für einen Röhrenmonitor), den nächstliegenden, den sie unterstützt. Desktop lässt die Anzeige, wie sie ist.",
+      "displayModeDesktop": "Desktop"
     },
     "advanced": {
       "title": "Erweitert",

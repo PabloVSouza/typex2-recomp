@@ -1720,10 +1720,10 @@ void gfx_mtl_present(u32 ww, u32 wh) {
         rp.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, 1);
         rp.colorAttachments[0].storeAction = MTLStoreActionStore;
         id<MTLRenderCommandEncoder> e = [c renderCommandEncoderWithDescriptor:rp];
-        /* KOF XIII Climax's 4:3 image carries a 16:9 picture with bars: show that band */
+        /* a 4:3 image with a widescreen picture between bars (KOF XIII Climax): show that band */
         float v0 = 0, v1 = 1, ih = (float)t->h;
-        if (t->w * 3 == t->h * 4 && x2_game_letterboxed()) {
-            ih = (float)(t->w * 9 / 16);
+        if (x2_picture_height(t->w, t->h) != t->h) {
+            ih = (float)x2_picture_height(t->w, t->h);
             v0 = ((float)t->h - ih) / 2 / (float)t->h;
             v1 = v0 + ih / (float)t->h;
         }

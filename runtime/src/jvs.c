@@ -30,20 +30,20 @@ static u16 player_switches[2];       /* see jvs.h bit layout */
 static u16 coins[2];
 static bool coin_prev[2];
 
-/* Samurai Shodown: Edge of Destiny runs in HD (1280x720) when the first function the
- * board's feature list reports has an odd code, as switch inputs (0x01) do, and in SD
- * (640x480) otherwise. SD lists the coin inputs first: the default on Android, where HD
- * fights need more GPU time than a frame has on the test tablet; X2_HD=0/1 chooses. */
+/* Type X2 games run in HD (1280x720 or 1280x768) when the first function the board's
+ * feature list reports has an odd code, as switch inputs (0x01) do, and in SD (640x480)
+ * otherwise: SD lists the coin inputs first. X2_HD=0/1 chooses; HD by default, except
+ * Samurai Shodown: Edge of Destiny on Android, whose HD fights need more GPU time than a
+ * frame has on the test tablet. */
 static bool sd_mode(void) {
     static int sd = -1;
     if (sd < 0) {
         const char *e = getenv("X2_HD");
-#ifdef __ANDROID__
-        bool hd = e && atoi(e) != 0;
-#else
         bool hd = !e || atoi(e) != 0;
+#ifdef __ANDROID__
+        if (x2_game && x2_game->id && !strcmp(x2_game->id, "sse")) hd = e && atoi(e) != 0;
 #endif
-        sd = !hd && x2_game && x2_game->id && !strcmp(x2_game->id, "sse");
+        sd = !hd;
         if (sd) x2_log("jvs: SD mode (X2_HD=1 for HD)");
     }
     return sd;

@@ -8,6 +8,7 @@
 | `games/` id | `goketsuji` |
 | Status | **Playable** on macOS and in the Android app: attract mode with its opening movie, coin / start, character select, fights with sound, and the test menu. Fights run at 60 fps on the test tablet, in the app and in the RetroArch core (a scripted fight there). |
 | Executable | `Game.exe` (the runtime and the launcher find it whatever its case). |
+| Resolutions | 640×480 |
 
 ## Controls
 

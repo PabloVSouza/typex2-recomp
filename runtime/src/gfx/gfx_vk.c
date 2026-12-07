@@ -3208,9 +3208,8 @@ void gfx_vk_present(u32 ww, u32 wh) {
     cmd = saved;
     ov_init(sc_format);
     ov_upload(c);
-    /* KOF XIII Climax's 4:3 image carries a 16:9 picture with bars: show that band */
-    float ih = (float)t->h;
-    if (t->w * 3 == t->h * 4 && x2_game_letterboxed()) ih = (float)(t->w * 9 / 16);
+    /* a 4:3 image with a widescreen picture between bars (KOF XIII Climax): show that band */
+    float ih = (float)x2_picture_height(t->w, t->h);
     s32 x0, yy0, vw, vh;
     gfx_present_fit(sc_extent.width, sc_extent.height, (float)t->w / ih, &x0, &yy0, &vw, &vh);
     /* One pass that clears to black and draws the image as a quad. A clear and a scaling blit

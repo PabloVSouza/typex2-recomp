@@ -8,6 +8,7 @@
 | `games/` id | `bbcs` |
 | Status | **Playable** on macOS and in RetroArch on Android: opening movie, arcade and versus at 60 fps. The Android app isn't tested. |
 | Executable | `game.exe` (`d3dx9_31.dll`) |
+| Resolutions | 1280×768 (HD); 640×480 (SD: the 5:3 picture between bars) |
 
 ## Controls
 

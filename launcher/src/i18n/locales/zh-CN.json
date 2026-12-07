@@ -118,7 +118,17 @@
       "touchButtonsCustom": "自定义",
       "touchSlotNone": "无",
       "touchSlot": "触屏按钮 {{n}}",
-      "touchCustomText": "与屏幕相同的两排各四个：选择每个按钮按下什么。"
+      "touchCustomText": "与屏幕相同的两排各四个：选择每个按钮按下什么。",
+      "resolution": "分辨率",
+      "resolutionText": "游戏运行的分辨率。640×480 是游戏自带的 SD 模式：有的游戏在其中排出 4:3 画面，有的则在黑边之间绘制宽屏画面。",
+      "resolutionDefault": "游戏默认",
+      "aspect": "宽高比",
+      "aspectText": "画面在屏幕上的形状。拉伸会填满整个屏幕。",
+      "aspectGame": "游戏原始比例",
+      "aspectStretch": "拉伸填满",
+      "displayMode": "全屏显示模式",
+      "displayModeText": "全屏时将显示器切换到此模式（其支持的最接近模式），例如用于 CRT。桌面则保持显示器不变。",
+      "displayModeDesktop": "桌面"
     },
     "advanced": {
       "title": "高级",

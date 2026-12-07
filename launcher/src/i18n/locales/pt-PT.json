@@ -120,7 +120,17 @@
       "touchButtonsCustom": "Personalizada",
       "touchSlotNone": "Nenhum",
       "touchSlot": "Botão tátil {{n}}",
-      "touchCustomText": "Duas filas de quatro, como no ecrã: escolha o que cada botão carrega."
+      "touchCustomText": "Duas filas de quatro, como no ecrã: escolha o que cada botão carrega.",
+      "resolution": "Resolução",
+      "resolutionText": "A resolução em que o jogo corre. 640×480 é o modo SD do próprio jogo: alguns jogos compõem uma imagem 4:3 nele, outros desenham a imagem panorâmica entre barras pretas.",
+      "resolutionDefault": "Predefinição do jogo",
+      "aspect": "Proporção",
+      "aspectText": "A forma da imagem no ecrã. Esticar preenche o ecrã inteiro.",
+      "aspectGame": "A do jogo",
+      "aspectStretch": "Esticar para preencher",
+      "displayMode": "Modo de ecrã inteiro",
+      "displayModeText": "Muda o ecrã para este modo em ecrã inteiro (um CRT, por exemplo), o mais próximo que suporta. Ambiente de trabalho mantém o ecrã como está.",
+      "displayModeDesktop": "Ambiente de trabalho"
     },
     "advanced": {
       "title": "Avançado",

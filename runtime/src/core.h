@@ -177,9 +177,7 @@ u32 x2_cp932_next(const u8 *s, size_t n, size_t *used); /* the next character, i
 u32 x2_cp932_from(u32 u);                               /* Unicode -> code, 0 none */
 /* set by a front end whose own settings override x2.env (the libretro core options); x2_boot calls it after x2.env */
 extern void (*x2_env_override)(void);
-/* the game draws a 16:9 picture with bars into a 4:3 backbuffer (KOF XIII
- * Climax): front ends show only the 16:9 band */
-bool x2_game_letterboxed(void);
+u32 x2_picture_height(u32 w, u32 h); /* the picture in a frame of w x h: h unless the game draws bars */
 u32 x2_peb(void);
 void x2_set_last_error(u32 e);
 

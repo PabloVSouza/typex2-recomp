@@ -8,23 +8,24 @@ const sf4: Layouts = [DEFAULT, { id: "stick-sf4", label: "8-button stick: L1 / L
 const bb: Layouts = [DEFAULT, { id: "stick-bb", label: "8-button stick, Type B panel", pad: "l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234" }];
 const sse: Layouts = [DEFAULT, { id: "stick-sse", label: "8-button stick: A B C over R", pad: "l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234" }];
 const gok: Layouts = [DEFAULT, { id: "stick-gok", label: "8-button stick (L1 / L2 rows): punches over kicks", pad: "l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124" }];
+const hd720 = ["1280x720", "640x480"], hd768 = ["1280x768", "640x480"], only768 = ["1280x768"], sd = ["640x480"];
 const catalog: GameInfo[] = [
-  { id: "kof12", title: "The King of Fighters XII", board: "Type X2", year: 2009, publisher: "SNK Playmore", layouts: kof },
-  { id: "kof13", title: "The King of Fighters XIII", board: "Type X2", year: 2010, publisher: "SNK Playmore", layouts: kof },
-  { id: "kof13cl", title: "The King of Fighters XIII Climax", board: "Type X2", year: 2012, publisher: "SNK Playmore", layouts: kof },
-  { id: "ssf4ae", title: "Super Street Fighter IV Arcade Edition", board: "Type X2", year: 2010, publisher: "Capcom", layouts: sf4 },
-  { id: "bbcs", title: "BlazBlue: Continuum Shift", board: "Type X2", year: 2009, publisher: "Arc System Works", layouts: bb },
-  { id: "bbct", title: "BlazBlue: Calamity Trigger", board: "Type X2", year: 2008, publisher: "Arc System Works", layouts: bb },
-  { id: "kof98um", title: "The King of Fighters '98 Ultimate Match", board: "Type X", year: 2008, publisher: "SNK Playmore", layouts: kof },
-  { id: "kofmira", title: "The King of Fighters: Maximum Impact Regulation A", board: "Type X2", year: 2007, publisher: "SNK Playmore", layouts: kof },
-  { id: "sse", title: "Samurai Shodown: Edge of Destiny", board: "Type X2", year: 2008, publisher: "SNK Playmore", layouts: sse },
-  { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: gok },
-  { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", layouts: kof },
-  { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", layouts: kof },
-  { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", layouts: bb },
-  { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: bb },
+  { id: "kof12", title: "The King of Fighters XII", board: "Type X2", year: 2009, publisher: "SNK Playmore", layouts: kof, resolutions: hd720 },
+  { id: "kof13", title: "The King of Fighters XIII", board: "Type X2", year: 2010, publisher: "SNK Playmore", layouts: kof, resolutions: only768 },
+  { id: "kof13cl", title: "The King of Fighters XIII Climax", board: "Type X2", year: 2012, publisher: "SNK Playmore", layouts: kof, resolutions: sd },
+  { id: "ssf4ae", title: "Super Street Fighter IV Arcade Edition", board: "Type X2", year: 2010, publisher: "Capcom", layouts: sf4, resolutions: hd720 },
+  { id: "bbcs", title: "BlazBlue: Continuum Shift", board: "Type X2", year: 2009, publisher: "Arc System Works", layouts: bb, resolutions: hd768 },
+  { id: "bbct", title: "BlazBlue: Calamity Trigger", board: "Type X2", year: 2008, publisher: "Arc System Works", layouts: bb, resolutions: hd768 },
+  { id: "kof98um", title: "The King of Fighters '98 Ultimate Match", board: "Type X", year: 2008, publisher: "SNK Playmore", layouts: kof, resolutions: sd },
+  { id: "kofmira", title: "The King of Fighters: Maximum Impact Regulation A", board: "Type X2", year: 2007, publisher: "SNK Playmore", layouts: kof, resolutions: sd },
+  { id: "sse", title: "Samurai Shodown: Edge of Destiny", board: "Type X2", year: 2008, publisher: "SNK Playmore", layouts: sse, resolutions: hd720 },
+  { id: "goketsuji", title: "Gouketsuji Ichizoku Matsuri Senzo Kuyou", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: gok, resolutions: sd },
+  { id: "kof2002um", title: "The King of Fighters 2002 Unlimited Match", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", layouts: kof, resolutions: sd },
+  { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", layouts: kof, resolutions: sd },
+  { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", layouts: bb, resolutions: sd },
+  { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: bb, resolutions: hd768 },
 ];
-const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, log_level: 0, touch: 0, touch_buttons: "", env: "" };
+const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, resolution: "", aspect: "", display_mode: "", log_level: 0, touch: 0, touch_buttons: "", env: "" };
 const entry = (id: string, state: "none" | "ready" | "stale") => ({
   id, path: `/Games/${catalog.find((g) => g.id === id)!.title}`, title: catalog.find((g) => g.id === id)!.title, supported: true, settings, info: catalog.find((g) => g.id === id)!, found: true,
   library: { state, built: state === "none" ? null : { built: 1763000000, seconds: 74, size: 11228104, functions: 10967 } },

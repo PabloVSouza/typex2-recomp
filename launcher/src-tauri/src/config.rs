@@ -16,6 +16,12 @@ pub struct GameSettings {
     pub scale: u32,
     /// Vsynced presentation (X2_VSYNC=1).
     pub vsync: bool,
+    /// The game's resolution (X2_HD): "" its default, "hd" or "sd" (640x480) for games with both.
+    pub resolution: String,
+    /// The picture's shape (X2_ASPECT): "" the game's own, "stretch", "4:3" or "16:9".
+    pub aspect: String,
+    /// Full screen in this display mode, "WxH" (X2_DISPLAY_MODE); "" the desktop's.
+    pub display_mode: String,
     /// Log level 0-3 (-v, -vv, -vvv).
     pub log_level: u8,
     /// On-screen touch pad: 0 automatic (touch screens without a pad), 1 always, 2 never (X2_TOUCH).
@@ -97,6 +103,17 @@ impl GameSettings {
         if self.vsync {
             env.push(("X2_VSYNC".into(), "1".into()));
         }
+        match self.resolution.as_str() {
+            "hd" => env.push(("X2_HD".into(), "1".into())),
+            "sd" => env.push(("X2_HD".into(), "0".into())),
+            _ => {}
+        }
+        if !self.aspect.is_empty() {
+            env.push(("X2_ASPECT".into(), self.aspect.clone()));
+        }
+        if !self.display_mode.is_empty() {
+            env.push(("X2_DISPLAY_MODE".into(), self.display_mode.clone()));
+        }
         match self.touch {
             1 => env.push(("X2_TOUCH".into(), "1".into())),
             2 => env.push(("X2_TOUCH".into(), "0".into())),
@@ -146,6 +163,9 @@ impl GameSettings {
                 "X2_PAD" => s.pad = v.into(),
                 "X2_BB_SCALE" => s.scale = v.parse().unwrap_or(0),
                 "X2_VSYNC" => s.vsync = v != "0",
+                "X2_HD" => s.resolution = if v == "0" { "sd" } else { "hd" }.into(),
+                "X2_ASPECT" => s.aspect = v.into(),
+                "X2_DISPLAY_MODE" => s.display_mode = v.into(),
                 "X2_TOUCH" => s.touch = if v == "0" { 2 } else { 1 },
                 "X2_TOUCH_BUTTONS" => s.touch_buttons = v.into(),
                 "X2_LOG" => s.log_level = v.parse::<u8>().unwrap_or(0).min(3),
@@ -176,15 +196,17 @@ mod tests {
 
     #[test]
     fn env_files_round_trip_through_settings() {
-        let text = "X2_LOG=2\nX2_FPS=1\nX2_PAD=l1=a,west=c\n# mine\nX2_TOUCH=0\nX2_TOUCH_BUTTONS=neogeo\nX2_PACELOG=1\n";
+        let text = "X2_LOG=2\nX2_FPS=1\nX2_PAD=l1=a,west=c\nX2_HD=0\nX2_ASPECT=4:3\n# mine\nX2_TOUCH=0\nX2_TOUCH_BUTTONS=neogeo\nX2_PACELOG=1\n";
         let s = GameSettings::from_env_file(text);
         assert!(s.fps);
+        assert_eq!(s.resolution, "sd");
+        assert_eq!(s.aspect, "4:3");
         assert_eq!(s.pad, "l1=a,west=c");
         assert_eq!(s.touch, 2);
         assert_eq!(s.touch_buttons, "neogeo");
         assert_eq!(s.env, "# mine\nX2_PACELOG=1");
         assert_eq!(s.log_level, 2);
-        assert_eq!(s.env_file(), "X2_LOG=2\nX2_FPS=1\nX2_PAD=l1=a,west=c\nX2_TOUCH=0\nX2_TOUCH_BUTTONS=neogeo\nX2_PACELOG=1\n");
+        assert_eq!(s.env_file(), "X2_LOG=2\nX2_FPS=1\nX2_PAD=l1=a,west=c\nX2_HD=0\nX2_ASPECT=4:3\nX2_TOUCH=0\nX2_TOUCH_BUTTONS=neogeo\nX2_PACELOG=1\n");
         assert_eq!(GameSettings::default().env_file(), "");
     }
 

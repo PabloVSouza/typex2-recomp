@@ -8,6 +8,7 @@
 | `games/` id | `p4u` |
 | Status | **Playable** on macOS and in the Android app: attract mode with its movies, title, coin / start, character select, colour select, fights with sound, the test menu. Fights run at 60 fps on the test tablet (about 8.5 ms of game work a frame); RetroArch not tested yet. |
 | Executable | `game.exe` (TeknoParrot-format dumps work) |
+| Resolutions | 1280×768 (HD); 640×480 (SD: the 5:3 picture between bars) |
 | Needs | its decryption key: the launcher fetches it into `TypeXmulti/txac/` ([Launcher](Launcher.md#decryption-keys)) |
 
 ## Controls

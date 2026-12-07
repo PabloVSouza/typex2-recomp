@@ -7,11 +7,15 @@ import { TouchEditor } from "@/pages/game/TouchEditor";
 
 type TouchLayout = "default" | "neogeo" | "custom";
 
-export function DisplaySettings({ game, s, set }: { game: string; s: GameSettings; set: (patch: Partial<GameSettings>) => void }) {
+export function DisplaySettings({ game, resolutions, s, set }: {
+  game: string; resolutions: string[]; s: GameSettings; set: (patch: Partial<GameSettings>) => void;
+}) {
   const { t } = useTranslation();
   const { data } = useAppState();
   // Android: games are always full screen and paced by the display; touch screens get the touch pad
   const android = !!data?.android;
+  // full-screen display modes: the game's resolutions, then common CRT modes (the runtime picks the closest the display has)
+  const displayModes = [...new Set([...resolutions, "640x480", "800x600", "1024x768"])];
   const layout: TouchLayout = !s.touch_buttons ? "default" : s.touch_buttons === "neogeo" ? "neogeo" : "custom";
   const touchLayouts: { value: TouchLayout; label: string }[] = [
     { value: "default", label: t("game.display.touchButtonsDefault") },
@@ -25,6 +29,42 @@ export function DisplaySettings({ game, s, set }: { game: string; s: GameSetting
       {!android && <SwitchRow title={t("game.display.fullscreen")} checked={s.fullscreen} onChange={(fullscreen) => set({ fullscreen })} />}
       {!android && <SwitchRow title={t("game.display.vsync")} description={t("game.display.vsyncText")} checked={s.vsync} onChange={(vsync) => set({ vsync })} />}
       <SwitchRow title={t("game.display.fps")} description={t("game.display.fpsText")} checked={s.fps} onChange={(fps) => set({ fps })} />
+      {resolutions.length > 1 && (
+        <SelectRow
+          title={t("game.display.resolution")}
+          description={t("game.display.resolutionText")}
+          value={s.resolution || "default"}
+          options={[
+            { value: "default", label: t("game.display.resolutionDefault") },
+            ...resolutions.map((r, i) => ({ value: i === 0 ? "hd" : "sd", label: r.replace("x", "×") })),
+          ]}
+          onChange={(v) => set({ resolution: v === "default" ? "" : v })}
+        />
+      )}
+      <SelectRow
+        title={t("game.display.aspect")}
+        description={t("game.display.aspectText")}
+        value={s.aspect || "default"}
+        options={[
+          { value: "default", label: t("game.display.aspectGame") },
+          { value: "stretch", label: t("game.display.aspectStretch") },
+          { value: "4:3", label: "4:3" },
+          { value: "16:9", label: "16:9" },
+        ]}
+        onChange={(v) => set({ aspect: v === "default" ? "" : v })}
+      />
+      {!android && (
+        <SelectRow
+          title={t("game.display.displayMode")}
+          description={t("game.display.displayModeText")}
+          value={s.display_mode || "default"}
+          options={[
+            { value: "default", label: t("game.display.displayModeDesktop") },
+            ...displayModes.map((m) => ({ value: m, label: m.replace("x", "×") })),
+          ]}
+          onChange={(v) => set({ display_mode: v === "default" ? "" : v })}
+        />
+      )}
       <SelectRow
         title={t("game.display.scale")}
         description={t("game.display.scaleText")}

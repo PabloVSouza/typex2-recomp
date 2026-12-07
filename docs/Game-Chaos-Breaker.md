@@ -8,6 +8,7 @@
 | `games/` id | `chaosbreaker` |
 | Status | **Playable** on macOS and in the Android app: attract mode, coin / start, How to Play, character and order select, fights, the test menu. Fights run at 60 fps on the test tablet (about 2.5 ms of game work a frame); RetroArch not tested yet. |
 | Executable | `game.exe` (the `dinput8.dll` and `Detoured.dll` some dumps carry are ignored) |
+| Resolutions | 640×480 |
 
 ## Controls
 

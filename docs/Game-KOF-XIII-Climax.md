@@ -8,6 +8,7 @@
 | `games/` id | `kof13cl` |
 | Status | **Playable** on macOS, the Android app and RetroArch on Android |
 | Executable | `game.exe` (data in `media.kof`, keys in `TypeXmulti/`) |
+| Resolutions | 640×480 (the 16:9 picture between bars) |
 
 ## Controls
 

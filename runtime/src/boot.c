@@ -161,4 +161,13 @@ X2Thread *x2_boot(const X2GameTables *game, const char *dir) {
     return t;
 }
 
-bool x2_game_letterboxed(void) { return x2_game && x2_game->id && !strcmp(x2_game->id, "kof13cl"); }
+/* Games whose 640x480 mode draws their widescreen picture between black bars (KOF XIII Climax; KOF XII,
+ * BlazBlue CS and Persona 4 Arena in SD): the height of that band, which the front ends show; other frames
+ * are all picture */
+u32 x2_picture_height(u32 w, u32 h) {
+    if (w * 3 != h * 4 || !x2_game || !x2_game->id) return h;
+    const char *id = x2_game->id;
+    if (!strcmp(id, "kof13cl") || !strcmp(id, "kof12")) return w * 9 / 16;
+    if (!strcmp(id, "p4u") || !strcmp(id, "bbcs")) return w * 3 / 5; /* 640x384, as their 1280x768 HD mode */
+    return h;
+}
