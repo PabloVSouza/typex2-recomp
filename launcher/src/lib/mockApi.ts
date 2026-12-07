@@ -25,7 +25,7 @@ const catalog: GameInfo[] = [
   { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", layouts: bb, resolutions: sd },
   { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: bb, resolutions: hd768 },
 ];
-const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, resolution: "", aspect: "", display_mode: "", log_level: 0, touch: 0, touch_buttons: "", env: "" };
+const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, resolution: "", aspect: "", display_mode: "", keys: "", log_level: 0, touch: 0, touch_buttons: "", env: "" };
 const entry = (id: string, state: "none" | "ready" | "stale") => ({
   id, path: `/Games/${catalog.find((g) => g.id === id)!.title}`, title: catalog.find((g) => g.id === id)!.title, supported: true, settings, info: catalog.find((g) => g.id === id)!, found: true,
   library: { state, built: state === "none" ? null : { built: 1763000000, seconds: 74, size: 11228104, functions: 10967 } },

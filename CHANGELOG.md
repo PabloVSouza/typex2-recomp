@@ -18,6 +18,11 @@ games are recompiled on your computer from your own files.
   - **Aspect ratio**: the game's own, stretched to fill the screen, 4:3 or 16:9.
   - **Full-screen display mode**: the display switches to that mode in full screen (640×480,
     800×600, ... for a CRT) instead of keeping the desktop's.
+- **Two players on one keyboard, with the keys you choose.** Each player's keys work as a
+  controller, so they follow the game's pad layout and every game gets all its buttons:
+  player 1 moves with W A S D and plays on U I O P / J K L ;, player 2 with the arrows and
+  the numpad; start 1 / 2, coin 5 / 6. The launcher's game page has a Keyboard section to
+  change them. This replaces the old keys (arrows and Z X C V for player 1 only).
 
 ## 0.8.6 - 2026-12-07
 

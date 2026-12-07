@@ -2,6 +2,16 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-07: two players on one keyboard
+
+- **Keys as pads.** The standalone player's keyboard was fixed (arrows and Z X C V for player
+  1, only start and coin for player 2). Each player's keys now stand for a gamepad: directions,
+  start, coin and the pad's ten buttons, which press what the game's pad layout says, so every
+  game gets its buttons and a custom `X2_PAD` applies to the keys too. Keys are named by
+  position as browsers name them (KeyboardEvent.code), so the launcher's Keyboard section
+  captures them as they are pressed and saves `X2_KEYS` with what differs from the defaults
+  (`keymap_init`, `platform_sdl.c`).
+
 ## 2026-12-07: resolution, aspect ratio and display mode for every game
 
 - **SD modes.** Asked for 4:3 on a CRT ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)):

@@ -144,7 +144,21 @@
     },
     "pack": "Pacote do jogo",
     "packText": "{{size}} · instalado {{when}}",
-    "hereDevice": "Este dispositivo"
+    "hereDevice": "Este dispositivo",
+    "keyboard": {
+      "title": "Teclado",
+      "description": "Dois jogadores no mesmo teclado. As teclas de cada jogador funcionam como um comando, por isso os botões fazem o que o esquema acima diz. Clique numa tecla e prima a nova (Backspace apaga, Esc cancela).",
+      "player": "Jogador {{n}}",
+      "press": "Prima uma tecla…",
+      "reserved": "{{key}} está reservada para os atalhos do jogo",
+      "fixed": "F1 serviço, F2 teste, F5 / F7 guardar / carregar estado, F11 ecrã inteiro, F12 captura e Esc mantêm as suas funções.",
+      "up": "Cima",
+      "down": "Baixo",
+      "left": "Esquerda",
+      "right": "Direita",
+      "start": "Start",
+      "coin": "Moeda"
+    }
   },
   "controls": {
     "title": "Comandos",

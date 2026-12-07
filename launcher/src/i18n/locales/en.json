@@ -143,7 +143,21 @@
     },
     "pack": "Game pack",
     "packText": "{{size}} · installed {{when}}",
-    "hereDevice": "This device"
+    "hereDevice": "This device",
+    "keyboard": {
+      "title": "Keyboard",
+      "description": "Two players on one keyboard. Each player's keys work as a controller, so the buttons press what the layout above says. Click a key, then press the new one (Backspace clears it, Escape cancels).",
+      "player": "Player {{n}}",
+      "press": "Press a key…",
+      "reserved": "{{key}} is kept for the player's own shortcuts",
+      "fixed": "F1 service, F2 test, F5 / F7 save / load state, F11 full screen, F12 screenshot and Esc keep their roles.",
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right",
+      "start": "Start",
+      "coin": "Coin"
+    }
   },
   "controls": {
     "title": "Controls",

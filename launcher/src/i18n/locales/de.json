@@ -143,7 +143,21 @@
     },
     "pack": "Spielpaket",
     "packText": "{{size}} · installiert {{when}}",
-    "hereDevice": "Dieses Gerät"
+    "hereDevice": "Dieses Gerät",
+    "keyboard": {
+      "title": "Tastatur",
+      "description": "Zwei Spieler an einer Tastatur. Die Tasten jedes Spielers wirken wie ein Controller, die Knöpfe tun also, was die Belegung oben sagt. Eine Taste anklicken, dann die neue drücken (Rücktaste löscht, Esc bricht ab).",
+      "player": "Spieler {{n}}",
+      "press": "Taste drücken…",
+      "reserved": "{{key}} ist für die Tastenkürzel des Spiels reserviert",
+      "fixed": "F1 Service, F2 Test, F5 / F7 Zustand speichern / laden, F11 Vollbild, F12 Bildschirmfoto und Esc behalten ihre Aufgabe.",
+      "up": "Hoch",
+      "down": "Runter",
+      "left": "Links",
+      "right": "Rechts",
+      "start": "Start",
+      "coin": "Münze"
+    }
   },
   "controls": {
     "title": "Steuerung",

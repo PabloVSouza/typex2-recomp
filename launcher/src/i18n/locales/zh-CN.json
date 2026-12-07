@@ -142,7 +142,21 @@
     },
     "pack": "游戏包",
     "packText": "{{size}} · {{when}}安装",
-    "hereDevice": "此设备"
+    "hereDevice": "此设备",
+    "keyboard": {
+      "title": "键盘",
+      "description": "两名玩家共用一个键盘。每名玩家的按键相当于一个手柄，因此按钮按上方的布局工作。点击一个按键，再按下新的按键（Backspace 清除，Esc 取消）。",
+      "player": "玩家 {{n}}",
+      "press": "请按一个键…",
+      "reserved": "{{key}} 保留给播放器自身的快捷键",
+      "fixed": "F1 服务、F2 测试、F5 / F7 保存 / 读取状态、F11 全屏、F12 截图和 Esc 保持原有功能。",
+      "up": "上",
+      "down": "下",
+      "left": "左",
+      "right": "右",
+      "start": "开始",
+      "coin": "投币"
+    }
   },
   "controls": {
     "title": "按键设置",

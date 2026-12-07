@@ -2,11 +2,25 @@
 
 ## Keyboard (standalone app)
 
+Two players on one keyboard. Each player's keys work as a controller: the
+eight button keys are a pad's face and shoulder buttons, so they press what
+the game's pad layout says (below, or your own layout in the launcher), and
+every game gets its buttons.
+
+| Keys | Player 1 | Player 2 |
+|---|---|---|
+| move | W A S D | arrows |
+| buttons, top row (pad X Y R1 L1) | U I O P | numpad 7 8 9 − |
+| buttons, bottom row (pad A B R2 L2) | J K L ; | numpad 4 5 6 + |
+| start / coin | 1 / 5 | 2 / 6 |
+
+In KOF that puts A C (C+D) (B+C+D) over B D (A+B) (A+B+C); in SSF4 LP MP HP
+over LK MK HK. The launcher's game page changes the keys (Keyboard: click a
+key, press the new one), saved as `X2_KEYS` (see
+[Debugging](Debugging.md#switches)).
+
 | Keys | |
 |---|---|
-| arrows / Z X C V | move / A B C D |
-| 1, 2 | start P1, P2 |
-| 5, 6 | coin P1, P2 |
 | F2 / F1 | test / service |
 | F5 / F7 | save state / load state (one slot; see [Save states](Save-States.md)) |
 | F9 | capture: log every draw of the next frame |

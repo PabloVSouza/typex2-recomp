@@ -12,6 +12,8 @@ pub struct GameSettings {
     pub fps: bool,
     /// X2_PAD line; empty = the game's default layout.
     pub pad: String,
+    /// X2_KEYS: the keyboard entries that differ from the defaults ("1west=KeyQ,2start=Digit2").
+    pub keys: String,
     /// Backbuffer scale (X2_BB_SCALE); 0 = automatic.
     pub scale: u32,
     /// Vsynced presentation (X2_VSYNC=1).
@@ -97,6 +99,9 @@ impl GameSettings {
         if !self.pad.trim().is_empty() {
             env.push(("X2_PAD".into(), self.pad.trim().into()));
         }
+        if !self.keys.trim().is_empty() {
+            env.push(("X2_KEYS".into(), self.keys.trim().into()));
+        }
         if self.scale > 0 {
             env.push(("X2_BB_SCALE".into(), self.scale.to_string()));
         }
@@ -161,6 +166,7 @@ impl GameSettings {
             match k {
                 "X2_FPS" => s.fps = v != "0",
                 "X2_PAD" => s.pad = v.into(),
+                "X2_KEYS" => s.keys = v.into(),
                 "X2_BB_SCALE" => s.scale = v.parse().unwrap_or(0),
                 "X2_VSYNC" => s.vsync = v != "0",
                 "X2_HD" => s.resolution = if v == "0" { "sd" } else { "hd" }.into(),

@@ -142,7 +142,21 @@
     },
     "pack": "게임 팩",
     "packText": "{{size}} · {{when}} 설치",
-    "hereDevice": "이 기기"
+    "hereDevice": "이 기기",
+    "keyboard": {
+      "title": "키보드",
+      "description": "키보드 하나로 2인 플레이. 각 플레이어의 키는 컨트롤러처럼 동작하므로 버튼은 위의 배치대로 작동합니다. 키를 클릭한 뒤 새 키를 누르세요 (Backspace는 해제, Esc는 취소).",
+      "player": "플레이어 {{n}}",
+      "press": "키를 누르세요…",
+      "reserved": "{{key}} 키는 플레이어 자체 단축키용입니다",
+      "fixed": "F1 서비스, F2 테스트, F5 / F7 상태 저장 / 불러오기, F11 전체 화면, F12 스크린샷, Esc는 그대로입니다.",
+      "up": "위",
+      "down": "아래",
+      "left": "왼쪽",
+      "right": "오른쪽",
+      "start": "스타트",
+      "coin": "코인"
+    }
   },
   "controls": {
     "title": "조작",

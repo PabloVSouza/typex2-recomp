@@ -144,7 +144,21 @@
     },
     "pack": "Paquet du jeu",
     "packText": "{{size}} · installé {{when}}",
-    "hereDevice": "Cet appareil"
+    "hereDevice": "Cet appareil",
+    "keyboard": {
+      "title": "Clavier",
+      "description": "Deux joueurs sur un même clavier. Les touches de chaque joueur font office de manette : les boutons font ce que dit la disposition ci-dessus. Cliquez sur une touche puis appuyez sur la nouvelle (Retour arrière l'efface, Échap annule).",
+      "player": "Joueur {{n}}",
+      "press": "Appuyez sur une touche…",
+      "reserved": "{{key}} est réservée aux raccourcis du jeu",
+      "fixed": "F1 service, F2 test, F5 / F7 sauvegarder / charger l'état, F11 plein écran, F12 capture et Échap gardent leur rôle.",
+      "up": "Haut",
+      "down": "Bas",
+      "left": "Gauche",
+      "right": "Droite",
+      "start": "Start",
+      "coin": "Pièce"
+    }
   },
   "controls": {
     "title": "Commandes",

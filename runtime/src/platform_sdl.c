@@ -1,9 +1,10 @@
 /* SDL3 standalone platform: window + GL context, audio, input, frame loop.
  * Runs on the host main thread; the guest runs on its own thread.
  *
- * Keys (player 1): arrows move, Z X C V = A B C D, 1 = start, 5 = coin,
- *                  F2 = test, F1 = service, F11 = fullscreen, F12 = screenshot,
- *                  Esc = quit. Gamepads map to players 1/2 (Back+Start quits).
+ * Keys: player 1 WASD, U I O P over J K L ; (the pad's buttons, see keymap_init), 1 start,
+ *       5 coin; player 2 the arrows and the numpad, 2 start, 6 coin (X2_KEYS changes them);
+ *       F2 = test, F1 = service, F11 = fullscreen, F12 = screenshot,
+ *       Esc = quit. Gamepads map to players 1/2 (Back+Start quits).
  * Env: X2_SHOT=<frame> [X2_SHOT_PATH=file.png] saves that frame and exits
  *      if X2_SHOT_EXIT is set (used for automated checks). */
 #include <SDL3/SDL.h>
@@ -442,19 +443,133 @@ static u16 pad_bits(SDL_Gamepad *g) {
     return v;
 }
 
+/* ---- keyboard map -----------------------------------------------------------------
+ * Each player's keys stand for a gamepad: the directions, start, coin and the pad's ten
+ * buttons, which then press what the game's pad layout says (X2_PAD, padmap.h), so the
+ * keyboard follows the same layout as a controller. Keys are named by position as browsers
+ * name them (KeyboardEvent.code: KeyA, Digit1, ArrowUp, Numpad4, Semicolon), the same on
+ * any keyboard layout. X2_KEYS=1west=KeyU,2start=Digit2,1l2=-,... changes single entries;
+ * actions: up down left right start coin and south east west north l1 r1 l2 r2 l3 r3,
+ * after the player (1 or 2); "-" unbinds. */
+enum { KA_UP, KA_DOWN, KA_LEFT, KA_RIGHT, KA_START, KA_COIN, KA_PAD, KA_COUNT = KA_PAD + X2P_COUNT };
+static const char *const ka_names[KA_COUNT] = {"up",   "down",  "left", "right", "start", "coin", "south", "east",
+                                               "west", "north", "l1",   "r1",    "l2",    "r2",   "l3",    "r3"};
+static SDL_Scancode keymap[2][KA_COUNT];
+
+static SDL_Scancode key_code(const char *s) {
+    static const struct {
+        const char *name;
+        SDL_Scancode sc;
+    } named[] = {
+        {"ArrowUp", SDL_SCANCODE_UP},
+        {"ArrowDown", SDL_SCANCODE_DOWN},
+        {"ArrowLeft", SDL_SCANCODE_LEFT},
+        {"ArrowRight", SDL_SCANCODE_RIGHT},
+        {"Space", SDL_SCANCODE_SPACE},
+        {"Enter", SDL_SCANCODE_RETURN},
+        {"Tab", SDL_SCANCODE_TAB},
+        {"Backspace", SDL_SCANCODE_BACKSPACE},
+        {"ShiftLeft", SDL_SCANCODE_LSHIFT},
+        {"ShiftRight", SDL_SCANCODE_RSHIFT},
+        {"ControlLeft", SDL_SCANCODE_LCTRL},
+        {"ControlRight", SDL_SCANCODE_RCTRL},
+        {"AltLeft", SDL_SCANCODE_LALT},
+        {"AltRight", SDL_SCANCODE_RALT},
+        {"MetaLeft", SDL_SCANCODE_LGUI},
+        {"MetaRight", SDL_SCANCODE_RGUI},
+        {"CapsLock", SDL_SCANCODE_CAPSLOCK},
+        {"Minus", SDL_SCANCODE_MINUS},
+        {"Equal", SDL_SCANCODE_EQUALS},
+        {"BracketLeft", SDL_SCANCODE_LEFTBRACKET},
+        {"BracketRight", SDL_SCANCODE_RIGHTBRACKET},
+        {"Backslash", SDL_SCANCODE_BACKSLASH},
+        {"IntlBackslash", SDL_SCANCODE_NONUSBACKSLASH},
+        {"Semicolon", SDL_SCANCODE_SEMICOLON},
+        {"Quote", SDL_SCANCODE_APOSTROPHE},
+        {"Backquote", SDL_SCANCODE_GRAVE},
+        {"Comma", SDL_SCANCODE_COMMA},
+        {"Period", SDL_SCANCODE_PERIOD},
+        {"Slash", SDL_SCANCODE_SLASH},
+        {"Insert", SDL_SCANCODE_INSERT},
+        {"Delete", SDL_SCANCODE_DELETE},
+        {"Home", SDL_SCANCODE_HOME},
+        {"End", SDL_SCANCODE_END},
+        {"PageUp", SDL_SCANCODE_PAGEUP},
+        {"PageDown", SDL_SCANCODE_PAGEDOWN},
+        {"NumpadAdd", SDL_SCANCODE_KP_PLUS},
+        {"NumpadSubtract", SDL_SCANCODE_KP_MINUS},
+        {"NumpadMultiply", SDL_SCANCODE_KP_MULTIPLY},
+        {"NumpadDivide", SDL_SCANCODE_KP_DIVIDE},
+        {"NumpadEnter", SDL_SCANCODE_KP_ENTER},
+        {"NumpadDecimal", SDL_SCANCODE_KP_PERIOD},
+    };
+    if (!strncmp(s, "Key", 3) && s[3] >= 'A' && s[3] <= 'Z' && !s[4]) return SDL_SCANCODE_A + (s[3] - 'A');
+    if (!strncmp(s, "Digit", 5) && s[5] >= '0' && s[5] <= '9' && !s[6])
+        return s[5] == '0' ? SDL_SCANCODE_0 : SDL_SCANCODE_1 + (s[5] - '1');
+    if (!strncmp(s, "Numpad", 6) && s[6] >= '0' && s[6] <= '9' && !s[7])
+        return s[6] == '0' ? SDL_SCANCODE_KP_0 : SDL_SCANCODE_KP_1 + (s[6] - '1');
+    for (size_t i = 0; i < sizeof named / sizeof named[0]; i++)
+        if (!strcmp(s, named[i].name)) return named[i].sc;
+    return SDL_SCANCODE_UNKNOWN;
+}
+
+static void keymap_init(void) {
+    /* player 1 on the left: WASD, buttons U I O P over J K L ; (west north r1 l1 over south east r2 l2, as
+     * an 8-button stick's rows); player 2 on the right: the arrows and the numpad's 7 8 9 - over 4 5 6 + */
+    static const char *const def[2][KA_COUNT] = {
+        {"KeyW", "KeyS", "KeyA", "KeyD", "Digit1", "Digit5", "KeyJ", "KeyK", "KeyU", "KeyI", "KeyP", "KeyO",
+         "Semicolon", "KeyL", "-", "-"},
+        {"ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Digit2", "Digit6", "Numpad4", "Numpad5", "Numpad7",
+         "Numpad8", "NumpadSubtract", "Numpad9", "NumpadAdd", "Numpad6", "-", "-"},
+    };
+    for (int p = 0; p < 2; p++)
+        for (int a = 0; a < KA_COUNT; a++) keymap[p][a] = key_code(def[p][a]);
+    const char *e = getenv("X2_KEYS");
+    if (!e) return;
+    char buf[1024];
+    snprintf(buf, sizeof buf, "%s", e);
+    for (char *save = NULL, *tok = strtok_r(buf, ", ", &save); tok; tok = strtok_r(NULL, ", ", &save)) {
+        char *eq = strchr(tok, '=');
+        int p = tok[0] - '1', a = -1;
+        if (eq) {
+            *eq = 0;
+            for (int i = 0; i < KA_COUNT; i++)
+                if (!strcmp(tok + 1, ka_names[i])) a = i;
+        }
+        if (!eq || p < 0 || p > 1 || a < 0) {
+            x2_log("X2_KEYS: unknown entry '%s'", tok);
+            continue;
+        }
+        keymap[p][a] = key_code(eq + 1);
+        if (keymap[p][a] == SDL_SCANCODE_UNKNOWN && strcmp(eq + 1, "-")) x2_log("X2_KEYS: unknown key '%s'", eq + 1);
+    }
+}
+
+/* a player's keys as cabinet bits; *coin set while their coin key is down */
+static u16 key_bits(const bool *k, int p, bool *coin) {
+    static const u16 dirs[KA_PAD] = {JVS_UP, JVS_DOWN, JVS_LEFT, JVS_RIGHT, JVS_START, 0};
+    const u16 *map = x2_padmap();
+    u16 v = 0;
+    for (int a = 0; a < KA_COUNT; a++) {
+        SDL_Scancode sc = keymap[p][a];
+        if (sc == SDL_SCANCODE_UNKNOWN || !k[sc]) continue;
+        if (a == KA_COIN)
+            *coin = true;
+        else
+            v |= a < KA_PAD ? dirs[a] : map[a - KA_PAD];
+    }
+    return v;
+}
+
 static void update_inputs(void) {
     const bool *k = SDL_GetKeyboardState(NULL);
-    u16 p1 = 0, p2 = 0;
-    if (k[SDL_SCANCODE_UP]) p1 |= JVS_UP;
-    if (k[SDL_SCANCODE_DOWN]) p1 |= JVS_DOWN;
-    if (k[SDL_SCANCODE_LEFT]) p1 |= JVS_LEFT;
-    if (k[SDL_SCANCODE_RIGHT]) p1 |= JVS_RIGHT;
-    if (k[SDL_SCANCODE_Z]) p1 |= x2_kof_button(0);
-    if (k[SDL_SCANCODE_X]) p1 |= x2_kof_button(1);
-    if (k[SDL_SCANCODE_C]) p1 |= x2_kof_button(2);
-    if (k[SDL_SCANCODE_V]) p1 |= x2_kof_button(3);
-    if (k[SDL_SCANCODE_1]) p1 |= JVS_START;
-    if (k[SDL_SCANCODE_2]) p2 |= JVS_START;
+    static bool keys_ready;
+    if (!keys_ready) {
+        keymap_init();
+        keys_ready = true;
+    }
+    bool kcoin1 = false, kcoin2 = false;
+    u16 p1 = key_bits(k, 0, &kcoin1), p2 = key_bits(k, 1, &kcoin2);
     if (k[SDL_SCANCODE_F1]) p1 |= JVS_SERVICE;
     p1 |= pad_bits(pads[0]);
     u16 touch_bits;
@@ -462,8 +577,8 @@ static void update_inputs(void) {
     x2_touch_state(&touch_bits, &touch_coin, &touch_test);
     p1 |= touch_bits;
     p2 |= pad_bits(pads[1]);
-    bool coin1 = k[SDL_SCANCODE_5] || touch_coin || (pads[0] && SDL_GetGamepadButton(pads[0], SDL_GAMEPAD_BUTTON_BACK));
-    bool coin2 = k[SDL_SCANCODE_6] || (pads[1] && SDL_GetGamepadButton(pads[1], SDL_GAMEPAD_BUTTON_BACK));
+    bool coin1 = kcoin1 || touch_coin || (pads[0] && SDL_GetGamepadButton(pads[0], SDL_GAMEPAD_BUTTON_BACK));
+    bool coin2 = kcoin2 || (pads[1] && SDL_GetGamepadButton(pads[1], SDL_GAMEPAD_BUTTON_BACK));
     /* Test from the pad: a button mapped to it (X2_PAD), or Back held down */
     bool pad_test = ((p1 | p2) & X2_PAD_TEST) != 0;
     pad_test |= x2_padmap_hold_test(0, pads[0] && SDL_GetGamepadButton(pads[0], SDL_GAMEPAD_BUTTON_BACK));
