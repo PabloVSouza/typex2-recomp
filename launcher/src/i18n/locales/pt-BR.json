@@ -146,8 +146,7 @@
     "packText": "{{size}} · instalado {{when}}",
     "hereDevice": "Este dispositivo",
     "keyboard": {
-      "title": "Teclado",
-      "description": "Dois jogadores no mesmo teclado. As teclas de cada jogador funcionam como um controle, então os botões fazem o que o layout acima diz. Clique numa tecla e pressione a nova (Backspace apaga, Esc cancela).",
+      "description": "Dois jogadores no mesmo teclado. As teclas de cada jogador funcionam como um controle, então os botões fazem o que o layout da aba Controle diz. Clique numa tecla e pressione a nova (Backspace apaga, Esc cancela).",
       "player": "Jogador {{n}}",
       "press": "Pressione uma tecla…",
       "reserved": "{{key}} é reservada para os atalhos do jogo",
@@ -162,7 +161,7 @@
   },
   "controls": {
     "title": "Controles",
-    "description": "Qual botão do controle aciona cada botão do gabinete. O teclado também funciona (veja Controls na documentação).",
+    "description": "Qual botão do controle aciona cada botão do gabinete.",
     "layout": "Layout",
     "layoutText": "Um ponto de partida; altere botões individuais abaixo.",
     "custom": "Personalizado",
@@ -195,7 +194,9 @@
       "drive": "drive",
       "barrier": "barrier",
       "throw": "agarrão"
-    }
+    },
+    "controller": "Controle",
+    "keyboard": "Teclado"
   },
   "layouts": {
     "default": "Padrão do jogo",

@@ -145,8 +145,7 @@
     "packText": "{{size}} · installiert {{when}}",
     "hereDevice": "Dieses Gerät",
     "keyboard": {
-      "title": "Tastatur",
-      "description": "Zwei Spieler an einer Tastatur. Die Tasten jedes Spielers wirken wie ein Controller, die Knöpfe tun also, was die Belegung oben sagt. Eine Taste anklicken, dann die neue drücken (Rücktaste löscht, Esc bricht ab).",
+      "description": "Zwei Spieler an einer Tastatur. Die Tasten jedes Spielers wirken wie ein Controller, die Knöpfe tun also, was die Belegung im Tab Controller sagt. Eine Taste anklicken, dann die neue drücken (Rücktaste löscht, Esc bricht ab).",
       "player": "Spieler {{n}}",
       "press": "Taste drücken…",
       "reserved": "{{key}} ist für die Tastenkürzel des Spiels reserviert",
@@ -161,7 +160,7 @@
   },
   "controls": {
     "title": "Steuerung",
-    "description": "Welche Controller-Taste welche Taste des Automaten drückt. Die Tastatur funktioniert ebenfalls (siehe Controls in der Dokumentation).",
+    "description": "Welche Controller-Taste welche Taste des Automaten drückt.",
     "layout": "Layout",
     "layoutText": "Ein Ausgangspunkt; einzelne Tasten lassen sich unten ändern.",
     "custom": "Eigenes",
@@ -194,7 +193,9 @@
       "drive": "Drive",
       "barrier": "Barrier",
       "throw": "Throw"
-    }
+    },
+    "controller": "Controller",
+    "keyboard": "Tastatur"
   },
   "layouts": {
     "default": "Vorgabe des Spiels",

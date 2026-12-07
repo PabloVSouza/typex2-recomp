@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Section } from "@/components/common";
 import { Button } from "@/components/ui";
 import type { GameSettings } from "@/lib";
 import {
@@ -13,7 +12,7 @@ type Slot = { player: number; action: KeyAction };
 
 /** Both players' keys on one keyboard: click a key, then press the new one (Backspace clears it,
  *  Escape cancels). Each player's keys stand for a controller, so the buttons follow the layout above. */
-export function KeyboardSettings({ game, s, set }: { game: string; s: GameSettings; set: (patch: Partial<GameSettings>) => void }) {
+export function KeyboardEditor({ game, s, set }: { game: string; s: GameSettings; set: (patch: Partial<GameSettings>) => void }) {
   const { t } = useTranslation();
   const map = keymapOf(s.keys);
   const layout = layoutOf(game, s.pad);
@@ -53,7 +52,7 @@ export function KeyboardSettings({ game, s, set }: { game: string; s: GameSettin
   };
 
   return (
-    <Section title={t("game.keyboard.title")} description={t("game.keyboard.description")}>
+    <>
       <div className="divide-y divide-border/60">
         <div className="grid grid-cols-[1fr_7rem_7rem] gap-2 px-5 py-2 text-xs text-muted-foreground">
           <span />
@@ -82,6 +81,6 @@ export function KeyboardSettings({ game, s, set }: { game: string; s: GameSettin
           </Button>
         </div>
       </div>
-    </Section>
+    </>
   );
 }

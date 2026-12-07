@@ -146,8 +146,7 @@
     "packText": "{{size}} · installé {{when}}",
     "hereDevice": "Cet appareil",
     "keyboard": {
-      "title": "Clavier",
-      "description": "Deux joueurs sur un même clavier. Les touches de chaque joueur font office de manette : les boutons font ce que dit la disposition ci-dessus. Cliquez sur une touche puis appuyez sur la nouvelle (Retour arrière l'efface, Échap annule).",
+      "description": "Deux joueurs sur un même clavier. Les touches de chaque joueur font office de manette : les boutons font ce que dit la disposition de l'onglet Manette. Cliquez sur une touche puis appuyez sur la nouvelle (Retour arrière l'efface, Échap annule).",
       "player": "Joueur {{n}}",
       "press": "Appuyez sur une touche…",
       "reserved": "{{key}} est réservée aux raccourcis du jeu",
@@ -162,7 +161,7 @@
   },
   "controls": {
     "title": "Commandes",
-    "description": "Le bouton de la manette qui actionne chacun des boutons de la borne. Le clavier fonctionne aussi (voir Controls dans la documentation).",
+    "description": "Le bouton de la manette qui actionne chacun des boutons de la borne.",
     "layout": "Disposition",
     "layoutText": "Un point de départ ; modifiez les boutons un par un ci-dessous.",
     "custom": "Personnalisée",
@@ -195,7 +194,9 @@
       "drive": "drive",
       "barrier": "barrier",
       "throw": "chope"
-    }
+    },
+    "controller": "Manette",
+    "keyboard": "Clavier"
   },
   "layouts": {
     "default": "Réglage du jeu",

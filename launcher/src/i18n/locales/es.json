@@ -146,8 +146,7 @@
     "packText": "{{size}} · instalado {{when}}",
     "hereDevice": "Este dispositivo",
     "keyboard": {
-      "title": "Teclado",
-      "description": "Dos jugadores en un mismo teclado. Las teclas de cada jugador funcionan como un mando, así que los botones hacen lo que dice la distribución de arriba. Haz clic en una tecla y pulsa la nueva (Retroceso la borra, Esc cancela).",
+      "description": "Dos jugadores en un mismo teclado. Las teclas de cada jugador funcionan como un mando, así que los botones hacen lo que dice la distribución de la pestaña Mando. Haz clic en una tecla y pulsa la nueva (Retroceso la borra, Esc cancela).",
       "player": "Jugador {{n}}",
       "press": "Pulsa una tecla…",
       "reserved": "{{key}} se reserva para los atajos del juego",
@@ -162,7 +161,7 @@
   },
   "controls": {
     "title": "Controles",
-    "description": "Qué botón del mando pulsa cada uno de los botones de la recreativa. El teclado también funciona (consulta Controls en la documentación).",
+    "description": "Qué botón del mando pulsa cada uno de los botones de la recreativa.",
     "layout": "Configuración",
     "layoutText": "Un punto de partida; cambia botones sueltos más abajo.",
     "custom": "Personalizada",
@@ -195,7 +194,9 @@
       "drive": "drive",
       "barrier": "barrier",
       "throw": "agarre"
-    }
+    },
+    "controller": "Mando",
+    "keyboard": "Teclado"
   },
   "layouts": {
     "default": "Del juego",

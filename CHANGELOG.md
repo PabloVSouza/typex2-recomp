@@ -21,7 +21,7 @@ games are recompiled on your computer from your own files.
 - **Two players on one keyboard, with the keys you choose.** Each player's keys work as a
   controller, so they follow the game's pad layout and every game gets all its buttons:
   player 1 moves with W A S D and plays on U I O P / J K L ;, player 2 with the arrows and
-  the numpad; start 1 / 2, coin 5 / 6. The launcher's game page has a Keyboard section to
+  the numpad; start 1 / 2, coin 5 / 6. The launcher's game page has a Keyboard tab to
   change them. This replaces the old keys (arrows and Z X C V for player 1 only).
 
 ## 0.8.6 - 2026-12-07

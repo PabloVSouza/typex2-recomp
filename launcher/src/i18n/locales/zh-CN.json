@@ -144,8 +144,7 @@
     "packText": "{{size}} · {{when}}安装",
     "hereDevice": "此设备",
     "keyboard": {
-      "title": "键盘",
-      "description": "两名玩家共用一个键盘。每名玩家的按键相当于一个手柄，因此按钮按上方的布局工作。点击一个按键，再按下新的按键（Backspace 清除，Esc 取消）。",
+      "description": "两名玩家共用一个键盘。每名玩家的按键相当于一个手柄，因此按钮按“手柄”标签页中的布局工作。点击一个按键，再按下新的按键（Backspace 清除，Esc 取消）。",
       "player": "玩家 {{n}}",
       "press": "请按一个键…",
       "reserved": "{{key}} 保留给播放器自身的快捷键",
@@ -160,7 +159,7 @@
   },
   "controls": {
     "title": "按键设置",
-    "description": "设置手柄上的哪个按钮对应机台上的各个按钮。也可以使用键盘（参见文档中的 Controls）。",
+    "description": "设置手柄上的哪个按钮对应机台上的各个按钮。",
     "layout": "布局",
     "layoutText": "作为起点，可在下方逐个修改按钮。",
     "custom": "自定义",
@@ -193,7 +192,9 @@
       "drive": "驱动技",
       "barrier": "屏障",
       "throw": "投技"
-    }
+    },
+    "controller": "手柄",
+    "keyboard": "键盘"
   },
   "layouts": {
     "default": "游戏默认",

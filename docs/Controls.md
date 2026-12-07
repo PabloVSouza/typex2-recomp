@@ -15,7 +15,7 @@ every game gets its buttons.
 | start / coin | 1 / 5 | 2 / 6 |
 
 In KOF that puts A C (C+D) (B+C+D) over B D (A+B) (A+B+C); in SSF4 LP MP HP
-over LK MK HK. The launcher's game page changes the keys (Keyboard: click a
+over LK MK HK. The launcher's game page changes the keys (Controls, Keyboard tab: click a
 key, press the new one), saved as `X2_KEYS` (see
 [Debugging](Debugging.md#switches)).
 

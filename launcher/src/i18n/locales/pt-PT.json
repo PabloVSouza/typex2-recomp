@@ -146,8 +146,7 @@
     "packText": "{{size}} · instalado {{when}}",
     "hereDevice": "Este dispositivo",
     "keyboard": {
-      "title": "Teclado",
-      "description": "Dois jogadores no mesmo teclado. As teclas de cada jogador funcionam como um comando, por isso os botões fazem o que o esquema acima diz. Clique numa tecla e prima a nova (Backspace apaga, Esc cancela).",
+      "description": "Dois jogadores no mesmo teclado. As teclas de cada jogador funcionam como um comando, por isso os botões fazem o que o esquema do separador Comando diz. Clique numa tecla e prima a nova (Backspace apaga, Esc cancela).",
       "player": "Jogador {{n}}",
       "press": "Prima uma tecla…",
       "reserved": "{{key}} está reservada para os atalhos do jogo",
@@ -162,7 +161,7 @@
   },
   "controls": {
     "title": "Comandos",
-    "description": "Que botão do comando prime cada um dos botões da máquina. O teclado também funciona (consulte Controls na documentação).",
+    "description": "Que botão do comando prime cada um dos botões da máquina.",
     "layout": "Esquema",
     "layoutText": "Um ponto de partida; altere botões individuais abaixo.",
     "custom": "Personalizado",
@@ -195,7 +194,9 @@
       "drive": "drive",
       "barrier": "barrier",
       "throw": "agarrão"
-    }
+    },
+    "controller": "Comando",
+    "keyboard": "Teclado"
   },
   "layouts": {
     "default": "Predefinido do jogo",

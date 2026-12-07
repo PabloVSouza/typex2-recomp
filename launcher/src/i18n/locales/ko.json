@@ -144,8 +144,7 @@
     "packText": "{{size}} · {{when}} 설치",
     "hereDevice": "이 기기",
     "keyboard": {
-      "title": "키보드",
-      "description": "키보드 하나로 2인 플레이. 각 플레이어의 키는 컨트롤러처럼 동작하므로 버튼은 위의 배치대로 작동합니다. 키를 클릭한 뒤 새 키를 누르세요 (Backspace는 해제, Esc는 취소).",
+      "description": "키보드 하나로 2인 플레이. 각 플레이어의 키는 컨트롤러처럼 동작하므로 버튼은 컨트롤러 탭의 배치대로 작동합니다. 키를 클릭한 뒤 새 키를 누르세요 (Backspace는 해제, Esc는 취소).",
       "player": "플레이어 {{n}}",
       "press": "키를 누르세요…",
       "reserved": "{{key}} 키는 플레이어 자체 단축키용입니다",
@@ -160,7 +159,7 @@
   },
   "controls": {
     "title": "조작",
-    "description": "기판의 각 버튼을 컨트롤러의 어느 버튼으로 누를지 정합니다. 키보드도 사용할 수 있습니다(문서의 Controls 참고).",
+    "description": "기판의 각 버튼을 컨트롤러의 어느 버튼으로 누를지 정합니다.",
     "layout": "배치",
     "layoutText": "기본 출발점입니다. 아래에서 버튼을 하나씩 바꿀 수 있습니다.",
     "custom": "사용자 지정",
@@ -193,7 +192,9 @@
       "drive": "드라이브",
       "barrier": "배리어",
       "throw": "잡기"
-    }
+    },
+    "controller": "컨트롤러",
+    "keyboard": "키보드"
   },
   "layouts": {
     "default": "게임 기본값",

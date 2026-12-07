@@ -145,8 +145,7 @@
     "packText": "{{size}} · installed {{when}}",
     "hereDevice": "This device",
     "keyboard": {
-      "title": "Keyboard",
-      "description": "Two players on one keyboard. Each player's keys work as a controller, so the buttons press what the layout above says. Click a key, then press the new one (Backspace clears it, Escape cancels).",
+      "description": "Two players on one keyboard. Each player's keys work as a controller, so the buttons press what the Controller tab's layout says. Click a key, then press the new one (Backspace clears it, Escape cancels).",
       "player": "Player {{n}}",
       "press": "Press a key…",
       "reserved": "{{key}} is kept for the player's own shortcuts",
@@ -161,7 +160,7 @@
   },
   "controls": {
     "title": "Controls",
-    "description": "Which controller button presses each of the cabinet's buttons. The keyboard works too (see Controls in the docs).",
+    "description": "Which controller button presses each of the cabinet's buttons.",
     "layout": "Layout",
     "layoutText": "A starting point; change single buttons below.",
     "custom": "Custom",
@@ -194,7 +193,9 @@
       "drive": "drive",
       "barrier": "barrier",
       "throw": "throw"
-    }
+    },
+    "controller": "Controller",
+    "keyboard": "Keyboard"
   },
   "layouts": {
     "default": "Game default",
