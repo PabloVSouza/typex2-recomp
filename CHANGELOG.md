@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.8.6 - 2026-12-07
 
 - **Games no longer freeze when started from the launcher after printing Japanese text.** The
   launcher stopped reading a game's output at the first line that wasn't UTF-8 (KOF '98 UM
