@@ -15,7 +15,6 @@ pub mod updates;
 
 use config::{Config, GameEntry, GameSettings};
 use serde_json::{json, Value};
-#[cfg(not(target_os = "android"))]
 use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
