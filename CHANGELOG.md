@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.0 - 2026-12-07
 
 - **Resolution, aspect ratio and display mode settings for every game.** In the launcher, under
   Display ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)):
