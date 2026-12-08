@@ -29,9 +29,7 @@ that isn't here? Report it in
   ([details](Game-BlazBlue-CS.md#known-issues)).
 - **The King of Fighters: Maximum Impact Regulation A:** on Android, a fight
   starts after a ~1 s load, and each next team member after 0.3-0.5 s (the
-  game's own loading).
-  Some test-menu sound
-  effects are missing from the game's files
+  game's own loading)
   ([details](Game-KOF-MI-Regulation-A.md#known-issues)).
 - **Samurai Shodown: Edge of Destiny** (in progress): Android runs it in
   its SD mode (640×480) to hold 60 fps; in HD (`X2_HD=1`) fights dip

@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **KOF Maximum Impact Regulation A no longer drops hit sounds.** The game plays each sound
+  again with a plain Play, and a sound that had played to its end stayed at its end, so more
+  than half the hits in a fight were silent
+  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)). As in DirectSound, a sound
+  that played to its end now starts over the next time.
+
 ## 0.9.0 - 2026-12-07
 
 - **Resolution, aspect ratio and display mode settings for every game.** In the launcher, under

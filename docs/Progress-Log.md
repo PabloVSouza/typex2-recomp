@@ -2,6 +2,16 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-08: KOF MI RA's hit sounds
+
+- **One-shot buffers rewind at their end.** Reported as "some striking sound effects muted"
+  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)). The game duplicates each
+  sound into a pool and plays the copies again with `Play` alone (6 `SetCurrentPosition`
+  calls in a fight). `advance` (`dsound.c`) left a non-looping buffer that played to its end
+  with its cursor there, so 70 of 133 plays in a scripted fight started at the end and
+  stopped at once. DirectSound (and Wine) put the cursor back at 0: done here too; the
+  fight's audio is 3.8 dB louder on average with the hits back.
+
 ## 2026-12-07: two players on one keyboard
 
 - **Keys as pads.** The standalone player's keyboard was fixed (arrows and Z X C V for player

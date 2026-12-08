@@ -70,7 +70,12 @@ static void advance(Buf *b, double bytes) {
         else hit = n->offset >= old || n->offset < np - b->size;
         if (hit) x2_event_set(n->event);
     }
-    if (wrapped && b->looping) {
+    if (wrapped && !b->looping) {
+        /* a one-shot buffer that played to its end stops with its cursor back at the start, as in DirectSound:
+         * KOF MI RA plays its hit sounds again with Play alone, which played nothing from the end */
+        np = 0;
+        b->phase = 0;
+    } else if (wrapped) {
         /* the buffer is a ring of bytes: Gouketsuji streams into 56447-byte stereo buffers, so after a wrap
          * the frames start 3 bytes earlier */
         b->phase = (b->phase + b->block - b->size % b->block) % b->block;
