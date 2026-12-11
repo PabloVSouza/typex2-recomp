@@ -316,7 +316,12 @@
     "kitBundled": "Incluído no app",
     "kitCheckout": "Checkout do repositório",
     "kitMissing": "Ausente",
-    "data": "Pasta de dados"
+    "data": "Pasta de dados",
+    "commandLine": "Linha de comando",
+    "commandLineText": "Inicie um jogo compilado sem a janela do launcher, por um front end ou um gabinete arcade, com as configurações feitas aqui: x2-player \"<pasta do jogo>\".",
+    "commandLineAdded": "O x2-player está no PATH: abra um novo terminal para usá-lo.",
+    "addToPath": "Adicionar ao PATH",
+    "removeFromPath": "Remover do PATH"
   },
   "updates": {
     "title": "Atualizações",

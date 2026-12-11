@@ -2,6 +2,23 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-11: Games start without the launcher; two reports answered from the games' code
+
+- **`x2-player "<game folder>"`** ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15), an arcade cabinet):
+  - Without `--game-lib`, the player reads the folder's `game.exe` (base, size, entry), opens the libraries in the launcher's `work/games/*/lib/` until one matches, and applies that game's `x2.env` there. The file's lines don't override variables already set.
+  - The launcher writes that file on every settings change, and at start for older settings. It is the Android `x2.env` plus `X2_FULLSCREEN`.
+  - Tested on KOF '98 UM with a library built into a scratch data folder.
+- **About → Add to PATH** (`player_path.rs`):
+  - macOS / Linux: a marked script in `~/.local/bin`, plus a marked `~/.zprofile` line on macOS.
+  - AppImage: the script runs the AppImage with `--x2-player`, and the launcher execs its own player.
+  - Windows: the kit's `bin` on the user's Path, through PowerShell.
+  - A unit test with a scratch HOME covers the script, the profile line and leaving foreign files alone.
+- **KOF XII's DIFFICULTY works** ([#17](https://github.com/PabloVSouza/typex2-recomp/issues/17)):
+  - It lives in a settings singleton at 0x6e7458 (+8: 0 EASY, 1 NORMAL, 2 HARD). That address came from diffing memory dumps of boots with and without the saved setting.
+  - The arcade code sets the CPU level to `0.1 × (stage − 1) + 0.5 × difficulty`, clamped to 0..1. A traced fight on EASY read 0.0.
+  - The setting survives SAVE & EXIT. In "versus" mode the game reads +0x24 instead.
+- **Samurai Shodown EoD's blood** ([#16](https://github.com/PabloVSouza/typex2-recomp/issues/16)): GAME SETTING picks the menu with BLOOD only when `sv/CONFIG.BIN` loaded (the flag at 0x18aa9b0, set by the loader at 0x41e0b8). A fresh install shows it after the first SAVE & EXIT. With BLOOD ON a fight draws blood.
+
 ## 2026-12-08: KOF MI RA's hit sounds
 
 - **One-shot buffers rewind at their end.** Reported as "some striking sound effects muted"

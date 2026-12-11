@@ -128,6 +128,11 @@ Type X / X2 game, including the ones not supported yet:
 The launcher downloads the build tools it needs (clang, CMake, Ninja, the
 Android NDK) into its own folder: [Launcher](docs/Launcher.md).
 
+On an arcade cabinet or from a front end, a built game also starts without the
+launcher's window, with the settings made in the launcher:
+`x2-player "<game folder>"`. About → **Add to PATH** makes `x2-player` a command
+on macOS, Linux and Windows ([Playing without the launcher](docs/Launcher.md#playing-without-the-launcher)).
+
 ## Controls
 
 Gamepads and arcade sticks work out of the box, with a layout per game that

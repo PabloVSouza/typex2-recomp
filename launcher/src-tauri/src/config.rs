@@ -153,6 +153,16 @@ impl GameSettings {
         env.iter().map(|(k, v)| format!("{k}={v}\n")).collect()
     }
 
+    /// The desktop copy x2-player reads when started without the launcher (`work/games/<id>/x2.env`):
+    /// the game folder's `x2.env` lines plus full screen, an argument when the launcher starts it.
+    pub fn player_env(&self) -> String {
+        let mut text = self.env_file();
+        if self.fullscreen {
+            text.push_str("X2_FULLSCREEN=1\n");
+        }
+        text
+    }
+
     /// Settings from an existing `x2.env`: the switches the launcher shows become its settings,
     /// every other line stays in the extra environment.
     pub fn from_env_file(text: &str) -> GameSettings {
@@ -214,6 +224,13 @@ mod tests {
         assert_eq!(s.log_level, 2);
         assert_eq!(s.env_file(), "X2_LOG=2\nX2_FPS=1\nX2_PAD=l1=a,west=c\nX2_HD=0\nX2_ASPECT=4:3\nX2_TOUCH=0\nX2_TOUCH_BUTTONS=neogeo\nX2_PACELOG=1\n");
         assert_eq!(GameSettings::default().env_file(), "");
+    }
+
+    #[test]
+    fn player_env_adds_full_screen() {
+        let s = GameSettings { fullscreen: true, aspect: "4:3".into(), ..Default::default() };
+        assert_eq!(s.player_env(), "X2_ASPECT=4:3\nX2_FULLSCREEN=1\n");
+        assert_eq!(GameSettings::default().player_env(), "");
     }
 
     #[test]

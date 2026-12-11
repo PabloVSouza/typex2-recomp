@@ -314,7 +314,12 @@
     "kitBundled": "Bundled with the app",
     "kitCheckout": "Repository checkout",
     "kitMissing": "Missing",
-    "data": "Data folder"
+    "data": "Data folder",
+    "commandLine": "Command line",
+    "commandLineText": "Start a built game without the launcher's window, from a front end or an arcade cabinet, with the settings made here: x2-player \"<game folder>\".",
+    "commandLineAdded": "x2-player is on PATH: open a new terminal to use it.",
+    "addToPath": "Add to PATH",
+    "removeFromPath": "Remove from PATH"
   },
   "updates": {
     "title": "Updates",

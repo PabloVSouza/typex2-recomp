@@ -9,6 +9,8 @@ pub mod device;
 pub mod games;
 pub mod keys;
 pub mod kit;
+#[cfg(not(target_os = "android"))]
+pub mod player_path;
 pub mod recomp;
 pub mod toolchain;
 pub mod updates;
@@ -156,6 +158,69 @@ fn load_state(state: State<AppState>) -> Result<Value> {
     }))
 }
 
+/// Whether x2-player is on the user's PATH through the launcher (null: not possible here).
+#[tauri::command]
+async fn player_path(state: State<'_, AppState>) -> Result<Value> {
+    #[cfg(target_os = "android")]
+    {
+        let _ = state;
+        Ok(Value::Null)
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        let Some(player) = state.kit.as_ref().and_then(|k| k.player.clone()) else { return Ok(Value::Null) };
+        let added = tauri::async_runtime::spawn_blocking(move || player_path::added(&player)).await.map_err(|e| e.to_string())?;
+        Ok(json!({ "added": added }))
+    }
+}
+
+/// Puts x2-player on the user's PATH, or takes it off.
+#[tauri::command]
+async fn set_player_path(state: State<'_, AppState>, add: bool) -> Result<()> {
+    #[cfg(target_os = "android")]
+    {
+        let _ = (state, add);
+        Err("Only on a computer.".into())
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        let player = state.kit()?.player.clone().ok_or("No x2-player for this computer.")?;
+        tauri::async_runtime::spawn_blocking(move || player_path::set(&player, add)).await.map_err(|e| e.to_string())?
+    }
+}
+
+/// `<launcher> --x2-player <args>`: runs the bundled x2-player with those arguments. The PATH
+/// script of an AppImage uses it: the AppImage's files exist only while it runs.
+pub fn run_player_if_asked() {
+    let mut args = std::env::args_os().skip(1);
+    if args.next().as_deref() != Some(std::ffi::OsStr::new("--x2-player")) {
+        return;
+    }
+    let exe = std::env::current_exe().ok();
+    let dir = exe.as_deref().and_then(Path::parent);
+    // Linux packages keep resources in ../lib/<product name>; others next to the executable
+    let player = dir.and_then(|d| {
+        [d.join("../lib/Type X Recomp/kit/bin/x2-player"), d.join(format!("kit/bin/x2-player{}", std::env::consts::EXE_SUFFIX))]
+            .into_iter()
+            .find(|p| p.is_file())
+    });
+    let Some(player) = player else {
+        eprintln!("x2-player is not in this installation");
+        std::process::exit(2);
+    };
+    let mut cmd = Command::new(player);
+    cmd.args(args);
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        let e = cmd.exec();
+        eprintln!("cannot start x2-player: {e}");
+        std::process::exit(2);
+    }
+    #[cfg(not(unix))]
+    std::process::exit(cmd.status().ok().and_then(|s| s.code()).unwrap_or(2));
+}
+
 /// The game's art for its library card (ES-DE scraped media), as a data: URL, or null.
 #[tauri::command]
 async fn game_art(state: State<'_, AppState>, id: String) -> Result<Option<String>> {
@@ -230,6 +295,9 @@ fn save_game_settings(state: State<AppState>, id: String, settings: GameSettings
         // Android: the game folder's x2.env holds them, for ES-DE launches too
         #[cfg(target_os = "android")]
         android::write_env(g)?;
+        // desktop: a copy in the data folder, for x2-player started without the launcher
+        #[cfg(not(target_os = "android"))]
+        recomp::write_player_env(&state.data, &g.id, &g.settings).map_err(|e| e.to_string())?;
         Ok(())
     })
 }
@@ -455,6 +523,16 @@ pub fn run() {
             std::fs::create_dir_all(&data)?;
             let kit = kit::find(app.path().resource_dir().ok());
             let config = Config::load(&config::path(&data));
+            // settings saved before x2-player could read them from the data folder
+            #[cfg(not(target_os = "android"))]
+            for g in &config.games {
+                let _ = recomp::write_player_env(&data, &g.id, &g.settings);
+            }
+            // x2-player on PATH follows the app if it moved
+            #[cfg(not(target_os = "android"))]
+            if let Some(p) = kit.as_ref().and_then(|k| k.player.as_ref()) {
+                player_path::refresh(p);
+            }
             app.manage(AppState { data, kit, config: Mutex::new(config), jobs: Default::default(), running: Default::default() });
             Ok(())
         })
@@ -473,6 +551,8 @@ pub fn run() {
             cancel_job,
             delete_builds,
             launch,
+            player_path,
+            set_player_path,
             stop,
             read_pad,
             save_language,

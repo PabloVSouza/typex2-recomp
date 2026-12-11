@@ -312,7 +312,12 @@
     "kitBundled": "앱에 포함됨",
     "kitCheckout": "저장소 체크아웃",
     "kitMissing": "없음",
-    "data": "데이터 폴더"
+    "data": "데이터 폴더",
+    "commandLine": "명령줄",
+    "commandLineText": "빌드된 게임을 런처 창 없이 프런트엔드나 아케이드 기판에서 여기서 정한 설정으로 실행합니다: x2-player \"<게임 폴더>\".",
+    "commandLineAdded": "x2-player가 PATH에 있습니다. 새 터미널을 열어 사용하세요.",
+    "addToPath": "PATH에 추가",
+    "removeFromPath": "PATH에서 제거"
   },
   "updates": {
     "title": "업데이트",

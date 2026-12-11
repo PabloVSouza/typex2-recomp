@@ -302,6 +302,22 @@ pub fn library_path(data: &Path, id: &str) -> PathBuf {
     lib_dir(data, id).join(LIB_NAME)
 }
 
+/// The game's settings where x2-player finds them when started directly (`x2-player <game folder>`,
+/// from a front end or a cabinet): `work/games/<id>/x2.env`, next to the library. Empty settings
+/// remove the file.
+pub fn write_player_env(data: &Path, id: &str, settings: &crate::config::GameSettings) -> std::io::Result<()> {
+    let path = games_dir(data).join(id).join("x2.env");
+    let text = settings.player_env();
+    if text.is_empty() {
+        return match fs::remove_file(&path) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
+            _ => Ok(()),
+        };
+    }
+    fs::create_dir_all(games_dir(data).join(id))?;
+    fs::write(path, text)
+}
+
 /// The descriptor x2-player looks up: the generated tables renamed (as runtime/CMakeLists.txt
 /// does for multi-game binaries) and exported as `x2_game_tables`.
 fn descriptor(game_id: &str) -> String {

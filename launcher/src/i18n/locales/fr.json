@@ -316,7 +316,12 @@
     "kitBundled": "Fourni avec l'application",
     "kitCheckout": "Copie du dépôt",
     "kitMissing": "Introuvable",
-    "data": "Dossier des données"
+    "data": "Dossier des données",
+    "commandLine": "Ligne de commande",
+    "commandLineText": "Lancez un jeu compilé sans la fenêtre du launcher, depuis un front end ou une borne d'arcade, avec les réglages faits ici : x2-player \"<dossier du jeu>\".",
+    "commandLineAdded": "x2-player est dans le PATH : ouvrez un nouveau terminal pour l'utiliser.",
+    "addToPath": "Ajouter au PATH",
+    "removeFromPath": "Retirer du PATH"
   },
   "updates": {
     "title": "Mises à jour",

@@ -42,6 +42,9 @@ export const api = {
   sendExport: (target: string, serial: string) => call<string>("send_export", { target, serial }),
   /** Android: the system screen granting "All files access". */
   allowAllFiles: () => call<void>("allow_all_files"),
+  /** Whether x2-player is on the user's PATH through the launcher; null where that is not possible. */
+  playerPath: () => call<{ added: boolean } | null>("player_path"),
+  setPlayerPath: (add: boolean) => call<void>("set_player_path", { add }),
 };
 
 export async function pickFolder(title: string): Promise<string | null> {

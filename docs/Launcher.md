@@ -24,7 +24,7 @@ It is a Tauri app (Rust back end, React front end) in `launcher/`.
 | Export | Pick a target and games; the result lands in the launcher's `exports/<target>/` folder. An Android export can go straight to a connected device (USB debugging, or wireless debugging paired with `adb`): **Send to device** puts game packs in the Type X2 app's folder (it installs them when it opens), or copies the core to `RetroArch/downloads/` for RetroArch's *Install or Restore a Core*. |
 | Build tools | What building needs, where each tool comes from, downloads and their removal. Android's platform tools (`adb`, for Send to device) download here too, or come from the Android SDK. |
 | Log | The game's output and the build tools' output. **Report a problem** copies a report (launcher version, system, each game's build state, the last 200 lines of both logs; home folders shown as `~`) and opens a new GitHub issue to paste it into. |
-| About | The launcher's language, updates (below), the installation (version, kit, data folder). |
+| About | The launcher's language, updates (below), the installation (version, kit, data folder) and **Add to PATH**, which puts `x2-player` on the user's PATH ([Playing without the launcher](#playing-without-the-launcher)). |
 
 **Game art.** The library cards and the game page show art for each game: the user's own ES-DE scraped media first (fanart, screenshots, title screens, miximages, then covers, named after the game's folder, in ES-DE's media folder: `~/ES-DE/downloaded_media`, `/storage/emulated/0/ES-DE/downloaded_media` on Android, or the MediaDirectory set in ES-DE), else the image of the game's console port on libretro's thumbnail server (`thumbnails.libretro.com`, RetroArch's; the request names only the game), fetched once into the data folder's `art/`. Without either the card shows a plain background; Refresh reloads the art. Narrow windows (a tablet held upright) show the sidebar as an icon rail; the button by the logo slides it away (full-screen mode, remembered), leaving the logo and that button, which brings it back, and the library takes the width. `art.rs`.
 
@@ -50,6 +50,30 @@ It is a Tauri app (Rust back end, React front end) in `launcher/`.
      are pixel-identical to the CMake executable's.
 3. **Exports:** the project's own CMake build over the generated code
    (`-DX2_GAMES_DIR`, `-DX2_GAMES`). For Android it uses the NDK toolchain.
+
+### Playing without the launcher
+
+Once a game is built, a front end or a cabinet can start it without the launcher's window:
+
+```
+x2-player "<game folder>"
+```
+
+**About → Add to PATH** makes `x2-player` a command in any new terminal (`player_path.rs`); the same button removes it:
+
+- **macOS and Linux:** a script `~/.local/bin/x2-player` runs the app's player. On macOS, where that folder is not on PATH by default, a marked line in `~/.zprofile` adds it.
+- **AppImage:** the script runs the AppImage file with `--x2-player`. The AppImage mounts at a new path on every start, so the launcher hands over to its own player from there.
+- **Windows:** the kit's `bin` folder goes on the user's Path.
+
+Removing takes away only what carries the launcher's mark. At each start the script is pointed at the app again, in case it moved. Without the button, the player is in the app's `kit/bin` folder (macOS: `/Applications/Type X Recomp.app/Contents/Resources/kit/bin/x2-player`).
+
+Started with only the folder, the player looks in the launcher's data folder:
+
+- **Library:** it identifies the game from the folder's `game.exe`, the way the launcher does, and loads the library built for it (`work/games/<id>/lib/`).
+- **Settings:** it applies the game's settings from `work/games/<id>/x2.env`. The launcher writes that file whenever the settings change (`recomp::write_player_env`), and at start for settings saved before 0.9.1.
+- **Order:** variables already set in the environment win over that file. The game folder's own `x2.env` is applied after it.
+
+The data folder is `~/Library/Application Support/io.github.typex2-recomp.launcher` on macOS, `%APPDATA%\io.github.typex2-recomp.launcher` on Windows and `~/.local/share/io.github.typex2-recomp.launcher` on Linux (`$XDG_DATA_HOME` if set). `--data <folder>` or `X2_DATA` names another one. The launcher itself still starts the player with `--game-lib` and passes the settings directly.
 
 ### Decryption keys
 

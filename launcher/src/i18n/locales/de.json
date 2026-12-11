@@ -314,7 +314,12 @@
     "kitBundled": "Mit der App geliefert",
     "kitCheckout": "Repository-Checkout",
     "kitMissing": "Fehlt",
-    "data": "Datenordner"
+    "data": "Datenordner",
+    "commandLine": "Kommandozeile",
+    "commandLineText": "Startet ein gebautes Spiel ohne das Launcher-Fenster, aus einem Frontend oder an einem Arcade-Automaten, mit den hier gemachten Einstellungen: x2-player \"<Spielordner>\".",
+    "commandLineAdded": "x2-player ist im PATH: Öffne ein neues Terminal, um es zu benutzen.",
+    "addToPath": "Zum PATH hinzufügen",
+    "removeFromPath": "Aus dem PATH entfernen"
   },
   "updates": {
     "title": "Updates",

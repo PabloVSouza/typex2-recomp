@@ -312,7 +312,12 @@
     "kitBundled": "アプリに同梱",
     "kitCheckout": "リポジトリのチェックアウト",
     "kitMissing": "見つかりません",
-    "data": "データフォルダ"
+    "data": "データフォルダ",
+    "commandLine": "コマンドライン",
+    "commandLineText": "ビルド済みのゲームをランチャーのウィンドウなしで、フロントエンドやアーケード筐体から、ここでの設定で起動します: x2-player \"<ゲームフォルダー>\"。",
+    "commandLineAdded": "x2-player は PATH にあります。新しいターミナルを開いて使ってください。",
+    "addToPath": "PATH に追加",
+    "removeFromPath": "PATH から削除"
   },
   "updates": {
     "title": "アップデート",

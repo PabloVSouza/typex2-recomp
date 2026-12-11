@@ -5,7 +5,10 @@
  * (launcher.c, libmain.so) once it has found and identified the game folder.
  * X2_GAME_TABLES names this build's game descriptor (x2g_<game>, generated).
  * X2_PLAYER: x2-player, the launcher's host. It has no game built in and loads
- * one compiled as a library (`--game-lib <file>`, exporting x2_game_tables). */
+ * one compiled as a library (`--game-lib <file>`, exporting x2_game_tables). Without
+ * --game-lib it finds the library the launcher built for the folder's game.exe in the
+ * launcher's data folder (`--data <folder>` or X2_DATA to use another), with the game's
+ * saved settings (work/games/<id>/x2.env). */
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -30,6 +33,144 @@ __attribute__((visibility("default"))) int x2_game_main(int argc, char **argv);
 extern const X2GameTables X2_GAME_TABLES;
 #endif
 
+#ifdef X2_PLAYER
+#include <dirent.h>
+#include <sys/stat.h>
+
+#include "game_exe.h"
+
+#define LAUNCHER_ID "io.github.typex2-recomp.launcher"
+#ifdef _WIN32
+#define LIB_NAME "game.dll"
+#elif defined(__APPLE__)
+#define LIB_NAME "game.dylib"
+#else
+#define LIB_NAME "game.so"
+#endif
+
+static void *lib_open(const char *path) {
+#ifdef _WIN32
+    return (void *)LoadLibraryA(path);
+#else
+    return dlopen(path, RTLD_NOW | RTLD_LOCAL);
+#endif
+}
+static const X2GameTables *lib_tables(void *h) {
+#ifdef _WIN32
+    return (const X2GameTables *)(void *)GetProcAddress((HMODULE)h, "x2_game_tables");
+#else
+    return dlsym(h, "x2_game_tables");
+#endif
+}
+static void lib_close(void *h) {
+#ifdef _WIN32
+    FreeLibrary((HMODULE)h);
+#else
+    dlclose(h);
+#endif
+}
+
+/* The launcher's data folder: --data, else X2_DATA, else where the launcher keeps it (Tauri's
+ * app data folder). */
+static bool data_dir(const char *opt, char *out, size_t n) {
+    const char *e = opt ? opt : getenv("X2_DATA");
+    if (e && *e) return snprintf(out, n, "%s", e) > 0;
+#ifdef _WIN32
+    e = getenv("APPDATA");
+    if (!e || !*e) return false;
+    snprintf(out, n, "%s\\" LAUNCHER_ID, e);
+#elif defined(__APPLE__)
+    e = getenv("HOME");
+    if (!e || !*e) return false;
+    snprintf(out, n, "%s/Library/Application Support/" LAUNCHER_ID, e);
+#else
+    if ((e = getenv("XDG_DATA_HOME")) && *e)
+        snprintf(out, n, "%s/" LAUNCHER_ID, e);
+    else if ((e = getenv("HOME")) && *e)
+        snprintf(out, n, "%s/.local/share/" LAUNCHER_ID, e);
+    else
+        return false;
+#endif
+    return true;
+}
+
+static u32 rd32le(const unsigned char *p) { return p[0] | p[1] << 8 | p[2] << 16 | (u32)p[3] << 24; }
+
+/* base, size and entry of the folder's game.exe, as the game libraries record them */
+static bool exe_image(const char *dir, X2ImageInfo *im) {
+    char exe[1100];
+    x2_game_exe(dir, exe, sizeof exe);
+    FILE *f = fopen(exe, "rb");
+    if (!f) return false;
+    unsigned char h[1024];
+    size_t n = fread(h, 1, sizeof h, f);
+    fclose(f);
+    if (n < 64 || h[0] != 'M' || h[1] != 'Z') return false;
+    u32 pe = rd32le(h + 0x3c);
+    if (pe + 0x58 > n || memcmp(h + pe, "PE\0\0", 4)) return false;
+    const unsigned char *opt = h + pe + 24;
+    im->base = rd32le(opt + 28);
+    im->size = rd32le(opt + 56);
+    im->entry = im->base + rd32le(opt + 16);
+    return true;
+}
+
+/* the settings the launcher saved for this game: they do not replace variables already set */
+static void load_settings(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) return;
+    char line[512];
+    while (fgets(line, sizeof line, f)) {
+        line[strcspn(line, "\r\n")] = 0;
+        char *eq = strchr(line, '=');
+        if (line[0] == '#' || !eq) continue;
+        *eq = 0;
+        setenv(line, eq + 1, 0);
+    }
+    fclose(f);
+}
+
+/* Started without --game-lib (a front end or a cabinet starting the game directly): the
+ * library the launcher built for this game folder's executable, and its saved settings. */
+static const X2GameTables *find_game(const char *dir, const char *data_opt) {
+    char data[1024], games[1100];
+    X2ImageInfo want;
+    if (!data_dir(data_opt, data, sizeof data)) return NULL;
+    if (!exe_image(dir, &want)) {
+        fprintf(stderr, "x2-player: no game.exe in %s\n", dir);
+        return NULL;
+    }
+    snprintf(games, sizeof games, "%s/work/games", data);
+    DIR *d = opendir(games);
+    if (!d) {
+        fprintf(stderr, "x2-player: no games built in %s: build the game in the launcher first\n", data);
+        return NULL;
+    }
+    const X2GameTables *found = NULL;
+    struct dirent *e;
+    char path[1300];
+    while (!found && (e = readdir(d))) {
+        if (e->d_name[0] == '.') continue;
+        snprintf(path, sizeof path, "%s/%s/lib/" LIB_NAME, games, e->d_name);
+        struct stat st;
+        if (stat(path, &st) != 0) continue;
+        void *h = lib_open(path);
+        if (!h) continue;
+        const X2GameTables *t = lib_tables(h);
+        const X2ImageInfo *im = t ? t->image : NULL;
+        if (im && im->base == want.base && im->size == want.size && im->entry == want.entry) {
+            found = t;
+            snprintf(path, sizeof path, "%s/%s/x2.env", games, e->d_name);
+            load_settings(path);
+        } else
+            lib_close(h);
+    }
+    closedir(d);
+    if (!found) fprintf(stderr, "x2-player: this game is not built in %s: build it in the launcher first\n", data);
+    return found;
+}
+#endif
+
 int main(int argc, char **argv) {
     const char *dir = NULL;
     bool fullscreen = false;
@@ -40,7 +181,7 @@ int main(int argc, char **argv) {
 #ifndef X2_PLAYER
     tables = &X2_GAME_TABLES;
 #endif
-    const char *lib = NULL;
+    const char *lib = NULL, *data = NULL;
 #ifdef X2_PLAYER
     if (argc > 1 && !strcmp(argv[1], "--read-input")) { /* the launcher's button assignment */
         extern int x2_read_pad_input(void);
@@ -52,6 +193,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--fullscreen") || !strcmp(argv[i], "-f")) fullscreen = true;
         else if (!strcmp(argv[i], "--game-lib") && i + 1 < argc)
             lib = argv[++i];
+        else if (!strcmp(argv[i], "--data") && i + 1 < argc)
+            data = argv[++i];
         else dir = argv[i];
     }
 #ifdef X2_PLAYER
@@ -77,13 +220,18 @@ int main(int argc, char **argv) {
             fprintf(stderr, "x2-player: %s is not a game library (no x2_game_tables)\n", lib);
             return 3;
         }
+    } else if (dir) {
+        if (!(tables = find_game(dir, data))) return 3;
+        const char *fs = getenv("X2_FULLSCREEN"); /* the launcher's full-screen setting */
+        if (fs && atoi(fs)) fullscreen = true;
     }
 #else
     (void)lib;
+    (void)data;
 #endif
     if (!dir || !tables) {
         fprintf(stderr, "usage: %s <game_dir> [-v|-vv|-vvv] [-f]%s\n", argv[0],
-                tables ? "" : " --game-lib <game library>");
+                tables ? "" : " [--game-lib <game library> | --data <launcher data folder>]");
         return 2;
     }
     X2Thread *t = x2_boot(tables, dir);
