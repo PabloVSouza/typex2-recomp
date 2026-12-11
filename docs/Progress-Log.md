@@ -2,6 +2,13 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-11: The data folder can move
+
+- **About → Data folder → Change…** ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15): settings and builds on the same drive as the games, kept across an OS reinstall):
+  - `datadir.rs` resolves the folder: `X2_DATA`, then `portable.txt` beside the app (Windows: the launcher's folder; Linux: the AppImage's) for `data/` there, then the path in `data-folder.txt` in the default folder, then the default. `x2-player`'s `data_dir()` follows the same order.
+  - Changing moves only the launcher's items (the web view's storage shares the default folder on Linux), copies across drives keeping LLVM's symlinks, drops `work/build` (CMake caches hold their path), then restarts the app. A target that already has a `config.json` is adopted without moving anything.
+  - Unit test: move, refusals (foreign files, a folder inside the current one), adopt, move back. The player found a library and its settings through `data-folder.txt` under a scratch HOME and fell back to the default when the folder was missing.
+
 ## 2026-12-11: Games start without the launcher; two reports answered from the games' code
 
 - **`x2-player "<game folder>"`** ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15), an arcade cabinet):

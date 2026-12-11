@@ -7,6 +7,16 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Choose where the launcher keeps its data.** About → Data folder → **Change…** moves the
+  settings, game builds and downloaded tools to a folder of your choice (another drive, next
+  to your games), and `x2-player` follows it. After reinstalling the OS, choosing that folder
+  again picks everything up as it was. For a fully portable setup on Windows, a
+  `portable.txt` file next to `Type X Recomp.exe` keeps everything in a `data` folder beside
+  it (next to the AppImage on Linux)
+  ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)).
+
 ## 0.9.1 - 2026-12-11
 
 - **Start games without the launcher, for arcade cabinets and front ends.** Once a game is

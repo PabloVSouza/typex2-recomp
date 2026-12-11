@@ -132,6 +132,8 @@ On an arcade cabinet or from a front end, a built game also starts without the
 launcher's window, with the settings made in the launcher:
 `x2-player "<game folder>"`. About → **Add to PATH** makes `x2-player` a command
 on macOS, Linux and Windows ([Playing without the launcher](docs/Launcher.md#playing-without-the-launcher)).
+About → Data folder → **Change…** keeps the launcher's settings and builds wherever you
+like, and a `portable.txt` next to the app keeps them beside it ([The data folder](docs/Launcher.md#the-data-folder)).
 
 ## Controls
 

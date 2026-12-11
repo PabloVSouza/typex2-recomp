@@ -5,6 +5,8 @@
 pub mod android;
 pub mod art;
 pub mod config;
+#[cfg(not(target_os = "android"))]
+pub mod datadir;
 pub mod device;
 pub mod games;
 pub mod keys;
@@ -46,6 +48,10 @@ struct Running {
 
 struct AppState {
     data: PathBuf,
+    /// The OS's app data folder, and how `data` was chosen (datadir.rs; "default" on Android).
+    #[cfg_attr(target_os = "android", allow(dead_code))]
+    default_data: PathBuf,
+    data_kind: &'static str,
     kit: Option<kit::Kit>,
     config: Mutex<Config>,
     jobs: recomp::Jobs,
@@ -139,6 +145,7 @@ fn load_state(state: State<AppState>) -> Result<Value> {
         "os": std::env::consts::OS,
         "arch": std::env::consts::ARCH,
         "data": state.data,
+        "data_kind": state.data_kind,
         "kit": state.kit,
         "can_play": cfg!(target_os = "android") || state.kit.as_ref().is_some_and(|k| k.player.is_some()),
         "android": android_info(),
@@ -186,6 +193,32 @@ async fn set_player_path(state: State<'_, AppState>, add: bool) -> Result<()> {
     {
         let player = state.kit()?.player.clone().ok_or("No x2-player for this computer.")?;
         tauri::async_runtime::spawn_blocking(move || player_path::set(&player, add)).await.map_err(|e| e.to_string())?
+    }
+}
+
+/// Moves the launcher's data to `path` (or switches to the data already there; none: back to
+/// the default folder), then restarts the launcher in it.
+#[tauri::command]
+async fn set_data_folder(app: tauri::AppHandle, state: State<'_, AppState>, path: Option<String>) -> Result<()> {
+    #[cfg(target_os = "android")]
+    {
+        let _ = (app, state, path);
+        Err("Only on a computer.".into())
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        if matches!(state.data_kind, "portable" | "env") {
+            return Err("The data folder is set by portable.txt or X2_DATA.".into());
+        }
+        if state.jobs.running().is_some() || state.running.lock().map_err(|e| e.to_string())?.is_some() {
+            return Err("Wait for the build or the game to finish.".into());
+        }
+        let (default, current) = (state.default_data.clone(), state.data.clone());
+        let target = path.map(PathBuf::from).unwrap_or_else(|| default.clone());
+        tauri::async_runtime::spawn_blocking(move || datadir::change(&default, &current, &target))
+            .await
+            .map_err(|e| e.to_string())??;
+        app.restart()
     }
 }
 
@@ -519,7 +552,14 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
-            let data = app.path().app_data_dir()?;
+            let default_data = app.path().app_data_dir()?;
+            #[cfg(not(target_os = "android"))]
+            let (data, data_kind) = {
+                let l = datadir::resolve(&default_data);
+                (l.dir, l.kind)
+            };
+            #[cfg(target_os = "android")]
+            let (data, data_kind) = (default_data.clone(), "default");
             std::fs::create_dir_all(&data)?;
             let kit = kit::find(app.path().resource_dir().ok());
             let config = Config::load(&config::path(&data));
@@ -533,7 +573,7 @@ pub fn run() {
             if let Some(p) = kit.as_ref().and_then(|k| k.player.as_ref()) {
                 player_path::refresh(p);
             }
-            app.manage(AppState { data, kit, config: Mutex::new(config), jobs: Default::default(), running: Default::default() });
+            app.manage(AppState { data, default_data, data_kind, kit, config: Mutex::new(config), jobs: Default::default(), running: Default::default() });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -553,6 +593,7 @@ pub fn run() {
             launch,
             player_path,
             set_player_path,
+            set_data_folder,
             stop,
             read_pad,
             save_language,

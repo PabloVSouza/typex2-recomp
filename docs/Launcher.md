@@ -24,7 +24,7 @@ It is a Tauri app (Rust back end, React front end) in `launcher/`.
 | Export | Pick a target and games; the result lands in the launcher's `exports/<target>/` folder. An Android export can go straight to a connected device (USB debugging, or wireless debugging paired with `adb`): **Send to device** puts game packs in the Type X2 app's folder (it installs them when it opens), or copies the core to `RetroArch/downloads/` for RetroArch's *Install or Restore a Core*. |
 | Build tools | What building needs, where each tool comes from, downloads and their removal. Android's platform tools (`adb`, for Send to device) download here too, or come from the Android SDK. |
 | Log | The game's output and the build tools' output. **Report a problem** copies a report (launcher version, system, each game's build state, the last 200 lines of both logs; home folders shown as `~`) and opens a new GitHub issue to paste it into. |
-| About | The launcher's language, updates (below), the installation (version, kit, data folder) and **Add to PATH**, which puts `x2-player` on the user's PATH ([Playing without the launcher](#playing-without-the-launcher)). |
+| About | The launcher's language, updates (below), the installation (version, kit, the data folder with **Change…** ([The data folder](#the-data-folder))) and **Add to PATH**, which puts `x2-player` on the user's PATH ([Playing without the launcher](#playing-without-the-launcher)). |
 
 **Game art.** The library cards and the game page show art for each game: the user's own ES-DE scraped media first (fanart, screenshots, title screens, miximages, then covers, named after the game's folder, in ES-DE's media folder: `~/ES-DE/downloaded_media`, `/storage/emulated/0/ES-DE/downloaded_media` on Android, or the MediaDirectory set in ES-DE), else the image of the game's console port on libretro's thumbnail server (`thumbnails.libretro.com`, RetroArch's; the request names only the game), fetched once into the data folder's `art/`. Without either the card shows a plain background; Refresh reloads the art. Narrow windows (a tablet held upright) show the sidebar as an icon rail; the button by the logo slides it away (full-screen mode, remembered), leaving the logo and that button, which brings it back, and the library takes the width. `art.rs`.
 
@@ -73,7 +73,18 @@ Started with only the folder, the player looks in the launcher's data folder:
 - **Settings:** it applies the game's settings from `work/games/<id>/x2.env`. The launcher writes that file whenever the settings change (`recomp::write_player_env`), and at start for settings saved before 0.9.1.
 - **Order:** variables already set in the environment win over that file. The game folder's own `x2.env` is applied after it.
 
-The data folder is `~/Library/Application Support/io.github.typex2-recomp.launcher` on macOS, `%APPDATA%\io.github.typex2-recomp.launcher` on Windows and `~/.local/share/io.github.typex2-recomp.launcher` on Linux (`$XDG_DATA_HOME` if set). `--data <folder>` or `X2_DATA` names another one. The launcher itself still starts the player with `--game-lib` and passes the settings directly.
+The player finds the data folder the way the launcher does (below); `--data <folder>` names another one. The launcher itself still starts the player with `--game-lib` and passes the settings directly.
+
+### The data folder
+
+The launcher keeps its settings (`config.json`), game builds (`work/`), exports, downloaded tools and cover art in one folder. The launcher and `x2-player` look for it in this order (`datadir.rs`, `data_dir()` in `runtime/src/main.c`):
+
+1. **`X2_DATA`**, if set.
+2. **Portable:** a file `portable.txt` next to the app keeps everything in `data/` beside it. On Windows that is the launcher's folder (next to `Type X Recomp.exe`, installed somewhere writable); on Linux, the AppImage file's folder. The player, in the app's `kit\bin`, checks two folders up.
+3. **A folder chosen in the launcher:** About → Data folder → **Change…** moves the launcher's own items there (on another drive: copied, then removed), deletes `work/build` (CMake build folders record their path; exports rebuild it), writes the folder's path into `data-folder.txt` in the default folder and restarts the launcher. The target must be empty, or already hold a launcher's data (`config.json`): then nothing moves and the launcher switches to it, which is how a reinstalled OS gets everything back. **Use default** moves it all back. If the chosen folder is missing (a drive not plugged in), the default one is used until it is back.
+4. **The default:** `~/Library/Application Support/io.github.typex2-recomp.launcher` on macOS, `%APPDATA%\io.github.typex2-recomp.launcher` on Windows and `~/.local/share/io.github.typex2-recomp.launcher` on Linux (`$XDG_DATA_HOME` if set).
+
+With portable mode or `X2_DATA`, About shows what set the folder and offers no Change button. Android keeps its data in the app.
 
 ### Decryption keys
 

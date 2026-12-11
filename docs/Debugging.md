@@ -129,7 +129,7 @@ RetroArch core takes `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`, 
 | `X2_ASPECT=stretch` / `4:3` / `16:9` | the picture's shape in the window: stretched to fill it, or a fixed shape; default the picture's own (all three renderers, `gfx_present_fit`; not the RetroArch core, where RetroArch's own aspect setting applies) |
 | `X2_DISPLAY_MODE=640x480[@60]` | full screen switches the display to the closest mode it has (a CRT at the game's resolution); default the desktop's mode |
 | `X2_FULLSCREEN=1` | x2-player started without `--game-lib` (see [Launcher](Launcher.md#playing-without-the-launcher)): start in full screen, as `-f` does; the launcher writes it into the settings it keeps for that case |
-| `X2_DATA=<folder>` | x2-player started without `--game-lib`: the launcher data folder to take the game's library and settings from (also `--data <folder>`); default the launcher's own |
+| `X2_DATA=<folder>` | The launcher's data folder, for the launcher and for x2-player started without `--game-lib` (the player also takes `--data <folder>`); default: portable, chosen or the OS's app data folder ([The data folder](Launcher.md#the-data-folder)) |
 | `X2_SCENE_SCALE=<0.5-1>` | opt-in: render the game's own render targets and depth buffers (the 3D scene and its effects) at that fraction of their size, for less GPU work; those the size of the backbuffer (HUD, full-screen passes) and small ones keep theirs. Samurai Shodown EoD in HD on the test tablet: `0.75` holds 60 fps (GPU 12.7 ms against 16.5) |
 | `X2_NO_S3TC=1` | decode DXT textures on the CPU (default on GPUs without S3TC) |
 | `X2_FONT=file.ttc` | font for GDI text where CoreText is unavailable (default: Noto Sans CJK) |

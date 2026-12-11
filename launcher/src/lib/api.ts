@@ -45,6 +45,8 @@ export const api = {
   /** Whether x2-player is on the user's PATH through the launcher; null where that is not possible. */
   playerPath: () => call<{ added: boolean } | null>("player_path"),
   setPlayerPath: (add: boolean) => call<void>("set_player_path", { add }),
+  /** Moves the data folder (null: back to the default one); the launcher restarts. */
+  setDataFolder: (path: string | null) => call<void>("set_data_folder", { path }),
 };
 
 export async function pickFolder(title: string): Promise<string | null> {

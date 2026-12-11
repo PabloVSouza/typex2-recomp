@@ -116,7 +116,9 @@ gets an entry per milestone. Update them with the README.
   library for `x2-player`, CMake exports), `toolchain.rs` (pinned tool
   downloads), `kit.rs` (finds x2recomp / x2-player / sources: checkout or
   bundled `kit/`), `player_path.rs` (About → Add to PATH: `x2-player` as a command; the
-  player started with only a game folder finds its library and settings in the data folder).
+  player started with only a game folder finds its library and settings in the data folder),
+  `datadir.rs` (where the data folder is: `X2_DATA`, `portable.txt`, the folder chosen in About,
+  the default; `data_dir()` in `runtime/src/main.c` must keep the same order).
   `examples/cli.rs` runs the jobs from the console.
   `runtime/include/sdkless/` stands in for the C headers when the downloaded
   clang compiles without an OS SDK; a game library is linked as a bundle against

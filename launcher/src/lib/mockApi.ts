@@ -35,7 +35,7 @@ const other = { id: "other-00a3c000-0045e2f1", path: "/Games/Raiden IV.x2", titl
 // ?android in the preview: the Android app's pages
 const android = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("android");
 const state: AppStateData = {
-  version: "0.1.0", os: android ? "android" : "macos", arch: "aarch64", data: "~/Library/Application Support/io.github.typex2-recomp.launcher",
+  version: "0.1.0", os: android ? "android" : "macos", arch: "aarch64", data: "~/Library/Application Support/io.github.typex2-recomp.launcher", data_kind: "default",
   kit: { source: "~/typex2-recomp", x2recomp: "build/recompiler/x2recomp", player: "build/x2-player", kind: "checkout" },
   can_play: true, catalog, games: [entry("kof13", "ready"), entry("ssf4ae", "none"), entry("bbcs", android ? "none" : "stale"), entry("kof98um", "ready"), other],
   android: android ? { all_files: false, roms: "/storage/emulated/0/ROMs/arcade", incoming: "/storage/emulated/0/TypeX2/packs" } : null,
@@ -73,6 +73,7 @@ export async function mockInvoke(cmd: string, args?: Record<string, unknown>): P
   if (cmd === "save_update_check") state.check_updates = args?.enabled as boolean;
   if (cmd === "player_path") return { added: playerOnPath };
   if (cmd === "set_player_path") playerOnPath = args?.add as boolean;
+  if (cmd === "set_data_folder") state.data_kind = args?.path ? "chosen" : "default";
   if (cmd === "list_devices") return { adb: true, devices: [{ serial: "R8YL10WF7EZ", model: "SM X130", state: "device" }, { serial: "192.168.1.20:5555", model: "192.168.1.20:5555", state: "unauthorized" }] };
   if (cmd === "send_export") return new Promise((done) => setTimeout(() => done(args?.target === "android-packs" ? "packs" : "core"), 1200));
   // ?update in the preview: a newer release, with notes that must not render HTML or images

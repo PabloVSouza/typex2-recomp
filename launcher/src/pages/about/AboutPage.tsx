@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { PageHeader, Row, Section } from "@/components/common";
 import { useAppState } from "@/hooks";
 import { CommandLineRow } from "@/pages/about/CommandLineRow";
+import { DataFolderRow } from "@/pages/about/DataFolderRow";
 import { LanguageRow } from "@/pages/about/LanguageRow";
 import { UpdatesSection } from "@/pages/about/UpdatesSection";
 
@@ -23,7 +24,7 @@ export function AboutPage() {
       <Section title={t("about.installation")}>
         <Row title={t("about.launcher")} description={`${data.version} · ${data.os} ${data.arch}`} />
         <Row title={t("about.kit")} description={kit} />
-        <Row title={t("about.data")} description={<span className="break-all font-mono">{data.data}</span>} />
+        <DataFolderRow data={data} />
         <CommandLineRow />
       </Section>
     </>

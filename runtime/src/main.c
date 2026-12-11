@@ -7,7 +7,7 @@
  * X2_PLAYER: x2-player, the launcher's host. It has no game built in and loads
  * one compiled as a library (`--game-lib <file>`, exporting x2_game_tables). Without
  * --game-lib it finds the library the launcher built for the folder's game.exe in the
- * launcher's data folder (`--data <folder>` or X2_DATA to use another), with the game's
+ * launcher's data folder (as the launcher finds it, or `--data <folder>` / X2_DATA), with the game's
  * saved settings (work/games/<id>/x2.env). */
 #include <limits.h>
 #include <stdio.h>
@@ -70,11 +70,50 @@ static void lib_close(void *h) {
 #endif
 }
 
-/* The launcher's data folder: --data, else X2_DATA, else where the launcher keeps it (Tauri's
- * app data folder). */
+static bool is_file(const char *p) {
+    struct stat st;
+    return stat(p, &st) == 0 && S_ISREG(st.st_mode);
+}
+static bool is_dir(const char *p) {
+    struct stat st;
+    return stat(p, &st) == 0 && S_ISDIR(st.st_mode);
+}
+
+/* Portable: portable.txt beside the app (the AppImage file's folder; on Windows the launcher's,
+ * two above kit\bin\x2-player.exe) keeps the data in data/ there. */
+static bool portable_dir(char *out, size_t n) {
+    char home[1024], mark[1100];
+    const char *img = getenv("APPIMAGE");
+    if (img && *img) {
+        snprintf(home, sizeof home, "%s", img);
+        char *s = strrchr(home, '/');
+        if (!s) return false;
+        *s = 0;
+    } else {
+#ifdef _WIN32
+        DWORD len = GetModuleFileNameA(NULL, home, sizeof home);
+        if (len == 0 || len >= sizeof home) return false;
+        char *s = strrchr(home, '\\');
+        if (!s) return false;
+        *s = 0;
+        len = (DWORD)strlen(home);
+        if (len > 8 && !_stricmp(home + len - 8, "\\kit\\bin")) home[len - 8] = 0;
+#else
+        return false;
+#endif
+    }
+    snprintf(mark, sizeof mark, "%s/portable.txt", home);
+    if (!is_file(mark)) return false;
+    return snprintf(out, n, "%s/data", home) > 0;
+}
+
+/* The launcher's data folder, looked for as the launcher does (datadir.rs): --data, else
+ * X2_DATA, else portable, else the folder chosen in the launcher (data-folder.txt in the default
+ * one), else the default: Tauri's app data folder. */
 static bool data_dir(const char *opt, char *out, size_t n) {
     const char *e = opt ? opt : getenv("X2_DATA");
     if (e && *e) return snprintf(out, n, "%s", e) > 0;
+    if (portable_dir(out, n)) return true;
 #ifdef _WIN32
     e = getenv("APPDATA");
     if (!e || !*e) return false;
@@ -91,6 +130,19 @@ static bool data_dir(const char *opt, char *out, size_t n) {
     else
         return false;
 #endif
+    char ptr[1100], chosen[1024];
+    snprintf(ptr, sizeof ptr, "%s/data-folder.txt", out);
+    FILE *f = fopen(ptr, "r");
+    if (f) {
+        if (fgets(chosen, sizeof chosen, f)) {
+            size_t l = strcspn(chosen, "\r\n");
+            while (l && (chosen[l - 1] == ' ' || chosen[l - 1] == '\t')) l--;
+            chosen[l] = 0;
+            /* a drive not plugged in: the default folder, as in the launcher */
+            if (l && is_dir(chosen)) snprintf(out, n, "%s", chosen);
+        }
+        fclose(f);
+    }
     return true;
 }
 
