@@ -21,6 +21,17 @@ The cabinet has four buttons, A B C R (SHOT1-4): the same panel as
 BlazBlue's, and the same pad layouts with R in place of D
 ([Controls](Controls.md)).
 
+## Blood
+
+Blood is off by default, and the test menu's GAME SETTING only lists BLOOD
+once the game has saved its settings (`sv/CONFIG.BIN`). That is how the game
+itself works, not something the recomp hides. To turn it on:
+
+1. Open the test menu, then GAME SETTING, then SAVE & EXIT. This first save
+   creates the settings file.
+2. Restart the game and open GAME SETTING again: BLOOD is now listed under
+   CONTINUE. Set it to ON with right, then SAVE & EXIT.
+
 ## Files
 
 The game folder needs `game.exe`: the runtime recompiles it, not
