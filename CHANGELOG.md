@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.2 - 2026-12-11
 
 - **Choose where the launcher keeps its data.** About → Data folder → **Change…** moves the
   settings, game builds and downloaded tools to a folder of your choice (another drive, next
