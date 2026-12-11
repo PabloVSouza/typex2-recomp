@@ -113,6 +113,10 @@ any `game.exe`, but the recompiled code of the games chosen at export.
    Content → the game's `game.exe` (`launcher.exe` for KOF '98 UM). The core
    recognises the game from it and runs that game's code.
 
+On Linux and Windows the core draws with Vulkan when RetroArch's video driver is `vulkan`
+(RetroArch switches to it by itself when driver switching is on) and with OpenGL otherwise;
+the core option Renderer picks OpenGL. On macOS it uses OpenGL (`glcore`).
+
 To add a game later, export the core again with it. On computers the core is
 untested so far (development and testing happen with the Android core).
 
@@ -166,7 +170,8 @@ stays in the launcher's data folder, apart from the exports the user makes.
   player's report so far (BlazBlue: Calamity Trigger,
   [#6](https://github.com/PabloVSouza/typex2-recomp/issues/6)). The RetroArch
   core for this computer (`typex2_libretro.dll`) builds (up to 0.8.1 its export failed on
-  Windows); not run in RetroArch by us yet.
+  Windows); not run in RetroArch by us yet, with OpenGL or (since the release after 0.9.1)
+  Vulkan.
 - **Android:** the app is built in CI with Tauri (`launcher/src-tauri/gen/android`); on the device it hides Export and Build tools, and the game page shows the pack instead of the build.
 
 ## Developing

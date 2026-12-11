@@ -46,7 +46,7 @@
 #include "jvs.h"
 #include "libretro/libretro.h"
 #ifdef X2_VULKAN
-#include <vulkan/vulkan.h>
+#include "gfx/vk_api.h" /* before libretro_vulkan.h: VK_NO_PROTOTYPES in the desktop core */
 
 #include "libretro/libretro_vulkan.h"
 #endif
@@ -182,7 +182,11 @@ static bool vk_create_device2(struct retro_vulkan_context *ctx, VkInstance inst,
                               VkSurfaceKHR surface, PFN_vkGetInstanceProcAddr gipa,
                               retro_vulkan_create_device_wrapper_t wrap, void *opaque) {
     x2_log("libretro: creating the Vulkan device (negotiation v2)");
+#ifdef X2_VK_LOAD
+    if (!x2_vk_load(gipa, inst)) return false;
+#else
     (void)gipa;
+#endif
     if (!gpu) {
         u32 n = 1;
         VkResult r = vkEnumeratePhysicalDevices(inst, &n, &gpu);
@@ -250,6 +254,9 @@ static void vk_context_reset(void) {
         x2_log("libretro: no Vulkan render interface");
         return;
     }
+#ifdef X2_VK_LOAD /* again: after a reset this is a fresh instance of the library */
+    if (!x2_vk_load(vki->get_instance_proc_addr, vki->instance)) return;
+#endif
     gfx_vk_init_external(vki->instance, vki->gpu, vki->device, vki->queue, vki->queue_index, vki->lock_queue,
                          vki->unlock_queue, vki->handle, 1280, 720);
     vk_ready = true;

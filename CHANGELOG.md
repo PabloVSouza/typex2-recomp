@@ -16,6 +16,11 @@ games are recompiled on your computer from your own files.
   `portable.txt` file next to `Type X Recomp.exe` keeps everything in a `data` folder beside
   it (next to the AppImage on Linux)
   ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)).
+- **The RetroArch core uses Vulkan on Linux and Windows**, as it already did on Android:
+  with RetroArch's `vulkan` video driver the core draws with the same Vulkan renderer as the
+  standalone player, and with OpenGL otherwise (the core option Renderer picks OpenGL). The
+  core links no Vulkan library, so it still loads on computers without a Vulkan driver. Not
+  yet tried in RetroArch on those systems: reports welcome.
 
 ## 0.9.1 - 2026-12-11
 

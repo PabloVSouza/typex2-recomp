@@ -25,10 +25,30 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
-#include <vulkan/vulkan.h>
 
 #include "gfx_cmd.h"
 #include "sm3_glsl.h"
+#include "vk_api.h"
+
+#ifdef X2_VK_LOAD
+#define X(f) PFN_##f f;
+X2_VK_ENTRY_POINTS(X)
+#undef X
+bool x2_vk_load(PFN_vkGetInstanceProcAddr gipa, VkInstance instance) {
+    bool ok = true;
+#define X(f)                                                                                                           \
+    f = (PFN_##f)gipa(instance, #f);                                                                                   \
+    /* instance creation, layers and the swapchain are the frontend's */                                               \
+    if (!f && !strstr(#f, "KHR") && !strstr(#f, "Instance")) {                                                         \
+        x2_log("vulkan: the frontend has no %s", #f);                                                                  \
+        ok = false;                                                                                                    \
+    }
+    X2_VK_ENTRY_POINTS(X)
+#undef X
+    vkGetInstanceProcAddr = gipa;
+    return ok;
+}
+#endif
 
 /* Vulkan structs are initialised as {sType} by convention; the rest is zero. */
 #pragma clang diagnostic ignored "-Wmissing-field-initializers"
@@ -55,7 +75,7 @@
 VK_FUNCS(X)
 #undef X
 
-static VkInstance inst;
+static VkInstance inst __attribute__((unused)); /* read by the standalone window code only */
 static VkPhysicalDevice phys;
 static VkDevice dev;
 static VkQueue queue;

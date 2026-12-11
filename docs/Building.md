@@ -42,7 +42,10 @@ Android, where it saves 10-30 % of the game thread's time). Each game's LTO link
 takes every core and several GB, so the links run one at a time.
 
 Renderers: Metal on macOS, Vulkan on Linux and Windows (with OpenGL as the
-fallback); `X2_RENDERER=gl` selects OpenGL anywhere.
+fallback); `X2_RENDERER=gl` selects OpenGL anywhere. The RetroArch core draws with
+Vulkan when RetroArch's video driver is `vulkan` (Android, Linux, Windows; it takes the
+Vulkan functions from RetroArch and links no Vulkan library, `-DX2_CORE_VULKAN=OFF` leaves
+it out), else with OpenGL; on macOS with OpenGL only.
 
 ## Running
 
