@@ -7,8 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.1 - 2026-12-11
 
+- **Start games without the launcher, for arcade cabinets and front ends.** Once a game is
+  built, `x2-player "<game folder>"` starts it with the settings made in the launcher: the
+  player finds the game's library and settings in the launcher's folder by itself
+  ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)). About → **Add to PATH**
+  makes `x2-player` a command on macOS, Linux (AppImage included) and Windows; the same
+  button removes it.
 - **KOF Maximum Impact Regulation A no longer drops hit sounds.** The game plays each sound
   again with a plain Play, and a sound that had played to its end stayed at its end, so more
   than half the hits in a fight were silent
