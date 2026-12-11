@@ -1,6 +1,7 @@
 /* Direct3D 9 front end: IDirect3D9, IDirect3DDevice9 and resources as
  * host COM objects. State lives here; rendering is forwarded to gfx/. */
 #include <math.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -135,6 +136,33 @@ struct Device {
     u32 present_params[14];
     bool in_scene;
 };
+
+/* D3D8 state blocks ("Direct3D 8" at the end): the device state they hold, under the
+ * Device's field names. Render targets are not part of it, as in D3D8. */
+typedef struct {
+    GfxState st;
+    u32 tss[8][33];
+    u32 tex_obj[GFX_MAX_SAMPLERS], vb_obj[GFX_MAX_STREAMS];
+    u32 ib_obj, decl_obj, vs_obj, ps_obj, fvf, vs8, base_vertex8;
+    bool fvf_active;
+    float transforms[260][16];
+    float vsc[96][4], psc[8][4];
+} State8;
+typedef struct {
+    State8 val;
+    u8 mask[sizeof(State8)];
+} Block8;
+#define MAX_BLOCKS8 256
+static Block8 *blocks8[MAX_BLOCKS8];
+static State8 recording_start8;
+static bool recording8;
+/* what the setters set while recording: a block holds those even when the value
+ * did not change (a block recorded over the same values must still set them later) */
+static u8 recorded8[sizeof(State8)];
+#define REC8(member)                                                                                                   \
+    do {                                                                                                               \
+        if (recording8) memset(recorded8 + offsetof(State8, member), 1, sizeof(((State8 *)0)->member));                \
+    } while (0)
 
 static u32 vt_surface, vt_texture, vt_vb, vt_ib, vt_decl, vt_vs, vt_ps, vt_query, vt_sb, vt_device, vt_d3d, vt_swap;
 /* Direct3D 8 faces of the same objects (see "Direct3D 8" at the end) */
@@ -987,6 +1015,7 @@ static void D_Clear(X2Cpu *c) {
 static void D_SetTransform(X2Cpu *c) {
     DEV;
     u32 s = ARG(1);
+    if (s < 260) REC8(transforms[s]);
     if (s < 512) memcpy(d->transforms[s], X2P(ARG(2)), 64);
     RET(D3D_OK);
 }
@@ -1001,6 +1030,7 @@ static void D_SetViewport(X2Cpu *c) {
     u32 p = ARG(1);
     d->st.vp = (GfxViewport){(float)RD32(p), (float)RD32(p + 4), (float)RD32(p + 8), (float)RD32(p + 12), RDF32(p + 16),
                              RDF32(p + 20)};
+    REC8(st.vp);
     RET(D3D_OK);
 }
 static void D_GetViewport(X2Cpu *c) {
@@ -1012,7 +1042,10 @@ static void D_GetViewport(X2Cpu *c) {
 }
 static void D_SetRenderState(X2Cpu *c) {
     DEV;
-    if (ARG(1) < 256) d->st.rs[ARG(1)] = ARG(2);
+    if (ARG(1) < 256) {
+        d->st.rs[ARG(1)] = ARG(2);
+        REC8(st.rs[ARG(1)]);
+    }
     RET(D3D_OK);
 }
 static void D_GetRenderState(X2Cpu *c) {
@@ -1041,6 +1074,8 @@ static void D_SetTexture(X2Cpu *c) {
     d->tex_obj[s] = ARG(2);
     Texture *t = (Texture *)x2_com_get(ARG(2));
     d->st.tex[s] = t ? t->id : 0;
+    REC8(tex_obj[s]);
+    REC8(st.tex[s]);
     RET(D3D_OK);
 }
 static void D_GetTextureStageState(X2Cpu *c) {
@@ -1050,7 +1085,10 @@ static void D_GetTextureStageState(X2Cpu *c) {
 }
 static void D_SetTextureStageState(X2Cpu *c) {
     DEV;
-    if (ARG(1) < 8 && ARG(2) < 33) d->tss[ARG(1)][ARG(2)] = ARG(3);
+    if (ARG(1) < 8 && ARG(2) < 33) {
+        d->tss[ARG(1)][ARG(2)] = ARG(3);
+        REC8(tss[ARG(1)][ARG(2)]);
+    }
     RET(D3D_OK);
 }
 static void D_GetSamplerState(X2Cpu *c) {
@@ -1060,7 +1098,10 @@ static void D_GetSamplerState(X2Cpu *c) {
 }
 static void D_SetSamplerState(X2Cpu *c) {
     DEV;
-    if (ARG(1) < GFX_MAX_SAMPLERS && ARG(2) < 14) d->st.samp[ARG(1)][ARG(2)] = ARG(3);
+    if (ARG(1) < GFX_MAX_SAMPLERS && ARG(2) < 14) {
+        d->st.samp[ARG(1)][ARG(2)] = ARG(3);
+        REC8(st.samp[ARG(1)][ARG(2)]);
+    }
     RET(D3D_OK);
 }
 static void D_ValidateDevice(X2Cpu *c) {
@@ -1278,6 +1319,9 @@ static void D_SetVertexDeclaration(X2Cpu *c) {
     d->fvf_active = false;
     Simple *s = (Simple *)x2_com_get(ARG(1));
     d->st.decl = s ? s->id : 0;
+    REC8(decl_obj);
+    REC8(st.decl);
+    REC8(fvf_active);
     RET(D3D_OK);
 }
 static void D_GetVertexDeclaration(X2Cpu *c) {
@@ -1290,6 +1334,8 @@ static void D_SetFVF(X2Cpu *c) {
     DEV;
     d->fvf = ARG(1);
     d->fvf_active = ARG(1) != 0;
+    REC8(fvf);
+    REC8(fvf_active);
     RET(D3D_OK);
 }
 static void D_GetFVF(X2Cpu *c) { DEV; WR32(ARG(1), d->fvf); RET(D3D_OK); }
@@ -1317,8 +1363,17 @@ static void D_CreatePixelShader(X2Cpu *c) { create_shader(c, true); }
 static void set_shader(X2Cpu *c, bool pixel) {
     DEV;
     Simple *s = (Simple *)x2_com_get(ARG(1));
-    if (pixel) { d->ps_obj = ARG(1); d->st.ps = s ? s->id : 0; }
-    else { d->vs_obj = ARG(1); d->st.vs = s ? s->id : 0; }
+    if (pixel) {
+        d->ps_obj = ARG(1);
+        d->st.ps = s ? s->id : 0;
+        REC8(ps_obj);
+        REC8(st.ps);
+    } else {
+        d->vs_obj = ARG(1);
+        d->st.vs = s ? s->id : 0;
+        REC8(vs_obj);
+        REC8(st.vs);
+    }
     RET(D3D_OK);
 }
 static void D_SetVertexShader(X2Cpu *c) { set_shader(c, false); }
@@ -1342,6 +1397,11 @@ static void set_constf(X2Cpu *c, bool pixel) {
     if (start + n > max) n = max - start;
     memcpy(pixel ? d->psc[start] : d->vsc[start], X2P(ARG(2)), n * 16);
     gfx_set_consts(pixel, start, (const float *)X2P(ARG(2)), n);
+    for (u32 i = start; i < start + n && i < (pixel ? 8u : 96u); i++)
+        if (pixel)
+            REC8(psc[i]);
+        else
+            REC8(vsc[i]);
     /* the game overwrote registers the fixed-function shaders use */
     if (pixel ? start < FFP_PS_FIRST + FFP_PS_COUNT && start + n > FFP_PS_FIRST
               : start < FFP_VS_FIRST + FFP_VS_COUNT && start + n > FFP_VS_FIRST) {
@@ -1392,6 +1452,10 @@ static void D_SetStreamSource(X2Cpu *c) {
     d->st.vb[s] = b ? b->id : 0;
     d->st.vb_offset[s] = ARG(3);
     d->st.vb_stride[s] = ARG(4);
+    REC8(vb_obj[s]);
+    REC8(st.vb[s]);
+    REC8(st.vb_offset[s]);
+    REC8(st.vb_stride[s]);
     RET(D3D_OK);
 }
 static void D_GetStreamSource(X2Cpu *c) {
@@ -1413,6 +1477,8 @@ static void D_SetIndices(X2Cpu *c) {
     d->ib_obj = ARG(1);
     Buffer *b = (Buffer *)x2_com_get(ARG(1));
     d->st.ib = b ? b->id : 0;
+    REC8(ib_obj);
+    REC8(st.ib);
     RET(D3D_OK);
 }
 static void D_GetIndices(X2Cpu *c) {
@@ -2202,6 +2268,7 @@ static void D8_GetStreamSource(X2Cpu *c) { CALL9(D_GetStreamSource, ARG(0), ARG(
 static void D8_SetIndices(X2Cpu *c) { /* (ib, baseVertexIndex) */
     DEV;
     d->base_vertex8 = ARG(2);
+    REC8(base_vertex8);
     CALL9(D_SetIndices, ARG(0), ARG(1));
 }
 static void D8_GetIndices(X2Cpu *c) {
@@ -2348,6 +2415,7 @@ static void D8_SetVertexShader(X2Cpu *c) {
         CALL9(D_SetVertexShader, ARG(0), 0);
         CALL9(D_SetFVF, ARG(0), v ? v->fvf : h);
     }
+    REC8(vs8);
     d->vs8 = h; /* SetFVF / SetVertexDeclaration keep their own state */
     RET(D3D_OK);
 }
@@ -2364,23 +2432,6 @@ static void D8_DeleteVertexShader(X2Cpu *c) {
 static void D8_Invalid(X2Cpu *c) { RET(D3DERR_INVALIDCALL); }
 
 /* ---- state blocks ---- */
-typedef struct {
-    GfxState st;
-    u32 tss[8][33];
-    u32 tex_obj[GFX_MAX_SAMPLERS], vb_obj[GFX_MAX_STREAMS];
-    u32 ib_obj, decl_obj, vs_obj, ps_obj, fvf, vs8, base_vertex8;
-    bool fvf_active;
-    float transforms[260][16];
-    float vsc[96][4], psc[8][4];
-} State8;
-typedef struct {
-    State8 val;
-    u8 mask[sizeof(State8)];
-} Block8;
-#define MAX_BLOCKS8 256
-static Block8 *blocks8[MAX_BLOCKS8];
-static State8 recording_start8;
-static bool recording8;
 
 static void state8_save(const Device *d, State8 *s) {
     memset(s, 0, sizeof *s);
@@ -2401,7 +2452,11 @@ static void state8_save(const Device *d, State8 *s) {
     memcpy(s->psc, d->psc, sizeof s->psc);
 }
 static void state8_load(Device *d, const State8 *s) {
+    GfxId rt[4], ds = d->st.ds; /* render targets stay: SetRenderTarget is not block state */
+    memcpy(rt, d->st.rt, sizeof rt);
     d->st = s->st;
+    memcpy(d->st.rt, rt, sizeof rt);
+    d->st.ds = ds;
     memcpy(d->tss, s->tss, sizeof s->tss);
     memcpy(d->tex_obj, s->tex_obj, sizeof s->tex_obj);
     memcpy(d->vb_obj, s->vb_obj, sizeof s->vb_obj);
@@ -2441,10 +2496,11 @@ static Block8 *block8_get(u32 token) { return token && token <= MAX_BLOCKS8 ? bl
 static void D8_BeginStateBlock(X2Cpu *c) {
     DEV;
     state8_save(d, &recording_start8);
+    memset(recorded8, 0, sizeof recorded8);
     recording8 = true;
     RET(D3D_OK);
 }
-static void D8_EndStateBlock(X2Cpu *c) { /* (pToken): what changed since Begin; the device goes back */
+static void D8_EndStateBlock(X2Cpu *c) { /* (pToken): what was set since Begin; the device goes back */
     DEV;
     if (!recording8) {
         RET(D3DERR_INVALIDCALL);
@@ -2459,7 +2515,12 @@ static void D8_EndStateBlock(X2Cpu *c) { /* (pToken): what changed since Begin; 
     }
     state8_save(d, &b->val);
     const u8 *a = (const u8 *)&recording_start8, *z = (const u8 *)&b->val;
-    for (size_t i = 0; i < sizeof(State8); i++) b->mask[i] = a[i] != z[i];
+    /* what the setters marked, and whole 4-byte values that changed otherwise: a byte
+     * mask would mix the block's bytes with the device's when applied */
+    for (size_t i = 0; i < sizeof(State8); i += 4) {
+        bool set = recorded8[i] || memcmp(a + i, z + i, 4);
+        memset(b->mask + i, set, 4);
+    }
     state8_load(d, &recording_start8);
     WR32(ARG(1), tok);
     RET(D3D_OK);
