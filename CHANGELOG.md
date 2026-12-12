@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **The launcher no longer reacts to the controller while you play.** It kept reading the
+  controller in the background, so playing a game moved through its menus and could start
+  builds or other games ([#18](https://github.com/PabloVSouza/typex2-recomp/issues/18)). It now
+  ignores controllers while a game runs and whenever its window is not the focused one.
+
 ## 0.9.2 - 2026-12-11
 
 - **Choose where the launcher keeps its data.** About → Data folder → **Change…** moves the

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { moveFocus, padNav, type Dir } from "@/lib";
+import { moveFocus, padNav, queryClient, type AppStateData, type Dir } from "@/lib";
 import { useUi } from "@/stores";
 
 const KEYS: Record<string, Dir> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
@@ -180,6 +180,13 @@ export function useControllerNav() {
         if (p.buttons[3]?.pressed) on.add("y");
       }
       for (const c of [...held.keys()]) if (!on.has(c)) held.delete(c);
+      // The pad belongs to the game while one runs, and to whatever window has the focus: the
+      // Gamepad API reports presses to a launcher in the background too (#18). Buttons down then
+      // count as held, so one still down afterwards does nothing until pressed again.
+      if (!document.hasFocus() || queryClient.getQueryData<AppStateData>(["state"])?.running) {
+        for (const c of on) held.set(c, Infinity);
+        return;
+      }
       for (const c of on) {
         const next = held.get(c);
         if (next !== undefined && (c === "a" || c === "b" || c === "x" || c === "y" || now < next)) continue;
