@@ -32,7 +32,7 @@ key, press the new one), saved as `X2_KEYS` (see
 - **Players.** Pads map to players 1-2.
 - **Select / Back.**
   - Pressed: coin.
-  - Held for 2 s: test menu.
+  - Held for 2 s: test menu (each game confirms its items with its own button: KOF Maximum Impact Regulation A, C in the sub-pages; see the game pages).
   - With Start (standalone app): quit.
 - **L3 / R3** stay free for frontend hotkeys.
 - **Touch.** On touch screens without a pad, an on-screen pad appears with

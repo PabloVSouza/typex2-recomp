@@ -15,6 +15,12 @@
 Same panel and default layout as [KOF XII](Game-KOF-XII.md). The game's INPUT
 TEST confirms A B C D on cabinet SHOT1, SHOT4, SHOT2 and SHOT5.
 
+**Test menu.** Up and down choose, left and right change a value. In the
+sub-pages (checked in GAME SETTING) SAVE&EXIT and EXIT react only to
+**C** (cabinet SHOT2), not A, Start or the test switch: with A nothing happens.
+SAVE&EXIT writes the settings to
+`OptionData` in the game folder, read again at start.
+
 ## What it needed
 
 - **Frame pacing.** The main loop (0x40a8b0) spins on `timeGetTime` and runs
