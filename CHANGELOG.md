@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.3 - 2026-12-13
 
 - **The launcher no longer reacts to the controller while you play.** It kept reading the
   controller in the background, so playing a game moved through its menus and could start
