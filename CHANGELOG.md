@@ -7,11 +7,8 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.4 - 2026-12-14
 
-- **A written no-piracy policy** ([docs/Policy.md](docs/Policy.md)): the project is for games you own, never shares or links
-  to game files, and does not support builds or platforms that hand out games alongside it; the
-  project's name and logo may not be used with them. The launcher's About page links to it.
 - **Chaos Breaker has its music.** The game plays its background music as MIDI files through
   DirectMusic, which was missing, so only the sound effects played
   ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)). The music now plays with
@@ -20,6 +17,9 @@ games are recompiled on your computer from your own files.
 - **Ways to support the project, if you want to.** typex2-recomp is free and stays free;
   the launcher's About page and the README now link to GitHub Sponsors, Buy Me a Coffee
   and lava.top for anyone who would like to help.
+- **A written no-piracy policy** ([docs/Policy.md](docs/Policy.md)): the project is for games you own, never shares or links
+  to game files, and does not support builds or platforms that hand out games alongside it; the
+  project's name and logo may not be used with them. The launcher's About page links to it.
 
 ## 0.9.3 - 2026-12-13
 
