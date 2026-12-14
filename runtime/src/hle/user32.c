@@ -8,6 +8,7 @@
 #include <unistd.h>
 
 #include "../com.h"
+#include "dmusic.h"
 #include "dsound.h"
 
 #define WM_CREATE 0x0001
@@ -585,6 +586,15 @@ static void CoCreateInstance(X2Cpu *c) {
     if (RD32(g) == 0x94c1affau) { /* CLSID_XACTEngine (XACT 3.3) */
         extern u32 x2_xact_create(void);
         WR32(ARG(4), x2_xact_create());
+        RET(0);
+        return;
+    }
+    /* CLSID_DirectMusic {636b9f10-...}, CLSID_DirectMusicPerformance {d2ac2881-...},
+     * CLSID_DirectMusicLoader {d2ac2892-...} (Chaos Breaker's MIDI music) */
+    if (RD32(g) == 0x636b9f10u || RD32(g) == 0xd2ac2881u || RD32(g) == 0xd2ac2892u) {
+        WR32(ARG(4), x2_dmusic_create(RD32(g) == 0x636b9f10u   ? DMUS_CLASS_DIRECTMUSIC
+                                      : RD32(g) == 0xd2ac2881u ? DMUS_CLASS_PERFORMANCE
+                                                               : DMUS_CLASS_LOADER));
         RET(0);
         return;
     }

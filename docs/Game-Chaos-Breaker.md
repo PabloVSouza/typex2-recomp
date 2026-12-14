@@ -27,3 +27,11 @@ Very little: the first game from Taito's own engine, and the oldest one here.
 - **JVS on COM2**: a SEGA-type I/O board, as the other Type X games.
 - **Two Win32 calls:** `SystemParametersInfoA` (the desktop work area) and
   `SearchPathA` (finding its own files).
+- **DirectMusic for the music.** The background music is 38 MIDI files
+  (`sound/midi`), played through DirectMusic's performance, loader and
+  segments; Windows synthesizes them with its GS sound set (`gm.dls`), which
+  can't be redistributed. `hle/dmusic.c` plays them with TinySoundFont and
+  GeneralUser GS, a free General MIDI SoundFont embedded in the game's build
+  (32 MB), so the instruments sound close to the cabinet's but not the same.
+  The game rebuilds DirectMusic for every track change, sets a master volume
+  and fades it. Until this was added the game had no music at all.

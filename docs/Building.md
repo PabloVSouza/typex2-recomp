@@ -41,6 +41,11 @@ takes the generated code from another folder than `games/`.
 Android, where it saves 10-30 % of the game thread's time). Each game's LTO link
 takes every core and several GB, so the links run one at a time.
 
+Chaos Breaker's music is MIDI: its build embeds a General MIDI SoundFont
+(GeneralUser GS, 32 MB), which CMake downloads once into `build/soundfont`
+and checks against its SHA-256. `-DX2_SOUNDFONT_FILE=<GeneralUser-GS.sf2>`
+uses a local copy instead (offline builds).
+
 Renderers: Metal on macOS, Vulkan on Linux and Windows (with OpenGL as the
 fallback); `X2_RENDERER=gl` selects OpenGL anywhere. The RetroArch core draws with
 Vulkan when RetroArch's video driver is `vulkan` (Android, Linux, Windows; it takes the

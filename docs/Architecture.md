@@ -52,7 +52,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | Shader translation | `gfx/sm3_glsl.c` (bytecode → GLSL), `gfx/d3dasm.c` (assembly, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (HLSL source) |
 | Fixed-function pipeline | `gfx/ffp.c`: FVF → vertex declaration, vertex format and texture stage states → generated vs_2_0 / ps_2_0 bytecode (cached per state in `hle/d3d9.c`); its constants live in reserved registers (c248-c252, ps c222) that the game's own values are restored to before its next shader draw |
 | Renderer | `gfx/gfx_gl*.c`: commands recorded per frame by the guest, replayed on the platform thread |
-| Sound, movies | `hle/dsound.c`, `hle/dshow.c`, `video_ffmpeg.c` |
+| Sound, movies | `hle/dsound.c`, `hle/dmusic.c` (MIDI music), `hle/xact.c`, `hle/dshow.c`, `video_ffmpeg.c` |
 | Inputs | `jvs.c` (the board), `padmap.c` (pads, `X2_PAD`, `X2_INPUT`) |
 | Front ends | `platform_sdl.c` (standalone), `platform_libretro.c` (core), `boot.c` (shared start-up) |
 | Profiling | `prof.c` (`X2_PROF`), pacing / GPU timers in the platform layers |

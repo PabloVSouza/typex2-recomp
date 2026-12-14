@@ -134,6 +134,8 @@ RetroArch core takes `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`, 
 | `X2_NO_S3TC=1` | decode DXT textures on the CPU (default on GPUs without S3TC) |
 | `X2_FONT=file.ttc` | font for GDI text where CoreText is unavailable (default: Noto Sans CJK) |
 | `X2_AUDIOLOG=1` | audio peak level every 2 s |
+| `X2_AUDIO_DUMP=<file.wav>` | write everything the game mixes (sound, movies, music) to a 32-bit float stereo WAV; readable even when the run is killed. Measure it with ffmpeg's `astats` |
+| `X2_SOUNDFONT=<file.sf2>` | the General MIDI SoundFont for MIDI music (DirectMusic: Chaos Breaker) instead of the one embedded in the game's build |
 | CMake `-DX2_FN_TRACE=ON` / `-DX2_WATCH=ON` + `X2_WATCH=lo-hi` | function-entry rings / store watchpoints |
 | CMake `-DX2_TSO=0/1/2` | guest memory ordering on ARM: none / full TSO / release stores only (Android default) |
 | CMake `-DX2_GEN_OPT=n` | optimization level of generated code (Android default 2, desktop 1) |

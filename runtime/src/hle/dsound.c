@@ -5,6 +5,7 @@
  * fires position notifications; the audio backend mixes from the same buffers
  * (x2_dsound_mix) and, when present, drives the cursors instead of the clock. */
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -12,6 +13,7 @@
 
 #include "../com.h"
 #include "../video.h"
+#include "dmusic.h"
 #include "dsound.h"
 #include "xact.h"
 
@@ -101,6 +103,38 @@ static void *ticker(void *arg) {
     return NULL;
 }
 
+/* X2_AUDIO_DUMP=<file.wav>: everything mixed, as 32-bit float stereo WAV (the sizes in the
+ * header are rewritten every second, so a run that is killed still leaves a readable file) */
+static void dump(const float *out, u32 frames, u32 rate) {
+    static FILE *f;
+    static bool tried;
+    static u32 total, since;
+    if (!tried) {
+        tried = true;
+        const char *path = getenv("X2_AUDIO_DUMP");
+        if (path && *path && !(f = fopen(path, "wb"))) x2_log("X2_AUDIO_DUMP: can't write %s", path);
+    }
+    if (!f) return;
+    if (!total) {
+        u8 h[44] = "RIFF\0\0\0\0WAVEfmt \x10\0\0\0\x03\0\x02\0";
+        u32 v[] = {rate, rate * 8};
+        memcpy(h + 24, v, 8);
+        memcpy(h + 32, "\x08\0\x20\0data", 8);
+        fwrite(h, 1, 44, f);
+    }
+    fwrite(out, sizeof *out, frames * 2, f);
+    total += frames * 8;
+    if ((since += frames) >= rate) {
+        since = 0;
+        u32 riff = total + 36;
+        long at = ftell(f);
+        fseek(f, 4, SEEK_SET), fwrite(&riff, 4, 1, f);
+        fseek(f, 40, SEEK_SET), fwrite(&total, 4, 1, f);
+        fseek(f, at, SEEK_SET);
+        fflush(f);
+    }
+}
+
 /* Mix all playing buffers into interleaved stereo float at `rate` Hz.
  * Called by the audio backend; it also becomes the cursor clock. */
 void x2_dsound_mix(float *out, u32 frames, u32 rate) {
@@ -167,6 +201,8 @@ void x2_dsound_mix(float *out, u32 frames, u32 rate) {
     pthread_mutex_unlock(&ds_lock);
     x2_video_mix(out, frames, rate); /* movie soundtracks */
     x2_xact_mix(out, frames, rate);  /* XACT cues (Persona 4 Arena) */
+    x2_dmusic_mix(out, frames, rate); /* MIDI music (Chaos Breaker) */
+    dump(out, frames, rate);
 }
 
 /* ---- IDirectSoundBuffer8 ---------------------------------------------- */

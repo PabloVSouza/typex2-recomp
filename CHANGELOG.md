@@ -9,6 +9,11 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **Chaos Breaker has its music.** The game plays its background music as MIDI files through
+  DirectMusic, which was missing, so only the sound effects played
+  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)). The music now plays with
+  GeneralUser GS, a free General MIDI SoundFont built into the game (its build downloads 32 MB
+  once). The instruments sound close to the cabinet's but not identical.
 - **Ways to support the project, if you want to.** typex2-recomp is free and stays free;
   the launcher's About page and the README now link to GitHub Sponsors, Buy Me a Coffee
   and lava.top for anyone who would like to help.

@@ -14,6 +14,7 @@ pub mod kit;
 #[cfg(not(target_os = "android"))]
 pub mod player_path;
 pub mod recomp;
+pub mod soundfont;
 pub mod toolchain;
 pub mod updates;
 

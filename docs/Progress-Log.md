@@ -2,6 +2,12 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-14: Chaos Breaker's MIDI music (DirectMusic)
+
+- Chaos Breaker plays its 38 BGM tracks (`sound/midi/NN.mid`) through DirectMusic 8; `CoCreateInstance(CLSID_DirectMusic)` failed, so the game ran silent apart from its sound effects (reported in [#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)).
+- The game's use, read from its code: `IDirectMusic8` (`SetDirectSound`, `GetDefaultPort`, `Activate`, `EnumPort`), the performance (`InitAudio`, `PlaySegmentEx`, `StopEx`, `CloseDown`, `GUID_PerfMasterVolume` for volume and fades), the loader (`GetObject` from memory) and segments (`SetRepeats`, whole-segment loops). Every track change tears all of it down and builds it again.
+- `hle/dmusic.c` implements those objects with a sequencer on TinySoundFont (MIT, `tsf.h` / `tml.h`), mixed by `x2_dsound_mix` so music follows the audio clock. The SoundFont is GeneralUser GS 2.0.3, embedded in the game's library with `.incbin` (`x2/embed.h`) and pointed at by new `X2GameTables` fields; CMake and the launcher download it from the project's release asset and check its SHA-256.
+- Levels measured with the new `X2_AUDIO_DUMP` WAV dump: at 0 dB the attract music peaked at +5 dBFS, about 10 dB over the fight sound effects; the synthesizer now renders at -12 dB (music around -21 dB RMS, peaks -6 to -10 dBFS at the game's default master volume of -3.7 dB).
 ## 2026-12-11: The data folder can move; Vulkan in the desktop RetroArch core
 
 - **About → Data folder → Change…** ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15): settings and builds on the same drive as the games, kept across an OS reinstall):

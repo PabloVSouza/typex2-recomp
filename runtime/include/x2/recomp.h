@@ -74,6 +74,9 @@ typedef struct {
     const X2ImageInfo *image;
     const u32 *tls_callbacks;
     const char *id; /* games/<id>, e.g. "kof12": per-game defaults (pad layout) */
+    /* the General MIDI SoundFont embedded for games with MIDI music (DirectMusic), or NULL */
+    const unsigned char *sf2;
+    u32 sf2_size;
 } X2GameTables;
 extern const X2GameTables *x2_game; /* the running game */
 

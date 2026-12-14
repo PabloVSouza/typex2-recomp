@@ -13,6 +13,8 @@ or link the following projects, under their own licenses.
 | [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) (vulkan-sdk-1.4.363.0) | the Vulkan API declarations for the desktop RetroArch core, fetched when the system has none | Apache-2.0 or MIT |
 | [stb_truetype](https://github.com/nothings/stb) (`runtime/src/third_party`) | font rendering on Android, Linux and Windows | public domain or MIT |
 | [zlib](https://zlib.net) (1.3.1) | PNG reading and writing; the system's when present, else built from its release (the launcher's Windows toolchain has none) | zlib |
+| [TinySoundFont](https://github.com/schellingb/TinySoundFont) (`runtime/src/third_party`: `tsf.h`, `tml.h`) | MIDI music (DirectMusic): the synthesizer and the MIDI file reader | MIT |
+| [GeneralUser GS](https://schristiancollins.com/generaluser.php) 2.0.3 by S. Christian Collins | the General MIDI SoundFont embedded in games with MIDI music (Chaos Breaker); downloaded at build time from the project's own copy | GeneralUser GS License v2.0: free to use, modify and redistribute |
 | [libretro API headers](https://github.com/libretro/RetroArch) (`runtime/src/libretro`) | the RetroArch core | MIT |
 | [Tauri](https://tauri.app) and the launcher's Rust crates and npm packages | the launcher and the Android app | mostly MIT and/or Apache-2.0 (see `launcher/src-tauri/Cargo.lock` and `launcher/package-lock.json`) |
 
