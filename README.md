@@ -174,6 +174,18 @@ What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 - **Contributing:** start with [Building from source](docs/Building.md) and
   [`CLAUDE.md`](CLAUDE.md), the project's working rules.
 
+## Supporting the project
+
+typex2-recomp is free and always will be: every feature and every release is
+for everyone, with nothing behind a paywall. If you'd like to help support its
+development, you can, through any of these:
+
+- [GitHub Sponsors](https://github.com/sponsors/PabloVSouza)
+- [Buy Me a Coffee](https://buymeacoffee.com/macboybr)
+- [lava.top](https://app.lava.top/2529215036)
+
+Thank you! Bug reports, logs and test results help just as much.
+
 ## Legal
 
 typex2-recomp is an independent fan project. It is not affiliated with or
