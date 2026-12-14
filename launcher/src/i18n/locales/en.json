@@ -332,7 +332,10 @@
     "removeFromPath": "Remove from PATH",
     "support": "Support the project",
     "supportFree": "Free, and staying free",
-    "supportText": "Every feature and every release is for everyone, with nothing behind a paywall. If you'd like to help support the project's development, you can here."
+    "supportText": "Every feature and every release is for everyone, with nothing behind a paywall. If you'd like to help support the project's development, you can here.",
+    "piracy": "No piracy",
+    "piracyText": "This project is for games you own. It never shares or links to game files, and builds or platforms that hand out games alongside it are not supported.",
+    "policy": "Project policy"
   },
   "updates": {
     "title": "Updates",

@@ -193,6 +193,14 @@ development, you can, through any of these:
 
 Thank you! Bug reports, logs and test results help just as much.
 
+## No piracy
+
+typex2-recomp is for playing games you own. It contains no game files, and
+the project never shares, requests or links to them, in issues, discussions or
+on Discord. Builds or platforms that hand out games alongside this code are
+not supported, and the project's name and logo may not be used with them. The
+rules for forks and other projects: [Project policy](docs/Policy.md).
+
 ## Legal
 
 typex2-recomp is an independent fan project. It is not affiliated with or
@@ -202,6 +210,7 @@ games you play.
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). The libraries the builds include keep their own
+[GPL-3.0-or-later](LICENSE). It gives no rights to the project's names or logo
+(GPL-3.0 section 7(e)): see [Project policy](docs/Policy.md). The libraries the builds include keep their own
 licenses: [THIRD-PARTY.md](THIRD-PARTY.md). Game files and recompiled game code
 are never part of this project or its releases.

@@ -334,7 +334,10 @@
     "removeFromPath": "Retirer du PATH",
     "support": "Soutenir le projet",
     "supportFree": "Gratuit, et ça le restera",
-    "supportText": "Toutes les fonctionnalités et toutes les versions sont pour tout le monde, sans rien de payant. Si vous souhaitez soutenir le développement du projet, vous pouvez le faire ici."
+    "supportText": "Toutes les fonctionnalités et toutes les versions sont pour tout le monde, sans rien de payant. Si vous souhaitez soutenir le développement du projet, vous pouvez le faire ici.",
+    "piracy": "Pas de piratage",
+    "piracyText": "Ce projet est fait pour les jeux que vous possédez. Il ne partage ni n'indique jamais de fichiers de jeux, et les versions ou plateformes qui distribuent des jeux avec lui ne sont pas prises en charge.",
+    "policy": "Politique du projet"
   },
   "updates": {
     "title": "Mises à jour",

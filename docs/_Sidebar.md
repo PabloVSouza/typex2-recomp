@@ -4,6 +4,7 @@
 - [Game status](Game-Status.md)
 - [Known issues](Known-Issues.md)
 - [Progress log](Progress-Log.md)
+- [Project policy: no piracy](Policy.md)
 - [Proposal: on-device builds](On-Device-Builds.md)
 
 **Games**
@@ -18,6 +19,9 @@
 - [Samurai Shodown EoD](Game-Samurai-Shodown-EoD.md)
 - [Gouketsuji Matsuri](Game-Gouketsuji-Matsuri.md)
 - [KOF 2002 UM](Game-KOF-2002-UM.md)
+- [KOF '98 UM FE](Game-KOF-98-UM-FE.md)
+- [Chaos Breaker](Game-Chaos-Breaker.md)
+- [Persona 4 Arena](Game-Persona-4-Arena.md)
 
 **Guides**
 - [Launcher](Launcher.md)
