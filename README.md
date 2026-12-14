@@ -14,6 +14,13 @@
   <a href="https://discord.gg/bEQYMsEe9A"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/sponsors/PabloVSouza"><img src="https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
+  <a href="https://buymeacoffee.com/macboybr"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://app.lava.top/2529215036"><img src="https://img.shields.io/badge/lava.top-support-FF5A1F" alt="Support on lava.top"></a>
+  <br><sub>Free, and staying free. <a href="#supporting-the-project">Support is optional</a>.</sub>
+</p>
+
 Taito's Type X boards are Windows PCs inside arcade cabinets, so their games
 are Windows programs. typex2-recomp is **not an emulator**: it translates each
 game's code ahead of time into native code for your device, and supplies
