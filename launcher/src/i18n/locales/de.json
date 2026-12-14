@@ -329,7 +329,10 @@
     "commandLineText": "Startet ein gebautes Spiel ohne das Launcher-Fenster, aus einem Frontend oder an einem Arcade-Automaten, mit den hier gemachten Einstellungen: x2-player \"<Spielordner>\".",
     "commandLineAdded": "x2-player ist im PATH: Öffne ein neues Terminal, um es zu benutzen.",
     "addToPath": "Zum PATH hinzufügen",
-    "removeFromPath": "Aus dem PATH entfernen"
+    "removeFromPath": "Aus dem PATH entfernen",
+    "support": "Projekt unterstützen",
+    "supportFree": "Kostenlos, und das bleibt so",
+    "supportText": "Jede Funktion und jede Version ist für alle da, nichts ist kostenpflichtig. Wenn du die Entwicklung des Projekts unterstützen möchtest, kannst du das hier tun."
   },
   "updates": {
     "title": "Updates",

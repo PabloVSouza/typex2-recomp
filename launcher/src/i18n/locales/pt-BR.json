@@ -331,7 +331,10 @@
     "commandLineText": "Inicie um jogo compilado sem a janela do launcher, por um front end ou um gabinete arcade, com as configurações feitas aqui: x2-player \"<pasta do jogo>\".",
     "commandLineAdded": "O x2-player está no PATH: abra um novo terminal para usá-lo.",
     "addToPath": "Adicionar ao PATH",
-    "removeFromPath": "Remover do PATH"
+    "removeFromPath": "Remover do PATH",
+    "support": "Apoie o projeto",
+    "supportFree": "Gratuito, e vai continuar assim",
+    "supportText": "Todos os recursos e todas as versões são para todos, sem nada pago. Se quiser ajudar a apoiar o desenvolvimento do projeto, pode fazer isso aqui."
   },
   "updates": {
     "title": "Atualizações",

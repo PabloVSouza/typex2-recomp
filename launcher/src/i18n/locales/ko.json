@@ -327,7 +327,10 @@
     "commandLineText": "빌드된 게임을 런처 창 없이 프런트엔드나 아케이드 기판에서 여기서 정한 설정으로 실행합니다: x2-player \"<게임 폴더>\".",
     "commandLineAdded": "x2-player가 PATH에 있습니다. 새 터미널을 열어 사용하세요.",
     "addToPath": "PATH에 추가",
-    "removeFromPath": "PATH에서 제거"
+    "removeFromPath": "PATH에서 제거",
+    "support": "프로젝트 후원",
+    "supportFree": "무료이며 앞으로도 무료입니다",
+    "supportText": "모든 기능과 모든 릴리스는 누구나 사용할 수 있으며 유료 기능은 없습니다. 프로젝트 개발을 후원하고 싶다면 여기에서 할 수 있습니다."
   },
   "updates": {
     "title": "업데이트",

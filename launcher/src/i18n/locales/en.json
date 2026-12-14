@@ -329,7 +329,10 @@
     "commandLineText": "Start a built game without the launcher's window, from a front end or an arcade cabinet, with the settings made here: x2-player \"<game folder>\".",
     "commandLineAdded": "x2-player is on PATH: open a new terminal to use it.",
     "addToPath": "Add to PATH",
-    "removeFromPath": "Remove from PATH"
+    "removeFromPath": "Remove from PATH",
+    "support": "Support the project",
+    "supportFree": "Free, and staying free",
+    "supportText": "Every feature and every release is for everyone, with nothing behind a paywall. If you'd like to help support the project's development, you can here."
   },
   "updates": {
     "title": "Updates",
