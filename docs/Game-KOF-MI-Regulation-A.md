@@ -66,5 +66,8 @@ SAVE&EXIT writes the settings to
 ## Known issues
 
 - Android: the opening movie and attract mode run at 60 fps on the test tablet (RetroArch and the app, Vulkan and GL). Scripted fights in RetroArch (`X2_INPUT`: coin, start, three characters with their colours, the order with A B C) run at 59.5-60.5 fps with 13-17 late frames per 120; the game thread's frames reach 15-23 ms, close to the budget. The fight start loads in one frame of about 1 s, and each next team member in 0.3-0.5 s: mostly the game's own loading.
+- Rarely, the white guard (block) effect is drawn as a black shape for a moment. A player saw it
+  on Windows with both Vulkan and OpenGL ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12));
+  not reproduced in long scripted fights on macOS, and no screenshot yet.
 - In the C runtime, `longjmp` and C++ / SEH exception dispatch are not
   supported; they stop with a named error.
