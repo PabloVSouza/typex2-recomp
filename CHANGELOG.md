@@ -9,6 +9,15 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **A Controllers page: set up your controls once.** Pick each player's controller or arcade
+  stick, the button names, a layout per kind of game (KOF and others, Street Fighter IV,
+  BlazBlue and others) and both players' keyboard keys. Every game follows it; a game's page shows
+  what it gets, and *Customize for this game* gives it controls of its own, starting from these.
+  Games set up before keep their layout as customized.
+- **Player 2 can have a layout of their own**, for the second controller or the keyboard's
+  player 2 keys (the same as player 1 unless you change it; `X2_PAD2` for the runtime).
+- **The keyboard is drawn with each player's keys** in their colour, so a shared keyboard shows
+  at a glance which keys are taken, and a key both players use stands out.
 - **Arcade sticks.** Under *Your controller* on a game's page, pick an arcade stick instead of a
   controller: 4 buttons in a row, two rows of 3 + 3, or two rows of 4 + 4 (the common order, or
   with LB / LT leading each row). The drawing shows the stick's buttons where they sit, with what

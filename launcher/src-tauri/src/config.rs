@@ -1,6 +1,7 @@
 //! The launcher's settings: the user's game folders with their per-game options, and where
 //! builds go. One JSON file in the app's data folder.
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -12,6 +13,8 @@ pub struct GameSettings {
     pub fps: bool,
     /// X2_PAD line; empty = the game's default layout.
     pub pad: String,
+    /// X2_PAD2, player 2's layout; empty = the same as player 1's.
+    pub pad2: String,
     /// X2_KEYS: the keyboard entries that differ from the defaults ("1west=KeyQ,2start=Digit2").
     pub keys: String,
     /// Backbuffer scale (X2_BB_SCALE); 0 = automatic.
@@ -33,7 +36,34 @@ pub struct GameSettings {
     pub touch_buttons: String,
     /// Extra environment, one KEY=VALUE per line.
     pub env: String,
+    /// Controls of its own (pad and keys above) or the Controllers page's (false). Unset in settings
+    /// saved before there was a Controllers page: a layout or keys already set mean its own.
+    pub own_controls: Option<bool>,
 }
+
+/// The Controllers page: the player's controller and the layouts every game follows unless it has
+/// controls of its own (GameSettings::own_controls).
+#[derive(Serialize, Deserialize, Clone, Default, PartialEq)]
+#[serde(default)]
+pub struct Controls {
+    /// How the launcher draws player 1's controller: "pad", or an arcade stick ("stick4", "stick33",
+    /// "stick44", "stick44l"); art2 player 2's.
+    pub art: String,
+    pub art2: String,
+    /// Button names: "" as the controller says (Gamepad API), "xbox" or "playstation".
+    pub names: String,
+    /// X2_PAD per kind of game (games::family: "kof", "sf4", "bb"); none or empty: the game's default.
+    pub pads: BTreeMap<String, String>,
+    /// Player 2 with layouts of their own (pads2, as X2_PAD2); false: the same as player 1.
+    pub own2: bool,
+    pub pads2: BTreeMap<String, String>,
+    /// X2_KEYS for every game.
+    pub keys: String,
+}
+
+/// First line of an x2.env whose X2_PAD / X2_KEYS come from the Controllers page: reading it back
+/// keeps the game following them (no "=" in it, so it is never a setting).
+pub const FROM_CONTROLS: &str = "# x2: X2_PAD, X2_PAD2 and X2_KEYS come from the launcher's Controllers page; delete this line to keep them for this game";
 
 #[derive(Serialize, Deserialize, Clone)]
 pub struct GameEntry {
@@ -55,6 +85,7 @@ pub struct Config {
     pub no_update_check: bool,
     /// The launcher's language ("" = the system's).
     pub language: String,
+    pub controls: Controls,
 }
 
 impl Config {
@@ -89,6 +120,23 @@ impl Config {
 }
 
 impl GameSettings {
+    pub fn owns_controls(&self) -> bool {
+        self.own_controls.unwrap_or(!self.pad.trim().is_empty() || !self.pad2.trim().is_empty() || !self.keys.trim().is_empty())
+    }
+
+    /// The settings the game runs with: its own controls, or the Controllers page's layout for its
+    /// kind of game and keys.
+    pub fn resolved(&self, id: &str, c: &Controls) -> GameSettings {
+        let mut s = self.clone();
+        if !self.owns_controls() {
+            s.pad = c.pads.get(crate::games::family(id)).cloned().unwrap_or_default();
+            s.pad2 = if c.own2 { c.pads2.get(crate::games::family(id)).cloned().unwrap_or_default() } else { String::new() };
+            s.keys = c.keys.clone();
+            s.own_controls = Some(false);
+        }
+        s
+    }
+
     /// The environment and arguments the runtime reads (README, "Debugging switches").
     pub fn launch(&self) -> (Vec<(String, String)>, Vec<String>) {
         let mut env = Vec::new();
@@ -98,6 +146,9 @@ impl GameSettings {
         }
         if !self.pad.trim().is_empty() {
             env.push(("X2_PAD".into(), self.pad.trim().into()));
+        }
+        if !self.pad2.trim().is_empty() {
+            env.push(("X2_PAD2".into(), self.pad2.trim().into()));
         }
         if !self.keys.trim().is_empty() {
             env.push(("X2_KEYS".into(), self.keys.trim().into()));
@@ -150,7 +201,10 @@ impl GameSettings {
         if self.log_level > 0 {
             env.insert(0, ("X2_LOG".into(), self.log_level.min(3).to_string()));
         }
-        env.iter().map(|(k, v)| format!("{k}={v}\n")).collect()
+        let from_controls = self.own_controls == Some(false)
+            && (!self.pad.trim().is_empty() || !self.pad2.trim().is_empty() || !self.keys.trim().is_empty());
+        let head = if from_controls { format!("{FROM_CONTROLS}\n") } else { String::new() };
+        head + &env.iter().map(|(k, v)| format!("{k}={v}\n")).collect::<String>()
     }
 
     /// The desktop copy x2-player reads when started without the launcher (`work/games/<id>/x2.env`):
@@ -169,6 +223,10 @@ impl GameSettings {
         let mut s = GameSettings::default();
         let mut extra = Vec::new();
         for line in text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+            if line == FROM_CONTROLS {
+                s.own_controls = Some(false);
+                continue;
+            }
             let Some((k, v)) = line.split_once('=').map(|(k, v)| (k.trim(), v.trim())) else {
                 extra.push(line);
                 continue;
@@ -176,6 +234,7 @@ impl GameSettings {
             match k {
                 "X2_FPS" => s.fps = v != "0",
                 "X2_PAD" => s.pad = v.into(),
+                "X2_PAD2" => s.pad2 = v.into(),
                 "X2_KEYS" => s.keys = v.into(),
                 "X2_BB_SCALE" => s.scale = v.parse().unwrap_or(0),
                 "X2_VSYNC" => s.vsync = v != "0",
@@ -224,6 +283,36 @@ mod tests {
         assert_eq!(s.log_level, 2);
         assert_eq!(s.env_file(), "X2_LOG=2\nX2_FPS=1\nX2_PAD=l1=a,west=c\nX2_HD=0\nX2_ASPECT=4:3\nX2_TOUCH=0\nX2_TOUCH_BUTTONS=neogeo\nX2_PACELOG=1\n");
         assert_eq!(GameSettings::default().env_file(), "");
+    }
+
+    #[test]
+    fn games_follow_the_controllers_page_unless_they_have_their_own() {
+        let mut c = Controls::default();
+        c.pads.insert("kof".into(), "r1=f".into());
+        c.keys = "1west=KeyQ".into();
+        // an old setting with a layout keeps it; one without follows the page
+        let own = GameSettings { pad: "l1=e".into(), ..Default::default() };
+        assert_eq!(own.resolved("kof13", &c).pad, "l1=e");
+        let follows = GameSettings::default().resolved("kof13", &c);
+        assert_eq!((follows.pad.as_str(), follows.keys.as_str()), ("r1=f", "1west=KeyQ"));
+        assert_eq!(GameSettings::default().resolved("ssf4ae", &c).pad, "");
+        // player 2: the same as player 1 unless the page gives them their own
+        c.pads2.insert("kof".into(), "l1=a".into());
+        assert_eq!(GameSettings::default().resolved("kof13", &c).pad2, "");
+        c.own2 = true;
+        assert_eq!(GameSettings::default().resolved("kof13", &c).pad2, "l1=a");
+        assert!(GameSettings::default().resolved("kof13", &c).env_file().contains("X2_PAD2=l1=a\n"));
+        c.own2 = false;
+        // its x2.env says so, and reads back as following
+        let text = follows.env_file();
+        assert!(text.starts_with(FROM_CONTROLS));
+        let back = GameSettings::from_env_file(&text);
+        assert_eq!(back.own_controls, Some(false));
+        assert!(!back.env.contains("x2:"));
+        // turned to its own, the stored layout is used again
+        let mine = GameSettings { pad: "l1=e".into(), own_controls: Some(true), ..Default::default() };
+        assert_eq!(mine.resolved("kof13", &c).pad, "l1=e");
+        assert!(!mine.resolved("kof13", &c).env_file().contains("x2:"));
     }
 
     #[test]

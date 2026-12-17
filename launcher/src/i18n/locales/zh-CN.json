@@ -16,7 +16,8 @@
     "export": "导出",
     "tools": "构建工具",
     "log": "日志",
-    "about": "关于"
+    "about": "关于",
+    "controls": "控制器"
   },
   "jobs": {
     "build": "构建",
@@ -222,7 +223,21 @@
       "stick33": "街机摇杆：3 + 3",
       "stick44": "街机摇杆：4 + 4",
       "stick44l": "街机摇杆：4 + 4，LB / LT 在前"
-    }
+    },
+    "customize": "为此游戏单独设置",
+    "customizeOn": "此游戏使用自己的布局和按键。关闭后重新跟随控制器页面。",
+    "customizeOff": "此游戏跟随控制器页面。开启后可在此更改按键。",
+    "yourController": "你的控制器：{{name}}",
+    "setupText": "在控制器页面设置一次：除非单独设置，所有游戏都会跟随。",
+    "open": "控制器页面",
+    "same2": "与玩家 1 相同",
+    "same2Text": "玩家 2 使用玩家 1 的布局。关闭后可为玩家 2 单独设置。",
+    "player1Text": "第一个控制器，或键盘上玩家 1 的按键。",
+    "player2Text": "第二个控制器，或键盘上玩家 2 的按键：此布局对两者都有效。",
+    "keyboardMap": "标出每位玩家按键的键盘",
+    "keyBoth": "两位玩家（冲突）",
+    "keyReserved": "保留给启动器和播放器",
+    "keyMoves": "另一位玩家的按键将移到此处。"
   },
   "layouts": {
     "default": "游戏默认",
@@ -382,5 +397,23 @@
     "viewRelease": "发布页面",
     "noNotes": "此版本没有说明。",
     "openFailed": "无法打开发布页面。"
+  },
+  "controlsPage": {
+    "title": "控制器",
+    "description": "只需设置一次控制器：除非在游戏页面单独设置，所有游戏都跟随这些设置。",
+    "layouts": "布局",
+    "layoutsText": "不同游戏的按键不同，因此每类游戏都有自己的布局。",
+    "families": {
+      "kof": "KOF 等",
+      "sf4": "街头霸王 IV",
+      "bb": "BlazBlue 等"
+    },
+    "usedBy": "使用的游戏：{{games}}",
+    "noGames": "你的游戏库中还没有这类游戏。",
+    "customized": "单独设置的游戏",
+    "customizedText": "这些游戏使用自己的布局或按键。",
+    "followAgain": "跟随这些设置",
+    "noneCustomized": "无：所有游戏都跟随这些设置。",
+    "keyboardText": "两名玩家共用一个键盘，适用于所有游戏。每位玩家的按键相当于一个控制器：按键的功能由上方的布局决定。点击一个按键，然后按下新键（Backspace 清除，Esc 取消）。"
   }
 }

@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Layout, PadArt, PadButton, PadKind } from "@/lib/data";
-import { ButtonList } from "@/pages/game/ButtonList";
-import { PadDrawing } from "@/pages/game/PadDrawing";
-import { StickDrawing, stickOrder } from "@/pages/game/StickDrawing";
+import { ButtonList } from "@/components/controls/ButtonList";
+import { PadDrawing } from "@/components/controls/PadDrawing";
+import { StickDrawing, stickOrder } from "@/components/controls/StickDrawing";
 
 /** Narrower than this (a phone, a tablet upright beside the menu), the drawing's names would be
  *  too small to read: the drawing alone, larger, then a list of its buttons. */

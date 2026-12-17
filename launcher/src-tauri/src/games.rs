@@ -14,6 +14,17 @@ pub struct Layout {
     pub pad: &'static str,
 }
 
+/// The kind of game for controls, as the launcher's controls.ts family(): Street Fighter's six
+/// buttons, the BlazBlue panel (A B C D in a row; Chaos Breaker, Persona 4 Arena, Samurai Shodown
+/// EoD too) or KOF's A B C D (and the rest).
+pub fn family(id: &str) -> &'static str {
+    match id {
+        "ssf4ae" => "sf4",
+        "bbcs" | "bbct" | "chaosbreaker" | "p4u" | "sse" => "bb",
+        _ => "kof",
+    }
+}
+
 #[derive(Serialize, Clone, Copy)]
 pub struct Game {
     /// `games/<id>` in the repository; also the build folder's name.

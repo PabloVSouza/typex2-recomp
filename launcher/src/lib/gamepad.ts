@@ -24,15 +24,17 @@ const nativeDown = new Set<string>();
   if (down) for (const f of [...nativePresses]) f(name);
 };
 
+/** The X2_PAD names of the buttons down on one pad. */
+function pressedOn(p: Gamepad): string[] {
+  const out: string[] = [];
+  p.buttons.forEach((b, i) => b.pressed && i in STANDARD && out.push(STANDARD[i]));
+  if (p.mapping !== "standard") for (const [a, name] of TRIGGER_AXES) if ((p.axes[a] ?? -1) > 0.5) out.push(name);
+  return out;
+}
+
 /** The X2_PAD names of the buttons down on every connected pad. */
 function pressedNames(): string[] {
-  const out: string[] = [];
-  for (const p of navigator.getGamepads()) {
-    if (!p) continue;
-    p.buttons.forEach((b, i) => b.pressed && i in STANDARD && out.push(STANDARD[i]));
-    if (p.mapping !== "standard") for (const [a, name] of TRIGGER_AXES) if ((p.axes[a] ?? -1) > 0.5) out.push(name);
-  }
-  return out;
+  return [...navigator.getGamepads()].flatMap((p) => (p ? pressedOn(p) : []));
 }
 
 /** What a controller's name (the Gamepad API's id: "Xbox Wireless Controller", "DualSense Wireless
@@ -43,13 +45,14 @@ export function padKind(id: string): PadKind {
   return "generic";
 }
 
-/** The first connected controller (its name, cleaned of the browser's vendor / mapping notes) and
- *  the X2_PAD names of the buttons held on any controller. */
-export function padSnapshot(): { name: string | null; kind: PadKind; held: string[] } {
-  const pad = [...navigator.getGamepads()].find((p) => p?.connected);
+/** A player's controller, as the games pick them (player 1 the first connected, player 2 the
+ *  second): its name, cleaned of the browser's vendor / mapping notes, and the X2_PAD names of its
+ *  buttons held (the Android app's own reports count for player 1). */
+export function padSnapshot(player = 0): { name: string | null; kind: PadKind; held: string[] } {
+  const pad = [...navigator.getGamepads()].filter((p) => p?.connected)[player] ?? null;
   const id = pad?.id ?? "";
   const name = id.replace(/\s*\((?:STANDARD GAMEPAD|Vendor|XInput).*\)\s*$/i, "").replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, "").trim() || null;
-  return { name, kind: padKind(id), held: [...new Set([...pressedNames(), ...nativeDown])] };
+  return { name, kind: padKind(id), held: [...new Set([...(pad ? pressedOn(pad) : []), ...(player === 0 ? nativeDown : [])])] };
 }
 
 export function readGamepadButton(timeout = 10000): Promise<string | null> {

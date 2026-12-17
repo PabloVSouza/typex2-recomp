@@ -2,7 +2,13 @@ export interface Layout { id: string; label: string; pad: string }
 export interface GameInfo { id: string; title: string; board: string; year: number; publisher: string; layouts: Layout[]; resolutions: string[] }
 /** touch: the on-screen touch pad, 0 automatic, 1 always, 2 never; touch_buttons: its buttons (X2_TOUCH_BUTTONS:
  *  "" the game's layout, "neogeo" A B C D in a row, or "1=a,2=c,..." slots 1-4 top row, 5-8 bottom) */
-export interface GameSettings { fullscreen: boolean; fps: boolean; pad: string; scale: number; vsync: boolean; resolution: string; aspect: string; display_mode: string; keys: string; log_level: number; touch: number; touch_buttons: string; env: string }
+export interface GameSettings { fullscreen: boolean; fps: boolean; pad: string; pad2: string; scale: number; vsync: boolean; resolution: string; aspect: string; display_mode: string; keys: string; log_level: number; touch: number; touch_buttons: string; env: string;
+  /** controls of its own (pad, keys), or the Controllers page's (false); unset: its own if it has a layout or keys */
+  own_controls?: boolean | null }
+/** The Controllers page (config.rs Controls): each player's controller (art, art2), button names, the
+ *  layout per kind of game (family: kof, sf4, bb; pads2 player 2's when own2, else the same as player
+ *  1) and keyboard keys every game follows unless it has its own. */
+export interface Controls { art: string; art2: string; names: string; pads: Record<string, string>; own2: boolean; pads2: Record<string, string>; keys: string }
 export interface LibraryRecord { built: number; seconds: number; size: number; functions: number }
 export interface LibraryStatus { state: "none" | "ready" | "stale"; built: LibraryRecord | null }
 /** info: null for a game not supported yet (title: its folder's name) */
@@ -16,7 +22,7 @@ export interface Package { id: string; name: string; version: string; size: numb
 export interface Kit { source: string; x2recomp: string | null; player: string | null; kind: "checkout" | "bundled" }
 export interface AppStateData {
   version: string; os: string; arch: string; data: string; data_kind: "default" | "chosen" | "portable" | "env"; kit: Kit | null; can_play: boolean; android: AndroidInfo | null;
-  catalog: GameInfo[]; games: GameEntry[]; ndk: string; jobs: number; language: string; check_updates: boolean; job: string | null; running: string | null;
+  catalog: GameInfo[]; games: GameEntry[]; ndk: string; jobs: number; language: string; controls: Controls; check_updates: boolean; job: string | null; running: string | null;
   targets: Target[]; exports: ExportRecord[]; tools: Tool[]; packages: Package[]; tools_size: number;
 }
 /** A "job" event: one step of a build, download or export. */

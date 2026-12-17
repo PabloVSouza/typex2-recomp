@@ -33,9 +33,11 @@ enum { X2P_SOUTH, X2P_EAST, X2P_WEST, X2P_NORTH, X2P_L1, X2P_R1, X2P_L2, X2P_R2,
 #define X2_PAD_TEST 0x0001
 #define X2_PAD_HOLD_SECONDS 2.0
 
-/* JVS player bits for each button (read X2_PAD on first call) */
+/* JVS player bits for each button (read X2_PAD on first call): player 1's */
 const uint16_t *x2_padmap(void);
-/* X2_PAD changed (the libretro core options): the next x2_padmap() reads it again */
+/* the same for player 0 or 1: player 2 reads X2_PAD2 when it is set, else X2_PAD (same syntax) */
+const uint16_t *x2_padmap_player(int player);
+/* X2_PAD / X2_PAD2 changed (the libretro core options): the next x2_padmap() reads them again */
 void x2_padmap_reload(void);
 /* "A+B" style label of a bit set ("-" if none), for input descriptors */
 void x2_padmap_label(uint16_t bits, char out[16]);

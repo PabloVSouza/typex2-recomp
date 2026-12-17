@@ -16,7 +16,8 @@
     "export": "Export",
     "tools": "Build-Tools",
     "log": "Log",
-    "about": "Info"
+    "about": "Info",
+    "controls": "Controller"
   },
   "jobs": {
     "build": "Build",
@@ -223,7 +224,21 @@
       "stick33": "Arcade-Stick: 3 + 3",
       "stick44": "Arcade-Stick: 4 + 4",
       "stick44l": "Arcade-Stick: 4 + 4, LB / LT zuerst"
-    }
+    },
+    "customize": "Für dieses Spiel anpassen",
+    "customizeOn": "Dieses Spiel hat eigene Belegung und Tasten. Ausschalten, um wieder der Controller-Seite zu folgen.",
+    "customizeOff": "Dieses Spiel folgt der Controller-Seite. Einschalten, um seine Tasten hier zu ändern.",
+    "yourController": "Dein Controller: {{name}}",
+    "setupText": "Einmal auf der Controller-Seite einrichten: jedes Spiel folgt ihr, außer es ist angepasst.",
+    "open": "Controller-Seite",
+    "same2": "Wie Spieler 1",
+    "same2Text": "Spieler 2 nutzt die Belegung von Spieler 1. Ausschalten, um Spieler 2 eine eigene zu geben.",
+    "player1Text": "Der erste Controller oder die Spieler-1-Tasten der Tastatur.",
+    "player2Text": "Der zweite Controller oder die Spieler-2-Tasten der Tastatur: diese Belegung gilt für beide.",
+    "keyboardMap": "Die Tastatur mit den Tasten jedes Spielers",
+    "keyBoth": "Beide Spieler (Konflikt)",
+    "keyReserved": "Für Launcher und Player reserviert",
+    "keyMoves": "Eine Taste des anderen Spielers wechselt zu diesem."
   },
   "layouts": {
     "default": "Vorgabe des Spiels",
@@ -384,5 +399,23 @@
     "viewRelease": "Release-Seite",
     "noNotes": "Diese Version hat keine Notizen.",
     "openFailed": "Die Release-Seite konnte nicht geöffnet werden."
+  },
+  "controlsPage": {
+    "title": "Controller",
+    "description": "Richte deinen Controller einmal ein: jedes Spiel folgt diesen Einstellungen, außer du passt es auf seiner Seite an.",
+    "layouts": "Belegungen",
+    "layoutsText": "Spiele haben unterschiedliche Tasten, daher hat jede Art von Spiel ihre eigene Belegung.",
+    "families": {
+      "kof": "KOF und andere",
+      "sf4": "Street Fighter IV",
+      "bb": "BlazBlue und andere"
+    },
+    "usedBy": "Verwendet von: {{games}}",
+    "noGames": "Noch kein Spiel dieser Art in deiner Bibliothek.",
+    "customized": "Angepasste Spiele",
+    "customizedText": "Diese Spiele haben eine eigene Belegung oder eigene Tasten.",
+    "followAgain": "Diesen Einstellungen folgen",
+    "noneCustomized": "Keine: jedes Spiel folgt diesen Einstellungen.",
+    "keyboardText": "Zwei Spieler an einer Tastatur, für jedes Spiel. Die Tasten jedes Spielers wirken wie ein Controller: die Knöpfe drücken, was die Belegung oben sagt. Klicke auf eine Taste und drücke dann die neue (Rücktaste löscht, Escape bricht ab)."
   }
 }

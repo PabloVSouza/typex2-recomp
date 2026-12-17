@@ -7,7 +7,7 @@ import { api, readGamepadButton } from "@/lib";
 import { useAppState } from "@/hooks";
 import { actionsFor, assign, buttonLabel, isDefault, layoutOf, padOf, PAD_BUTTONS, resetAction, type PadButton, type PadKind } from "@/lib/data";
 import { errorText } from "@/lib";
-import { ActionRow } from "@/pages/game/ActionRow";
+import { ActionRow } from "@/components/controls/ActionRow";
 
 /** One row per cabinet action: Assign takes the next button pressed on the controller. Saves a
  *  full X2_PAD string. */

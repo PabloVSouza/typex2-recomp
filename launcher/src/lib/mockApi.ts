@@ -25,7 +25,7 @@ const catalog: GameInfo[] = [
   { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", layouts: bb, resolutions: sd },
   { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", layouts: bb, resolutions: hd768 },
 ];
-const settings = { fullscreen: false, fps: false, pad: "", scale: 0, vsync: false, resolution: "", aspect: "", display_mode: "", keys: "", log_level: 0, touch: 0, touch_buttons: "", env: "" };
+const settings = { fullscreen: false, fps: false, pad: "", pad2: "", scale: 0, vsync: false, resolution: "", aspect: "", display_mode: "", keys: "", log_level: 0, touch: 0, touch_buttons: "", env: "" };
 const entry = (id: string, state: "none" | "ready" | "stale") => ({
   id, path: `/Games/${catalog.find((g) => g.id === id)!.title}`, title: catalog.find((g) => g.id === id)!.title, supported: true, settings, info: catalog.find((g) => g.id === id)!, found: true,
   library: { state, built: state === "none" ? null : { built: 1763000000, seconds: 74, size: 11228104, functions: 10967 } },
@@ -39,7 +39,7 @@ const state: AppStateData = {
   kit: { source: "~/typex2-recomp", x2recomp: "build/recompiler/x2recomp", player: "build/x2-player", kind: "checkout" },
   can_play: true, catalog, games: [entry("kof13", "ready"), entry("ssf4ae", "none"), entry("bbcs", android ? "none" : "stale"), entry("kof98um", "ready"), other],
   android: android ? { all_files: false, roms: "/storage/emulated/0/ROMs/arcade", incoming: "/storage/emulated/0/TypeX2/packs" } : null,
-  ndk: "", jobs: 0, language: "", check_updates: true, job: null, running: null,
+  ndk: "", jobs: 0, language: "", controls: { art: "pad", art2: "pad", names: "", pads: {}, own2: false, pads2: {}, keys: "" }, check_updates: true, job: null, running: null,
   targets: [
     { id: "android-retroarch", name: "RetroArch core for Android", description: "typex2_libretro_android.so with the chosen games. Copy it to RetroArch/downloads/ on the device, then Load Core → Install or Restore a Core.", needs: ["x2recomp", "cmake", "ninja", "ndk"] },
     { id: "android-packs", name: "Game packs for the Android app", description: "One pack per chosen game for the Type X2 app.", needs: ["x2recomp", "cmake", "ninja", "ndk"] },
@@ -70,6 +70,7 @@ export async function mockInvoke(cmd: string, args?: Record<string, unknown>): P
   if (cmd === "game_art") return null; // the preview has no art: cards show their plain background
   if (cmd === "save_language") state.language = args?.language as string;
   if (cmd === "allow_all_files" && state.android) state.android.all_files = true;
+  if (cmd === "save_controls") state.controls = args?.controls as typeof state.controls;
   if (cmd === "save_update_check") state.check_updates = args?.enabled as boolean;
   if (cmd === "player_path") return { added: playerOnPath };
   if (cmd === "set_player_path") playerOnPath = args?.add as boolean;

@@ -16,7 +16,8 @@
     "export": "Exportar",
     "tools": "Ferramentas",
     "log": "Log",
-    "about": "Sobre"
+    "about": "Sobre",
+    "controls": "Controles"
   },
   "jobs": {
     "build": "Compilação",
@@ -224,7 +225,21 @@
       "stick33": "Arcade stick: 3 + 3",
       "stick44": "Arcade stick: 4 + 4",
       "stick44l": "Arcade stick: 4 + 4, LB / LT primeiro"
-    }
+    },
+    "customize": "Personalizar para este jogo",
+    "customizeOn": "Este jogo tem layout e teclas próprios. Desligue para voltar a seguir a página Controles.",
+    "customizeOff": "Este jogo segue a página Controles. Ligue para mudar os botões dele aqui.",
+    "yourController": "Seu controle: {{name}}",
+    "setupText": "Configure uma vez na página Controles: todo jogo segue ela, a menos que seja personalizado.",
+    "open": "Página Controles",
+    "same2": "Igual ao jogador 1",
+    "same2Text": "O jogador 2 usa o layout do jogador 1. Desligue para dar ao jogador 2 um próprio.",
+    "player1Text": "O primeiro controle, ou as teclas do jogador 1 no teclado.",
+    "player2Text": "O segundo controle, ou as teclas do jogador 2 no teclado: este layout vale para os dois.",
+    "keyboardMap": "O teclado, com as teclas de cada jogador",
+    "keyBoth": "Os dois jogadores (conflito)",
+    "keyReserved": "Reservada para o launcher e o player",
+    "keyMoves": "Uma tecla do outro jogador passa para este."
   },
   "layouts": {
     "default": "Padrão do jogo",
@@ -386,5 +401,23 @@
     "viewRelease": "Página da versão",
     "noNotes": "Esta versão não tem notas.",
     "openFailed": "Não foi possível abrir a página da versão."
+  },
+  "controlsPage": {
+    "title": "Controles",
+    "description": "Configure seu controle uma vez: todo jogo segue estas configurações, a menos que você personalize na página dele.",
+    "layouts": "Layouts",
+    "layoutsText": "Os jogos têm botões diferentes, então cada tipo de jogo tem seu próprio layout.",
+    "families": {
+      "kof": "KOF e outros",
+      "sf4": "Street Fighter IV",
+      "bb": "BlazBlue e outros"
+    },
+    "usedBy": "Usado por: {{games}}",
+    "noGames": "Nenhum jogo deste tipo na sua biblioteca ainda.",
+    "customized": "Jogos personalizados",
+    "customizedText": "Estes jogos usam layout ou teclas próprios.",
+    "followAgain": "Seguir estas configurações",
+    "noneCustomized": "Nenhum: todo jogo segue estas configurações.",
+    "keyboardText": "Dois jogadores em um teclado, para todos os jogos. As teclas de cada jogador funcionam como um controle: os botões apertam o que o layout acima diz. Clique numa tecla e aperte a nova (Backspace apaga, Esc cancela)."
   }
 }

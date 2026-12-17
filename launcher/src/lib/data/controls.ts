@@ -116,6 +116,11 @@ export const buttonsFor = (layout: Layout, keys: string) => PAD_BUTTONS.filter((
 
 export const buttonLabel = (id: PadButton, kind: PadKind = "generic") => LABELS[kind][id] ?? id;
 
+/** Whether a game has controls of its own, as config.rs owns_controls: unset (settings saved before
+ *  the Controllers page) means its own if a layout or keys are already set. */
+export const ownsControls = (s: { pad: string; pad2?: string; keys: string; own_controls?: boolean | null }) =>
+  s.own_controls ?? (!!s.pad.trim() || !!s.pad2?.trim() || !!s.keys.trim());
+
 /** The game's action a button's keys press (undefined: none, or a combination no action names). */
 export const actionOf = (game: string, keys: string) => (keys ? actionsFor(game).find((a) => norm(a.keys) === norm(keys)) : undefined);
 

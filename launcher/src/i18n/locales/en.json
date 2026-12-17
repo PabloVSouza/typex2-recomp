@@ -16,7 +16,8 @@
     "export": "Export",
     "tools": "Build tools",
     "log": "Log",
-    "about": "About"
+    "about": "About",
+    "controls": "Controllers"
   },
   "jobs": {
     "build": "Build",
@@ -223,7 +224,21 @@
       "stick33": "Arcade stick: 3 + 3",
       "stick44": "Arcade stick: 4 + 4",
       "stick44l": "Arcade stick: 4 + 4, LB / LT first"
-    }
+    },
+    "customize": "Customize for this game",
+    "customizeOn": "This game has its own layout and keys. Turn off to follow the Controllers page again.",
+    "customizeOff": "This game follows the Controllers page. Turn on to change its buttons here.",
+    "yourController": "Your controller: {{name}}",
+    "setupText": "Set it up once on the Controllers page: every game follows it unless customized.",
+    "open": "Controllers page",
+    "same2": "Same as player 1",
+    "same2Text": "Player 2 uses player 1's layout. Turn off to give player 2 their own.",
+    "player1Text": "The first controller, or the keyboard's player 1 keys.",
+    "player2Text": "The second controller, or the keyboard's player 2 keys: this layout applies to both.",
+    "keyboardMap": "The keyboard, with each player's keys",
+    "keyBoth": "Both players (a clash)",
+    "keyReserved": "Kept for the launcher and player",
+    "keyMoves": "A key of the other player moves to this one."
   },
   "layouts": {
     "default": "Game default",
@@ -384,5 +399,23 @@
     "viewRelease": "Release page",
     "noNotes": "This release has no notes.",
     "openFailed": "Couldn't open the release page."
+  },
+  "controlsPage": {
+    "title": "Controllers",
+    "description": "Set up your controller once: every game follows these settings unless you customize it on its own page.",
+    "layouts": "Layouts",
+    "layoutsText": "Games differ in their buttons, so each kind of game has its own layout.",
+    "families": {
+      "kof": "KOF and others",
+      "sf4": "Street Fighter IV",
+      "bb": "BlazBlue and others"
+    },
+    "usedBy": "Used by: {{games}}",
+    "noGames": "No game of this kind in your library yet.",
+    "customized": "Customized games",
+    "customizedText": "These games use a layout or keys of their own.",
+    "followAgain": "Follow these settings",
+    "noneCustomized": "None: every game follows these settings.",
+    "keyboardText": "Two players on one keyboard, for every game. Each player's keys work as a controller: the buttons press what the layout above says. Click a key, then press the new one (Backspace clears it, Escape cancels)."
   }
 }

@@ -16,7 +16,8 @@
     "export": "Exportar",
     "tools": "Ferramentas",
     "log": "Registo",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "controls": "Comandos"
   },
   "jobs": {
     "build": "Compilação",
@@ -224,7 +225,21 @@
       "stick33": "Arcade stick: 3 + 3",
       "stick44": "Arcade stick: 4 + 4",
       "stick44l": "Arcade stick: 4 + 4, LB / LT primeiro"
-    }
+    },
+    "customize": "Personalizar para este jogo",
+    "customizeOn": "Este jogo tem esquema e teclas próprios. Desligue para voltar a seguir a página Comandos.",
+    "customizeOff": "Este jogo segue a página Comandos. Ligue para mudar os botões aqui.",
+    "yourController": "O seu comando: {{name}}",
+    "setupText": "Configure uma vez na página Comandos: todos os jogos a seguem, exceto se forem personalizados.",
+    "open": "Página Comandos",
+    "same2": "Igual ao jogador 1",
+    "same2Text": "O jogador 2 usa o esquema do jogador 1. Desligue para dar ao jogador 2 um próprio.",
+    "player1Text": "O primeiro comando, ou as teclas do jogador 1 no teclado.",
+    "player2Text": "O segundo comando, ou as teclas do jogador 2 no teclado: este esquema vale para os dois.",
+    "keyboardMap": "O teclado, com as teclas de cada jogador",
+    "keyBoth": "Os dois jogadores (conflito)",
+    "keyReserved": "Reservada para o launcher e o player",
+    "keyMoves": "Uma tecla do outro jogador passa para este."
   },
   "layouts": {
     "default": "Predefinido do jogo",
@@ -386,5 +401,23 @@
     "viewRelease": "Página da versão",
     "noNotes": "Esta versão não tem notas.",
     "openFailed": "Não foi possível abrir a página da versão."
+  },
+  "controlsPage": {
+    "title": "Comandos",
+    "description": "Configure o seu comando uma vez: todos os jogos seguem estas definições, exceto se personalizar um na página dele.",
+    "layouts": "Esquemas",
+    "layoutsText": "Os jogos têm botões diferentes, por isso cada tipo de jogo tem o seu próprio esquema.",
+    "families": {
+      "kof": "KOF e outros",
+      "sf4": "Street Fighter IV",
+      "bb": "BlazBlue e outros"
+    },
+    "usedBy": "Usado por: {{games}}",
+    "noGames": "Ainda não há jogos deste tipo na sua biblioteca.",
+    "customized": "Jogos personalizados",
+    "customizedText": "Estes jogos usam um esquema ou teclas próprios.",
+    "followAgain": "Seguir estas definições",
+    "noneCustomized": "Nenhum: todos os jogos seguem estas definições.",
+    "keyboardText": "Dois jogadores num teclado, para todos os jogos. As teclas de cada jogador funcionam como um comando: os botões premem o que o esquema acima diz. Clique numa tecla e prima a nova (Backspace apaga, Esc cancela)."
   }
 }

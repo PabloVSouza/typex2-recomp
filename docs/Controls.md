@@ -93,6 +93,21 @@ X2_PAD=l1=a,west=c,north=cd,r1=bcd,l2=b,south=d,east=ab,r2=abc
 X2_PAD=l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124
 ```
 
+`X2_PAD2` gives player 2 (the second controller, and the keyboard's player 2
+keys) a layout of their own, in the same syntax; without it player 2 uses
+`X2_PAD`.
+
+**The launcher's Controllers page** sets controls up once for every game: each
+player's controller or arcade stick, the button names, a layout per kind of
+game (KOF and others, Street Fighter IV, BlazBlue and others; player 2 the
+same as player 1 or their own) and both players' keyboard keys, drawn on a
+keyboard in each player's colour. Every game follows it unless *Customize for
+this game* is on on the game's page, which starts from the page's settings;
+the Controllers page lists those games and can make them follow it again.
+The launcher writes the result to each game's `x2.env` (marked as coming
+from the Controllers page), so ES-DE, RetroArch and `x2-player` started on
+its own get it too.
+
 The launcher's game page edits the layout without typing it: pick a preset,
 click a button on the drawn controller and choose what it does, or press
 Assign next to an action and then the controller button for it. The drawing

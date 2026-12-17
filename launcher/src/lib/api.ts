@@ -1,4 +1,4 @@
-import type { AppStateData, DeviceList, GameSettings, ReleaseInfo } from "@/lib/types";
+import type { AppStateData, Controls, DeviceList, GameSettings, ReleaseInfo } from "@/lib/types";
 import { mockInvoke } from "@/lib/mockApi";
 
 /** In the app: the Rust commands (src-tauri/src/lib.rs). In a plain browser (npm run dev):
@@ -20,6 +20,7 @@ export const api = {
   scanFolder: (path: string) => call<{ id: string; title: string; new: boolean }[]>("scan_folder", { path }),
   removeGame: (id: string, deleteBuilds: boolean) => call<void>("remove_game", { id, deleteBuilds }),
   saveGameSettings: (id: string, settings: GameSettings) => call<void>("save_game_settings", { id, settings }),
+  saveControls: (controls: Controls) => call<void>("save_controls", { controls }),
   saveBuildSettings: (ndk: string, jobs: number) => call<void>("save_build_settings", { ndk, jobs }),
   buildLibrary: (id: string) => call<void>("build_library", { id }),
   exportTarget: (target: string, ids: string[]) => call<void>("export", { target, ids }),

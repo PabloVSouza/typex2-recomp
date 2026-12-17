@@ -10,8 +10,9 @@
 #include "gfx/gfx.h"
 #include "jvs.h"
 
-static uint16_t map[X2P_COUNT];
-static int ready;
+/* per player: X2_PAD, and X2_PAD2 for player 2 when set (else player 2 follows X2_PAD) */
+static uint16_t maps[2][X2P_COUNT];
+static int ready[2];
 
 static const char *const names[X2P_COUNT] = {"south", "east", "west", "north", "l1", "r1", "l2", "r2", "l3", "r3"};
 static const struct {
@@ -73,7 +74,7 @@ static uint16_t keys_bits(const char *s) {
     return v;
 }
 
-static void parse(const char *spec) {
+static void parse(const char *spec, uint16_t *map) {
     char buf[256];
     snprintf(buf, sizeof buf, "%s", spec);
     for (char *save = NULL, *tok = strtok_r(buf, ", ", &save); tok; tok = strtok_r(NULL, ", ", &save)) {
@@ -84,7 +85,7 @@ static void parse(const char *spec) {
         for (int i = 0; i < X2P_COUNT; i++)
             if (!strcasecmp(tok, names[i])) b = i;
         if (b < 0) {
-            x2_log("X2_PAD: unknown button '%s'", tok);
+            x2_log("X2_PAD%s: unknown button '%s'", map == maps[1] ? "2" : "", tok);
             continue;
         }
         map[b] = keys_bits(eq + 1);
@@ -92,12 +93,16 @@ static void parse(const char *spec) {
 }
 
 void x2_padmap_reload(void) {
-    memset(map, 0, sizeof map);
-    ready = 0;
+    memset(maps, 0, sizeof maps);
+    ready[0] = ready[1] = 0;
 }
 
-const uint16_t *x2_padmap(void) {
-    if (!ready) {
+const uint16_t *x2_padmap(void) { return x2_padmap_player(0); }
+
+const uint16_t *x2_padmap_player(int player) {
+    int p = player == 1;
+    uint16_t *map = maps[p];
+    if (!ready[p]) {
         if (!strcmp(game_id(), "ssf4ae")) {
             /* six buttons: punches on the top row (Y X R1), kicks below (B A R2),
              * L1 / L2 all three punches / kicks */
@@ -125,9 +130,10 @@ const uint16_t *x2_padmap(void) {
             map[X2P_L1] = kof_button(1) | kof_button(2) | kof_button(3);
         }
         /* L3 / R3 stay free: frontends commonly use them as hotkeys */
-        const char *e = getenv("X2_PAD");
-        if (e && *e) parse(e);
-        ready = 1;
+        const char *e = getenv("X2_PAD"), *e2 = getenv("X2_PAD2");
+        if (p && e2 && *e2) e = e2;
+        if (e && *e) parse(e, map);
+        ready[p] = 1;
     }
     return map;
 }

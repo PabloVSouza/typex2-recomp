@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type Page = "library" | "game" | "export" | "tools" | "log" | "about";
+export type Page = "library" | "game" | "controls" | "export" | "tools" | "log" | "about";
 
 interface Ui {
   page: Page;
@@ -16,7 +16,7 @@ interface Ui {
 
 // "#tools", "#game:kof13": open on that page (screenshots of the browser preview)
 const [hashPage, hashGame] = (typeof location !== "undefined" ? location.hash.slice(1) : "").split(":");
-const PAGES: Page[] = ["library", "game", "export", "tools", "log", "about"];
+const PAGES: Page[] = ["library", "game", "controls", "export", "tools", "log", "about"];
 const MENU_KEY = "x2.menuHidden";
 const stored = (() => {
   try {

@@ -195,7 +195,12 @@ pub fn sync(config: &mut Config) -> bool {
                 if let Ok(t) = fs::read_to_string(Path::new(&g.path).join("x2.env")) {
                     let mut s = GameSettings::from_env_file(&t);
                     s.fullscreen = g.settings.fullscreen; // not in x2.env
-                    if s.env_file() != g.settings.env_file() {
+                    // following the Controllers page: what it wrote is not the game's own layout
+                    if !s.owns_controls() {
+                        (s.pad, s.keys) = (g.settings.pad.clone(), g.settings.keys.clone());
+                    }
+                    let c = &config.controls;
+                    if s.resolved(&g.id, c).env_file() != g.settings.resolved(&g.id, c).env_file() {
                         g.settings = s;
                         changed = true;
                     }
@@ -244,11 +249,11 @@ pub fn delete_pack(id: &str) -> Result<()> {
     Ok(())
 }
 
-/// Writes the game's settings to its folder's `x2.env`.
-pub fn write_env(entry: &GameEntry) -> Result<()> {
+/// Writes the game's settings, its controls or the Controllers page's, to its folder's `x2.env`.
+pub fn write_env(entry: &GameEntry, controls: &crate::config::Controls) -> Result<()> {
     let dir = Path::new(&entry.path);
     let (file, tmp) = (dir.join("x2.env"), dir.join("x2.env.tmp"));
-    fs::write(&tmp, entry.settings.env_file())
+    fs::write(&tmp, entry.settings.resolved(&entry.id, controls).env_file())
         .and_then(|_| fs::rename(&tmp, &file))
         .map_err(|e| format!("Could not save {}: {e}. Allow \"All files access\" for this app.", file.display()))
 }

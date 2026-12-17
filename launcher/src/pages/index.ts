@@ -1,4 +1,5 @@
 export * from "@/pages/about";
+export * from "@/pages/controls";
 export * from "@/pages/export";
 export * from "@/pages/game";
 export * from "@/pages/library";

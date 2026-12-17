@@ -389,7 +389,7 @@ int x2_read_pad_input(void) {
     return 0;
 }
 
-static u16 pad_bits(SDL_Gamepad *g) {
+static u16 pad_bits(SDL_Gamepad *g, int player) {
     if (!g) return 0;
     u16 v = 0;
     const int dead = 16000;
@@ -398,8 +398,8 @@ static u16 pad_bits(SDL_Gamepad *g) {
     if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_DOWN) || ly > dead) v |= JVS_DOWN;
     if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_LEFT) || lx < -dead) v |= JVS_LEFT;
     if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_RIGHT) || lx > dead) v |= JVS_RIGHT;
-    /* buttons per padmap.h (default: FBNeo's Neo Geo pad layout, or X2_PAD) */
-    const u16 *map = x2_padmap();
+    /* buttons per padmap.h (default: FBNeo's Neo Geo pad layout, or X2_PAD / X2_PAD2) */
+    const u16 *map = x2_padmap_player(player);
     static const SDL_GamepadButton face[4] = {SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_WEST,
                                               SDL_GAMEPAD_BUTTON_NORTH};
     for (int i = 0; i < 4; i++)
@@ -548,7 +548,7 @@ static void keymap_init(void) {
 /* a player's keys as cabinet bits; *coin set while their coin key is down */
 static u16 key_bits(const bool *k, int p, bool *coin) {
     static const u16 dirs[KA_PAD] = {JVS_UP, JVS_DOWN, JVS_LEFT, JVS_RIGHT, JVS_START, 0};
-    const u16 *map = x2_padmap();
+    const u16 *map = x2_padmap_player(p);
     u16 v = 0;
     for (int a = 0; a < KA_COUNT; a++) {
         SDL_Scancode sc = keymap[p][a];
@@ -571,12 +571,12 @@ static void update_inputs(void) {
     bool kcoin1 = false, kcoin2 = false;
     u16 p1 = key_bits(k, 0, &kcoin1), p2 = key_bits(k, 1, &kcoin2);
     if (k[SDL_SCANCODE_F1]) p1 |= JVS_SERVICE;
-    p1 |= pad_bits(pads[0]);
+    p1 |= pad_bits(pads[0], 0);
     u16 touch_bits;
     bool touch_coin, touch_test;
     x2_touch_state(&touch_bits, &touch_coin, &touch_test);
     p1 |= touch_bits;
-    p2 |= pad_bits(pads[1]);
+    p2 |= pad_bits(pads[1], 1);
     bool coin1 = kcoin1 || touch_coin || (pads[0] && SDL_GetGamepadButton(pads[0], SDL_GAMEPAD_BUTTON_BACK));
     bool coin2 = kcoin2 || (pads[1] && SDL_GetGamepadButton(pads[1], SDL_GAMEPAD_BUTTON_BACK));
     /* Test from the pad: a button mapped to it (X2_PAD), or Back held down */

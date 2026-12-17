@@ -16,7 +16,8 @@
     "export": "Exportar",
     "tools": "Herramientas",
     "log": "Registro",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "controls": "Mandos"
   },
   "jobs": {
     "build": "Compilación",
@@ -224,7 +225,21 @@
       "stick33": "Stick arcade: 3 + 3",
       "stick44": "Stick arcade: 4 + 4",
       "stick44l": "Stick arcade: 4 + 4, LB / LT primero"
-    }
+    },
+    "customize": "Personalizar para este juego",
+    "customizeOn": "Este juego tiene su propia distribución y teclas. Desactívalo para volver a seguir la página Mandos.",
+    "customizeOff": "Este juego sigue la página Mandos. Actívalo para cambiar sus botones aquí.",
+    "yourController": "Tu mando: {{name}}",
+    "setupText": "Configúralo una vez en la página Mandos: todos los juegos la siguen salvo que los personalices.",
+    "open": "Página Mandos",
+    "same2": "Igual que el jugador 1",
+    "same2Text": "El jugador 2 usa la distribución del jugador 1. Desactívalo para darle una propia.",
+    "player1Text": "El primer mando, o las teclas del jugador 1 en el teclado.",
+    "player2Text": "El segundo mando, o las teclas del jugador 2 en el teclado: esta distribución vale para ambos.",
+    "keyboardMap": "El teclado, con las teclas de cada jugador",
+    "keyBoth": "Ambos jugadores (conflicto)",
+    "keyReserved": "Reservada para el lanzador y el reproductor",
+    "keyMoves": "Una tecla del otro jugador pasa a este."
   },
   "layouts": {
     "default": "Del juego",
@@ -386,5 +401,23 @@
     "viewRelease": "Página de la versión",
     "noNotes": "Esta versión no tiene notas.",
     "openFailed": "No se pudo abrir la página de la versión."
+  },
+  "controlsPage": {
+    "title": "Mandos",
+    "description": "Configura tu mando una vez: todos los juegos siguen estos ajustes salvo que personalices uno en su página.",
+    "layouts": "Distribuciones",
+    "layoutsText": "Los juegos tienen botones distintos, así que cada tipo de juego tiene su propia distribución.",
+    "families": {
+      "kof": "KOF y otros",
+      "sf4": "Street Fighter IV",
+      "bb": "BlazBlue y otros"
+    },
+    "usedBy": "Lo usan: {{games}}",
+    "noGames": "Aún no hay juegos de este tipo en tu biblioteca.",
+    "customized": "Juegos personalizados",
+    "customizedText": "Estos juegos usan una distribución o teclas propias.",
+    "followAgain": "Seguir estos ajustes",
+    "noneCustomized": "Ninguno: todos los juegos siguen estos ajustes.",
+    "keyboardText": "Dos jugadores en un teclado, para todos los juegos. Las teclas de cada jugador funcionan como un mando: los botones pulsan lo que dice la distribución de arriba. Haz clic en una tecla y pulsa la nueva (Retroceso la borra, Escape cancela)."
   }
 }
