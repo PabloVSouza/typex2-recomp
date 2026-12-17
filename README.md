@@ -156,6 +156,7 @@ screen they were saved on, until the game is closed:
 ## Documentation
 
 Everything is in [`docs/`](docs/Home.md), also published as the
+[documentation site](https://pablovsouza.github.io/typex2-recomp/) and the
 [wiki](https://github.com/PabloVSouza/typex2-recomp/wiki):
 
 - [Android and RetroArch](docs/Android-and-RetroArch.md): installing the core

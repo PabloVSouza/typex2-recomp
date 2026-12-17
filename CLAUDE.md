@@ -36,7 +36,10 @@ game comes as a pack (`x2-<size>-<entry>.so`) built on a computer.
 Every game in the maintainer's collection is playable except Samurai Shodown: Edge of Destiny, in progress.
 
 Documentation lives in `docs/` (also published as the GitHub wiki by
-`tools/wiki_sync.sh`): `docs/Game-Status.md` tracks every Type X / X2 game,
+`tools/wiki_sync.sh`, and as the site https://pablovsouza.github.io/typex2-recomp/ by
+`.github/workflows/pages.yml` on each push of `docs/`: VitePress, `docs/.vitepress/config.mts`,
+sidebar from `docs/_Sidebar.md`; `cd docs && npm install && npm run build` must pass, it fails
+on dead links): `docs/Game-Status.md` tracks every Type X / X2 game,
 each supported game has a `docs/Game-*.md` page, and `docs/Progress-Log.md`
 gets an entry per milestone. Update them with the README.
 

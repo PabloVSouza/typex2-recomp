@@ -47,12 +47,12 @@ computer.
 
 <table>
   <tr>
-    <td><img src="images/android-library.jpg" width="400" alt="The Android app's library"></td>
-    <td><img src="images/android-game.jpg" width="400" alt="A game's page in the Android app"></td>
+    <td><img src="./images/android-library.jpg" width="400" alt="The Android app's library"></td>
+    <td><img src="./images/android-game.jpg" width="400" alt="A game's page in the Android app"></td>
   </tr>
   <tr>
-    <td><img src="images/android-settings.jpg" width="400" alt="Display settings: FPS counter, render scale, touch pad and touch buttons"></td>
-    <td><img src="images/android-controls.jpg" width="400" alt="Control settings: a layout preset and each button's assignment"></td>
+    <td><img src="./images/android-settings.jpg" width="400" alt="Display settings: FPS counter, render scale, touch pad and touch buttons"></td>
+    <td><img src="./images/android-controls.jpg" width="400" alt="Control settings: a layout preset and each button's assignment"></td>
   </tr>
 </table>
 
