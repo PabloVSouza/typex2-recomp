@@ -3,7 +3,7 @@
 // languages (tools/docs_i18n.sh lists those behind their English page), each with its sidebar
 // from its _Sidebar.md.
 //   cd docs && npm install && npm run dev
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type DefaultTheme, type LocaleSpecificConfig } from "vitepress";
@@ -67,8 +67,11 @@ const nav = (download: string): DefaultTheme.NavItem[] => [
 ];
 const DOWNLOAD: Record<string, string> = { de: "Download", es: "Descargar", fr: "Télécharger", ja: "ダウンロード", ko: "다운로드", "pt-BR": "Baixar", "pt-PT": "Transferir", "zh-CN": "下载" };
 
-/** The languages translated so far (a folder with its sidebar). */
-const translated = Object.keys(LANGS).filter((l) => existsSync(`${docs}/${l}/_Sidebar.md`));
+/** The languages on the site: those with every English page translated. A language still being
+ *  translated stays in its folder, out of the site, until its last page is there. */
+const pages = readdirSync(docs).filter((f) => f.endsWith(".md"));
+const translated = Object.keys(LANGS).filter((l) => pages.every((p) => existsSync(`${docs}/${l}/${p}`)));
+const unfinished = Object.keys(LANGS).filter((l) => !translated.includes(l));
 const locales: Record<string, LocaleSpecificConfig<DefaultTheme.Config> & { label: string }> = {
   root: { label: "English", lang: "en", themeConfig: { sidebar: sidebar(""), nav: nav("Download") } },
 };
@@ -93,7 +96,7 @@ export default defineConfig({
   lastUpdated: true,
   // each language's home page is its index; release notes and the sidebars are no pages
   rewrites: Object.fromEntries([["Home.md", "index.md"], ...translated.map((l) => [`${l}/Home.md`, `${l}/index.md`])]),
-  srcExclude: ["**/_Sidebar.md", "releases/**", "node_modules/**"],
+  srcExclude: ["**/_Sidebar.md", "releases/**", "node_modules/**", ...unfinished.map((l) => `${l}/**`)],
   head: [["link", { rel: "icon", href: "/typex2-recomp/favicon.png" }]],
   markdown: {
     config(md) {

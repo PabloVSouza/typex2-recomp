@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lists the documentation's translations (docs/<lang>/*.md, the launcher's languages) that are
+# Lists the documentation's translations (docs/<lang>/*.md: Spanish, French, both Portuguese) that are
 # missing or behind their English page (docs/*.md). Each translation starts with
 #   <!-- translated from docs/<Page>.md at <commit> -->
 # naming the English page's commit it follows; after updating a translation, set it to the commit
@@ -7,7 +7,7 @@
 #   tools/docs_i18n.sh [lang...]   exit status 1 when something is missing or behind
 set -eu
 cd "$(dirname "$0")/.."
-langs=${*:-de es fr ja ko pt-BR pt-PT zh-CN}
+langs=${*:-es fr pt-BR pt-PT}
 status=0
 for lang in $langs; do
     for en in docs/*.md; do

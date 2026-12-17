@@ -1,0 +1,177 @@
+<!-- translated from docs/Game-Status.md at 94cebc6 -->
+
+# Status dos jogos
+
+Progresso de cada jogo preservado das placas Taito Type X, Type X+ e Type X2,
+incluindo os títulos NESiCAxLive. Cada jogo tem um status: jogável, planejado
+ou ainda não iniciado.
+
+A lista inclui apenas jogos que hoje se sabe que rodam em hardware de PC. A
+referência é a [lista de compatibilidade do TeknoParrot](https://teknoparrot.com/en/Compatibility),
+consultada em novembro de 2026, e a placa indicada nela para cada jogo. Os anos
+de lançamento vêm do artigo [Taito Type X](https://en.wikipedia.org/wiki/Taito_Type_X)
+da Wikipédia. Jogos que só existem no hardware original ficam de fora. Conhece
+um jogo que deveria estar aqui? Abra uma issue.
+
+## Níveis de status {#status-levels}
+
+| Nível | Significado |
+|---|---|
+| **Jogável** | Modo attract, ficha / start, seleção de personagens e partidas completas a 60 fps, sem nenhum impedimento conhecido. |
+| **Jogável, com problemas** | Joga do início ao fim, com problemas listados na página do jogo (lentidão, recurso faltando). |
+| **Inicia** | Chega ao modo attract ou a um menu, mas a jogabilidade está incompleta ou quebrada. |
+| **Planejado** | Escolhido como um próximo port; os requisitos dele são pesquisados na sua página. |
+| Não iniciado | Ainda não desenvolvido. |
+
+Plataformas:
+- **macOS**: o executável SDL3 independente (`build/x2-<id>`).
+- **App Android**: o app Type X2 (`com.typex2.recomp`, o launcher no Android) rodando pacotes de jogos, também aberto pelo ES-DE.
+- **RetroArch**: o core `typex2_libretro`.
+
+Os resultados vêm dos dois [dispositivos de teste](Hardware.md#test-devices): um Mac
+com Apple M3 Pro para o macOS, e um Samsung Galaxy Tab A11 (8 GB / 128 GB,
+Mali-G57 MC2) para o Android.
+
+## Jogos suportados {#supported-games}
+
+| Jogo | Placa | Ano | id em `games/` | macOS | App Android | RetroArch (Android) | Página |
+|---|---|---|---|---|---|---|---|
+| The King of Fighters XII | Type X2 | 2009 | `kof12` | Jogável | Jogável | Jogável | [KOF XII](Game-KOF-XII.md) |
+| The King of Fighters XIII | Type X2 | 2010 | `kof13` | Jogável | Jogável | Jogável | [KOF XIII](Game-KOF-XIII.md) |
+| The King of Fighters XIII Climax | Type X2 | 2012 | `kof13cl` | Jogável | Jogável | Jogável | [KOF XIII Climax](Game-KOF-XIII-Climax.md) |
+| Super Street Fighter IV Arcade Edition | Type X2 | 2010 | `ssf4ae` | Jogável | Jogável | Jogável | [SSF4 AE](Game-SSF4-AE.md) |
+| BlazBlue: Continuum Shift | Type X2 | 2009 | `bbcs` | Jogável | Jogável | Jogável | [BlazBlue CS](Game-BlazBlue-CS.md) |
+| BlazBlue: Calamity Trigger | Type X2 | 2008 | `bbct` | Jogável | Jogável | Jogável, com problemas | [BlazBlue CT](Game-BlazBlue-CT.md) |
+| The King of Fighters '98 Ultimate Match | Type X | 2008 | `kof98um` | Jogável | Jogável | Jogável | [KOF '98 UM](Game-KOF-98-UM.md) |
+| The King of Fighters: Maximum Impact Regulation A | Type X2 | 2007 | `kofmira` | Jogável | Jogável | Lutas a 60 fps (automatizado) | [KOF MI Regulation A](Game-KOF-MI-Regulation-A.md) |
+| Samurai Shodown: Edge of Destiny | Type X2 | 2008 | `sse` | Modo arcade roda (automatizado: vitórias, derrotas, continue) | Lutas rodam, 60 fps (modo SD) | Lutas a 60 fps (automatizado) | [Samurai Shodown EoD](Game-Samurai-Shodown-EoD.md) |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | Type X2 (NESiCAxLive) | 2012 | `goketsuji` | Jogável | Jogável | não testado | [Gouketsuji Matsuri](Game-Gouketsuji-Matsuri.md) |
+| The King of Fighters 2002 Unlimited Match | Type X2 (NESiCAxLive) | 2011 | `kof2002um` | Jogável | Jogável | não testado | [KOF 2002 UM](Game-KOF-2002-UM.md) |
+| The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Jogável | Jogável | não testado | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
+| Chaos Breaker | Type X | 2004 | `chaosbreaker` | Jogável | Jogável | não testado | [Chaos Breaker](Game-Chaos-Breaker.md) |
+| Persona 4 The Ultimate in Mayonaka Arena | Type X2 (NESiCAxLive) | 2012 | `p4u` | Jogável | Jogável | não testado | [Persona 4 Arena](Game-Persona-4-Arena.md) |
+
+Todos os jogos suportados vêm no mesmo core do RetroArch e no mesmo app
+Android. Ambos identificam o jogo pelo executável (`game.exe`, ou `launcher.exe`
+no KOF '98 UM).
+
+## Biblioteca do Type X2 {#type-x2-library}
+
+| Jogo | Ano | Status |
+|---|---|---|
+| Battle Fantasia | 2007 | Não iniciado |
+| **BlazBlue: Calamity Trigger** | 2008 | **Jogável, com problemas** |
+| **BlazBlue: Continuum Shift** | 2009 | **Jogável** |
+| Chase H.Q. 2 | 2007 | Não iniciado |
+| Cyber Diver | 2009 | Não iniciado |
+| D1GP Arcade | 2007 | Não iniciado |
+| Darius Burst: Another Chronicle | 2010 | Não iniciado |
+| Elevator Action Death Parade | 2009 | Não iniciado |
+| Gaia Attack 4 | 2010 | Não iniciado |
+| Gouketsuji Ichizoku: Senzo Kuyou | 2009 | Não iniciado |
+| Haunted Museum | 2009 | Não iniciado |
+| Haunted Museum II | 2010 | Não iniciado |
+| **The King of Fighters: Maximum Impact Regulation A** | 2007 | **Jogável** |
+| **The King of Fighters XII** | 2009 | **Jogável** |
+| **The King of Fighters XIII** | 2010 | **Jogável** |
+| **The King of Fighters XIII Climax** | 2012 | **Jogável** |
+| Music Gun Gun! 2 | 2011 | Não iniciado |
+| Samurai Shodown: Edge of Destiny (Samurai Spirits Sen) | 2008 | Lutas rodam (macOS, Android) |
+| Senko no Ronde Duo - Dis-United Order | 2009 | Não iniciado |
+| Sonic Blast Heroes | 2011 | Não iniciado |
+| Street Fighter IV | 2008 | Não iniciado |
+| Super Street Fighter IV Arcade Edition (Ver.1.0) | 2010 | Não iniciado |
+| **Super Street Fighter IV Arcade Edition (Export)** | 2010 | **Jogável, com problemas** |
+| Super Street Fighter IV Arcade Edition Ver.2012 | 2011 | Não iniciado |
+| Wacky Races | 2009 | Não iniciado |
+
+## Biblioteca do NESiCAxLive {#nesicaxlive-library}
+
+O NESiCAxLive era o serviço de download da Taito para gabinetes Type X2 (a
+partir de 2010). Esses builds podem precisar de um loader diferente dos
+lançamentos em disco / HDD acima.
+
+| Jogo | Ano | Status |
+|---|---|---|
+| 3D Cosplay Mahjong | — | Não iniciado |
+| Akai Katana Shin | 2012 | Não iniciado |
+| Aquapazza: Aquaplus Dream Match | 2011 | Não iniciado |
+| Arcana Heart 2 | 2012 | Não iniciado |
+| Arcana Heart 3 Love Max Six Stars!!!!!! | 2014 | Não iniciado |
+| BlazBlue: Central Fiction | 2015 | Não iniciado |
+| BlazBlue: Chrono Phantasma | 2012 | Não iniciado |
+| BlazBlue: Continuum Shift II | 2010 | Não iniciado |
+| Chaos Breaker | 2012 | Não iniciado |
+| Chaos Code: New Sign of Catastrophe | 2013 | Não iniciado |
+| Crimzon Clover | 2013 | Não iniciado |
+| Daemon Bride - Additional Gain | 2011 | Não iniciado |
+| Dark Awake: The King Has No Name | 2012 | Não iniciado |
+| Do Not Fall: Run For Your Drink | 2013 | Não iniciado |
+| Dragon Dance | 2011 | Não iniciado |
+| Elevator Action | 2014 | Não iniciado |
+| EN-Eins Perfektewelt | 2012 | Não iniciado |
+| Exception | 2011 | Não iniciado |
+| **Gouketsuji Ichizoku Matsuri Senzo Kuyou** | 2012 | **Jogável** |
+| Homura | 2012 | Não iniciado |
+| Hyper Street Fighter II: The Anniversary Edition | 2014 | Não iniciado |
+| Ikaruga | 2013 | Não iniciado |
+| **The King of Fighters '98 Ultimate Match Final Edition** | 2011 | **Jogável** |
+| **The King of Fighters 2002 Unlimited Match** | 2011 | **Jogável** |
+| The King of Fighters XIII Climax | 2013 | Não iniciado |
+| Magical Beat | 2012 | Não iniciado |
+| Nitroplus Blasterz: Heroines Infinite Duel | 2015 | Não iniciado |
+| **Persona 4: The Ultimate in Mayonaka Arena** | 2012 | **Jogável** |
+| Persona 4: The Ultimax Ultra Suplex Hold | 2013 | Não iniciado |
+| Psychic Force 2012 | 2012 | Não iniciado |
+| Puzzle Bobble | 2012 | Não iniciado |
+| Raiden III | 2012 | Não iniciado |
+| Raiden IV | 2012 | Não iniciado |
+| Rastan Saga | — | Não iniciado |
+| Senko no Ronde Duo - Dis-United Order | 2011 | Não iniciado |
+| Skullgirls 2nd Encore | 2015 | Não iniciado |
+| Space Invaders | 2012 | Não iniciado |
+| Spica Adventure | 2011 | Não iniciado |
+| Strania -The Stella Machina- | 2011 | Não iniciado |
+| Street Fighter III 3rd Strike: Fight for the Future | 2014 | Não iniciado |
+| Street Fighter Zero 3 | 2014 | Não iniciado |
+| Suggoi! Arcana Heart 2 | 2012 | Não iniciado |
+| The Rumble Fish 2 | 2012 | Não iniciado |
+| Tottemo E Mahjong | 2013 | Não iniciado |
+| Trouble Witches AC | 2012 | Não iniciado |
+| Ultra Street Fighter IV | 2014 | Não iniciado |
+| Vampire Savior: The Lord of Vampire | 2014 | Não iniciado |
+
+## Biblioteca do Type X / Type X+ {#type-x--type-x-library}
+
+O Type X roda a mesma família de sistema operacional (Windows XP Embedded em x86
+de 32 bits) em hardware mais antigo: uma GPU AGP da classe Radeon 9600 e um
+chipset Intel 865G. O recompilador deve funcionar sem mudanças. O runtime pode
+precisar de interfaces DirectX mais antigas (Direct3D 8, DirectDraw) e da
+configuração de I/O da placa. O Type X+ é o Type X com uma placa de vídeo mais
+forte.
+
+| Jogo | Placa | Ano | Status |
+|---|---|---|---|
+| Battle Gear 4 | Type X+ | 2005 | Não iniciado |
+| Battle Gear 4 Tuned | Type X+ | 2006 | Não iniciado |
+| **Chaos Breaker** | Type X | 2004 | **Jogável** |
+| Giga Wing Generations | Type X | 2004 | Não iniciado |
+| K-On! After School Rhythm Selection | Type X | 2013 | Não iniciado |
+| **The King of Fighters '98 Ultimate Match** | Type X | 2008 | **Jogável** |
+| The King of Fighters: Sky Stage | Type X | 2010 | Não iniciado |
+| New Super Mario Bros. Wii Coin World | Type X | — | Não iniciado |
+| Raiden III | Type X | 2005 | Não iniciado |
+| Raiden IV | Type X | 2007 | Não iniciado |
+| Shikigami no Shiro III | Type X | 2006 | Não iniciado |
+| Spica Adventure | Type X | 2005 | Não iniciado |
+| Taisen Hot Gimmick 5: Mirai Eigou | Type X | 2006 | Não iniciado |
+| Tetris The Grand Master 3: Terror Instinct | Type X | 2005 | Não iniciado |
+| Trouble Witches AC | Type X | 2009 | Não iniciado |
+| Valve Limit R | Type X | 2006 | Não iniciado |
+
+## Próximos ports mais fáceis {#easiest-next-ports}
+
+Jogos feitos da mesma forma que títulos que já rodam devem vir primeiro:
+- Street Fighter IV e SSF4 AE Ver.1.0 / Ver.2012 compartilham a engine do SSF4 AE.
+- BlazBlue: Continuum Shift II compartilha a engine do Continuum Shift.
+- KOF XIII Climax para NESiCAxLive compartilha a engine do Climax.
