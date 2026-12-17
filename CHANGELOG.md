@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.5 - 2026-12-17
 
 - **Set up your controller on a picture of it.** The launcher's game page now draws a controller
   with what each button does in that game (A, A + B, throw, ...), and lights up the buttons you
