@@ -13,6 +13,10 @@ games are recompiled on your computer from your own files.
   uses four; `e` and `f` in `X2_PAD`, and E and F in the launcher's controls screen, send the
   other two, so a 6-button layout no longer needs a modified build. The default layout is
   unchanged ([Controls](docs/Controls.md#x2_pad) has an example with E on L1 and F on R1).
+- **The launcher's controls screen fits Chaos Breaker and Persona 4 Arena.** It treated them as
+  KOF games: it showed KOF's buttons, and a layout saved there sent C to the wrong cabinet
+  button. They now get the BlazBlue panel they play on (A B C D), as the games themselves do.
+  If you saved a layout for either game in the launcher, reset it on its game page.
 
 ## 0.9.4 - 2026-12-14
 

@@ -78,7 +78,8 @@ const DEFAULTS: Record<Family, string> = {
 
 function family(game: string): Family {
   if (game === "ssf4ae") return "sf4";
-  if (game === "bbcs" || game === "bbct" || game === "sse") return "bb"; // Samurai Shodown EoD: the same panel
+  // the BlazBlue panel, as padmap.c is_blazblue(): Chaos Breaker, Persona 4 Arena, Samurai Shodown EoD too
+  if (["bbcs", "bbct", "chaosbreaker", "p4u", "sse"].includes(game)) return "bb";
   return "kof";
 }
 
