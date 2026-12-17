@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Full screen at start works with a changed display mode.** A game set to start in full
+  screen with a display mode of its own (a CRT at 640×480, for example) flickered and showed the
+  picture too large until F11 was pressed twice; it now goes full screen cleanly
+  ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)). On a desktop smaller than
+  1280×720 the window also fits the screen.
+
 ## 0.9.7 - 2026-12-17
 
 - **Controllers start with the console layouts.** Each game's default controller layout is now

@@ -677,13 +677,27 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
 #ifdef X2_VULKAN
     use_vk = !(getenv("X2_RENDERER") && !strcmp(getenv("X2_RENDERER"), "gl"));
 #endif
-    win = SDL_CreateWindow("Type X2 recomp", 1280, 720,
+    /* The window starts windowed and hidden when it goes full screen: full screen comes after the
+     * renderer and the display mode are set up, as F11 does it. Created full screen, the window took
+     * the desktop's size and then the display mode switch (X2_DISPLAY_MODE: a CRT at 640x480 on
+     * Windows) flickered and left the picture too large until F11 was pressed twice (#19). */
+    int win_w = 1280, win_h = 720;
+    SDL_Rect usable;
+    if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &usable) && usable.w > 0 && usable.h > 0 &&
+        (usable.w < win_w || usable.h < win_h)) { /* a small desktop: a 16:9 window that fits */
+        win_w = usable.w * 9 / 10;
+        win_h = win_w * 9 / 16;
+        if (win_h > usable.h * 9 / 10) {
+            win_h = usable.h * 9 / 10;
+            win_w = win_h * 16 / 9;
+        }
+    }
+    win = SDL_CreateWindow("Type X2 recomp", win_w, win_h,
                            (use_metal ? SDL_WINDOW_METAL
                             : use_vk  ? SDL_WINDOW_VULKAN
                                       : SDL_WINDOW_OPENGL) |
                                SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
-                               (fullscreen ? SDL_WINDOW_FULLSCREEN : 0) |
-                               (getenv("X2_NOPRESENT") ? SDL_WINDOW_HIDDEN : 0));
+                               (fullscreen || getenv("X2_NOPRESENT") ? SDL_WINDOW_HIDDEN : 0));
     if (!win) x2_fatal("SDL_CreateWindow: %s", SDL_GetError());
 #ifdef X2_METAL
     if (use_metal) {
@@ -694,7 +708,7 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
             if (view) SDL_Metal_DestroyView(view);
             SDL_WindowFlags fl = SDL_GetWindowFlags(win);
             SDL_DestroyWindow(win);
-            win = SDL_CreateWindow("Type X2 recomp", 1280, 720, (fl & ~SDL_WINDOW_METAL) | SDL_WINDOW_OPENGL);
+            win = SDL_CreateWindow("Type X2 recomp", win_w, win_h, (fl & ~SDL_WINDOW_METAL) | SDL_WINDOW_OPENGL);
             if (!win) x2_fatal("SDL_CreateWindow: %s", SDL_GetError());
         }
     }
@@ -705,7 +719,7 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
         use_vk = false;
         SDL_WindowFlags fl = SDL_GetWindowFlags(win);
         SDL_DestroyWindow(win);
-        win = SDL_CreateWindow("Type X2 recomp", 1280, 720, (fl & ~SDL_WINDOW_VULKAN) | SDL_WINDOW_OPENGL);
+        win = SDL_CreateWindow("Type X2 recomp", win_w, win_h, (fl & ~SDL_WINDOW_VULKAN) | SDL_WINDOW_OPENGL);
         if (!win) x2_fatal("SDL_CreateWindow: %s", SDL_GetError());
     }
 #endif
@@ -737,6 +751,11 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
             x2_log("full screen in display mode %dx%d@%.0f", mode.w, mode.h, mode.refresh_rate);
         else
             x2_log("no display mode near %s: %s", dm, SDL_GetError());
+    }
+    if (fullscreen) {
+        SDL_SetWindowFullscreen(win, true);
+        if (!getenv("X2_NOPRESENT")) SDL_ShowWindow(win);
+        SDL_SyncWindow(win);
     }
 
     /* audio is opened (and retried) off the main loop: CoreAudio calls can
