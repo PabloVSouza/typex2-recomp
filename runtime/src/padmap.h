@@ -15,12 +15,13 @@
  *
  * X2_PAD overrides the map as "button=keys" pairs, e.g.
  *   X2_PAD=south=b,east=ab,west=d,north=cd,l1=c,r1=bcd,l2=a,r2=abc,l3=t
- * buttons: south east west north l1 r1 l2 r2 l3 r3; keys: any of a b c d (KOF's
- * A-D), 1-6 (cabinet SHOT1-6, any game), t (Test),
+ * buttons: south east west north l1 r1 l2 r2 l3 r3; keys: any of a b c d e f (KOF's
+ * A-F), 1-6 (cabinet SHOT1-6, any game), t (Test),
  * v (Service), or "-" for nothing. Positions are physical: south = bottom
  * face button (RetroPad B, Xbox A), east = right (RetroPad A), west = left
- * (RetroPad Y), north = top (RetroPad X). The letters are KOF's A-D, which sit
- * on cabinet SHOT1 (A), SHOT4 (B), SHOT2 (C), SHOT5 (D); see jvs.h. */
+ * (RetroPad Y), north = top (RetroPad X). The letters are KOF's A-F, which sit
+ * on cabinet SHOT1 (A), SHOT4 (B), SHOT2 (C), SHOT5 (D), plus E F on the spare SHOT3, SHOT6; see
+ * jvs.h. */
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
@@ -38,8 +39,8 @@ const uint16_t *x2_padmap(void);
 void x2_padmap_reload(void);
 /* "A+B" style label of a bit set ("-" if none), for input descriptors */
 void x2_padmap_label(uint16_t bits, char out[16]);
-/* KOF's button A..D (0..3) as cabinet switch bits for the running game (KOF XII: SHOT1 4 2 5;
-   KOF 2002 UM: SHOT1-4) */
+/* KOF's button A..F (0..5) as cabinet switch bits for the running game (KOF XII: SHOT1 4 2 5 3 6;
+   KOF 2002 UM: SHOT1-6); 0 out of range */
 uint16_t x2_kof_button(int i);
 /* true once coin has been held long enough to mean Test (one slot per player) */
 bool x2_padmap_hold_test(int slot, bool coin_down);

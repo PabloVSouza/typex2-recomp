@@ -66,13 +66,19 @@ screen (open it from the home screen) writes the presets below for you.
 
 | Value | Meaning |
 |---|---|
-| `a b c d` | KOF's A-D |
+| `a`-`f` | KOF's A-D, plus E F on the panel's two spare buttons (SHOT3 and SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | cabinet SHOT1-6 |
 | `t` / `v` | test / service |
 | `-` | nothing |
 
 Several values together make one button press several at once
-(`r2=123`).
+(`r2=123`). In KOF, `e` and `f` send the panel's two spare buttons, for
+anyone who wants all six on the pad, e.g. E on L1 and F on R1 in place of
+the default B+C+D and C+D:
+
+```
+X2_PAD=west=a,south=b,north=c,east=d,r2=ab,r1=f,l2=abc,l1=e
+```
 
 8-button sticks whose rows are L1 Y X R1 / L2 B A R2:
 

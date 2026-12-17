@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **KOF's spare buttons E and F can go on the pad.** The cabinet panel has six buttons and KOF
+  uses four; `e` and `f` in `X2_PAD`, and E and F in the launcher's controls screen, send the
+  other two, so a 6-button layout no longer needs a modified build. The default layout is
+  unchanged ([Controls](docs/Controls.md#x2_pad) has an example with E on L1 and F on R1).
+
 ## 0.9.4 - 2026-12-14
 
 - **Chaos Breaker has its music.** The game plays its background music as MIDI files through
