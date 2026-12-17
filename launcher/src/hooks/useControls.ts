@@ -4,10 +4,10 @@ import { useAppState } from "@/hooks/useAppState";
 import { api, type AppStateData, type Controls } from "@/lib";
 import { PAD_ARTS, type PadArt, type PadKind } from "@/lib/data";
 
-const NONE: Controls = { art: "pad", art2: "pad", names: "", pads: {}, own2: false, pads2: {}, keys: "" };
+const NONE: Controls = { art: "pad", art2: "pad", device: "", device2: "", names: "", pads: {}, own2: false, pads2: {}, keys: "" };
 const isArt = (a: string): a is PadArt => PAD_ARTS.includes(a as PadArt);
 
-/** The Controllers page's settings (every game follows them unless it has controls of its own),
+/** The controller settings (Settings → Controllers) (every game follows them unless it has controls of its own),
  *  saved as they change: the state shows the change at once, the backend rewrites the games. */
 export function useControls() {
   const qc = useQueryClient();
@@ -27,5 +27,7 @@ export function useControls() {
   const names = controls.names === "xbox" || controls.names === "playstation" ? controls.names : "auto";
   /** the button names to show: the ones chosen, else what the controller's name says */
   const kindOf = (detected: PadKind): PadKind => (names === "auto" ? detected : names);
-  return { controls, art, artOf, names, kindOf, set };
+  /** the controller a player chose, by name, "keyboard", or "" (the 1st / 2nd connected) */
+  const deviceOf = (player: number) => (player ? controls.device2 : controls.device);
+  return { controls, art, artOf, deviceOf, names, kindOf, set };
 }

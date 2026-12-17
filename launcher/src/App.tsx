@@ -4,10 +4,10 @@ import { BrandBar, Sidebar } from "@/components/sidebar";
 import { UpdateNotice } from "@/components/updates";
 import { useAppState, useControllerNav, useEvents, useLanguageSync, useNarrow } from "@/hooks";
 import { cn, errorText } from "@/lib";
-import { AboutPage, ControlsPage, ExportPage, GamePage, LibraryPage, LogPage, ToolsPage } from "@/pages";
+import { AboutPage, ExportPage, GamePage, LibraryPage, LogPage, SettingsPage, ToolsPage } from "@/pages";
 import { useUi } from "@/stores";
 
-const PAGES = { library: LibraryPage, game: GamePage, controls: ControlsPage, export: ExportPage, tools: ToolsPage, log: LogPage, about: AboutPage };
+const PAGES = { library: LibraryPage, game: GamePage, settings: SettingsPage, export: ExportPage, tools: ToolsPage, log: LogPage, about: AboutPage };
 
 export function App() {
   const { t } = useTranslation();

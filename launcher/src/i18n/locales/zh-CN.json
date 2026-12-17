@@ -17,7 +17,7 @@
     "tools": "构建工具",
     "log": "日志",
     "about": "关于",
-    "controls": "控制器"
+    "settings": "设置"
   },
   "jobs": {
     "build": "构建",
@@ -162,7 +162,7 @@
     "title": "按键设置",
     "description": "设置手柄上的哪个按钮对应机台上的各个按钮。",
     "layout": "布局",
-    "layoutText": "作为起点，可在下方逐个修改按钮。",
+    "layoutText": "手柄或街机摇杆：把游戏的按键放到上面。可在下方逐个更改按键。",
     "custom": "自定义",
     "assign": "分配",
     "pressButton": "请按下手柄上的按钮…",
@@ -211,12 +211,6 @@
     "pick": "点击图中的按键，然后选择它的功能。",
     "presses": "{{button}} 对应",
     "buttonNamesDetected": "按键名称跟随此手柄；如与手柄上的标识不符，请另选。",
-    "art": "你的控制器",
-    "artText": "手柄或街机摇杆：选择你使用的设备，下方会显示它的按键。",
-    "stickText": "按键按摇杆上的实际位置显示；其余按键在上方。",
-    "stickLayout": "此摇杆的布局",
-    "stickLayoutText": "像街机台一样，把本游戏的按键放到摇杆的各排上。",
-    "useStickLayout": "使用游戏的布局",
     "arts": {
       "pad": "手柄",
       "stick4": "街机摇杆：一排 4 键",
@@ -225,11 +219,10 @@
       "stick44l": "街机摇杆：4 + 4，LB / LT 在前"
     },
     "customize": "为此游戏单独设置",
-    "customizeOn": "此游戏使用自己的布局和按键。关闭后重新跟随控制器页面。",
-    "customizeOff": "此游戏跟随控制器页面。开启后可在此更改按键。",
-    "yourController": "你的控制器：{{name}}",
-    "setupText": "在控制器页面设置一次：除非单独设置，所有游戏都会跟随。",
-    "open": "控制器页面",
+    "customizeOn": "此游戏使用自己的布局和按键。关闭后重新跟随 设置 → 控制器。",
+    "customizeOff": "此游戏跟随 设置 → 控制器。开启后可在此更改按键。",
+    "setupText": "在 设置 → 控制器 中设置一次：除非单独设置，所有游戏都会跟随。",
+    "open": "控制器设置",
     "same2": "与玩家 1 相同",
     "same2Text": "玩家 2 使用玩家 1 的布局。关闭后可为玩家 2 单独设置。",
     "player1Text": "第一个控制器，或键盘上玩家 1 的按键。",
@@ -237,7 +230,15 @@
     "keyboardMap": "标出每位玩家按键的键盘",
     "keyBoth": "两位玩家（冲突）",
     "keyReserved": "保留给启动器和播放器",
-    "keyMoves": "另一位玩家的按键将移到此处。"
+    "keyMoves": "另一位玩家的按键将移到此处。",
+    "device": "你的控制器",
+    "deviceAuto1": "第一个连接的控制器",
+    "deviceAuto2": "第二个连接的控制器",
+    "deviceMissing": "{{name}}（未连接）",
+    "deviceKeyboard": "键盘",
+    "deviceKeyboardText": "该玩家使用键盘，按键在“键盘”中设置。",
+    "padDefault": "手柄（游戏默认）",
+    "yourControllers": "玩家 1：{{p1}} · 玩家 2：{{p2}}"
   },
   "layouts": {
     "default": "游戏默认",
@@ -399,7 +400,6 @@
     "openFailed": "无法打开发布页面。"
   },
   "controlsPage": {
-    "title": "控制器",
     "description": "只需设置一次控制器：除非在游戏页面单独设置，所有游戏都跟随这些设置。",
     "layouts": "布局",
     "layoutsText": "不同游戏的按键不同，因此每类游戏都有自己的布局。",
@@ -415,5 +415,14 @@
     "followAgain": "跟随这些设置",
     "noneCustomized": "无：所有游戏都跟随这些设置。",
     "keyboardText": "两名玩家共用一个键盘，适用于所有游戏。每位玩家的按键相当于一个控制器：按键的功能由上方的布局决定。点击一个按键，然后按下新键（Backspace 清除，Esc 取消）。"
+  },
+  "settings": {
+    "title": "设置",
+    "storage": "数据与命令行",
+    "tabs": {
+      "general": "常规",
+      "controls": "控制器",
+      "build": "构建"
+    }
   }
 }

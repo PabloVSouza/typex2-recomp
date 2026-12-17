@@ -333,6 +333,26 @@ const char *x2_platform_cache_base(void) {
 #endif
 }
 
+/* x2-player --list-pads (the launcher's controller choice): "pad <name>" per controller SDL sees */
+int x2_list_pads(void) {
+    if (!SDL_Init(SDL_INIT_GAMEPAD)) {
+        fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
+        return 1;
+    }
+    /* some (Bluetooth on macOS) show up after the first events */
+    for (Uint64 end = SDL_GetTicks() + 300; SDL_GetTicks() < end;) {
+        SDL_PumpEvents();
+        SDL_Delay(10);
+    }
+    int n = 0;
+    SDL_JoystickID *ids = SDL_GetGamepads(&n);
+    for (int i = 0; i < n; i++) printf("pad %s\n", SDL_GetGamepadNameForID(ids[i]));
+    SDL_free(ids);
+    fflush(stdout);
+    SDL_Quit();
+    return 0;
+}
+
 int x2_read_pad_input(void) {
     /* the launcher keeps focus (macOS does not give it to a process started in the background) */
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
@@ -589,12 +609,44 @@ static void update_inputs(void) {
     jvs_set_inputs(k[SDL_SCANCODE_F2] || script_test || touch_test || pad_test ? JVS_SYS_TEST : 0, p1, p2, coin1, coin2);
 }
 
+/* a controller name the launcher wrote (X2_PLAYER1 / 2) against SDL's: case ignored, either one
+ * containing the other (the Gamepad API and SDL spell some names a little differently) */
+static bool pad_name_matches(const char *want, const char *name) {
+    if (!want || !name || !*want || !*name) return false;
+    char a[128], b[128];
+    size_t i = 0;
+    for (; want[i] && i < sizeof a - 1; i++) a[i] = (char)SDL_tolower((unsigned char)want[i]);
+    a[i] = 0;
+    for (i = 0; name[i] && i < sizeof b - 1; i++) b[i] = (char)SDL_tolower((unsigned char)name[i]);
+    b[i] = 0;
+    return strstr(a, b) || strstr(b, a);
+}
+
+/* each player's controller: X2_PLAYER1 / X2_PLAYER2 name one ("keyboard": none, the player uses
+ * the keyboard); the others, and a named one not connected, go in connection order */
 static void open_pads(void) {
     int n = 0;
     SDL_JoystickID *ids = SDL_GetGamepads(&n);
+    const char *want[2] = {getenv("X2_PLAYER1"), getenv("X2_PLAYER2")};
+    bool used[16] = {0}, keyboard[2] = {0};
+    int pick[2] = {-1, -1};
+    if (n > 16) n = 16;
+    for (int p = 0; p < 2; p++) {
+        if (!want[p] || !*want[p]) continue;
+        if (!SDL_strcasecmp(want[p], "keyboard")) {
+            keyboard[p] = true;
+            continue;
+        }
+        for (int i = 0; i < n && pick[p] < 0; i++)
+            if (!used[i] && pad_name_matches(want[p], SDL_GetGamepadNameForID(ids[i]))) pick[p] = i, used[i] = true;
+        if (pick[p] < 0) x2_log("X2_PLAYER%d: no controller \"%s\" connected", p + 1, want[p]);
+    }
+    for (int p = 0; p < 2; p++)
+        for (int i = 0; i < n && pick[p] < 0 && !keyboard[p]; i++)
+            if (!used[i]) pick[p] = i, used[i] = true;
     for (int i = 0; i < 2; i++) {
         if (pads[i]) { SDL_CloseGamepad(pads[i]); pads[i] = NULL; }
-        if (i < n) pads[i] = SDL_OpenGamepad(ids[i]);
+        if (pick[i] >= 0) pads[i] = SDL_OpenGamepad(ids[pick[i]]);
         if (pads[i]) {
             char *m = SDL_GetGamepadMapping(pads[i]);
             x2_log("pad %d: %s (%s)", i, SDL_GetGamepadName(pads[i]), m ? m : "no mapping");

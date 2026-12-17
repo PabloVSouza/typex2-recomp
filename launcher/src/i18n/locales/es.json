@@ -17,7 +17,7 @@
     "tools": "Herramientas",
     "log": "Registro",
     "about": "Acerca de",
-    "controls": "Mandos"
+    "settings": "Ajustes"
   },
   "jobs": {
     "build": "Compilación",
@@ -164,7 +164,7 @@
     "title": "Controles",
     "description": "Qué botón del mando pulsa cada uno de los botones de la recreativa.",
     "layout": "Configuración",
-    "layoutText": "Un punto de partida; cambia botones sueltos más abajo.",
+    "layoutText": "Un mando o un stick arcade: pone en él los botones del juego. Cambia botones sueltos abajo.",
     "custom": "Personalizada",
     "assign": "Asignar",
     "pressButton": "Pulsa un botón del mando…",
@@ -213,12 +213,6 @@
     "pick": "Haz clic en un botón del dibujo y elige qué pulsa.",
     "presses": "{{button}} pulsa",
     "buttonNamesDetected": "Los nombres siguen a este mando; elige otros si no coinciden con los que lleva impresos.",
-    "art": "Tu mando",
-    "artText": "Un mando o un stick arcade: elige con cuál juegas para ver sus botones abajo.",
-    "stickText": "Sus botones tal como están en tu stick; el resto de botones del mando, arriba.",
-    "stickLayout": "Distribución para este stick",
-    "stickLayoutText": "Pone los botones de este juego en las filas del stick, como en la recreativa.",
-    "useStickLayout": "Usar la distribución del juego",
     "arts": {
       "pad": "Mando",
       "stick4": "Stick arcade: 4 en fila",
@@ -227,11 +221,10 @@
       "stick44l": "Stick arcade: 4 + 4, LB / LT primero"
     },
     "customize": "Personalizar para este juego",
-    "customizeOn": "Este juego tiene su propia distribución y teclas. Desactívalo para volver a seguir la página Mandos.",
-    "customizeOff": "Este juego sigue la página Mandos. Actívalo para cambiar sus botones aquí.",
-    "yourController": "Tu mando: {{name}}",
-    "setupText": "Configúralo una vez en la página Mandos: todos los juegos la siguen salvo que los personalices.",
-    "open": "Página Mandos",
+    "customizeOn": "Este juego tiene su propia distribución y teclas. Desactívalo para volver a seguir Ajustes → Mandos.",
+    "customizeOff": "Este juego sigue Ajustes → Mandos. Actívalo para cambiar sus botones aquí.",
+    "setupText": "Configúralo una vez en Ajustes → Mandos: todos los juegos lo siguen salvo que los personalices.",
+    "open": "Ajustes de mandos",
     "same2": "Igual que el jugador 1",
     "same2Text": "El jugador 2 usa la distribución del jugador 1. Desactívalo para darle una propia.",
     "player1Text": "El primer mando, o las teclas del jugador 1 en el teclado.",
@@ -239,7 +232,15 @@
     "keyboardMap": "El teclado, con las teclas de cada jugador",
     "keyBoth": "Ambos jugadores (conflicto)",
     "keyReserved": "Reservada para el lanzador y el reproductor",
-    "keyMoves": "Una tecla del otro jugador pasa a este."
+    "keyMoves": "Una tecla del otro jugador pasa a este.",
+    "device": "Tu mando",
+    "deviceAuto1": "El primer mando conectado",
+    "deviceAuto2": "El segundo mando conectado",
+    "deviceMissing": "{{name}} (no conectado)",
+    "deviceKeyboard": "Teclado",
+    "deviceKeyboardText": "Este jugador juega con el teclado, con sus teclas en Teclado.",
+    "padDefault": "Mando (por defecto del juego)",
+    "yourControllers": "Jugador 1: {{p1}} · Jugador 2: {{p2}}"
   },
   "layouts": {
     "default": "Del juego",
@@ -403,7 +404,6 @@
     "openFailed": "No se pudo abrir la página de la versión."
   },
   "controlsPage": {
-    "title": "Mandos",
     "description": "Configura tu mando una vez: todos los juegos siguen estos ajustes salvo que personalices uno en su página.",
     "layouts": "Distribuciones",
     "layoutsText": "Los juegos tienen botones distintos, así que cada tipo de juego tiene su propia distribución.",
@@ -419,5 +419,14 @@
     "followAgain": "Seguir estos ajustes",
     "noneCustomized": "Ninguno: todos los juegos siguen estos ajustes.",
     "keyboardText": "Dos jugadores en un teclado, para todos los juegos. Las teclas de cada jugador funcionan como un mando: los botones pulsan lo que dice la distribución de arriba. Haz clic en una tecla y pulsa la nueva (Retroceso la borra, Escape cancela)."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "storage": "Datos y línea de comandos",
+    "tabs": {
+      "general": "General",
+      "controls": "Mandos",
+      "build": "Compilación"
+    }
   }
 }

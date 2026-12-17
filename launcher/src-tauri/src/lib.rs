@@ -332,7 +332,7 @@ fn save_game_settings(state: State<AppState>, id: String, settings: GameSettings
     })
 }
 
-/// Where the game's settings (with its controls, or the Controllers page's) are read when the
+/// Where the game's settings (with its controls, or the controller settings') are read when the
 /// launcher is not the one starting it. Android: the game folder's x2.env, for ES-DE launches too;
 /// desktop: a copy in the data folder, for x2-player started without the launcher.
 fn write_game_env(data: &Path, g: &GameEntry, controls: &config::Controls) -> Result<()> {
@@ -345,7 +345,7 @@ fn write_game_env(data: &Path, g: &GameEntry, controls: &config::Controls) -> Re
     recomp::write_player_env(data, &g.id, &g.settings.resolved(&g.id, controls)).map_err(|e| e.to_string())
 }
 
-/// The Controllers page: saved, then written for every game that follows it.
+/// The controller settings: saved, then written for every game that follows it.
 #[tauri::command]
 fn save_controls(state: State<AppState>, controls: config::Controls) -> Result<()> {
     state.update(|c| {
@@ -542,6 +542,18 @@ fn launch_desktop(app: AppHandle, state: &AppState, config: &Config, entry: Game
     Ok(())
 }
 
+/// The controllers x2-player sees, by name (the controller settings' choice; matched by
+/// X2_PLAYER1 / 2). Android: none here, the page lists them itself.
+#[tauri::command]
+async fn list_pads(state: State<'_, AppState>) -> Result<Vec<String>> {
+    let Some(player) = state.kit().ok().and_then(|k| k.player.clone()) else { return Ok(vec![]) };
+    let out = tauri::async_runtime::spawn_blocking(move || Command::new(player).arg("--list-pads").output())
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())?;
+    Ok(String::from_utf8_lossy(&out.stdout).lines().filter_map(|l| l.strip_prefix("pad ")).map(|s| s.trim().to_string()).collect())
+}
+
 /// One controller button for the layout editor: x2-player opens a small window and prints
 /// "pad <name>" (south, east, west, north, l1, r1, l2, r2, l3, r3); None when cancelled.
 #[tauri::command]
@@ -621,6 +633,7 @@ pub fn run() {
             set_data_folder,
             stop,
             read_pad,
+            list_pads,
             save_controls,
             save_language,
             save_update_check,

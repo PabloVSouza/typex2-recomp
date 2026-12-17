@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
-export type Page = "library" | "game" | "controls" | "export" | "tools" | "log" | "about";
+export type Page = "library" | "game" | "settings" | "export" | "tools" | "log" | "about";
+export type SettingsTab = "general" | "controls" | "build";
 
 interface Ui {
   page: Page;
@@ -9,14 +10,19 @@ interface Ui {
   menuHidden: boolean;
   /** in full-screen mode, the sidebar shown over the page for a moment (a controller opened it) */
   menuPeek: boolean;
+  /** the Settings page's tab ("#settings:controls" opens on one) */
+  settingsTab: SettingsTab;
   go: (page: Page, gameId?: string) => void;
+  /** Settings, on one of its tabs */
+  goSettings: (tab: SettingsTab) => void;
   setMenuHidden: (hidden: boolean) => void;
   setMenuPeek: (peek: boolean) => void;
 }
 
 // "#tools", "#game:kof13": open on that page (screenshots of the browser preview)
 const [hashPage, hashGame] = (typeof location !== "undefined" ? location.hash.slice(1) : "").split(":");
-const PAGES: Page[] = ["library", "game", "controls", "export", "tools", "log", "about"];
+const PAGES: Page[] = ["library", "game", "settings", "export", "tools", "log", "about"];
+const TABS: SettingsTab[] = ["general", "controls", "build"];
 const MENU_KEY = "x2.menuHidden";
 const stored = (() => {
   try {
@@ -32,7 +38,9 @@ export const useUi = create<Ui>((set) => ({
   gameId: hashGame ?? null,
   menuHidden: stored,
   menuPeek: false,
+  settingsTab: hashPage === "settings" && TABS.includes(hashGame as SettingsTab) ? (hashGame as SettingsTab) : "general",
   go: (page, gameId) => set((s) => ({ page, gameId: gameId ?? s.gameId })),
+  goSettings: (settingsTab) => set({ page: "settings", settingsTab }),
   setMenuHidden: (menuHidden) => {
     try {
       localStorage.setItem(MENU_KEY, menuHidden ? "1" : "0");

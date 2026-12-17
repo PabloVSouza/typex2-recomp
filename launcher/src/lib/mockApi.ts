@@ -39,7 +39,7 @@ const state: AppStateData = {
   kit: { source: "~/typex2-recomp", x2recomp: "build/recompiler/x2recomp", player: "build/x2-player", kind: "checkout" },
   can_play: true, catalog, games: [entry("kof13", "ready"), entry("ssf4ae", "none"), entry("bbcs", android ? "none" : "stale"), entry("kof98um", "ready"), other],
   android: android ? { all_files: false, roms: "/storage/emulated/0/ROMs/arcade", incoming: "/storage/emulated/0/TypeX2/packs" } : null,
-  ndk: "", jobs: 0, language: "", controls: { art: "pad", art2: "pad", names: "", pads: {}, own2: false, pads2: {}, keys: "" }, check_updates: true, job: null, running: null,
+  ndk: "", jobs: 0, language: "", controls: { art: "pad", art2: "pad", device: "", device2: "", names: "", pads: {}, own2: false, pads2: {}, keys: "" }, check_updates: true, job: null, running: null,
   targets: [
     { id: "android-retroarch", name: "RetroArch core for Android", description: "typex2_libretro_android.so with the chosen games. Copy it to RetroArch/downloads/ on the device, then Load Core → Install or Restore a Core.", needs: ["x2recomp", "cmake", "ninja", "ndk"] },
     { id: "android-packs", name: "Game packs for the Android app", description: "One pack per chosen game for the Type X2 app.", needs: ["x2recomp", "cmake", "ninja", "ndk"] },
@@ -70,6 +70,7 @@ export async function mockInvoke(cmd: string, args?: Record<string, unknown>): P
   if (cmd === "game_art") return null; // the preview has no art: cards show their plain background
   if (cmd === "save_language") state.language = args?.language as string;
   if (cmd === "allow_all_files" && state.android) state.android.all_files = true;
+  if (cmd === "list_pads") return ["Xbox Wireless Controller", "8BitDo Arcade Stick"];
   if (cmd === "save_controls") state.controls = args?.controls as typeof state.controls;
   if (cmd === "save_update_check") state.check_updates = args?.enabled as boolean;
   if (cmd === "player_path") return { added: playerOnPath };

@@ -20,6 +20,8 @@ export const api = {
   scanFolder: (path: string) => call<{ id: string; title: string; new: boolean }[]>("scan_folder", { path }),
   removeGame: (id: string, deleteBuilds: boolean) => call<void>("remove_game", { id, deleteBuilds }),
   saveGameSettings: (id: string, settings: GameSettings) => call<void>("save_game_settings", { id, settings }),
+  /** The controllers x2-player sees (desktop; Android: none, the page reads them). */
+  listPads: () => call<string[]>("list_pads"),
   saveControls: (controls: Controls) => call<void>("save_controls", { controls }),
   saveBuildSettings: (ndk: string, jobs: number) => call<void>("save_build_settings", { ndk, jobs }),
   buildLibrary: (id: string) => call<void>("build_library", { id }),

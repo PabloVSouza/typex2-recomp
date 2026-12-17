@@ -9,7 +9,7 @@ import { family, layoutOf, ownsControls, padOf } from "@/lib/data";
 import type { GameEntry, GameSettings } from "@/lib";
 import { useUi } from "@/stores";
 
-/** The game's controls: the Controllers page's (shown, not edited here), or its own when
+/** The game's controls: the controller settings' (shown, not edited here), or its own when
  *  customized, starting from those: the controller layout and, on the desktop, the keyboard, in tabs. */
 export function ControlSettings({ game, s, set }: { game: GameEntry; s: GameSettings; set: (patch: Partial<GameSettings>) => void }) {
   const { t } = useTranslation();
@@ -17,8 +17,13 @@ export function ControlSettings({ game, s, set }: { game: GameEntry; s: GameSett
   const android = !!useAppState().data?.android;
   const [tab, setTab] = useState<"pad" | "keys">("pad");
   const [player, setPlayer] = useState(0);
-  const { controls, art } = useControls();
-  const go = useUi((u) => u.go);
+  const { controls, deviceOf } = useControls();
+  // each player's controller, as Settings → Controllers chose it
+  const deviceName = (p: number) => {
+    const d = deviceOf(p);
+    return d === "keyboard" ? t("controls.deviceKeyboard") : d || t(p ? "controls.deviceAuto2" : "controls.deviceAuto1");
+  };
+  const goSettings = useUi((u) => u.goSettings);
   const own = ownsControls(s);
   const pad = own ? s.pad : (controls.pads[family(game.id)] ?? "");
   // player 2: empty is the same layout as player 1
@@ -39,11 +44,11 @@ export function ControlSettings({ game, s, set }: { game: GameEntry; s: GameSett
         title={t("controls.customize")}
         description={own ? t("controls.customizeOn") : t("controls.customizeOff")}
         checked={own}
-        // customizing starts from the Controllers page's layout and keys
+        // customizing starts from the controller settings' layout and keys
         onChange={(on) => set(on ? { own_controls: true, pad, pad2, keys } : { own_controls: false })}
       />
-      <Row title={t("controls.yourController", { name: t(`controls.arts.${art}`) })} description={t("controls.setupText")}>
-        <Button variant="secondary" size="sm" onClick={() => go("controls")}>
+      <Row title={t("controls.yourControllers", { p1: deviceName(0), p2: deviceName(1) })} description={t("controls.setupText")}>
+        <Button variant="secondary" size="sm" onClick={() => goSettings("controls")}>
           <SlidersHorizontal /> {t("controls.open")}
         </Button>
       </Row>
@@ -56,7 +61,7 @@ export function ControlSettings({ game, s, set }: { game: GameEntry; s: GameSett
             <SwitchRow title={t("controls.same2")} description={t("controls.same2Text")} checked={!pad2}
               onChange={(same) => own && set({ pad2: same ? "" : padOf(layoutOf(game.id, pad)) })} />
           )}
-          <PadEditor key={player} game={game.id} player={player} pad={player && pad2 ? pad2 : pad} presets={game.info?.layouts ?? []}
+          <PadEditor key={player} game={game.id} player={player} pad={player && pad2 ? pad2 : pad}
             onChange={!own || (player === 1 && !pad2) ? undefined : (p) => set(player ? { pad2: p } : { pad: p })} />
         </>
       )}

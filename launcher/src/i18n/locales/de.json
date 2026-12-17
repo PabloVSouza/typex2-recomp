@@ -17,7 +17,7 @@
     "tools": "Build-Tools",
     "log": "Log",
     "about": "Info",
-    "controls": "Controller"
+    "settings": "Einstellungen"
   },
   "jobs": {
     "build": "Build",
@@ -163,7 +163,7 @@
     "title": "Steuerung",
     "description": "Welche Controller-Taste welche Taste des Automaten drückt.",
     "layout": "Layout",
-    "layoutText": "Ein Ausgangspunkt; einzelne Tasten lassen sich unten ändern.",
+    "layoutText": "Ein Controller oder ein Arcade-Stick: legt die Tasten des Spiels darauf. Einzelne Tasten unten ändern.",
     "custom": "Eigenes",
     "assign": "Zuweisen",
     "pressButton": "Drücken Sie eine Taste auf Ihrem Controller…",
@@ -212,12 +212,6 @@
     "pick": "Klicke auf eine Taste im Bild und wähle dann, was sie drückt.",
     "presses": "{{button}} drückt",
     "buttonNamesDetected": "Die Namen folgen diesem Controller; wähle andere, falls sie nicht zur Beschriftung passen.",
-    "art": "Dein Controller",
-    "artText": "Ein Controller oder ein Arcade-Stick: wähle, womit du spielst, um unten seine Tasten zu sehen.",
-    "stickText": "Die Tasten so, wie sie auf deinem Stick sitzen; die übrigen Tasten des Pads stehen oben.",
-    "stickLayout": "Belegung für diesen Stick",
-    "stickLayoutText": "Legt die Tasten dieses Spiels auf die Reihen des Sticks, wie am Automaten.",
-    "useStickLayout": "Belegung des Spiels übernehmen",
     "arts": {
       "pad": "Controller",
       "stick4": "Arcade-Stick: 4 in einer Reihe",
@@ -226,11 +220,10 @@
       "stick44l": "Arcade-Stick: 4 + 4, LB / LT zuerst"
     },
     "customize": "Für dieses Spiel anpassen",
-    "customizeOn": "Dieses Spiel hat eigene Belegung und Tasten. Ausschalten, um wieder der Controller-Seite zu folgen.",
-    "customizeOff": "Dieses Spiel folgt der Controller-Seite. Einschalten, um seine Tasten hier zu ändern.",
-    "yourController": "Dein Controller: {{name}}",
-    "setupText": "Einmal auf der Controller-Seite einrichten: jedes Spiel folgt ihr, außer es ist angepasst.",
-    "open": "Controller-Seite",
+    "customizeOn": "Dieses Spiel hat eigene Belegung und Tasten. Ausschalten, um wieder Einstellungen → Controller zu folgen.",
+    "customizeOff": "Dieses Spiel folgt Einstellungen → Controller. Einschalten, um seine Tasten hier zu ändern.",
+    "setupText": "Einmal unter Einstellungen → Controller einrichten: jedes Spiel folgt dem, außer es ist angepasst.",
+    "open": "Controller-Einstellungen",
     "same2": "Wie Spieler 1",
     "same2Text": "Spieler 2 nutzt die Belegung von Spieler 1. Ausschalten, um Spieler 2 eine eigene zu geben.",
     "player1Text": "Der erste Controller oder die Spieler-1-Tasten der Tastatur.",
@@ -238,7 +231,15 @@
     "keyboardMap": "Die Tastatur mit den Tasten jedes Spielers",
     "keyBoth": "Beide Spieler (Konflikt)",
     "keyReserved": "Für Launcher und Player reserviert",
-    "keyMoves": "Eine Taste des anderen Spielers wechselt zu diesem."
+    "keyMoves": "Eine Taste des anderen Spielers wechselt zu diesem.",
+    "device": "Dein Controller",
+    "deviceAuto1": "Der erste angeschlossene Controller",
+    "deviceAuto2": "Der zweite angeschlossene Controller",
+    "deviceMissing": "{{name}} (nicht angeschlossen)",
+    "deviceKeyboard": "Tastatur",
+    "deviceKeyboardText": "Dieser Spieler spielt an der Tastatur, mit seinen Tasten unter Tastatur.",
+    "padDefault": "Controller (Spielstandard)",
+    "yourControllers": "Spieler 1: {{p1}} · Spieler 2: {{p2}}"
   },
   "layouts": {
     "default": "Vorgabe des Spiels",
@@ -401,7 +402,6 @@
     "openFailed": "Die Release-Seite konnte nicht geöffnet werden."
   },
   "controlsPage": {
-    "title": "Controller",
     "description": "Richte deinen Controller einmal ein: jedes Spiel folgt diesen Einstellungen, außer du passt es auf seiner Seite an.",
     "layouts": "Belegungen",
     "layoutsText": "Spiele haben unterschiedliche Tasten, daher hat jede Art von Spiel ihre eigene Belegung.",
@@ -417,5 +417,14 @@
     "followAgain": "Diesen Einstellungen folgen",
     "noneCustomized": "Keine: jedes Spiel folgt diesen Einstellungen.",
     "keyboardText": "Zwei Spieler an einer Tastatur, für jedes Spiel. Die Tasten jedes Spielers wirken wie ein Controller: die Knöpfe drücken, was die Belegung oben sagt. Klicke auf eine Taste und drücke dann die neue (Rücktaste löscht, Escape bricht ab)."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "storage": "Daten und Befehlszeile",
+    "tabs": {
+      "general": "Allgemein",
+      "controls": "Controller",
+      "build": "Erstellen"
+    }
   }
 }

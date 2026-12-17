@@ -10,6 +10,7 @@ export * from "@/hooks/useGameArt";
 export * from "@/hooks/useLanguageSync";
 export * from "@/hooks/useNarrow";
 export * from "@/hooks/useOpenRelease";
+export * from "@/hooks/usePadList";
 export * from "@/hooks/useRelease";
 export * from "@/hooks/useReport";
 export * from "@/hooks/useScanFolder";

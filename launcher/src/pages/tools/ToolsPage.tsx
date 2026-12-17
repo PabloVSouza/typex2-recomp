@@ -5,7 +5,6 @@ import { Button } from "@/components/ui";
 import { useAction, useAppState } from "@/hooks";
 import { api, reveal } from "@/lib";
 import { bytes } from "@/lib";
-import { BuildSettings } from "@/pages/tools/BuildSettings";
 import { ToolRow } from "@/pages/tools/ToolRow";
 
 export function ToolsPage() {
@@ -41,7 +40,6 @@ export function ToolsPage() {
           <Button variant="destructive" size="sm" disabled={!!data.job || data.tools_size === 0} onClick={() => remove.mutate(undefined)}><Trash2 /> {t("common.remove")}</Button>
         </Row>
       </Section>
-      <BuildSettings key={`${data.ndk}\n${data.jobs}`} ndk={data.ndk} jobs={data.jobs} />
     </>
   );
 }

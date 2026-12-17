@@ -17,7 +17,7 @@
     "tools": "Ferramentas",
     "log": "Log",
     "about": "Sobre",
-    "controls": "Controles"
+    "settings": "Configurações"
   },
   "jobs": {
     "build": "Compilação",
@@ -164,7 +164,7 @@
     "title": "Controles",
     "description": "Qual botão do controle aciona cada botão do gabinete.",
     "layout": "Layout",
-    "layoutText": "Um ponto de partida; altere botões individuais abaixo.",
+    "layoutText": "Um controle ou um arcade stick: coloca os botões do jogo nele. Mude botões avulsos abaixo.",
     "custom": "Personalizado",
     "assign": "Atribuir",
     "pressButton": "Aperte um botão do seu controle…",
@@ -213,12 +213,6 @@
     "pick": "Clique em um botão no desenho e escolha o que ele aperta.",
     "presses": "{{button}} aperta",
     "buttonNamesDetected": "Os nomes seguem este controle; escolha outros se não baterem com os impressos nele.",
-    "art": "Seu controle",
-    "artText": "Um controle ou um arcade stick: escolha com qual você joga para ver os botões dele abaixo.",
-    "stickText": "Os botões como estão no seu stick; os outros botões do controle ficam em cima.",
-    "stickLayout": "Layout para este stick",
-    "stickLayoutText": "Coloca os botões deste jogo nas fileiras do stick, como no fliperama.",
-    "useStickLayout": "Usar o layout do jogo",
     "arts": {
       "pad": "Controle",
       "stick4": "Arcade stick: 4 em fila",
@@ -227,11 +221,10 @@
       "stick44l": "Arcade stick: 4 + 4, LB / LT primeiro"
     },
     "customize": "Personalizar para este jogo",
-    "customizeOn": "Este jogo tem layout e teclas próprios. Desligue para voltar a seguir a página Controles.",
-    "customizeOff": "Este jogo segue a página Controles. Ligue para mudar os botões dele aqui.",
-    "yourController": "Seu controle: {{name}}",
-    "setupText": "Configure uma vez na página Controles: todo jogo segue ela, a menos que seja personalizado.",
-    "open": "Página Controles",
+    "customizeOn": "Este jogo tem layout e teclas próprios. Desligue para voltar a seguir Configurações → Controles.",
+    "customizeOff": "Este jogo segue Configurações → Controles. Ligue para mudar os botões dele aqui.",
+    "setupText": "Configure uma vez em Configurações → Controles: todo jogo segue, a menos que seja personalizado.",
+    "open": "Configurações de controle",
     "same2": "Igual ao jogador 1",
     "same2Text": "O jogador 2 usa o layout do jogador 1. Desligue para dar ao jogador 2 um próprio.",
     "player1Text": "O primeiro controle, ou as teclas do jogador 1 no teclado.",
@@ -239,7 +232,15 @@
     "keyboardMap": "O teclado, com as teclas de cada jogador",
     "keyBoth": "Os dois jogadores (conflito)",
     "keyReserved": "Reservada para o launcher e o player",
-    "keyMoves": "Uma tecla do outro jogador passa para este."
+    "keyMoves": "Uma tecla do outro jogador passa para este.",
+    "device": "Seu controle",
+    "deviceAuto1": "O primeiro controle conectado",
+    "deviceAuto2": "O segundo controle conectado",
+    "deviceMissing": "{{name}} (não conectado)",
+    "deviceKeyboard": "Teclado",
+    "deviceKeyboardText": "Este jogador joga no teclado, com as teclas em Teclado.",
+    "padDefault": "Controle (padrão do jogo)",
+    "yourControllers": "Jogador 1: {{p1}} · Jogador 2: {{p2}}"
   },
   "layouts": {
     "default": "Padrão do jogo",
@@ -403,7 +404,6 @@
     "openFailed": "Não foi possível abrir a página da versão."
   },
   "controlsPage": {
-    "title": "Controles",
     "description": "Configure seu controle uma vez: todo jogo segue estas configurações, a menos que você personalize na página dele.",
     "layouts": "Layouts",
     "layoutsText": "Os jogos têm botões diferentes, então cada tipo de jogo tem seu próprio layout.",
@@ -419,5 +419,14 @@
     "followAgain": "Seguir estas configurações",
     "noneCustomized": "Nenhum: todo jogo segue estas configurações.",
     "keyboardText": "Dois jogadores em um teclado, para todos os jogos. As teclas de cada jogador funcionam como um controle: os botões apertam o que o layout acima diz. Clique numa tecla e aperte a nova (Backspace apaga, Esc cancela)."
+  },
+  "settings": {
+    "title": "Configurações",
+    "storage": "Dados e linha de comando",
+    "tabs": {
+      "general": "Geral",
+      "controls": "Controles",
+      "build": "Compilação"
+    }
   }
 }

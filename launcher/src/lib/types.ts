@@ -3,12 +3,13 @@ export interface GameInfo { id: string; title: string; board: string; year: numb
 /** touch: the on-screen touch pad, 0 automatic, 1 always, 2 never; touch_buttons: its buttons (X2_TOUCH_BUTTONS:
  *  "" the game's layout, "neogeo" A B C D in a row, or "1=a,2=c,..." slots 1-4 top row, 5-8 bottom) */
 export interface GameSettings { fullscreen: boolean; fps: boolean; pad: string; pad2: string; scale: number; vsync: boolean; resolution: string; aspect: string; display_mode: string; keys: string; log_level: number; touch: number; touch_buttons: string; env: string;
-  /** controls of its own (pad, keys), or the Controllers page's (false); unset: its own if it has a layout or keys */
+  /** controls of its own (pad, keys), or the controller settings' (false); unset: its own if it has a layout or keys */
   own_controls?: boolean | null }
-/** The Controllers page (config.rs Controls): each player's controller (art, art2), button names, the
+/** The controller settings (Settings → Controllers; config.rs Controls): each player's controller (art, art2), button names, the
  *  layout per kind of game (family: kof, sf4, bb; pads2 player 2's when own2, else the same as player
  *  1) and keyboard keys every game follows unless it has its own. */
-export interface Controls { art: string; art2: string; names: string; pads: Record<string, string>; own2: boolean; pads2: Record<string, string>; keys: string }
+/** device / device2: the controller each player uses, by name, or "keyboard"; "": the 1st / 2nd connected */
+export interface Controls { art: string; art2: string; device: string; device2: string; names: string; pads: Record<string, string>; own2: boolean; pads2: Record<string, string>; keys: string }
 export interface LibraryRecord { built: number; seconds: number; size: number; functions: number }
 export interface LibraryStatus { state: "none" | "ready" | "stale"; built: LibraryRecord | null }
 /** info: null for a game not supported yet (title: its folder's name) */

@@ -115,7 +115,7 @@ gets an entry per milestone. Update them with the README.
   entry; add new games there too), `recomp.rs` (build jobs: x2recomp, the game
   library for `x2-player`, CMake exports), `toolchain.rs` (pinned tool
   downloads), `kit.rs` (finds x2recomp / x2-player / sources: checkout or
-  bundled `kit/`), `player_path.rs` (About → Add to PATH: `x2-player` as a command; the
+  bundled `kit/`), `player_path.rs` (Settings → General → Add to PATH: `x2-player` as a command; the
   player started with only a game folder finds its library and settings in the data folder),
   `datadir.rs` (where the data folder is: `X2_DATA`, `portable.txt`, the folder chosen in About,
   the default; `data_dir()` in `runtime/src/main.c` must keep the same order).

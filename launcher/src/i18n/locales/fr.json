@@ -17,7 +17,7 @@
     "tools": "Outils",
     "log": "Journal",
     "about": "À propos",
-    "controls": "Manettes"
+    "settings": "Réglages"
   },
   "jobs": {
     "build": "Compilation",
@@ -164,7 +164,7 @@
     "title": "Commandes",
     "description": "Le bouton de la manette qui actionne chacun des boutons de la borne.",
     "layout": "Disposition",
-    "layoutText": "Un point de départ ; modifiez les boutons un par un ci-dessous.",
+    "layoutText": "Une manette ou un stick arcade : y place les boutons du jeu. Changez des boutons un à un ci-dessous.",
     "custom": "Personnalisée",
     "assign": "Attribuer",
     "pressButton": "Appuyez sur un bouton de votre manette…",
@@ -213,12 +213,6 @@
     "pick": "Cliquez sur un bouton du dessin, puis choisissez ce qu'il actionne.",
     "presses": "{{button}} actionne",
     "buttonNamesDetected": "Les noms suivent cette manette ; choisissez-en d'autres s'ils ne correspondent pas à ce qui y est imprimé.",
-    "art": "Votre manette",
-    "artText": "Une manette ou un stick arcade : choisissez celui avec lequel vous jouez pour voir ses boutons ci-dessous.",
-    "stickText": "Ses boutons tels qu'ils sont placés sur votre stick ; les autres boutons de la manette sont en haut.",
-    "stickLayout": "Disposition pour ce stick",
-    "stickLayoutText": "Place les boutons de ce jeu sur les rangées du stick, comme sur la borne.",
-    "useStickLayout": "Utiliser la disposition du jeu",
     "arts": {
       "pad": "Manette",
       "stick4": "Stick arcade : 4 en ligne",
@@ -227,11 +221,10 @@
       "stick44l": "Stick arcade : 4 + 4, LB / LT d'abord"
     },
     "customize": "Personnaliser pour ce jeu",
-    "customizeOn": "Ce jeu a sa propre disposition et ses touches. Désactivez pour suivre à nouveau la page Manettes.",
-    "customizeOff": "Ce jeu suit la page Manettes. Activez pour changer ses boutons ici.",
-    "yourController": "Votre manette : {{name}}",
-    "setupText": "Réglez-la une fois sur la page Manettes : chaque jeu la suit, sauf s'il est personnalisé.",
-    "open": "Page Manettes",
+    "customizeOn": "Ce jeu a sa propre disposition et ses touches. Désactivez pour suivre à nouveau Réglages → Manettes.",
+    "customizeOff": "Ce jeu suit Réglages → Manettes. Activez pour changer ses boutons ici.",
+    "setupText": "Réglez-la une fois dans Réglages → Manettes : chaque jeu les suit, sauf s'il est personnalisé.",
+    "open": "Réglages des manettes",
     "same2": "Comme le joueur 1",
     "same2Text": "Le joueur 2 utilise la disposition du joueur 1. Désactivez pour lui en donner une à lui.",
     "player1Text": "La première manette, ou les touches du joueur 1 au clavier.",
@@ -239,7 +232,15 @@
     "keyboardMap": "Le clavier, avec les touches de chaque joueur",
     "keyBoth": "Les deux joueurs (conflit)",
     "keyReserved": "Réservée au lanceur et au lecteur",
-    "keyMoves": "Une touche de l'autre joueur passe à celui-ci."
+    "keyMoves": "Une touche de l'autre joueur passe à celui-ci.",
+    "device": "Votre manette",
+    "deviceAuto1": "La première manette branchée",
+    "deviceAuto2": "La deuxième manette branchée",
+    "deviceMissing": "{{name}} (non branchée)",
+    "deviceKeyboard": "Clavier",
+    "deviceKeyboardText": "Ce joueur joue au clavier, avec ses touches sous Clavier.",
+    "padDefault": "Manette (par défaut du jeu)",
+    "yourControllers": "Joueur 1 : {{p1}} · Joueur 2 : {{p2}}"
   },
   "layouts": {
     "default": "Réglage du jeu",
@@ -403,7 +404,6 @@
     "openFailed": "Impossible d'ouvrir la page de la version."
   },
   "controlsPage": {
-    "title": "Manettes",
     "description": "Réglez votre manette une fois : chaque jeu suit ces réglages, sauf si vous le personnalisez sur sa page.",
     "layouts": "Dispositions",
     "layoutsText": "Les jeux n'ont pas les mêmes boutons : chaque type de jeu a sa propre disposition.",
@@ -419,5 +419,14 @@
     "followAgain": "Suivre ces réglages",
     "noneCustomized": "Aucun : chaque jeu suit ces réglages.",
     "keyboardText": "Deux joueurs sur un clavier, pour tous les jeux. Les touches de chaque joueur font office de manette : les boutons actionnent ce que dit la disposition ci-dessus. Cliquez sur une touche puis appuyez sur la nouvelle (Retour arrière l'efface, Échap annule)."
+  },
+  "settings": {
+    "title": "Réglages",
+    "storage": "Données et ligne de commande",
+    "tabs": {
+      "general": "Général",
+      "controls": "Manettes",
+      "build": "Compilation"
+    }
   }
 }

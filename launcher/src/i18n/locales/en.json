@@ -17,7 +17,7 @@
     "tools": "Build tools",
     "log": "Log",
     "about": "About",
-    "controls": "Controllers"
+    "settings": "Settings"
   },
   "jobs": {
     "build": "Build",
@@ -163,7 +163,7 @@
     "title": "Controls",
     "description": "Which controller button presses each of the cabinet's buttons.",
     "layout": "Layout",
-    "layoutText": "A starting point; change single buttons below.",
+    "layoutText": "A controller or an arcade stick: puts the game's buttons on it. Change single buttons below.",
     "custom": "Custom",
     "assign": "Assign",
     "pressButton": "Press a button on your controller…",
@@ -212,12 +212,6 @@
     "pick": "Click a button on the picture, then choose what it presses.",
     "presses": "{{button}} presses",
     "buttonNamesDetected": "The names follow this controller; pick others if they don't match the ones printed on it.",
-    "art": "Your controller",
-    "artText": "A controller, or an arcade stick: pick the one you play with to see its buttons below.",
-    "stickText": "Its buttons as they sit on your stick; the rest of the pad's buttons are along the top.",
-    "stickLayout": "Layout for this stick",
-    "stickLayoutText": "Puts this game's buttons on the stick's rows, as on the cabinet.",
-    "useStickLayout": "Use this game's layout",
     "arts": {
       "pad": "Controller",
       "stick4": "Arcade stick: 4 in a row",
@@ -226,11 +220,10 @@
       "stick44l": "Arcade stick: 4 + 4, LB / LT first"
     },
     "customize": "Customize for this game",
-    "customizeOn": "This game has its own layout and keys. Turn off to follow the Controllers page again.",
-    "customizeOff": "This game follows the Controllers page. Turn on to change its buttons here.",
-    "yourController": "Your controller: {{name}}",
-    "setupText": "Set it up once on the Controllers page: every game follows it unless customized.",
-    "open": "Controllers page",
+    "customizeOn": "This game has its own layout and keys. Turn off to follow Settings → Controllers again.",
+    "customizeOff": "This game follows Settings → Controllers. Turn on to change its buttons here.",
+    "setupText": "Set it up once in Settings → Controllers: every game follows it unless customized.",
+    "open": "Controller settings",
     "same2": "Same as player 1",
     "same2Text": "Player 2 uses player 1's layout. Turn off to give player 2 their own.",
     "player1Text": "The first controller, or the keyboard's player 1 keys.",
@@ -238,7 +231,15 @@
     "keyboardMap": "The keyboard, with each player's keys",
     "keyBoth": "Both players (a clash)",
     "keyReserved": "Kept for the launcher and player",
-    "keyMoves": "A key of the other player moves to this one."
+    "keyMoves": "A key of the other player moves to this one.",
+    "device": "Your controller",
+    "deviceAuto1": "The first controller connected",
+    "deviceAuto2": "The second controller connected",
+    "deviceMissing": "{{name}} (not connected)",
+    "deviceKeyboard": "Keyboard",
+    "deviceKeyboardText": "This player plays on the keyboard, with their keys under Keyboard.",
+    "padDefault": "Controller (game default)",
+    "yourControllers": "Player 1: {{p1}} · Player 2: {{p2}}"
   },
   "layouts": {
     "default": "Game default",
@@ -401,7 +402,6 @@
     "openFailed": "Couldn't open the release page."
   },
   "controlsPage": {
-    "title": "Controllers",
     "description": "Set up your controller once: every game follows these settings unless you customize it on its own page.",
     "layouts": "Layouts",
     "layoutsText": "Games differ in their buttons, so each kind of game has its own layout.",
@@ -417,5 +417,14 @@
     "followAgain": "Follow these settings",
     "noneCustomized": "None: every game follows these settings.",
     "keyboardText": "Two players on one keyboard, for every game. Each player's keys work as a controller: the buttons press what the layout above says. Click a key, then press the new one (Backspace clears it, Escape cancels)."
+  },
+  "settings": {
+    "title": "Settings",
+    "storage": "Data and command line",
+    "tabs": {
+      "general": "General",
+      "controls": "Controllers",
+      "build": "Build"
+    }
   }
 }

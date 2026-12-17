@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Boxes, Gamepad2, Info, Joystick, Library, ScrollText, Wrench } from "lucide-react";
+import { Boxes, Gamepad2, Info, Library, ScrollText, Settings, Wrench } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Dot } from "@/components/sidebar/Dot";
 import { NavItem } from "@/components/sidebar/NavItem";
@@ -17,7 +17,7 @@ export function Sidebar() {
   // the Android app plays games built elsewhere: no exports or build tools there
   const desktop = data?.os !== "android";
   const all: [Page, string, ReactNode][] = [
-    ["controls", t("nav.controls"), <Joystick key="c" />],
+    ["settings", t("nav.settings"), <Settings key="s" />],
     ["export", t("nav.export"), <Boxes key="e" />],
     ["tools", t("nav.tools"), <Wrench key="t" />],
     ["log", t("nav.log"), <ScrollText key="l" />],

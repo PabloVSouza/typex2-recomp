@@ -1,7 +1,7 @@
 /** What the controller and arcade stick drawings share: the drawings to choose from, the face
  *  buttons' colours, the name drawn on a button and the text for what it presses. */
 import type { TFunction } from "i18next";
-import { actionOf, buttonLabel, type Family, type PadButton, type PadKind } from "@/lib/data/controls";
+import { actionOf, buttonLabel, family, layoutOf, padOf, type Family, type PadButton, type PadKind } from "@/lib/data/controls";
 
 /** The drawing: a controller, or an arcade stick with its buttons in one row of four, or two rows
  *  of three or four (common 8-button order, or the L1 / L2 buttons leading each row). */
@@ -57,3 +57,12 @@ export const STICK_PRESETS: Record<Family, Record<Exclude<PadArt, "pad">, string
     stick44l: "l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234",
   },
 };
+
+/** A layout for every kind of controller: the game's default (a controller) or a stick's preset. */
+export const artLayout = (game: string, art: PadArt) => padOf(layoutOf(game, art === "pad" ? "" : STICK_PRESETS[family(game)][art]));
+
+/** Which of those layouts `pad` is (null: changed button by button). */
+export function artOfLayout(game: string, pad: string): PadArt | null {
+  const full = padOf(layoutOf(game, pad));
+  return PAD_ARTS.find((a) => artLayout(game, a) === full) ?? null;
+}

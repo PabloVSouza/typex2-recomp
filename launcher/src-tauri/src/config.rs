@@ -36,12 +36,16 @@ pub struct GameSettings {
     pub touch_buttons: String,
     /// Extra environment, one KEY=VALUE per line.
     pub env: String,
-    /// Controls of its own (pad and keys above) or the Controllers page's (false). Unset in settings
-    /// saved before there was a Controllers page: a layout or keys already set mean its own.
+    /// Controls of its own (pad and keys above) or the controller settings (Settings → Controllers)'s (false). Unset in settings
+    /// saved before there was a controller settings (Settings → Controllers): a layout or keys already set mean its own.
     pub own_controls: Option<bool>,
+    /// Each player's controller (X2_PLAYER1 / X2_PLAYER2), from the controller settings: not saved
+    /// per game, filled in by resolved().
+    #[serde(skip)]
+    pub players: [String; 2],
 }
 
-/// The Controllers page: the player's controller and the layouts every game follows unless it has
+/// The controller settings (Settings → Controllers): the player's controller and the layouts every game follows unless it has
 /// controls of its own (GameSettings::own_controls).
 #[derive(Serialize, Deserialize, Clone, Default, PartialEq)]
 #[serde(default)]
@@ -50,6 +54,10 @@ pub struct Controls {
     /// "stick44", "stick44l"); art2 player 2's.
     pub art: String,
     pub art2: String,
+    /// The controller each player uses, by name (as x2-player --list-pads gives it), or "keyboard";
+    /// "": the first and second connected (X2_PLAYER1 / X2_PLAYER2).
+    pub device: String,
+    pub device2: String,
     /// Button names: "" as the controller says (Gamepad API), "xbox" or "playstation".
     pub names: String,
     /// X2_PAD per kind of game (games::family: "kof", "sf4", "bb"); none or empty: the game's default.
@@ -61,9 +69,9 @@ pub struct Controls {
     pub keys: String,
 }
 
-/// First line of an x2.env whose X2_PAD / X2_KEYS come from the Controllers page: reading it back
+/// First line of an x2.env whose X2_PAD / X2_KEYS come from the controller settings (Settings → Controllers): reading it back
 /// keeps the game following them (no "=" in it, so it is never a setting).
-pub const FROM_CONTROLS: &str = "# x2: X2_PAD, X2_PAD2 and X2_KEYS come from the launcher's Controllers page; delete this line to keep them for this game";
+pub const FROM_CONTROLS: &str = "# x2: X2_PAD, X2_PAD2 and X2_KEYS come from the launcher's controller settings; delete this line to keep them for this game";
 
 #[derive(Serialize, Deserialize, Clone)]
 pub struct GameEntry {
@@ -124,10 +132,12 @@ impl GameSettings {
         self.own_controls.unwrap_or(!self.pad.trim().is_empty() || !self.pad2.trim().is_empty() || !self.keys.trim().is_empty())
     }
 
-    /// The settings the game runs with: its own controls, or the Controllers page's layout for its
+    /// The settings the game runs with: its own controls, or the controller settings (Settings → Controllers)'s layout for its
     /// kind of game and keys.
     pub fn resolved(&self, id: &str, c: &Controls) -> GameSettings {
         let mut s = self.clone();
+        // the controllers are the player's, whatever the game's layout
+        s.players = [c.device.clone(), c.device2.clone()];
         if !self.owns_controls() {
             s.pad = c.pads.get(crate::games::family(id)).cloned().unwrap_or_default();
             s.pad2 = if c.own2 { c.pads2.get(crate::games::family(id)).cloned().unwrap_or_default() } else { String::new() };
@@ -149,6 +159,11 @@ impl GameSettings {
         }
         if !self.pad2.trim().is_empty() {
             env.push(("X2_PAD2".into(), self.pad2.trim().into()));
+        }
+        for (i, p) in self.players.iter().enumerate() {
+            if !p.trim().is_empty() {
+                env.push((format!("X2_PLAYER{}", i + 1), p.trim().into()));
+            }
         }
         if !self.keys.trim().is_empty() {
             env.push(("X2_KEYS".into(), self.keys.trim().into()));
@@ -235,6 +250,8 @@ impl GameSettings {
                 "X2_FPS" => s.fps = v != "0",
                 "X2_PAD" => s.pad = v.into(),
                 "X2_PAD2" => s.pad2 = v.into(),
+                "X2_PLAYER1" => s.players[0] = v.into(),
+                "X2_PLAYER2" => s.players[1] = v.into(),
                 "X2_KEYS" => s.keys = v.into(),
                 "X2_BB_SCALE" => s.scale = v.parse().unwrap_or(0),
                 "X2_VSYNC" => s.vsync = v != "0",
@@ -303,6 +320,10 @@ mod tests {
         assert_eq!(GameSettings::default().resolved("kof13", &c).pad2, "l1=a");
         assert!(GameSettings::default().resolved("kof13", &c).env_file().contains("X2_PAD2=l1=a\n"));
         c.own2 = false;
+        // the controllers chosen go to every game, its own layout or not
+        c.device2 = "keyboard".into();
+        assert!(own.resolved("kof13", &c).env_file().contains("X2_PLAYER2=keyboard\n"));
+        assert!(!own.resolved("kof13", &c).env_file().contains("X2_PLAYER1"));
         // its x2.env says so, and reads back as following
         let text = follows.env_file();
         assert!(text.starts_with(FROM_CONTROLS));

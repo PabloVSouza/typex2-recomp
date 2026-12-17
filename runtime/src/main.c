@@ -239,6 +239,10 @@ int main(int argc, char **argv) {
         extern int x2_read_pad_input(void);
         return x2_read_pad_input();
     }
+    if (argc > 1 && !strcmp(argv[1], "--list-pads")) { /* the launcher's controller choice */
+        extern int x2_list_pads(void);
+        return x2_list_pads();
+    }
 #endif
     for (int i = 1; i < argc; i++) {
         if (!strncmp(argv[i], "-v", 2)) x2_log_level = 1 + (int)strlen(argv[i]) - 1;
