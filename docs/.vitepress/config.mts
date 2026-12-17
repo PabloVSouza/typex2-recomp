@@ -1,19 +1,59 @@
 // The documentation site (GitHub Pages, .github/workflows/pages.yml) from the same pages as the
-// wiki (tools/wiki_sync.sh): docs/*.md, its navigation from docs/_Sidebar.md.
+// wiki (tools/wiki_sync.sh): docs/*.md in English, docs/<lang>/*.md in the launcher's other
+// languages (tools/docs_i18n.sh lists those behind their English page), each with its sidebar
+// from its _Sidebar.md.
 //   cd docs && npm install && npm run dev
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, type DefaultTheme } from "vitepress";
+import { defineConfig, type DefaultTheme, type LocaleSpecificConfig } from "vitepress";
 
 const repo = "https://github.com/PabloVSouza/typex2-recomp";
 const docs = fileURLToPath(new URL("..", import.meta.url));
 
-/** The wiki's sidebar as the site's: **Group** lines, then "- [Title](Page.md)" items. */
-function sidebar(): DefaultTheme.SidebarItem[] {
+/** The launcher's languages (launcher/src/i18n/locales), English at the root. */
+const LANGS: Record<string, { label: string; ui: Partial<DefaultTheme.Config> }> = {
+  de: {
+    label: "Deutsch",
+    ui: { outline: { label: "Auf dieser Seite" }, docFooter: { prev: "Zurück", next: "Weiter" }, editLink: { pattern: "", text: "Diese Seite bearbeiten" }, lastUpdated: { text: "Zuletzt aktualisiert" }, returnToTopLabel: "Nach oben", sidebarMenuLabel: "Menü", darkModeSwitchLabel: "Darstellung", langMenuLabel: "Sprache" },
+  },
+  es: {
+    label: "Español",
+    ui: { outline: { label: "En esta página" }, docFooter: { prev: "Anterior", next: "Siguiente" }, editLink: { pattern: "", text: "Editar esta página" }, lastUpdated: { text: "Última actualización" }, returnToTopLabel: "Volver arriba", sidebarMenuLabel: "Menú", darkModeSwitchLabel: "Apariencia", langMenuLabel: "Idioma" },
+  },
+  fr: {
+    label: "Français",
+    ui: { outline: { label: "Sur cette page" }, docFooter: { prev: "Précédent", next: "Suivant" }, editLink: { pattern: "", text: "Modifier cette page" }, lastUpdated: { text: "Dernière mise à jour" }, returnToTopLabel: "Retour en haut", sidebarMenuLabel: "Menu", darkModeSwitchLabel: "Apparence", langMenuLabel: "Langue" },
+  },
+  ja: {
+    label: "日本語",
+    ui: { outline: { label: "このページの内容" }, docFooter: { prev: "前へ", next: "次へ" }, editLink: { pattern: "", text: "このページを編集" }, lastUpdated: { text: "最終更新" }, returnToTopLabel: "トップへ戻る", sidebarMenuLabel: "メニュー", darkModeSwitchLabel: "外観", langMenuLabel: "言語" },
+  },
+  ko: {
+    label: "한국어",
+    ui: { outline: { label: "이 페이지의 내용" }, docFooter: { prev: "이전", next: "다음" }, editLink: { pattern: "", text: "이 페이지 편집" }, lastUpdated: { text: "마지막 업데이트" }, returnToTopLabel: "맨 위로", sidebarMenuLabel: "메뉴", darkModeSwitchLabel: "테마", langMenuLabel: "언어" },
+  },
+  "pt-BR": {
+    label: "Português (Brasil)",
+    ui: { outline: { label: "Nesta página" }, docFooter: { prev: "Anterior", next: "Próxima" }, editLink: { pattern: "", text: "Editar esta página" }, lastUpdated: { text: "Atualizado em" }, returnToTopLabel: "Voltar ao topo", sidebarMenuLabel: "Menu", darkModeSwitchLabel: "Aparência", langMenuLabel: "Idioma" },
+  },
+  "pt-PT": {
+    label: "Português (Portugal)",
+    ui: { outline: { label: "Nesta página" }, docFooter: { prev: "Anterior", next: "Seguinte" }, editLink: { pattern: "", text: "Editar esta página" }, lastUpdated: { text: "Atualizado em" }, returnToTopLabel: "Voltar ao topo", sidebarMenuLabel: "Menu", darkModeSwitchLabel: "Aspeto", langMenuLabel: "Idioma" },
+  },
+  "zh-CN": {
+    label: "简体中文",
+    ui: { outline: { label: "本页内容" }, docFooter: { prev: "上一页", next: "下一页" }, editLink: { pattern: "", text: "编辑此页" }, lastUpdated: { text: "最后更新" }, returnToTopLabel: "返回顶部", sidebarMenuLabel: "菜单", darkModeSwitchLabel: "外观", langMenuLabel: "语言" },
+  },
+};
+
+/** A language's sidebar from its _Sidebar.md: **Group** lines, then "- [Title](Page.md)" items. */
+function sidebar(dir: string): DefaultTheme.SidebarItem[] {
+  const prefix = dir ? `/${dir}/` : "/";
   const groups: DefaultTheme.SidebarItem[] = [];
-  for (const line of readFileSync(`${docs}/_Sidebar.md`, "utf8").split("\n")) {
+  for (const line of readFileSync(`${docs}/${dir ? `${dir}/` : ""}_Sidebar.md`, "utf8").split("\n")) {
     const link = line.match(/\[([^\]]+)\]\(([^)]+)\.md\)/);
-    const page = link && (link[2] === "Home" ? "/" : `/${link[2]}`);
+    const page = link && (link[2] === "Home" ? prefix : `${prefix}${link[2]}`);
     if (/^\*\*[^[]+\*\*$/.test(line.trim())) groups.push({ text: line.trim().slice(2, -2), items: [] });
     else if (link && line.trim().startsWith("-")) groups.at(-1)?.items?.push({ text: link[1], link: page! });
     else if (link) groups.push({ text: link[1], link: page! });
@@ -21,37 +61,58 @@ function sidebar(): DefaultTheme.SidebarItem[] {
   return groups;
 }
 
+const nav = (download: string): DefaultTheme.NavItem[] => [
+  { text: download, link: `${repo}/releases/latest` },
+  { text: "Discord", link: "https://discord.gg/bEQYMsEe9A" },
+];
+const DOWNLOAD: Record<string, string> = { de: "Download", es: "Descargar", fr: "Télécharger", ja: "ダウンロード", ko: "다운로드", "pt-BR": "Baixar", "pt-PT": "Transferir", "zh-CN": "下载" };
+
+/** The languages translated so far (a folder with its sidebar). */
+const translated = Object.keys(LANGS).filter((l) => existsSync(`${docs}/${l}/_Sidebar.md`));
+const locales: Record<string, LocaleSpecificConfig<DefaultTheme.Config> & { label: string }> = {
+  root: { label: "English", lang: "en", themeConfig: { sidebar: sidebar(""), nav: nav("Download") } },
+};
+for (const l of translated)
+  locales[l] = {
+    label: LANGS[l].label,
+    lang: l,
+    link: `/${l}/`,
+    themeConfig: {
+      ...LANGS[l].ui,
+      editLink: { pattern: `${repo}/edit/main/docs/:path`, text: (LANGS[l].ui.editLink as { text: string }).text },
+      sidebar: sidebar(l),
+      nav: nav(DOWNLOAD[l]),
+    },
+  };
+
 export default defineConfig({
   title: "typex2-recomp",
   description: "Taito Type X / X2 arcade games recompiled to native code for macOS, Android, Windows and Linux",
   base: "/typex2-recomp/",
   cleanUrls: true,
   lastUpdated: true,
-  // the wiki's home page is the site's index; release notes and the wiki's sidebar are no pages
-  rewrites: { "Home.md": "index.md" },
-  srcExclude: ["_Sidebar.md", "releases/**", "node_modules/**"],
+  // each language's home page is its index; release notes and the sidebars are no pages
+  rewrites: Object.fromEntries([["Home.md", "index.md"], ...translated.map((l) => [`${l}/Home.md`, `${l}/index.md`])]),
+  srcExclude: ["**/_Sidebar.md", "releases/**", "node_modules/**"],
   head: [["link", { rel: "icon", href: "/typex2-recomp/favicon.png" }]],
   markdown: {
     config(md) {
-      // links out of docs/ (../README.md, ../runtime/...) go to the repository, as on the wiki
+      // links out of docs/ (../README.md from a page, ../../README.md from a translation) go to the
+      // repository, as on the wiki
       md.core.ruler.push("repo-links", (state) => {
+        const dir = posix.dirname((state.env as { relativePath?: string }).relativePath ?? "");
         for (const block of state.tokens)
           for (const t of block.children ?? []) {
             const href = t.type === "link_open" ? t.attrGet("href") : null;
-            if (href?.startsWith("../")) t.attrSet("href", `${repo}/blob/main/${href.slice(3)}`);
+            if (!href?.startsWith("../")) continue;
+            const path = posix.normalize(posix.join(dir, href));
+            if (path.startsWith("../")) t.attrSet("href", `${repo}/blob/main/${path.slice(3)}`);
           }
       });
     },
   },
-  locales: {
-    root: { label: "English", lang: "en" },
-  },
+  locales,
   themeConfig: {
-    sidebar: sidebar(),
-    nav: [
-      { text: "Download", link: `${repo}/releases/latest` },
-      { text: "Discord", link: "https://discord.gg/bEQYMsEe9A" },
-    ],
     socialLinks: [{ icon: "github", link: repo }],
     editLink: { pattern: `${repo}/edit/main/docs/:path` },
     search: { provider: "local" },
