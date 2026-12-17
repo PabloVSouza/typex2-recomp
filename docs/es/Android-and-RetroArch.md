@@ -18,7 +18,7 @@ cmake --build build-android --target x2app packs typex2_libretro
 cd launcher && ANDROID_HOME=... NDK_HOME=$ANDROID_NDK npx tauri android build --apk --target aarch64 [--debug]
 ```
 
-- **Targets.**
+- **Targets de CMake.**
   - `x2app`: la parte de juego de la app, sin juegos: `libmain.so`,
     `libSDL3.so` y la activity Java de SDL, en `build-android/app`.
   - `packs`: un paquete por juego, `build-android/packs/x2-<size>-<entry>.so`.
