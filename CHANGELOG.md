@@ -7,6 +7,12 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **The controller picture fits phones and tablets.** On a narrow screen (a phone, a tablet held
+  upright) the labels beside the drawn controller were too small to read; the picture now shows
+  the controller alone, larger, with a list of its buttons and what each does under it.
+
 ## 0.9.5 - 2026-12-17
 
 - **Set up your controller on a picture of it.** The launcher's game page now draws a controller

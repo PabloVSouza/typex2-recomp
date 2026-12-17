@@ -1,4 +1,4 @@
-import type { KeyboardEvent, ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { actionOf, buttonLabel, type Layout, type PadButton, type PadKind } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -19,8 +19,14 @@ const SPOTS: Record<PadButton, { x: number; y: number; side: "l" | "r"; ly: numb
 };
 const ORDER: PadButton[] = ["l2", "l1", "l3", "r2", "r1", "north", "east", "west", "south", "r3"];
 const LEFT_X = 132, RIGHT_X = 628;
+/** Narrower than this (a phone, a tablet upright beside the menu), the callouts would be too small
+ *  to read: the pad alone, larger, then a list of its buttons. */
+const COMPACT_BELOW = 600;
 
 /** The face buttons' colours on each kind of pad (PlayStation's symbols, Xbox's letters). */
+/** the list under a compact pad, read in rows of two: each left button beside its right one */
+const LIST: PadButton[] = ["l1", "r1", "l2", "r2", "north", "east", "west", "south", "l3", "r3"];
+
 const FACE_COLOR: Record<PadKind, Partial<Record<PadButton, string>>> = {
   xbox: { south: "#4ade80", east: "#f87171", west: "#60a5fa", north: "#facc15" },
   playstation: { south: "#7aa7ff", east: "#ff6b81", west: "#f39ad9", north: "#4fd1a5" },
@@ -31,12 +37,24 @@ const BODY =
   "M250,84 h260 c40,0 60,20 70,60 l26,120 c8,38 -20,60 -46,52 c-22,-6 -36,-40 -58,-60 h-244 " +
   "c-22,20 -36,54 -58,60 c-26,8 -54,-14 -46,-52 l26,-120 c10,-40 30,-60 70,-60z";
 
-/** A drawn controller: each button with what it presses in this game beside it. Held buttons light
- *  up; clicking (or Enter on) one selects it for the picker below. */
+/** A drawn controller: each button with what it presses in this game beside it (in a narrow page,
+ *  in a list under the pad). Held buttons light up; clicking (or Enter on) one selects it for the
+ *  picker below. */
 export function ControllerDiagram({ game, layout, kind, held, selected, onSelect }: {
   game: string; layout: Layout; kind: PadKind; held: Set<PadButton>; selected: PadButton | null; onSelect: (b: PadButton) => void;
 }) {
   const { t } = useTranslation();
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    setWidth(el.clientWidth);
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const compact = width > 0 && width < COMPACT_BELOW;
 
   const callout = (b: PadButton) => {
     const keys = layout[b];
@@ -94,7 +112,9 @@ export function ControllerDiagram({ game, layout, kind, held, selected, onSelect
   };
 
   return (
-    <svg viewBox="0 0 760 330" role="group" aria-label={t("controls.diagram")} className="mx-auto block w-full max-w-3xl select-none font-sans">
+    <div ref={box}>
+    <svg viewBox={compact ? "148 18 464 306" : "0 0 760 330"} role="group" aria-label={t("controls.diagram")}
+      className={cn("mx-auto block w-full select-none font-sans", compact ? "max-w-md" : "max-w-3xl")}>
       <path d={BODY} className="fill-foreground/[0.03] stroke-foreground/25" strokeWidth={2} />
       {/* fixed roles: the d-pad moves, Back is the coin (held: the test menu), Start starts */}
       <g className="fill-accent stroke-foreground/20">
@@ -117,20 +137,42 @@ export function ControllerDiagram({ game, layout, kind, held, selected, onSelect
         return (
           <g key={b} role="button" tabIndex={0} aria-pressed={on} aria-label={`${buttonLabel(b, kind)}: ${c.name}`}
             onClick={() => onSelect(b)} onKeyDown={pick(b)} className="group cursor-pointer outline-none">
-            <polyline points={`${s.x},${s.y} ${left ? lx + 30 : lx - 30},${s.ly} ${lx + (left ? 6 : -6)},${s.ly}`} fill="none" strokeWidth={1}
-              className={on ? "stroke-primary" : "stroke-foreground/15 group-hover:stroke-muted-foreground"} />
+            {!compact && <polyline points={`${s.x},${s.y} ${left ? lx + 30 : lx - 30},${s.ly} ${lx + (left ? 6 : -6)},${s.ly}`} fill="none" strokeWidth={1}
+              className={on ? "stroke-primary" : "stroke-foreground/15 group-hover:stroke-muted-foreground"} />}
             {shape(b)}
             {on && ring(b)}
-            <text x={lx} y={s.ly + (c.hint ? -1 : 4)} textAnchor={left ? "end" : "start"}
+            {!compact && <text x={lx} y={s.ly + (c.hint ? -1 : 4)} textAnchor={left ? "end" : "start"}
               className={cn("text-[13px] font-semibold group-focus-visible:underline", on ? "fill-primary" : c.empty ? "fill-muted-foreground" : "fill-foreground")}>
               {c.name}
-            </text>
-            {c.hint && (
+            </text>}
+            {!compact && c.hint && (
               <text x={lx} y={s.ly + 13} textAnchor={left ? "end" : "start"} className="fill-muted-foreground text-[10.5px]">{c.hint}</text>
             )}
           </g>
         );
       })}
     </svg>
+    {compact && (
+      <div className="mt-2 grid grid-cols-2 gap-1.5" role="group" aria-label={t("controls.diagram")}>
+        {LIST.map((b) => {
+          const c = callout(b);
+          const on = selected === b;
+          const color = FACE_COLOR[kind][b];
+          return (
+            <button key={b} type="button" aria-pressed={on} onClick={() => onSelect(b)}
+              className={cn("flex min-h-11 items-center gap-2.5 rounded-lg border px-2.5 py-1.5 text-left",
+                on ? "border-primary bg-primary/10" : "border-border bg-secondary/60", held.has(b) && "ring-2 ring-ring")}>
+              <span className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold"
+                style={color ? { color } : undefined}>{buttonLabel(b, kind === "generic" ? "xbox" : kind)}</span>
+              <span className="min-w-0 leading-tight">
+                <span className={cn("block text-sm font-medium break-words", on ? "text-primary" : c.empty && "text-muted-foreground")}>{c.name}</span>
+                {c.hint && <span className="block truncate text-[11px] text-muted-foreground">{c.hint}</span>}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    )}
+    </div>
   );
 }
