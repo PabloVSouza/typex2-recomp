@@ -7,19 +7,18 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## 0.9.5 - 2026-12-17
+## 0.9.6 - 2026-12-17
 
 - **Set up your controls once, in Settings → Controllers.** Pick each player's controller (any
-  connected one, by name, or the keyboard) and its button names: Xbox (A B X Y, LB RB LT RT) or
-  PlayStation (✕ ○ □ △, L1 R1 L2 R2), detected from the controller or chosen by hand. Pick the
-  layout: a controller, or an arcade stick (4 in a row, 3 + 3, 4 + 4, or 4 + 4 with LB / LT
-  first), which puts each game's buttons on the stick's rows as on the cabinet (KOF's A C over
-  B D, Street Fighter's punches over kicks, BlazBlue's A B C over D). Then fine-tune single
-  buttons per kind of game (KOF and others, Street Fighter IV, BlazBlue and others) on a picture
-  of your controller or stick: it shows what each button does and lights up the ones you hold;
-  click a button to change it. Every game follows these settings; a game's page shows what it
-  gets, and *Customize for this game* gives it controls of its own. Games set up before keep
-  their layout, as customized.
+  connected one, by name, or the keyboard) and its button names (Xbox or PlayStation, detected
+  from the controller or chosen by hand). Pick the layout: a controller, or an arcade stick
+  (4 in a row, 3 + 3, 4 + 4, or 4 + 4 with LB / LT first), which puts each game's buttons on the
+  stick's rows as on the cabinet (KOF's A C over B D, Street Fighter's punches over kicks,
+  BlazBlue's A B C over D). Then fine-tune single buttons per kind of game (KOF and others,
+  Street Fighter IV, BlazBlue and others) on the picture of your controller or stick.
+- **Every game follows these settings.** A game's page shows what it gets, and *Customize for
+  this game* gives it controls of its own, starting from these. Games set up before keep their
+  layout, as customized.
 - **Player 2 can have a layout of their own**, for the second controller or the keyboard's
   player 2 keys (the same as player 1 unless you change it).
 - **The keyboard is drawn with both players' keys** in their colours, so a shared keyboard shows
@@ -27,16 +26,28 @@ games are recompiled on your computer from your own files.
 - **A Settings page.** The launcher's settings in one place, in tabs: General (language,
   updates, data folder, command line), Controllers and, on computers, Build. About now only says
   what the launcher is.
-- **KOF's spare buttons E and F can go on the pad.** The cabinet panel has six buttons and KOF
-  uses four; E and F in the launcher (or `e` and `f` in `X2_PAD`) send the other two, so a
-  6-button layout no longer needs a modified build. The default layout is unchanged.
-- **The controls fit Chaos Breaker and Persona 4 Arena.** The launcher treated them as KOF
-  games: it showed KOF's buttons, and a layout saved there sent C to the wrong cabinet button.
-  They now get the BlazBlue panel they play on (A B C D), as the games themselves do. If you
-  saved a layout for either game in the launcher, follow the controller settings again.
+- **The controller picture fits phones and tablets.** On a narrow screen (a phone, a tablet held
+  upright) its labels were too small to read; it now shows the controller alone, larger, with a
+  list of its buttons and what each does under it.
 - **For the command line:** `X2_PAD2` (player 2's layout), `X2_PLAYER1` / `X2_PLAYER2` (each
   player's controller by name, or `keyboard`) and `x2-player --list-pads`; see
   [Debugging](docs/Debugging.md#switches).
+
+## 0.9.5 - 2026-12-17
+
+- **Set up your controller on a picture of it.** The launcher's game page now draws a controller
+  with what each button does in that game (A, A + B, throw, ...), and lights up the buttons you
+  hold. Click a button on it to choose what it presses. Button names follow your controller:
+  Xbox (A B X Y, LB RB LT RT) or PlayStation (✕ ○ □ △, L1 R1 L2 R2), detected once you press a
+  button on it, or chosen by hand. The list of actions with Assign stays below the picture.
+- **KOF's spare buttons E and F can go on the pad.** The cabinet panel has six buttons and KOF
+  uses four; `e` and `f` in `X2_PAD`, and E and F in the launcher's controls screen, send the
+  other two, so a 6-button layout no longer needs a modified build. The default layout is
+  unchanged ([Controls](docs/Controls.md#x2_pad) has an example with E on L1 and F on R1).
+- **The launcher's controls screen fits Chaos Breaker and Persona 4 Arena.** It treated them as
+  KOF games: it showed KOF's buttons, and a layout saved there sent C to the wrong cabinet
+  button. They now get the BlazBlue panel they play on (A B C D), as the games themselves do.
+  If you saved a layout for either game in the launcher, reset it on its game page.
 
 ## 0.9.4 - 2026-12-14
 
