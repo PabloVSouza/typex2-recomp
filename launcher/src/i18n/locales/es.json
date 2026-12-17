@@ -211,7 +211,20 @@
     "pickTitle": "Cambiar un botón",
     "pick": "Haz clic en un botón del dibujo y elige qué pulsa.",
     "presses": "{{button}} pulsa",
-    "buttonNamesDetected": "Los nombres siguen a este mando; elige otros si no coinciden con los que lleva impresos."
+    "buttonNamesDetected": "Los nombres siguen a este mando; elige otros si no coinciden con los que lleva impresos.",
+    "art": "Tu mando",
+    "artText": "Un mando o un stick arcade: elige con cuál juegas para ver sus botones abajo.",
+    "stickText": "Sus botones tal como están en tu stick; el resto de botones del mando, arriba.",
+    "stickLayout": "Distribución para este stick",
+    "stickLayoutText": "Pone los botones de este juego en las filas del stick, como en la recreativa.",
+    "useStickLayout": "Usar la distribución del juego",
+    "arts": {
+      "pad": "Mando",
+      "stick4": "Stick arcade: 4 en fila",
+      "stick33": "Stick arcade: 3 + 3",
+      "stick44": "Stick arcade: 4 + 4",
+      "stick44l": "Stick arcade: 4 + 4, LB / LT primero"
+    }
   },
   "layouts": {
     "default": "Del juego",

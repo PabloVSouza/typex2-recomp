@@ -211,7 +211,20 @@
     "pickTitle": "Mudar um botão",
     "pick": "Clique em um botão no desenho e escolha o que ele aperta.",
     "presses": "{{button}} aperta",
-    "buttonNamesDetected": "Os nomes seguem este controle; escolha outros se não baterem com os impressos nele."
+    "buttonNamesDetected": "Os nomes seguem este controle; escolha outros se não baterem com os impressos nele.",
+    "art": "Seu controle",
+    "artText": "Um controle ou um arcade stick: escolha com qual você joga para ver os botões dele abaixo.",
+    "stickText": "Os botões como estão no seu stick; os outros botões do controle ficam em cima.",
+    "stickLayout": "Layout para este stick",
+    "stickLayoutText": "Coloca os botões deste jogo nas fileiras do stick, como no fliperama.",
+    "useStickLayout": "Usar o layout do jogo",
+    "arts": {
+      "pad": "Controle",
+      "stick4": "Arcade stick: 4 em fila",
+      "stick33": "Arcade stick: 3 + 3",
+      "stick44": "Arcade stick: 4 + 4",
+      "stick44l": "Arcade stick: 4 + 4, LB / LT primeiro"
+    }
   },
   "layouts": {
     "default": "Padrão do jogo",

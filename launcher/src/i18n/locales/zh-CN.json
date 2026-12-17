@@ -209,7 +209,20 @@
     "pickTitle": "更改按键",
     "pick": "点击图中的按键，然后选择它的功能。",
     "presses": "{{button}} 对应",
-    "buttonNamesDetected": "按键名称跟随此手柄；如与手柄上的标识不符，请另选。"
+    "buttonNamesDetected": "按键名称跟随此手柄；如与手柄上的标识不符，请另选。",
+    "art": "你的控制器",
+    "artText": "手柄或街机摇杆：选择你使用的设备，下方会显示它的按键。",
+    "stickText": "按键按摇杆上的实际位置显示；其余按键在上方。",
+    "stickLayout": "此摇杆的布局",
+    "stickLayoutText": "像街机台一样，把本游戏的按键放到摇杆的各排上。",
+    "useStickLayout": "使用游戏的布局",
+    "arts": {
+      "pad": "手柄",
+      "stick4": "街机摇杆：一排 4 键",
+      "stick33": "街机摇杆：3 + 3",
+      "stick44": "街机摇杆：4 + 4",
+      "stick44l": "街机摇杆：4 + 4，LB / LT 在前"
+    }
   },
   "layouts": {
     "default": "游戏默认",

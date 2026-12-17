@@ -21,7 +21,7 @@ export const PAD_BUTTONS: { id: PadButton; label: string }[] = (Object.keys(LABE
 /** A cabinet action: the X2_PAD keys it presses, its name (shown as it is, or an i18n key) and a hint. */
 export interface Action { keys: string; name?: string; nameKey?: ParseKeys; hint?: ParseKeys }
 
-type Family = "kof" | "sf4" | "bb";
+export type Family = "kof" | "sf4" | "bb";
 
 const SYSTEM: Action[] = [
   { keys: "t", nameKey: "controls.test", hint: "controls.hints.test" },
@@ -75,7 +75,7 @@ const DEFAULTS: Record<Family, string> = {
   bb: "west=1,north=2,r1=3,south=4,east=23,r2=12,l1=123,l2=1234,l3=-,r3=-",
 };
 
-function family(game: string): Family {
+export function family(game: string): Family {
   if (game === "ssf4ae") return "sf4";
   // the BlazBlue panel, as padmap.c is_blazblue(): Chaos Breaker, Persona 4 Arena, Samurai Shodown EoD too
   if (["bbcs", "bbct", "chaosbreaker", "p4u", "sse"].includes(game)) return "bb";

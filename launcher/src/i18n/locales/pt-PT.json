@@ -211,7 +211,20 @@
     "pickTitle": "Mudar um botão",
     "pick": "Clique num botão do desenho e escolha o que ele prime.",
     "presses": "{{button}} prime",
-    "buttonNamesDetected": "Os nomes seguem este comando; escolha outros se não corresponderem aos impressos nele."
+    "buttonNamesDetected": "Os nomes seguem este comando; escolha outros se não corresponderem aos impressos nele.",
+    "art": "O seu comando",
+    "artText": "Um comando ou um arcade stick: escolha com qual joga para ver os botões abaixo.",
+    "stickText": "Os botões como estão no seu stick; os restantes botões do comando ficam em cima.",
+    "stickLayout": "Esquema para este stick",
+    "stickLayoutText": "Coloca os botões deste jogo nas filas do stick, como na máquina.",
+    "useStickLayout": "Usar o esquema do jogo",
+    "arts": {
+      "pad": "Comando",
+      "stick4": "Arcade stick: 4 em fila",
+      "stick33": "Arcade stick: 3 + 3",
+      "stick44": "Arcade stick: 4 + 4",
+      "stick44l": "Arcade stick: 4 + 4, LB / LT primeiro"
+    }
   },
   "layouts": {
     "default": "Predefinido do jogo",

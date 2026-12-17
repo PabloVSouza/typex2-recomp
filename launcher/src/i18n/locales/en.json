@@ -210,7 +210,20 @@
     "pickTitle": "Change a button",
     "pick": "Click a button on the picture, then choose what it presses.",
     "presses": "{{button}} presses",
-    "buttonNamesDetected": "The names follow this controller; pick others if they don't match the ones printed on it."
+    "buttonNamesDetected": "The names follow this controller; pick others if they don't match the ones printed on it.",
+    "art": "Your controller",
+    "artText": "A controller, or an arcade stick: pick the one you play with to see its buttons below.",
+    "stickText": "Its buttons as they sit on your stick; the rest of the pad's buttons are along the top.",
+    "stickLayout": "Layout for this stick",
+    "stickLayoutText": "Puts this game's buttons on the stick's rows, as on the cabinet.",
+    "useStickLayout": "Use this game's layout",
+    "arts": {
+      "pad": "Controller",
+      "stick4": "Arcade stick: 4 in a row",
+      "stick33": "Arcade stick: 3 + 3",
+      "stick44": "Arcade stick: 4 + 4",
+      "stick44l": "Arcade stick: 4 + 4, LB / LT first"
+    }
   },
   "layouts": {
     "default": "Game default",

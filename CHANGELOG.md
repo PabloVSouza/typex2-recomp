@@ -9,6 +9,13 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **Arcade sticks.** Under *Your controller* on a game's page, pick an arcade stick instead of a
+  controller: 4 buttons in a row, two rows of 3 + 3, or two rows of 4 + 4 (the common order, or
+  with LB / LT leading each row). The drawing shows the stick's buttons where they sit, with what
+  each presses, and the pad's other buttons along its top beside Coin and Start. *Use this
+  game's layout* puts the game's buttons on the stick's rows as on the cabinet (KOF's A C over
+  B D, Street Fighter's punches over kicks, BlazBlue's A B C over D); change single buttons from
+  there.
 - **The controller picture fits phones and tablets.** On a narrow screen (a phone, a tablet held
   upright) the labels beside the drawn controller were too small to read; the picture now shows
   the controller alone, larger, with a list of its buttons and what each does under it.

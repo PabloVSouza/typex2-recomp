@@ -210,7 +210,20 @@
     "pickTitle": "Eine Taste ändern",
     "pick": "Klicke auf eine Taste im Bild und wähle dann, was sie drückt.",
     "presses": "{{button}} drückt",
-    "buttonNamesDetected": "Die Namen folgen diesem Controller; wähle andere, falls sie nicht zur Beschriftung passen."
+    "buttonNamesDetected": "Die Namen folgen diesem Controller; wähle andere, falls sie nicht zur Beschriftung passen.",
+    "art": "Dein Controller",
+    "artText": "Ein Controller oder ein Arcade-Stick: wähle, womit du spielst, um unten seine Tasten zu sehen.",
+    "stickText": "Die Tasten so, wie sie auf deinem Stick sitzen; die übrigen Tasten des Pads stehen oben.",
+    "stickLayout": "Belegung für diesen Stick",
+    "stickLayoutText": "Legt die Tasten dieses Spiels auf die Reihen des Sticks, wie am Automaten.",
+    "useStickLayout": "Belegung des Spiels übernehmen",
+    "arts": {
+      "pad": "Controller",
+      "stick4": "Arcade-Stick: 4 in einer Reihe",
+      "stick33": "Arcade-Stick: 3 + 3",
+      "stick44": "Arcade-Stick: 4 + 4",
+      "stick44l": "Arcade-Stick: 4 + 4, LB / LT zuerst"
+    }
   },
   "layouts": {
     "default": "Vorgabe des Spiels",

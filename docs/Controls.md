@@ -97,7 +97,12 @@ The launcher's game page edits the layout without typing it: pick a preset,
 click a button on the drawn controller and choose what it does, or press
 Assign next to an action and then the controller button for it. The drawing
 uses your controller's button names (Xbox or PlayStation, detected once you
-press a button on it, or chosen by hand) and lights up the buttons you hold. It
+press a button on it, or chosen by hand) and lights up the buttons you hold. For an
+arcade stick, pick its layout under *Your controller* (4 in a row, 3 + 3,
+4 + 4, or 4 + 4 with LB / LT leading each row): the drawing then shows the
+stick, and *Use this game's layout* sets up the game's buttons on its rows
+(the 8-button lines above, and the same idea for the other layouts). A
+4-button stick is drawn as sending A B X Y from left to right. It
 saves the whole layout as one `X2_PAD` line.
 
 In RetroArch, remaps apply on top, exactly as with FBNeo.

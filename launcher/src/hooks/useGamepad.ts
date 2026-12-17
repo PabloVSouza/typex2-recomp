@@ -1,24 +1,41 @@
 import { useEffect, useState } from "react";
 import { padSnapshot } from "@/lib";
-import type { PadButton, PadKind } from "@/lib/data";
+import { PAD_ARTS, type PadArt, type PadButton, type PadKind } from "@/lib/data";
 
 export type PadStyle = "auto" | Exclude<PadKind, "generic">;
-const STYLE_KEY = "x2.padStyle";
+const STYLE_KEY = "x2.padStyle", ART_KEY = "x2.padArt";
 
-function storedStyle(): PadStyle {
+function stored(key: string) {
   try {
-    const v = localStorage.getItem(STYLE_KEY);
-    return v === "xbox" || v === "playstation" ? v : "auto";
+    return localStorage.getItem(key);
   } catch {
-    return "auto";
+    return null;
+  }
+}
+function store(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* private mode: kept for this session */
   }
 }
 
+function storedStyle(): PadStyle {
+  const v = stored(STYLE_KEY);
+  return v === "xbox" || v === "playstation" ? v : "auto";
+}
+function storedArt(): PadArt {
+  const v = stored(ART_KEY);
+  return PAD_ARTS.includes(v as PadArt) ? (v as PadArt) : "pad";
+}
+
 /** The connected controller while the controls page is open: its name, the button names to show
- *  (detected, or the one chosen: remembered), and the buttons held now (drawn lit). */
+ *  (detected, or the one chosen), the drawing chosen (a controller or an arcade stick layout; both
+ *  choices remembered), and the buttons held now (drawn lit). */
 export function useGamepad() {
   const [pad, setPad] = useState(() => padSnapshot());
   const [style, setStyleState] = useState<PadStyle>(storedStyle);
+  const [art, setArtState] = useState<PadArt>(storedArt);
 
   useEffect(() => {
     let frame = 0, last = "";
@@ -37,13 +54,13 @@ export function useGamepad() {
 
   const setStyle = (s: PadStyle) => {
     setStyleState(s);
-    try {
-      localStorage.setItem(STYLE_KEY, s);
-    } catch {
-      /* private mode: kept for this session */
-    }
+    store(STYLE_KEY, s);
+  };
+  const setArt = (a: PadArt) => {
+    setArtState(a);
+    store(ART_KEY, a);
   };
 
   const kind: PadKind = style === "auto" ? pad.kind : style;
-  return { name: pad.name, detected: pad.kind, kind, style, setStyle, held: new Set(pad.held as PadButton[]) };
+  return { name: pad.name, detected: pad.kind, kind, style, setStyle, art, setArt, held: new Set(pad.held as PadButton[]) };
 }

@@ -211,7 +211,20 @@
     "pickTitle": "Changer un bouton",
     "pick": "Cliquez sur un bouton du dessin, puis choisissez ce qu'il actionne.",
     "presses": "{{button}} actionne",
-    "buttonNamesDetected": "Les noms suivent cette manette ; choisissez-en d'autres s'ils ne correspondent pas à ce qui y est imprimé."
+    "buttonNamesDetected": "Les noms suivent cette manette ; choisissez-en d'autres s'ils ne correspondent pas à ce qui y est imprimé.",
+    "art": "Votre manette",
+    "artText": "Une manette ou un stick arcade : choisissez celui avec lequel vous jouez pour voir ses boutons ci-dessous.",
+    "stickText": "Ses boutons tels qu'ils sont placés sur votre stick ; les autres boutons de la manette sont en haut.",
+    "stickLayout": "Disposition pour ce stick",
+    "stickLayoutText": "Place les boutons de ce jeu sur les rangées du stick, comme sur la borne.",
+    "useStickLayout": "Utiliser la disposition du jeu",
+    "arts": {
+      "pad": "Manette",
+      "stick4": "Stick arcade : 4 en ligne",
+      "stick33": "Stick arcade : 3 + 3",
+      "stick44": "Stick arcade : 4 + 4",
+      "stick44l": "Stick arcade : 4 + 4, LB / LT d'abord"
+    }
   },
   "layouts": {
     "default": "Réglage du jeu",
