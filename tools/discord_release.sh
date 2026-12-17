@@ -63,6 +63,7 @@ body=$(printf '%s\n' "$notes" | awk -v repo="$repo" -v version="$version" -v mod
         }
         if (summary != "") print "\n" summary
         if (new != "") print "\nWhat'"'"'s new" new
+        print "@@TAIL@@" # the links and steps below are kept whole when the post is shortened
         print "\nKnown issues: https://github.com/" repo "/blob/main/docs/Known-Issues.md"
         print "\nDownload: " url
         if (mode == "notes")
@@ -71,12 +72,19 @@ body=$(printf '%s\n' "$notes" | awk -v repo="$repo" -v version="$version" -v mod
             print "\nInstall over the previous version: your game folders, builds and settings are kept. Bring your own games: none are included."
     }')
 
-# Discord's limit is 2000 characters; the release page has the rest
+# Discord's limit is 2000 characters: a long What's new loses its last points (the release page has
+# them), never the tail with the download link and the update steps
+head=$(printf '%s\n' "$body" | sed '/^@@TAIL@@$/,$d')
+tail=$(printf '%s\n' "$body" | sed '1,/^@@TAIL@@$/d')
+body="$head
+$tail"
 if [ "$(printf '%s' "$body" | wc -m)" -gt 2000 ]; then
-    body="$(printf '%s' "$body" | awk 'BEGIN {n = 0} {n += length($0) + 1; if (n > 1850) exit; print}')
+    room=$((1950 - $(printf '%s' "$tail" | wc -m)))
+    # awk may count bytes, never fewer than characters: the cut stays inside the limit
+    head=$(printf '%s\n' "$head" | awk -v room="$room" '{n += length($0) + 1; if (n > room) exit; print}')
+    body="$head
 …
-
-Full notes: https://github.com/$repo/releases/tag/$tag"
+$tail"
 fi
 
 json=$(jq -n --arg content "$body" --arg avatar "$icon" \
