@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.9.7 - 2026-12-17
 
 - **Controllers start with the console layouts.** Each game's default controller layout is now
   the one its PS3 / Xbox 360 version uses, in the app, the player and the RetroArch core:
