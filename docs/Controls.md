@@ -14,7 +14,7 @@ every game gets its buttons.
 | buttons, bottom row (pad A B R2 L2) | J K L ; | numpad 4 5 6 + |
 | start / coin | 1 / 5 | 2 / 6 |
 
-In KOF that puts A C (C+D) (B+C+D) over B D (A+B) (A+B+C); in SSF4 LP MP HP
+In KOF that puts A C (A+B) (A+C) over B D (C+D) (B+D); in SSF4 LP MP HP
 over LK MK HK. The launcher's game page changes the keys (Controls, Keyboard tab: click a
 key, press the new one), saved as `X2_KEYS` (see
 [Debugging](Debugging.md#switches)).
@@ -48,13 +48,17 @@ key, press the new one), saved as `X2_KEYS` (see
 
 ### Default layouts
 
+Each game starts with the pad of its console version (where there is one), so
+it plays as it does on PS3 or Xbox 360.
+
 | Game | Layout |
 |---|---|
-| KOF XII / XIII / XIII Climax / '98 UM / '98 UM FE / 2002 UM | FinalBurn Neo's Neo Geo "Modern" pad, punches over kicks as in SSF4: A C (light and heavy punch) on Y X, B D (light and heavy kick) on B A. R2 = A+B, R1 = C+D, L2 = A+B+C, L1 = B+C+D. |
+| KOF XII / XIII / XIII Climax / '98 UM / '98 UM FE / 2002 UM / Maximum Impact RA | KOF XII / XIII's Xbox 360 and PS3 pad, the same in every KOF: A (light punch) on Square / X, C (heavy punch) on Triangle / Y, B (light kick) on Cross / A, D (heavy kick) on Circle / B. L1 = A+C, L2 = B+D, R1 = A+B (evade), R2 = C+D (blowback). |
 | SSF4 AE | LP MP HP on Y X R1, LK MK HK on B A R2. L1 = three punches, L2 = three kicks. |
-| BlazBlue CS / CT, Chaos Breaker, Persona 4 Arena | A B C on Y X R1, D on B. A = B+C (throw), R2 = A+B (barrier), L1 = A+B+C, L2 = A+B+C+D. |
-| Samurai Shodown EoD | As BlazBlue, with R in place of D: A B C on Y X R1, R on B. A = B+C, R2 = A+B, L1 = A+B+C, L2 = A+B+C+R. |
-| Gouketsuji Ichizoku Matsuri | As KOF, with LP LK HP HK for A B C D: Y B X A = LP LK HP HK. R2 = LP+LK, R1 = HP+HK, L2 = LP+LK+HP, L1 = LK+HP+HK. |
+| BlazBlue CS / CT, Chaos Breaker | BlazBlue CS's PS3 pad: A on Square / X, B on Triangle / Y, C on Circle / B, D on Cross / A. R1 = B+C (throw), R2 = A+B (barrier), L1 = A+B+C, L2 = A+B+C+D. |
+| Persona 4 Arena | Its PS3 / Xbox 360 pad: A (light attack) on Square / X, B (heavy attack) on Cross / A, C (light Persona) on Triangle / Y, D (heavy Persona) on Circle / B. Shoulders as BlazBlue. |
+| Samurai Shodown EoD | As BlazBlue, with R in place of D: A B C on Square Triangle Circle, R on Cross. R1 = B+C, R2 = A+B, L1 = A+B+C, L2 = A+B+C+R. |
+| Gouketsuji Ichizoku Matsuri | As KOF, with LP LK HP HK for A B C D: LP on Square / X, HP on Triangle / Y, LK on Cross / A, HK on Circle / B. L1 = LP+HP, L2 = LK+HK, R1 = LP+LK, R2 = HP+HK. |
 
 ### `X2_PAD`
 
@@ -74,10 +78,10 @@ screen (open it from the home screen) writes the presets below for you.
 Several values together make one button press several at once
 (`r2=123`). In KOF, `e` and `f` send the panel's two spare buttons, for
 anyone who wants all six on the pad, e.g. E on L1 and F on R1 in place of
-the default B+C+D and C+D:
+the default A+C and A+B:
 
 ```
-X2_PAD=west=a,south=b,north=c,east=d,r2=ab,r1=f,l2=abc,l1=e
+X2_PAD=west=a,south=b,north=c,east=d,l1=e,l2=bd,r1=f,r2=cd
 ```
 
 8-button sticks whose rows are L1 Y X R1 / L2 B A R2:

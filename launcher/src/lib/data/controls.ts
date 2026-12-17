@@ -38,6 +38,8 @@ const ACTIONS: Record<Family, Action[]> = {
     { keys: "f", name: "F" },
     { keys: "ab", name: "A + B", hint: "controls.hints.evade" },
     { keys: "cd", name: "C + D", hint: "controls.hints.blowback" },
+    { keys: "ac", name: "A + C" },
+    { keys: "bd", name: "B + D" },
     { keys: "bc", name: "B + C" },
     { keys: "abc", name: "A + B + C" },
     { keys: "bcd", name: "B + C + D" },
@@ -67,13 +69,17 @@ const ACTIONS: Record<Family, Action[]> = {
   ],
 };
 
-/** The games' defaults (padmap.c x2_padmap): FinalBurn Neo's Neo Geo pad for KOF, the panel's
- *  rows on Y X R1 / B A R2 for SF4 and BlazBlue. */
+/** The games' defaults (padmap.c x2_padmap), their console versions' pads: KOF XII / XIII's on
+ *  Xbox 360 and PS3 for every KOF, SSF4's, BlazBlue CS's on PS3 (Persona 4 Arena its own). */
 const DEFAULTS: Record<Family, string> = {
-  kof: "west=a,south=b,north=c,east=d,r2=ab,r1=cd,l2=abc,l1=bcd,l3=-,r3=-",
+  kof: "west=a,south=b,north=c,east=d,l1=ac,l2=bd,r1=ab,r2=cd,l3=-,r3=-",
   sf4: "west=1,north=2,r1=3,south=4,east=5,r2=6,l1=123,l2=456,l3=-,r3=-",
-  bb: "west=1,north=2,r1=3,south=4,east=23,r2=12,l1=123,l2=1234,l3=-,r3=-",
+  bb: "west=1,north=2,east=3,south=4,r1=23,r2=12,l1=123,l2=1234,l3=-,r3=-",
 };
+const GAME_DEFAULTS: Record<string, string> = {
+  p4u: "west=1,south=2,north=3,east=4,r1=23,r2=12,l1=123,l2=1234,l3=-,r3=-",
+};
+const defaultPad = (game: string) => GAME_DEFAULTS[game] ?? DEFAULTS[family(game)];
 
 export function family(game: string): Family {
   if (game === "ssf4ae") return "sf4";
@@ -100,7 +106,7 @@ function parse(pad: string, into: Layout): Layout {
 /** The layout an X2_PAD string gives: the game's default with the string's buttons on top, as
  *  the runtime reads it ("" is the default). */
 export function layoutOf(game: string, pad: string): Layout {
-  const base = parse(DEFAULTS[family(game)], Object.fromEntries(PAD_BUTTONS.map((b) => [b.id, ""])) as Layout);
+  const base = parse(defaultPad(game), Object.fromEntries(PAD_BUTTONS.map((b) => [b.id, ""])) as Layout);
   return parse(pad, base);
 }
 

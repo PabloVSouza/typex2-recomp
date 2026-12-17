@@ -111,11 +111,15 @@ const uint16_t *x2_padmap_player(int player) {
             map[X2P_L1] = JVS_B1 | JVS_B2 | JVS_B3;
             map[X2P_L2] = JVS_B4 | JVS_B5 | JVS_B6;
         } else if (is_blazblue()) {
-            /* the arcade "Type B" panel: A B C on the top row (Y X R1), D below A
-             * (B); the rest are its common combinations: throw B+C (A),
-             * barrier A+B (R2), rapid cancel A+B+C (L1), A+B+C+D (L2) */
-            map[X2P_WEST] = JVS_B1, map[X2P_NORTH] = JVS_B2, map[X2P_R1] = JVS_B3, map[X2P_SOUTH] = JVS_B4;
-            map[X2P_EAST] = JVS_B2 | JVS_B3;
+            /* the face buttons as on the consoles: BlazBlue CS on PS3 has A Square, B Triangle,
+             * C Circle, D Cross; Persona 4 Arena A Square, B Cross, C Triangle, D Circle. The
+             * shoulders hold common combinations: throw B+C (R1), barrier A+B (R2), rapid cancel
+             * A+B+C (L1), A+B+C+D (L2) */
+            if (!strcmp(game_id(), "p4u"))
+                map[X2P_WEST] = JVS_B1, map[X2P_SOUTH] = JVS_B2, map[X2P_NORTH] = JVS_B3, map[X2P_EAST] = JVS_B4;
+            else
+                map[X2P_WEST] = JVS_B1, map[X2P_NORTH] = JVS_B2, map[X2P_EAST] = JVS_B3, map[X2P_SOUTH] = JVS_B4;
+            map[X2P_R1] = JVS_B2 | JVS_B3;
             map[X2P_R2] = JVS_B1 | JVS_B2;
             map[X2P_L1] = JVS_B1 | JVS_B2 | JVS_B3;
             map[X2P_L2] = JVS_B1 | JVS_B2 | JVS_B3 | JVS_B4;
@@ -124,10 +128,12 @@ const uint16_t *x2_padmap_player(int player) {
             map[X2P_SOUTH] = kof_button(1); /* RetroPad B */
             map[X2P_NORTH] = kof_button(2); /* RetroPad X */
             map[X2P_EAST] = kof_button(3);  /* RetroPad A */
-            map[X2P_R2] = kof_button(0) | kof_button(1);
-            map[X2P_R1] = kof_button(2) | kof_button(3);
-            map[X2P_L2] = kof_button(0) | kof_button(1) | kof_button(2);
-            map[X2P_L1] = kof_button(1) | kof_button(2) | kof_button(3);
+            /* the shoulders as KOF XII / XIII's Xbox 360 and PS3 defaults: both punches (L1), both
+             * kicks (L2), evade A+B (R1), blowback C+D (R2) */
+            map[X2P_L1] = kof_button(0) | kof_button(2);
+            map[X2P_L2] = kof_button(1) | kof_button(3);
+            map[X2P_R1] = kof_button(0) | kof_button(1);
+            map[X2P_R2] = kof_button(2) | kof_button(3);
         }
         /* L3 / R3 stay free: frontends commonly use them as hotkeys */
         const char *e = getenv("X2_PAD"), *e2 = getenv("X2_PAD2");

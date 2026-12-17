@@ -1,17 +1,16 @@
 /* Gamepad face/shoulder buttons → cabinet buttons, shared by both front ends.
  *
- * The default follows FinalBurn Neo's Neo Geo layout for the "Modern" RetroPad
- * (retro_input.cpp: Neo Geo "fire 1-4" on Y B X A, macros AB CD ABC BCD on
- * R2 R1 L2 L1): left face A, bottom B, top C, right D, R2 A+B, R1 C+D,
- * L2 A+B+C, L1 B+C+D, so a RetroArch remap made for FBNeo works unchanged.
- * L3 / R3 do nothing (frontends often use them as hotkeys). Coin
- * (Select / Back) held for X2_PAD_HOLD_SECONDS presses the cabinet's Test
- * switch.
+ * The default is KOF XII / XIII's Xbox 360 and PS3 pad: left face A (light
+ * punch), bottom B (light kick), top C (heavy punch), right D (heavy kick),
+ * L1 A+C, L2 B+D, R1 A+B (evade), R2 C+D (blowback), the same in every KOF.
+ * L3 / R3 do nothing (frontends often use them as hotkeys). Coin (Select /
+ * Back) held for X2_PAD_HOLD_SECONDS presses the cabinet's Test switch.
  *
- * Other games get their own default (x2_game->id): SSF4 AE punches on Y X R1,
- * kicks on B A R2, L1 / L2 = three punches / kicks; BlazBlue CS A B C on
- * Y X R1, D on B, A = B+C, R2 = A+B, L1 = A+B+C, L2 = A+B+C+D (Calamity Trigger
- * too).
+ * Other games get their own default (x2_game->id), from their console versions:
+ * SSF4 AE punches on Y X R1, kicks on B A R2, L1 / L2 = three punches / kicks;
+ * BlazBlue CS (PS3) A B C D on X Y B A, R1 = B+C, R2 = A+B, L1 = A+B+C,
+ * L2 = A+B+C+D (Calamity Trigger, Chaos Breaker, Samurai Shodown EoD too);
+ * Persona 4 Arena A B C D on X A Y B, shoulders as BlazBlue.
  *
  * X2_PAD overrides the map as "button=keys" pairs, e.g.
  *   X2_PAD=south=b,east=ab,west=d,north=cd,l1=c,r1=bcd,l2=a,r2=abc,l3=t

@@ -15,13 +15,13 @@
 Four buttons, A B C D, on cabinet SHOT1-4. The INPUT DEVICE TEST calls them
 BUTTON 1-4.
 
-The default layout follows the arcade "Type B" panel:
+The default layout is the PS3 version's (Xbox names in brackets):
 
 | Pad buttons | Game buttons |
 |---|---|
-| Y X R1 | A B C |
-| B | D |
-| A | B+C (throw) |
+| Square (X), Triangle (Y), Circle (B) | A B C |
+| Cross (A) | D |
+| R1 | B+C (throw) |
 | R2 | A+B (barrier) |
 | L1 | A+B+C (rapid cancel) |
 | L2 | A+B+C+D |

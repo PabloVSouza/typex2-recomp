@@ -2,6 +2,11 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-17: Console controller layouts by default
+
+- Each game's default pad layout (`padmap.c`, the launcher's `controls.ts`) is now its PS3 / Xbox 360 version's, from the console manuals and guides: every KOF as KOF XII / XIII (A C on Square Triangle, B D on Cross Circle, L1 A+C, L2 B+D, R1 A+B, R2 C+D); BlazBlue CS's PS3 face buttons for BlazBlue CT / CS, Chaos Breaker and Samurai Shodown EoD (A B C D on Square Triangle Circle Cross); Persona 4 Arena's own (A B C D on Square Cross Triangle Circle). SSF4 AE's default already was the PS3 one.
+- Not found for any console: Samurai Shodown Sen's and Dark Awake's (Chaos Breaker's PS3 port) full button maps, KOF '98 UM's and 2002 UM's shoulders; those games follow their family.
+
 ## 2026-12-14: Chaos Breaker's MIDI music (DirectMusic)
 
 - Chaos Breaker plays its 38 BGM tracks (`sound/midi/NN.mid`) through DirectMusic 8; `CoCreateInstance(CLSID_DirectMusic)` failed, so the game ran silent apart from its sound effects (reported in [#12](https://github.com/PabloVSouza/typex2-recomp/issues/12)).

@@ -7,6 +7,24 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Controllers start with the console layouts.** Each game's default controller layout is now
+  the one its PS3 / Xbox 360 version uses, in the app, the player and the RetroArch core:
+  - Every KOF: light punch (A) on Square / X, heavy punch (C) on Triangle / Y, light kick (B) on
+    Cross / A, heavy kick (D) on Circle / B, as before; the shoulders now as KOF XII / XIII on
+    consoles: L1 both punches (A+C), L2 both kicks (B+D), R1 evade (A+B), R2 blowback (C+D).
+    Gouketsuji Ichizoku Matsuri follows them.
+  - BlazBlue CS / CT, Chaos Breaker, Samurai Shodown EoD: A Square, B Triangle, C Circle, D
+    Cross (BlazBlue CS on PS3); the throw (B+C) moves from Circle to R1.
+  - Persona 4 Arena: A (light attack) Square, B (heavy attack) Cross, C (light Persona) Triangle,
+    D (heavy Persona) Circle.
+  - Super Street Fighter IV already had its console layout.
+
+  The keyboard's default keys follow: the pad's L1 / R1 and L2 / R2 are the ends of its two rows.
+  Games or players with a layout of their own keep it. A + C and B + D are new choices in the
+  layout editor and for touch buttons.
+
 ## 0.9.6 - 2026-12-17
 
 - **Set up your controls once, in Settings → Controllers.** Pick each player's controller (any

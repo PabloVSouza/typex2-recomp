@@ -525,13 +525,15 @@ static void set_input_descriptors(void) {
 enum { FAM_KOF, FAM_SF4, FAM_BB, FAM_COUNT };
 static const char *const fam_ids[FAM_COUNT] = {"kof", "sf4", "bb"};
 /* what a custom touch button can press (the launcher's actions, launcher/src/lib/data/controls.ts) */
-static const struct retro_core_option_value fam_actions[FAM_COUNT][10] = {
+static const struct retro_core_option_value fam_actions[FAM_COUNT][12] = {
     {{"a", "A"},
      {"b", "B"},
      {"c", "C"},
      {"d", "D"},
      {"ab", "A + B"},
      {"cd", "C + D"},
+     {"ac", "A + C"},
+     {"bd", "B + D"},
      {"bc", "B + C"},
      {"abc", "A + B + C"},
      {"bcd", "B + C + D"},
