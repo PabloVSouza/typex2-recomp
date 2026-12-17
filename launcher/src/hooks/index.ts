@@ -4,6 +4,7 @@ export * from "@/hooks/useAppState";
 export * from "@/hooks/useControllerNav";
 export * from "@/hooks/useDevices";
 export * from "@/hooks/useEvents";
+export * from "@/hooks/useGamepad";
 export * from "@/hooks/useGameArt";
 export * from "@/hooks/useLanguageSync";
 export * from "@/hooks/useNarrow";

@@ -196,7 +196,22 @@
       "throw": "agarre"
     },
     "controller": "Mando",
-    "keyboard": "Teclado"
+    "keyboard": "Teclado",
+    "connected": "Mando: {{name}}",
+    "noPad": "Aún no se ha detectado ningún mando",
+    "unknownPad": "No se conocen los nombres de sus botones: elige Xbox o PlayStation según los que lleva impresos.",
+    "buttonNames": "Nombres de los botones",
+    "buttonNamesText": "Conecta un mando y pulsa cualquier botón: abajo aparecen los nombres de sus botones. O elígelos tú.",
+    "auto": "Automático",
+    "diagram": "Esquema del mando",
+    "move": "Mover",
+    "coin": "Moneda",
+    "start": "Start",
+    "nothing": "Nada",
+    "pickTitle": "Cambiar un botón",
+    "pick": "Haz clic en un botón del dibujo y elige qué pulsa.",
+    "presses": "{{button}} pulsa",
+    "buttonNamesDetected": "Los nombres siguen a este mando; elige otros si no coinciden con los que lleva impresos."
   },
   "layouts": {
     "default": "Del juego",

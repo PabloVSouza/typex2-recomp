@@ -9,6 +9,11 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **Set up your controller on a picture of it.** The launcher's game page now draws a controller
+  with what each button does in that game (A, A + B, throw, ...), and lights up the buttons you
+  hold. Click a button on it to choose what it presses. Button names follow your controller:
+  Xbox (A B X Y, LB RB LT RT) or PlayStation (✕ ○ □ △, L1 R1 L2 R2), detected once you press a
+  button on it, or chosen by hand. The list of actions with Assign stays below the picture.
 - **KOF's spare buttons E and F can go on the pad.** The cabinet panel has six buttons and KOF
   uses four; `e` and `f` in `X2_PAD`, and E and F in the launcher's controls screen, send the
   other two, so a 6-button layout no longer needs a modified build. The default layout is

@@ -194,7 +194,22 @@
       "throw": "投技"
     },
     "controller": "手柄",
-    "keyboard": "键盘"
+    "keyboard": "键盘",
+    "connected": "手柄：{{name}}",
+    "noPad": "尚未检测到手柄",
+    "unknownPad": "无法识别其按键名称：请按手柄上的标识选择 Xbox 或 PlayStation。",
+    "buttonNames": "按键名称",
+    "buttonNamesText": "连接手柄并按任意键，下方会显示它的按键名称。也可以手动选择。",
+    "auto": "自动",
+    "diagram": "手柄布局",
+    "move": "移动",
+    "coin": "投币",
+    "start": "开始",
+    "nothing": "无",
+    "pickTitle": "更改按键",
+    "pick": "点击图中的按键，然后选择它的功能。",
+    "presses": "{{button}} 对应",
+    "buttonNamesDetected": "按键名称跟随此手柄；如与手柄上的标识不符，请另选。"
   },
   "layouts": {
     "default": "游戏默认",

@@ -194,7 +194,22 @@
       "throw": "投げ"
     },
     "controller": "コントローラー",
-    "keyboard": "キーボード"
+    "keyboard": "キーボード",
+    "connected": "コントローラー: {{name}}",
+    "noPad": "コントローラーがまだ検出されていません",
+    "unknownPad": "ボタン名が不明です。本体の表記に合わせて Xbox か PlayStation を選んでください。",
+    "buttonNames": "ボタン名",
+    "buttonNamesText": "コントローラーを接続して任意のボタンを押すと、そのボタン名が下に表示されます。手動でも選べます。",
+    "auto": "自動",
+    "diagram": "コントローラー配置",
+    "move": "移動",
+    "coin": "コイン",
+    "start": "スタート",
+    "nothing": "なし",
+    "pickTitle": "ボタンを変更",
+    "pick": "図のボタンをクリックし、割り当てる操作を選んでください。",
+    "presses": "{{button}} の割り当て",
+    "buttonNamesDetected": "ボタン名はこのコントローラーに合わせています。本体の表記と違う場合は別のものを選んでください。"
   },
   "layouts": {
     "default": "ゲームの初期設定",

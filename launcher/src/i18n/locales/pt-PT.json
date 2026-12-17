@@ -196,7 +196,22 @@
       "throw": "agarrão"
     },
     "controller": "Comando",
-    "keyboard": "Teclado"
+    "keyboard": "Teclado",
+    "connected": "Comando: {{name}}",
+    "noPad": "Ainda nenhum comando detetado",
+    "unknownPad": "Os nomes dos botões são desconhecidos: escolha Xbox ou PlayStation conforme o que está impresso nele.",
+    "buttonNames": "Nomes dos botões",
+    "buttonNamesText": "Ligue um comando e prima qualquer botão: os nomes dos botões aparecem abaixo. Ou escolha-os você.",
+    "auto": "Automático",
+    "diagram": "Esquema do comando",
+    "move": "Mover",
+    "coin": "Moeda",
+    "start": "Start",
+    "nothing": "Nada",
+    "pickTitle": "Mudar um botão",
+    "pick": "Clique num botão do desenho e escolha o que ele prime.",
+    "presses": "{{button}} prime",
+    "buttonNamesDetected": "Os nomes seguem este comando; escolha outros se não corresponderem aos impressos nele."
   },
   "layouts": {
     "default": "Predefinido do jogo",

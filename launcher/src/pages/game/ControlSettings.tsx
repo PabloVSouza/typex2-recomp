@@ -1,21 +1,27 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Section, SelectRow } from "@/components/common";
+import { Row, Section, SelectRow } from "@/components/common";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui";
-import { useAppState } from "@/hooks";
-import { layoutName, layoutOf, padOf } from "@/lib/data";
+import { useAppState, useGamepad, type PadStyle } from "@/hooks";
+import { layoutName, layoutOf, padOf, type PadButton } from "@/lib/data";
 import type { GameEntry, GameSettings } from "@/lib";
+import { ButtonPicker } from "@/pages/game/ButtonPicker";
+import { ControllerDiagram } from "@/pages/game/ControllerDiagram";
 import { KeyboardEditor } from "@/pages/game/KeyboardEditor";
 import { LayoutEditor } from "@/pages/game/LayoutEditor";
 
 const CUSTOM = "__custom";
 
-/** The controller (a layout preset, then button by button) and, on the desktop, the keyboard, in tabs. */
+/** The controller (a layout preset, the drawn pad with a picker for the button clicked on it, then
+ *  action by action) and, on the desktop, the keyboard, in tabs. */
 export function ControlSettings({ game, s, set }: { game: GameEntry; s: GameSettings; set: (patch: Partial<GameSettings>) => void }) {
   const { t } = useTranslation();
   // Android: played with a controller or the touch pad
   const android = !!useAppState().data?.android;
   const [tab, setTab] = useState<"pad" | "keys">("pad");
+  const pad = useGamepad();
+  const [selected, setSelected] = useState<PadButton | null>(null);
+  const layout = layoutOf(game.id, s.pad);
   const keys = !android && tab === "keys";
   const layouts = game.info?.layouts ?? [];
   const same = (a: string, b: string) => padOf(layoutOf(game.id, a)) === padOf(layoutOf(game.id, b));
@@ -41,7 +47,23 @@ export function ControlSettings({ game, s, set }: { game: GameEntry; s: GameSett
             options={[...layouts.map((l) => ({ value: l.pad, label: layoutName(t, l) })), ...(preset ? [] : [{ value: CUSTOM, label: t("controls.custom") }])]}
             onChange={(v) => v !== CUSTOM && set({ pad: v })}
           />
-          <LayoutEditor game={game.id} pad={s.pad} onChange={(pad) => set({ pad })} />
+          <Row
+            title={pad.name ? t("controls.connected", { name: pad.name }) : t("controls.noPad")}
+            description={!pad.name ? t("controls.buttonNamesText") : pad.detected === "generic" && pad.style === "auto" ? t("controls.unknownPad") : t("controls.buttonNamesDetected")}
+          >
+            <Tabs value={pad.style} onValueChange={(v) => pad.setStyle(v as PadStyle)}>
+              <TabsList aria-label={t("controls.buttonNames")}>
+                <TabsTrigger value="auto">{t("controls.auto")}</TabsTrigger>
+                <TabsTrigger value="xbox">Xbox</TabsTrigger>
+                <TabsTrigger value="playstation">PlayStation</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </Row>
+          <div className="px-3 py-2">
+            <ControllerDiagram game={game.id} layout={layout} kind={pad.kind} held={pad.held} selected={selected} onSelect={setSelected} />
+          </div>
+          <ButtonPicker game={game.id} layout={layout} kind={pad.kind} button={selected} onChange={(l) => set({ pad: padOf(l) })} />
+          <LayoutEditor game={game.id} pad={s.pad} kind={pad.kind} onChange={(pad) => set({ pad })} />
         </>
       )}
     </Section>

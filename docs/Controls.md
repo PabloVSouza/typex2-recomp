@@ -94,7 +94,10 @@ X2_PAD=l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124
 ```
 
 The launcher's game page edits the layout without typing it: pick a preset,
-or press Assign next to an action and then the controller button for it. It
+click a button on the drawn controller and choose what it does, or press
+Assign next to an action and then the controller button for it. The drawing
+uses your controller's button names (Xbox or PlayStation, detected once you
+press a button on it, or chosen by hand) and lights up the buttons you hold. It
 saves the whole layout as one `X2_PAD` line.
 
 In RetroArch, remaps apply on top, exactly as with FBNeo.

@@ -196,7 +196,22 @@
       "throw": "chope"
     },
     "controller": "Manette",
-    "keyboard": "Clavier"
+    "keyboard": "Clavier",
+    "connected": "Manette : {{name}}",
+    "noPad": "Aucune manette détectée pour l'instant",
+    "unknownPad": "Le nom de ses boutons est inconnu : choisissez Xbox ou PlayStation selon ce qui y est imprimé.",
+    "buttonNames": "Noms des boutons",
+    "buttonNamesText": "Branchez une manette et appuyez sur un bouton : ses noms de boutons s'affichent ci-dessous. Ou choisissez-les vous-même.",
+    "auto": "Automatique",
+    "diagram": "Disposition de la manette",
+    "move": "Déplacer",
+    "coin": "Pièce",
+    "start": "Start",
+    "nothing": "Rien",
+    "pickTitle": "Changer un bouton",
+    "pick": "Cliquez sur un bouton du dessin, puis choisissez ce qu'il actionne.",
+    "presses": "{{button}} actionne",
+    "buttonNamesDetected": "Les noms suivent cette manette ; choisissez-en d'autres s'ils ne correspondent pas à ce qui y est imprimé."
   },
   "layouts": {
     "default": "Réglage du jeu",

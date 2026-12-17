@@ -6,18 +6,17 @@ import type { ParseKeys } from "i18next";
 
 export type PadButton = "south" | "east" | "west" | "north" | "l1" | "r1" | "l2" | "r2" | "l3" | "r3";
 
-export const PAD_BUTTONS: { id: PadButton; label: string }[] = [
-  { id: "south", label: "A / ✕" },
-  { id: "east", label: "B / ○" },
-  { id: "west", label: "X / □" },
-  { id: "north", label: "Y / △" },
-  { id: "l1", label: "LB / L1" },
-  { id: "r1", label: "RB / R1" },
-  { id: "l2", label: "LT / L2" },
-  { id: "r2", label: "RT / R2" },
-  { id: "l3", label: "L3" },
-  { id: "r3", label: "R3" },
-];
+/** How the connected controller names its buttons: Xbox (and most PC pads), PlayStation, or
+ *  both names when no controller has been seen. */
+export type PadKind = "xbox" | "playstation" | "generic";
+
+const LABELS: Record<PadKind, Record<PadButton, string>> = {
+  xbox: { south: "A", east: "B", west: "X", north: "Y", l1: "LB", r1: "RB", l2: "LT", r2: "RT", l3: "LS", r3: "RS" },
+  playstation: { south: "✕", east: "○", west: "□", north: "△", l1: "L1", r1: "R1", l2: "L2", r2: "R2", l3: "L3", r3: "R3" },
+  generic: { south: "A / ✕", east: "B / ○", west: "X / □", north: "Y / △", l1: "LB / L1", r1: "RB / R1", l2: "LT / L2", r2: "RT / R2", l3: "L3", r3: "R3" },
+};
+
+export const PAD_BUTTONS: { id: PadButton; label: string }[] = (Object.keys(LABELS.generic) as PadButton[]).map((id) => ({ id, label: LABELS.generic[id] }));
 
 /** A cabinet action: the X2_PAD keys it presses, its name (shown as it is, or an i18n key) and a hint. */
 export interface Action { keys: string; name?: string; nameKey?: ParseKeys; hint?: ParseKeys }
@@ -115,7 +114,10 @@ export const isDefault = (game: string, layout: Layout) => padOf(layout) === pad
 /** The buttons pressing an action, in PAD_BUTTONS order. */
 export const buttonsFor = (layout: Layout, keys: string) => PAD_BUTTONS.filter((b) => layout[b.id] === norm(keys)).map((b) => b.id);
 
-export const buttonLabel = (id: PadButton) => PAD_BUTTONS.find((b) => b.id === id)?.label ?? id;
+export const buttonLabel = (id: PadButton, kind: PadKind = "generic") => LABELS[kind][id] ?? id;
+
+/** The game's action a button's keys press (undefined: none, or a combination no action names). */
+export const actionOf = (game: string, keys: string) => (keys ? actionsFor(game).find((a) => norm(a.keys) === norm(keys)) : undefined);
 
 /** The layout with `button` pressing `keys` (taken off whatever it pressed before). */
 export const assign = (layout: Layout, button: PadButton, keys: string): Layout => ({ ...layout, [button]: norm(keys) });

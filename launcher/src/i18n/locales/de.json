@@ -195,7 +195,22 @@
       "throw": "Throw"
     },
     "controller": "Controller",
-    "keyboard": "Tastatur"
+    "keyboard": "Tastatur",
+    "connected": "Controller: {{name}}",
+    "noPad": "Noch kein Controller erkannt",
+    "unknownPad": "Seine Tastennamen sind unbekannt: wähle Xbox oder PlayStation, passend zur Beschriftung.",
+    "buttonNames": "Tastennamen",
+    "buttonNamesText": "Schließe einen Controller an und drücke eine beliebige Taste: unten erscheinen seine Tastennamen. Oder wähle sie selbst.",
+    "auto": "Automatisch",
+    "diagram": "Controller-Belegung",
+    "move": "Bewegen",
+    "coin": "Münze",
+    "start": "Start",
+    "nothing": "Nichts",
+    "pickTitle": "Eine Taste ändern",
+    "pick": "Klicke auf eine Taste im Bild und wähle dann, was sie drückt.",
+    "presses": "{{button}} drückt",
+    "buttonNamesDetected": "Die Namen folgen diesem Controller; wähle andere, falls sie nicht zur Beschriftung passen."
   },
   "layouts": {
     "default": "Vorgabe des Spiels",

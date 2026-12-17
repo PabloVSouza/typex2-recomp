@@ -1,11 +1,11 @@
 import { Crosshair, LoaderCircle, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge, Button } from "@/components/ui";
-import { buttonLabel, buttonsFor, type Action, type Layout } from "@/lib/data";
+import { buttonLabel, buttonsFor, type Action, type Layout, type PadKind } from "@/lib/data";
 
 /** One cabinet action: the controller buttons pressing it, Assign and back to the default. */
-export function ActionRow({ action, layout, defaults, waiting, busy, onAssign, onReset }: {
-  action: Action; layout: Layout; defaults: Layout; waiting: boolean; busy: boolean; onAssign: () => void; onReset: () => void;
+export function ActionRow({ action, layout, defaults, kind, waiting, busy, onAssign, onReset }: {
+  action: Action; layout: Layout; defaults: Layout; kind: PadKind; waiting: boolean; busy: boolean; onAssign: () => void; onReset: () => void;
 }) {
   const { t } = useTranslation();
   const buttons = buttonsFor(layout, action.keys);
@@ -24,7 +24,7 @@ export function ActionRow({ action, layout, defaults, waiting, busy, onAssign, o
         ) : buttons.length ? (
           buttons.map((b) => (
             <Badge key={b} variant={changed ? "default" : "secondary"} className="font-mono text-[11px]">
-              {buttonLabel(b)}
+              {buttonLabel(b, kind)}
             </Badge>
           ))
         ) : (

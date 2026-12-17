@@ -195,7 +195,22 @@
       "throw": "throw"
     },
     "controller": "Controller",
-    "keyboard": "Keyboard"
+    "keyboard": "Keyboard",
+    "connected": "Controller: {{name}}",
+    "noPad": "No controller seen yet",
+    "unknownPad": "Its button names are not known: pick Xbox or PlayStation to match the ones printed on it.",
+    "buttonNames": "Button names",
+    "buttonNamesText": "Connect a controller and press any button on it: its button names are shown below. Or pick them yourself.",
+    "auto": "Automatic",
+    "diagram": "Controller layout",
+    "move": "Move",
+    "coin": "Coin",
+    "start": "Start",
+    "nothing": "Nothing",
+    "pickTitle": "Change a button",
+    "pick": "Click a button on the picture, then choose what it presses.",
+    "presses": "{{button}} presses",
+    "buttonNamesDetected": "The names follow this controller; pick others if they don't match the ones printed on it."
   },
   "layouts": {
     "default": "Game default",

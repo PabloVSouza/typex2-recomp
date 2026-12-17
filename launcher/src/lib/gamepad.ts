@@ -1,3 +1,5 @@
+import type { PadKind } from "@/lib/data";
+
 /** Android: the layout editor reads a controller button from the page (the Gamepad API's standard
  *  mapping), as there is no x2-player there. Resolves with the X2_PAD name of the first button
  *  newly pressed, or null after `timeout` ms. */
@@ -14,7 +16,11 @@ export const padNav = { paused: false };
  *  window.x2PadButton with its X2_PAD name): the WebView's Gamepad API shows some pads only after
  *  certain presses. */
 const nativePresses = new Set<(name: string) => void>();
+/** the buttons the Android app reports held */
+const nativeDown = new Set<string>();
 (window as unknown as { x2PadButton?: (name: string, down: boolean) => void }).x2PadButton = (name, down) => {
+  if (down) nativeDown.add(name);
+  else nativeDown.delete(name);
   if (down) for (const f of [...nativePresses]) f(name);
 };
 
@@ -27,6 +33,23 @@ function pressedNames(): string[] {
     if (p.mapping !== "standard") for (const [a, name] of TRIGGER_AXES) if ((p.axes[a] ?? -1) > 0.5) out.push(name);
   }
   return out;
+}
+
+/** What a controller's name (the Gamepad API's id: "Xbox Wireless Controller", "DualSense Wireless
+ *  Controller", "054c-0ce6-...", "... Vendor: 045e ...") says about its button names. */
+export function padKind(id: string): PadKind {
+  if (/054c|sony|playstation|dualshock|dualsense|\bps[345]\b|^wireless controller/i.test(id)) return "playstation";
+  if (/045e|xbox|xinput|microsoft/i.test(id)) return "xbox";
+  return "generic";
+}
+
+/** The first connected controller (its name, cleaned of the browser's vendor / mapping notes) and
+ *  the X2_PAD names of the buttons held on any controller. */
+export function padSnapshot(): { name: string | null; kind: PadKind; held: string[] } {
+  const pad = [...navigator.getGamepads()].find((p) => p?.connected);
+  const id = pad?.id ?? "";
+  const name = id.replace(/\s*\((?:STANDARD GAMEPAD|Vendor|XInput).*\)\s*$/i, "").replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, "").trim() || null;
+  return { name, kind: padKind(id), held: [...new Set([...pressedNames(), ...nativeDown])] };
 }
 
 export function readGamepadButton(timeout = 10000): Promise<string | null> {
