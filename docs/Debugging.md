@@ -8,7 +8,7 @@ the methods that found real bugs.
 | Symptom | Where to look |
 |---|---|
 | "unimplemented import DLL!Name" | Implement it in the matching `hle/*.c` table (`-vv` lists them all at load). |
-| "jump to unknown guest address" | Code reached only through a table discovery missed. Find who stores the address, teach `discover.cpp` the pattern, or pass `--entry 0xADDR`. |
+| "jump to unknown guest address" | Code reached only through a table discovery missed. Find who stores the address, teach `discover.rs` the pattern, or pass `--entry 0xADDR`. |
 | Stack imbalance / wrong calling convention | Instrument the generated C with esp checks around each call. |
 | Procedural textures turn into 0/255 grids | A callee whose flags the caller reads was missed by `analyze_flag_exports` (MSVC CRT x87 helpers). |
 | "the game called DebugBreak" | Often an MSVC `/RTC` check failing (`_RTC_CheckEsp`, `failwithmessage`). Look at what the check compares before blaming the HLE. |

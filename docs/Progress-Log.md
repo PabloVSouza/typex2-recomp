@@ -2,6 +2,12 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-18: The recompiler in Rust
+
+- `x2recomp` (2,300 lines of C++) and the C++ tools (`arc`, `kofarc`, `lifttest`) are now Rust, in one Cargo workspace at the top of the repository (the launcher stays a separate Cargo project). The project's languages are C (runtime) and Rust (recompiler, tools, launcher back end), plus TypeScript for the launcher's front end. glslang, linked into the runtime for Vulkan, is the only C++ left, and it is third-party.
+- A line-for-line port: Capstone through its raw C API (`capstone-sys`, which compiles the bundled Capstone 5.0.6 from source), the same maps and sets in the same order, the same format strings. Verified against the C++ build linked to the same Capstone: all 13 game and launcher executables give byte-identical `gen/` output (also with `--no-natives` and `--entry`), the lifter-test emitter writes identical `tests.c` files, and `lifttest` prints identical results for SSF4 AE's 2,362 tests with the same random inputs (`std::mt19937` ported). The `gen/` folders made by the earlier Homebrew Capstone 5.0.9 build are identical too.
+- `kofarc` decrypts TXAC through the runtime's `txac.c` as before, finding the key itself (no `dirent.h` under MSVC); `arc` inflates with `flate2`. CMake runs cargo for each program and copies it to its old path (`build/recompiler/x2recomp`, `build/tools/arc`, ...), so the kit, CI and the docs keep their paths; `X2_FETCH_CAPSTONE` and the Capstone packages are gone.
+
 ## 2026-12-17: Console controller layouts by default
 
 - Each game's default pad layout (`padmap.c`, the launcher's `controls.ts`) is now its PS3 / Xbox 360 version's, from the console manuals and guides: every KOF as KOF XII / XIII (A C on Square Triangle, B D on Cross Circle, L1 A+C, L2 B+D, R1 A+B, R2 C+D); BlazBlue CS's PS3 face buttons for BlazBlue CT / CS, Chaos Breaker and Samurai Shodown EoD (A B C D on Square Triangle Circle Cross); Persona 4 Arena's own (A B C D on Square Cross Triangle Circle). SSF4 AE's default already was the PS3 one.

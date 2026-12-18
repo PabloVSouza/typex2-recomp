@@ -1,7 +1,7 @@
 #!/bin/sh
 # Stages the kit the release app carries (src-tauri/kit, bundled as a resource):
 #   kit/bin     x2recomp and x2-player from a CMake build
-#   kit/lib     their libraries that are not part of the OS (SDL3, FFmpeg, capstone, ...)
+#   kit/lib     their libraries that are not part of the OS (SDL3, FFmpeg, ...)
 #   kit/source  the source tree exports build from (CMake files, runtime, tools/android, tools/libretro)
 # Only this project's code and those libraries: never game files or generated code.
 #   launcher/scripts/stage-kit.sh [build dir]   (default: build)

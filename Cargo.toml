@@ -1,0 +1,20 @@
+# The Rust programs built next to the C runtime: the recompiler and the asset tools.
+# The launcher (launcher/src-tauri) is a separate Cargo project.
+[workspace]
+resolver = "2"
+members = ["recompiler", "tools/arc", "tools/kofarc", "tools/lifttest"]
+# lifttest needs Unicorn and the tests x2recomp generates (tools/CMakeLists.txt builds it)
+default-members = ["recompiler", "tools/arc", "tools/kofarc"]
+exclude = ["launcher"]
+
+[workspace.package]
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+# guest arithmetic is modular (u32 addresses), as in the C++ these programs were ported from
+[profile.dev]
+overflow-checks = false
+
+[profile.release]
+overflow-checks = false

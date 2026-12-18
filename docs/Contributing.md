@@ -60,9 +60,10 @@ merged.
 - **Nothing copyrighted from the games**, ever: no executables, assets, dumps,
   generated code (`games/*/gen/`) or decryption keys. Screenshots of a game
   running are fine in the docs.
-- **No Python** anywhere, scripts included. The recompiler and tools are C++20,
-  the runtime C, the launcher Rust and TypeScript; shell is fine for small
-  scripts.
+- **Stay within the project's languages**: C for the runtime, Rust for the
+  recompiler, its tools and the launcher's back end, TypeScript for the
+  launcher's front end, shell for scripts. Ask before bringing in another
+  language, scripts included.
 - **The three renderers stay equal.** A rendering feature or fix goes into
   Metal, Vulkan and OpenGL / GLES together, in the same pull request.
 - **New dependencies must be GPL-compatible** and get a row in

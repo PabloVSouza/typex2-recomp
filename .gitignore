@@ -3,6 +3,8 @@ build/
 build-*/
 cmake-build-*/
 compile_commands.json
+# cargo output of the Rust workspace (recompiler, tools) when built outside CMake
+/target/
 
 # Generated per-game C (lifted from copyrighted executables)
 games/*/gen/

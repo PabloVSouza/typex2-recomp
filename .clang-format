@@ -1,4 +1,4 @@
-# Formatting for our own C / C++ (generated code in games/*/gen is never formatted).
+# Formatting for our own C (generated code in games/*/gen is never formatted).
 # Apply to changed lines only: git clang-format (see CLAUDE.md).
 BasedOnStyle: LLVM
 IndentWidth: 4

@@ -48,7 +48,7 @@ X2_PAD=l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6
   "stand-alone" build, so link play is off.
 - **Frame limiter.** The game spins on `QueryPerformanceCounter` until 1/60 s
   has passed. Against RetroArch's own clock that lost frames, so a byte patch
-  in `lift.cpp` skips the spin.
+  in `lift.rs` skips the spin.
 - **Audio thread.** The audio mixer runs at TIME_CRITICAL priority. Honouring
   `SetThreadPriority` puts it on the big cores, so the main thread waits less
   on its locks.

@@ -1,6 +1,8 @@
 #include "txac.h"
 
+#ifndef X2_TXAC_NO_DIR /* tools/kofarc finds the key itself (no dirent.h with MSVC) */
 #include <dirent.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -95,6 +97,7 @@ bool x2_txac_load_key_blob(const uint8_t *blob, size_t n) {
 
 bool x2_txac_have_key(void) { return key.ok; }
 
+#ifndef X2_TXAC_NO_DIR
 bool x2_txac_load_from_dir(const char *game_dir) {
     char dir[1024];
     snprintf(dir, sizeof dir, "%s/TypeXmulti/txac", game_dir);
@@ -117,6 +120,7 @@ bool x2_txac_load_from_dir(const char *game_dir) {
     closedir(d);
     return ok;
 }
+#endif
 
 bool x2_txac_unwrap(const uint8_t *blob, size_t n, uint8_t *out, size_t *klen, uint32_t *alg) {
     /* BLOBHEADER{01,02,0000,alg} ALG_ID wrapping_alg, then the RSA block (LE) */

@@ -3,6 +3,7 @@
 #   tools/lint.sh format [base]   clang-format check of lines changed since <base> (default HEAD)
 #   tools/lint.sh fix [base]      apply clang-format to those lines
 #   tools/lint.sh tidy [files]    clang-tidy (bug-finding checks in .clang-tidy); needs build/compile_commands.json
+#   tools/lint.sh rust            rustfmt check and clippy over the Rust workspace (recompiler, arc, kofarc)
 # LLVM tools come from PATH or Homebrew's llvm (brew install llvm).
 set -e
 cd "$(dirname "$0")/.."
@@ -14,8 +15,8 @@ mode=${1:-format}
 case $mode in
 format | fix)
     base=${1:-HEAD}
-    files=$(git diff --name-only "$base" -- '*.c' '*.h' '*.cpp' '*.hpp' | grep -v '^games/' || true)
-    [ -z "$files" ] && { echo "lint: no changed C/C++ files since $base"; exit 0; }
+    files=$(git diff --name-only "$base" -- '*.c' '*.h' | grep -v '^games/' || true)
+    [ -z "$files" ] && { echo "lint: no changed C files since $base"; exit 0; }
     if [ "$mode" = fix ]; then
         git clang-format --force --binary "$(command -v clang-format)" "$base" -- $files
     else
@@ -29,10 +30,15 @@ format | fix)
 tidy)
     [ -f build/compile_commands.json ] || { echo "lint: configure build/ first (cmake -S . -B build)"; exit 1; }
     if [ $# -eq 0 ]; then
-        set -- $(git ls-files 'runtime/src/*.c' 'recompiler/src/*.cpp' 'tools/*.c' 'tools/*.cpp' | grep -v platform_libretro_stub)
+        set -- $(git ls-files 'runtime/src/*.c' 'tools/*.c' | grep -v platform_libretro_stub)
     fi
     clang-tidy -p build --quiet "$@"
     ;;
+rust)
+    cargo fmt --all -- --check
+    cargo clippy --release --locked -- -D warnings
+    echo "lint: rust ok"
+    ;;
 *)
-    echo "usage: tools/lint.sh format|fix [base] | tidy [files]"; exit 2 ;;
+    echo "usage: tools/lint.sh format|fix [base] | tidy [files] | rust"; exit 2 ;;
 esac

@@ -52,9 +52,14 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
 
 ## Hard rules
 
-* **No Python.** Anywhere in the repo, helper scripts included (shell is fine
-  for throwaway scripts). The recompiler and tools are C++20, the runtime C;
-  the launcher (`launcher/`) is Tauri: Rust and TypeScript.
+* **Stay within the project's languages.** C for the runtime and its tools
+  (Objective-C only where Apple's APIs need it: `gfx_metal.m`), Rust for the
+  recompiler, its tools (`arc`, `kofarc`, `lifttest`) and the launcher's back
+  end (`launcher/`, Tauri), TypeScript for the launcher's front end, and shell
+  (with awk) for scripts, helper and throwaway ones included. Build files are
+  CMake, Cargo and Gradle; Kotlin only in the Android app's Tauri-generated
+  project. No other language, for code or scripts, without the maintainer's
+  agreement first.
 * **License: GPL-3.0-or-later** (`LICENSE`). A new dependency must be
   GPL-compatible and gets a row in `THIRD-PARTY.md`.
 * **Nothing copyrighted in git.** Game executables, assets, dumps and generated
@@ -96,9 +101,14 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
 
 ## Layout
 
-* `recompiler/src/`: `discover.cpp` (recursive-descent function discovery),
-  `lift.cpp` (x86 → C, native signature matches), `main.cpp`. Output per game
-  in `games/<id>/gen/` (+ `report.txt` with unsupported instructions).
+* `recompiler/src/` (Rust): `discover.rs` (recursive-descent function discovery),
+  `lift.rs` (x86 → C, native signatures, byte patches), `lift_vec.rs` (SSE / MMX),
+  `pe.rs`, `cs.rs` (Capstone through `capstone-sys`, which builds Capstone 5.0.6
+  from source), `main.rs`. Output per game in `games/<id>/gen/` (+ `report.txt`
+  with unsupported instructions). One Cargo workspace (`Cargo.toml` at the top:
+  `recompiler`, `tools/arc`, `tools/kofarc`, `tools/lifttest`; the launcher is
+  separate); CMake runs cargo and puts each program where it always was
+  (`build/recompiler/x2recomp`, `build/tools/arc`, ...).
 * `runtime/src/`: `loader.c` (PE + import binding; `hle_modules[]` maps DLL
   names to HLE tables), `thread.c`, `hle/*.c` (one file per DLL family),
   `gfx/` (`gfx_record.c` recording shared by the backends, `gfx_gl*.c` GL and
@@ -229,7 +239,7 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
   (preshaders), so never scan for END without skipping comments.
 * Code reached only through tables the scan misses shows up as "jump to
   unknown guest address": find who stores the address (e.g. MSVC CRT x87
-  `_trandisp` descriptors, handled in `discover.cpp`), teach discovery the
+  `_trandisp` descriptors, handled in `discover.rs`), teach discovery the
   pattern, or pass `--entry 0xADDR`.
 * Black screen with draws happening: check `X2_DRAWLOG=<frame>` for an empty
   vertex shader body, the target pixel after each draw, and whether the game
@@ -237,7 +247,7 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
 * Load hitches on the tablet: `X2_PACELOG=1` shows "guest work max" (game
   thread) vs "replay max" (renderer); `X2_PROF=2` plus
   `profsym`-style symbolisation against `build-android/*.so.sym` names the hot
-  functions. Hot guest routines can become natives (`lift.cpp` native_sigs,
+  functions. Hot guest routines can become natives (`lift.rs` NATIVE_SIGS,
   `natives.c`); verify them with pixel-identical screenshots of a
   deterministic screen (title, character select).
 * A "host fault ... at 0x0" in a Java thread (e.g. `queued-work-looper`) on
@@ -311,6 +321,10 @@ switches it to `vulkan`, the default renderer on Android) and ES-DE
 * `.clang-tidy` holds bug-finding checks only (`bugprone`, `clang-analyzer`,
   `performance`): `tools/lint.sh tidy [files]` after `cmake -S . -B build`.
   New code should add no findings.
+* Rust (recompiler, tools): `rustfmt.toml` in `recompiler/` and `tools/` (120 columns) and clippy, both
+  clean: `tools/lint.sh rust`. A recompiler change must keep the generated
+  C byte-identical unless the change is meant to alter it (regenerate every
+  game and `diff -r` against the previous output).
 * Builds use `-Wall -Wextra`; new code should add no warnings. Generated
   code (`games/*/gen`) is built with `-w` and never linted or formatted.
 * `.editorconfig`: UTF-8, LF, 4 spaces (2 in CMake / Markdown / XML).

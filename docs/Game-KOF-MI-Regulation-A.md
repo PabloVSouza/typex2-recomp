@@ -27,7 +27,7 @@ SAVE&EXIT writes the settings to
   a frame each time elapsed ms × 60 passes 1000. Against the display's clock
   that ran two frames back to back now and then: on Android a third of the
   frames on the select screens and the pre-fight scene came late (12-17 of
-  120 after the fix). A byte patch in `lift.cpp` makes it run one
+  120 after the fix). A byte patch in `lift.rs` makes it run one
   frame per pass.
 
 - **C runtime as a DLL.** It links `MSVCR80.dll` instead of carrying the CRT

@@ -1,0 +1,10 @@
+[package]
+name = "kofarc"
+version = "0.0.0"
+description = "List / extract SNK media.kof archives, decrypting TXAC entries"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+cc = "1"

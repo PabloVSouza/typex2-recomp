@@ -1,8 +1,8 @@
 # Porting a game
 
 Here is what it took to port the six supported games, step by step. Keep the
-[project rules](../CLAUDE.md) in mind: C / C++ only, nothing copyrighted in
-git, and never write into the game's folder.
+[project rules](../CLAUDE.md) in mind: only the project's languages (C, Rust,
+TypeScript, shell), nothing copyrighted in git, and never write into the game's folder.
 
 ## 1. Recompile
 

@@ -7,16 +7,16 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               â””â”
               JVS I/O, GL renderer; SDL3 or libretro platform layer
 ```
 
-## Recompiler (`recompiler/`, C++20, capstone)
+## Recompiler (`recompiler/`, Rust, Capstone)
 
-1. **Discovery** (`discover.cpp`). Recursive descent from the entry point,
+1. **Discovery** (`discover.rs`). Recursive descent from the entry point,
    exports, relocated code pointers and known table patterns finds every
    function.
    - MSVC CRT `_trandisp` descriptors become entry points.
    - Gaps between known functions are tried as candidates, once each.
    - Code that discovery still misses shows up at run time as "jump to unknown
      guest address". Pass `--entry 0xADDR`, or teach discovery the pattern.
-2. **Lifting** (`lift.cpp`). Each x86 function becomes one C function.
+2. **Lifting** (`lift.rs`, SSE and MMX in `lift_vec.rs`). Each x86 function becomes one C function.
    - **Registers and flags.** General registers and EFLAGS are C locals; the
      compiler removes dead flag computations.
    - **FPU and vectors.** x87 is modelled with doubles; SSE and MMX use unions.

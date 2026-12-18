@@ -54,7 +54,7 @@ the SD versions).
   sets up the board's polling (0x40117a in `main`) and the wait for its first
   reply replaced with NOPs, so `main` read the switches before any poll and
   the game always ran in SD. The recompiler puts the original instructions
-  back when it recognises those bytes (`kPatches` in `lift.cpp`).
+  back when it recognises those bytes (`PATCHES` in `lift.rs`).
 - **`.X` meshes.** The stages are `.X` meshes: `D3DXLoadMeshFromXInMemory`
   reads binary `.X` files (templates, normals, texture coordinates, vertex
   colours, materials, `DeclData`) into an `ID3DXMesh` whose `DrawSubset` the

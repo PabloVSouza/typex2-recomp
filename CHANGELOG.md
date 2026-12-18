@@ -9,6 +9,12 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **The recompiler is Rust.** `x2recomp` and the archive tools (`arc`, `kofarc`, and the
+  lifter test) moved from C++ to Rust; the C they generate is byte for byte what the C++
+  version wrote, for every game. Capstone is now built into `x2recomp` (5.0.6, from its Rust
+  crate), so the launcher's kit carries no Capstone library, and building from source needs
+  Rust ([rustup](https://rustup.rs)) instead of a Capstone package.
+
 - **Documentation in nine languages** at https://x2recomp.pablosouza.dev/: English plus Spanish,
   French, Portuguese (Brazil and Portugal), German, Japanese, Korean and Simplified Chinese. Each
   translated page shows the date of the English version it follows and links to the English page,

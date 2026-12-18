@@ -43,7 +43,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Packages
-        run: brew install capstone sdl3 ffmpeg ninja pkg-config
+        run: brew install sdl3 ffmpeg ninja pkg-config
+      - uses: dtolnay/rust-toolchain@stable # x2recomp (cargo, from CMake) and the launcher
       - name: Build x2recomp and x2-player
         run: |
           cmake -S . -B build -G Ninja
@@ -53,7 +54,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: dtolnay/rust-toolchain@stable
       - name: Build the launcher
         env:
           X2_RELEASE_TAG: ${{ github.ref_name }} # the version the update check compares (updates.rs)
@@ -84,16 +84,16 @@ jobs:
             libxkbcommon-dev libwayland-dev wayland-protocols libegl1-mesa-dev libgl1-mesa-dev \
             libasound2-dev libpulse-dev libudev-dev libdbus-1-dev \
             libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev
+      - uses: dtolnay/rust-toolchain@stable # x2recomp (cargo, from CMake) and the launcher
       - name: Build x2recomp and x2-player
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DX2_FETCH_CAPSTONE=ON
+          cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
           cmake --build build --target x2recomp x2-player
       - name: Stage the kit
         run: launcher/scripts/stage-kit.sh build
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: dtolnay/rust-toolchain@stable
       - name: Build the launcher
         env:
           X2_RELEASE_TAG: ${{ github.ref_name }} # the version the update check compares (updates.rs)
@@ -120,8 +120,9 @@ jobs:
           install: >-
             mingw-w64-clang-x86_64-clang mingw-w64-clang-x86_64-cmake mingw-w64-clang-x86_64-ninja
             mingw-w64-clang-x86_64-pkgconf mingw-w64-clang-x86_64-sdl3 mingw-w64-clang-x86_64-ffmpeg
-            mingw-w64-clang-x86_64-capstone mingw-w64-clang-x86_64-vulkan-loader
+            mingw-w64-clang-x86_64-vulkan-loader
             mingw-w64-clang-x86_64-vulkan-headers git
+      - uses: dtolnay/rust-toolchain@stable # x2recomp (cargo, from CMake) and the launcher
       - name: Build x2recomp and x2-player, stage the kit
         shell: msys2 {0}
         run: |
@@ -131,7 +132,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: dtolnay/rust-toolchain@stable
       - name: Build the launcher
         env:
           X2_RELEASE_TAG: ${{ github.ref_name }} # the version the update check compares (updates.rs)

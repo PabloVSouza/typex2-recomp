@@ -1,0 +1,16 @@
+[package]
+name = "x2recomp"
+version = "0.0.0"
+description = "Static recompiler: Type X / Type X2 game executables (x86-32 PE) to C"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "x2recomp"
+path = "src/main.rs"
+
+[dependencies]
+# raw bindings to Capstone, built from its bundled C sources (5.0.6): the same
+# disassembler, and so the same generated C, on every machine
+capstone-sys = { version = "=0.18.0", default-features = false, features = ["full", "arch_x86"] }

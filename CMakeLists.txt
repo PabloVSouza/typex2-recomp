@@ -9,35 +9,34 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# Host tools (recompiler, archive tool). Skipped when cross-compiling the
+# Host tools (recompiler, archive tools). Skipped when cross-compiling the
 # runtime for Android/iOS; build them with a host configuration instead.
-option(X2_BUILD_TOOLS "Build host tools (x2recomp, arc)" ${PROJECT_IS_TOP_LEVEL})
+option(X2_BUILD_TOOLS "Build host tools (x2recomp, arc, kofarc)" ${PROJECT_IS_TOP_LEVEL})
 
 if(X2_BUILD_TOOLS AND NOT CMAKE_CROSSCOMPILING)
-  # capstone: prefer a system install (brew install capstone), otherwise
-  # fetch a pinned release with -DX2_FETCH_CAPSTONE=ON.
-  option(X2_FETCH_CAPSTONE "Download capstone 5.0.1 instead of using a system install" OFF)
-  if(X2_FETCH_CAPSTONE)
-    include(FetchContent)
-    FetchContent_Declare(capstone
-      URL https://github.com/capstone-engine/capstone/archive/refs/tags/5.0.1.tar.gz
-      URL_HASH SHA256=2b9c66915923fdc42e0e32e2a9d7d83d3534a45bb235e163a70047951890c01a
-      DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-    set(CAPSTONE_ARCHITECTURE_DEFAULT OFF CACHE BOOL "" FORCE)
-    set(CAPSTONE_X86_SUPPORT ON CACHE BOOL "" FORCE)
-    set(CAPSTONE_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-    set(CAPSTONE_BUILD_CSTOOL OFF CACHE BOOL "" FORCE)
-    set(CAPSTONE_BUILD_SHARED OFF CACHE BOOL "" FORCE)
-    FetchContent_MakeAvailable(capstone)
-  else()
-    find_package(PkgConfig REQUIRED)
-    pkg_check_modules(CAPSTONE REQUIRED IMPORTED_TARGET capstone>=5.0)
-    # capstone.pc points at include/capstone; we include <capstone/capstone.h>
-    foreach(dir ${CAPSTONE_INCLUDE_DIRS})
-      set_property(TARGET PkgConfig::CAPSTONE APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${dir}/..")
-    endforeach()
-    add_library(capstone::capstone ALIAS PkgConfig::CAPSTONE)
+  # x2recomp and the archive tools are Rust (the Cargo workspace in Cargo.toml): cargo
+  # builds them, and each lands where the CMake build always put it
+  # (build/recompiler/x2recomp, build/tools/arc, ...). Capstone comes with its crate.
+  find_program(X2_CARGO cargo HINTS "$ENV{CARGO_HOME}/bin" "$ENV{HOME}/.cargo/bin" "$ENV{USERPROFILE}/.cargo/bin")
+  if(NOT X2_CARGO)
+    message(FATAL_ERROR "cargo not found: install Rust (https://rustup.rs), or configure with -DX2_BUILD_TOOLS=OFF")
   endif()
+  set(X2_CARGO_TARGET_DIR ${CMAKE_BINARY_DIR}/cargo)
+  set(X2_CARGO_ENV CARGO_TARGET_DIR=${X2_CARGO_TARGET_DIR})
+  if(WIN32) # no Visual C++ runtime to install next to x2recomp.exe
+    list(APPEND X2_CARGO_ENV CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS=-Ctarget-feature=+crt-static)
+  endif()
+  # x2_cargo_bin(<target> <package> <output dir> [VAR=value...]): a program of the workspace
+  function(x2_cargo_bin target package dir)
+    set(exe ${package}${CMAKE_EXECUTABLE_SUFFIX})
+    add_custom_target(${target} ALL
+      COMMAND ${CMAKE_COMMAND} -E env ${X2_CARGO_ENV} ${ARGN}
+              ${X2_CARGO} build --release --locked --manifest-path ${CMAKE_SOURCE_DIR}/Cargo.toml -p ${package}
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different ${X2_CARGO_TARGET_DIR}/release/${exe} ${dir}/${exe}
+      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+      USES_TERMINAL
+      COMMENT "cargo build -p ${package}")
+  endfunction()
 
   add_subdirectory(recompiler)
   add_subdirectory(tools)

@@ -1,0 +1,3 @@
+# Rust formatting for the recompiler and tools (not the launcher), close to .clang-format: 120 columns
+max_width = 120
+use_small_heuristics = "Max"

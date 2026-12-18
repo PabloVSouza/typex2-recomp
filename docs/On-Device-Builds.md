@@ -15,7 +15,7 @@ play it, with no computer involved.
 
 ## What it takes
 
-- **The recompiler on Android.** `x2recomp` (C++20 and Capstone) and the
+- **The recompiler on Android.** `x2recomp` (Rust and Capstone) and the
   runtime libraries (runtime, glslang, FFmpeg) cross-compile for Android
   without trouble. The runtime would ship prebuilt in the app, so the device
   only compiles each game's generated C and links it.
