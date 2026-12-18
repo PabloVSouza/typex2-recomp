@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at ee854d2 -->
+<!-- translated from docs/Building.md at 44af84a -->
 
 # ソースからのビルド
 
