@@ -91,7 +91,7 @@ RetroArch core를 만듭니다.
   `--option K=V` / `--option-at N:K=V`는 메뉴처럼 core 옵션을 바꿉니다.
   `--touch F1-F2:x,y`는 해당 프레임 사이에서 터치를 유지합니다(화면에 대한 비율).
 - `android/`(APK 패키징, FFmpeg 크로스 빌드), `es-de/`(ES-DE 시스템 파일),
-  `libretro/`(core의 info 파일), `version.sh`, `lint.sh`, `wiki_sync.sh`.
+  `libretro/`(core의 info 파일), `version.sh`, `lint.sh`.
 
 런처: [런처 → 개발](Launcher.md#developing). kit를 포함한 릴리스 형태의 앱:
 `launcher/scripts/stage-kit.sh && cd launcher && npx tauri build --config src-tauri/tauri.release.conf.json`.

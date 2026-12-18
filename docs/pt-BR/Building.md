@@ -91,8 +91,7 @@ sem Gradle; um APK para todos os jogos, mais o core do RetroArch.
   `--option-at N:K=V` mudam uma opção do core como o menu faz; `--touch F1-F2:x,y`
   mantém um toque (frações da imagem) entre esses frames.
 - `android/` (empacotamento do APK, cross-build do FFmpeg), `es-de/` (arquivos de sistema
-  do ES-DE), `libretro/` (o arquivo info do core), `version.sh`, `lint.sh`,
-  `wiki_sync.sh`.
+  do ES-DE), `libretro/` (o arquivo info do core), `version.sh`, `lint.sh`.
 
 O launcher: [Launcher → Desenvolvimento](Launcher.md#developing). Um app no estilo de release
 com o seu kit: `launcher/scripts/stage-kit.sh && cd launcher && npx tauri build --config src-tauri/tauri.release.conf.json`.

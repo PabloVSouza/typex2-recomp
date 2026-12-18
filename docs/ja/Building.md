@@ -84,7 +84,7 @@ Gradle は使いません。全ゲーム共通の APK 1 つと、RetroArch の c
   メニューと同じように core オプションを変更します。`--touch F1-F2:x,y` はそれらのフレームの間、
   タッチ（画面に対する割合）を押し続けます。
 - `android/`（APK のパッケージング、FFmpeg のクロスビルド）、`es-de/`（ES-DE のシステムファイル）、
-  `libretro/`（core の info ファイル）、`version.sh`、`lint.sh`、`wiki_sync.sh`。
+  `libretro/`（core の info ファイル）、`version.sh`、`lint.sh`。
 
 ランチャー: [ランチャー → 開発](Launcher.md#developing)。キットを含むリリース形式のアプリ:
 `launcher/scripts/stage-kit.sh && cd launcher && npx tauri build --config src-tauri/tauri.release.conf.json`。

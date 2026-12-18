@@ -91,8 +91,7 @@ del SDK, sin Gradle; un APK para todos los juegos, más el core de RetroArch.
   `--option-at N:K=V` cambian una opción del core como hace el menú; `--touch
   F1-F2:x,y` mantiene un toque (en fracciones de la imagen) entre esos frames.
 - `android/` (empaquetado del APK, compilación cruzada de FFmpeg), `es-de/` (archivos de sistema
-  de ES-DE), `libretro/` (el archivo info del core), `version.sh`, `lint.sh`,
-  `wiki_sync.sh`.
+  de ES-DE), `libretro/` (el archivo info del core), `version.sh`, `lint.sh`.
 
 El launcher: [Launcher → Desarrollo](Launcher.md#developing). Una app como la de
 las versiones publicadas, con su kit: `launcher/scripts/stage-kit.sh && cd launcher && npx tauri

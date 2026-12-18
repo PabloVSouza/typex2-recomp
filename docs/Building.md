@@ -87,8 +87,7 @@ build-tools, no Gradle; one APK for every game, plus the RetroArch core.
   `--option-at N:K=V` change a core option as the menu does; `--touch
   F1-F2:x,y` holds a touch (fractions of the picture) between those frames.
 - `android/` (APK packaging, FFmpeg cross-build), `es-de/` (ES-DE system
-  files), `libretro/` (the core's info file), `version.sh`, `lint.sh`,
-  `wiki_sync.sh`.
+  files), `libretro/` (the core's info file), `version.sh`, `lint.sh`.
 
 The launcher: [Launcher → Developing](Launcher.md#developing). A release-style
 app with its kit: `launcher/scripts/stage-kit.sh && cd launcher && npx tauri

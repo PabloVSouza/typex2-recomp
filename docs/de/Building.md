@@ -97,7 +97,7 @@ NDK und SDK, kein Gradle; ein APK für alle Spiele, dazu der RetroArch-Core.
   Berührung (Bruchteile des Bildes) zwischen diesen Frames.
 - `android/` (APK-Paketierung, FFmpeg-Cross-Build), `es-de/`
   (ES-DE-Systemdateien), `libretro/` (die Info-Datei des Cores), `version.sh`,
-  `lint.sh`, `wiki_sync.sh`.
+  `lint.sh`.
 
 Der Launcher: [Launcher → Entwicklung](Launcher.md#developing). Eine App im
 Release-Stil mit ihrem Kit: `launcher/scripts/stage-kit.sh && cd launcher && npx tauri build --config src-tauri/tauri.release.conf.json`.

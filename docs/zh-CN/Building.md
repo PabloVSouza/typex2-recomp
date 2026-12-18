@@ -68,8 +68,7 @@ build-tools，不需要 Gradle；所有游戏共用一个 APK，外加 RetroArch
 - `retro_host`：一个用于测试 core 的极简 libretro 前端；
   `--next <game folder>`（可重复）在游戏之间像 RetroArch 那样关闭并重新打开 core，用来测试切换游戏；`--reset N,M` 在这些帧调用 Restart；`--state s600,l900` 保存并读取状态；`--option K=V` /
   `--option-at N:K=V` 像菜单那样修改 core 选项；`--touch F1-F2:x,y` 在这些帧之间保持一个触摸（以画面比例表示）。
-- `android/`（APK 打包、FFmpeg 交叉构建）、`es-de/`（ES-DE 系统文件）、`libretro/`（core 的 info 文件）、`version.sh`、`lint.sh`、
-  `wiki_sync.sh`。
+- `android/`（APK 打包、FFmpeg 交叉构建）、`es-de/`（ES-DE 系统文件）、`libretro/`（core 的 info 文件）、`version.sh`、`lint.sh`。
 
 启动器：[启动器 → 开发](Launcher.md#developing)。带工具包（kit）的发布式应用：`launcher/scripts/stage-kit.sh && cd launcher && npx tauri build --config src-tauri/tauri.release.conf.json`。
 

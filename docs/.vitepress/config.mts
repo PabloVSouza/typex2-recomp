@@ -1,5 +1,4 @@
-// The documentation site (GitHub Pages, .github/workflows/pages.yml) from the same pages as the
-// wiki (tools/wiki_sync.sh): docs/*.md in English, docs/<lang>/*.md in the launcher's other
+// The documentation site (GitHub Pages, .github/workflows/pages.yml): docs/*.md in English, docs/<lang>/*.md in the launcher's other
 // languages (tools/docs_i18n.sh lists those behind their English page), each with its sidebar
 // from its _Sidebar.md.
 //   cd docs && npm install && npm run dev
@@ -101,7 +100,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       // links out of docs/ (../README.md from a page, ../../README.md from a translation) go to the
-      // repository, as on the wiki
+      // repository
       md.core.ruler.push("repo-links", (state) => {
         const dir = posix.dirname((state.env as { relativePath?: string }).relativePath ?? "");
         for (const block of state.tokens)

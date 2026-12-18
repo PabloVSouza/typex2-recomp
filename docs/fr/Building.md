@@ -99,7 +99,7 @@ RetroArch.
   fractions de l'image) entre ces frames.
 - `android/` (empaquetage de l'APK, compilation croisée de FFmpeg), `es-de/`
   (fichiers système d'ES-DE), `libretro/` (le fichier info du core),
-  `version.sh`, `lint.sh`, `wiki_sync.sh`.
+  `version.sh`, `lint.sh`.
 
 Le launcher : [Launcher → Développement](Launcher.md#developing). Une
 application de type release avec son kit : `launcher/scripts/stage-kit.sh && cd launcher && npx tauri build --config src-tauri/tauri.release.conf.json`.

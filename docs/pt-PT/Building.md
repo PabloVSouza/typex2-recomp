@@ -99,7 +99,7 @@ e do SDK, sem Gradle; um APK para todos os jogos, mais o core do RetroArch.
   frames.
 - `android/` (empacotamento do APK, compilação cruzada do FFmpeg), `es-de/`
   (ficheiros de sistema do ES-DE), `libretro/` (o ficheiro info do core),
-  `version.sh`, `lint.sh`, `wiki_sync.sh`.
+  `version.sh`, `lint.sh`.
 
 O launcher: [Launcher → Desenvolvimento](Launcher.md#developing). Uma app ao
 estilo de uma versão publicada, com o seu kit:
