@@ -22,6 +22,19 @@
   <br><sub>Free, and staying free. <a href="#supporting-the-project">Support is optional</a>.</sub>
 </p>
 
+<p align="center">
+  <b>Documentation</b> in 9 languages:
+  <a href="https://x2recomp.pablosouza.dev/">English</a> ·
+  <a href="https://x2recomp.pablosouza.dev/es/">Español</a> ·
+  <a href="https://x2recomp.pablosouza.dev/fr/">Français</a> ·
+  <a href="https://x2recomp.pablosouza.dev/pt-BR/">Português (Brasil)</a> ·
+  <a href="https://x2recomp.pablosouza.dev/pt-PT/">Português (Portugal)</a> ·
+  <a href="https://x2recomp.pablosouza.dev/de/">Deutsch</a> ·
+  <a href="https://x2recomp.pablosouza.dev/ja/">日本語</a> ·
+  <a href="https://x2recomp.pablosouza.dev/ko/">한국어</a> ·
+  <a href="https://x2recomp.pablosouza.dev/zh-CN/">简体中文</a>
+</p>
+
 Taito's Type X boards are Windows PCs inside arcade cabinets, so their games
 are Windows programs. typex2-recomp is **not an emulator**: it translates each
 game's code ahead of time into native code for your device, and supplies
@@ -179,9 +192,9 @@ What changed in each release: [CHANGELOG.md](CHANGELOG.md).
   [GitHub issues](https://github.com/PabloVSouza/typex2-recomp/issues).
   Please include your device, how you run it (RetroArch, the app, the
   launcher), the game, and the log.
-- **Contributing:** changed something for yourself? Send it as a pull request,
-  even a small or unfinished one: merged, it reaches every player and stays
-  maintained with the rest. How: [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Contributing:** changed something for yourself? Send it as a pull request:
+  merged, it reaches every player and stays maintained with the rest. How:
+  [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Supporting the project
 

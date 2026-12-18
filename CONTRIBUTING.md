@@ -2,7 +2,7 @@
 
 Thanks for wanting to make typex2-recomp better. If you changed something for
 yourself (a button layout, a fix for your device, a translation, a new game),
-please send it here as a pull request, even if it's small or unfinished.
+please send it here as a pull request.
 
 ## Why send it upstream instead of keeping a fork
 
@@ -43,20 +43,19 @@ every game and platform. A short conversation first saves you a rewrite later.
 1. Fork, then make a branch from an up-to-date `main`.
 2. Build and run it: [Building from source](docs/Building.md). The games are
    your own; nothing from them goes into the repository.
-3. Test what you changed, on what you have. Say in the pull request what you
-   tested and where (game, platform, standalone or RetroArch). Not having an
-   Android device or a Mac is fine: the maintainer tests those.
-4. Open the pull request. **Drafts are welcome**: if you're stuck, open it
-   anyway and say where. Review is about getting it in, not about turning it
-   away.
+3. Test what you changed, and say in the pull request what you tested and
+   where (game, platform, standalone or RetroArch).
+4. Open the pull request when it's finished: working, tested, and following
+   the rules below. Unfinished work belongs in an issue or on Discord until
+   it's ready.
 
 AI-assisted work is fine. [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`) holds the
 project's working rules and is written so coding agents can follow it too.
 
 ## The few hard rules
 
-These come from [`CLAUDE.md`](CLAUDE.md); a pull request that breaks one can't
-be merged as is, but we'll help you fix it.
+These come from [`CLAUDE.md`](CLAUDE.md); a pull request that breaks one isn't
+merged.
 
 - **Nothing copyrighted from the games**, ever: no executables, assets, dumps,
   generated code (`games/*/gen/`) or decryption keys. Screenshots of a game
@@ -65,8 +64,7 @@ be merged as is, but we'll help you fix it.
   the runtime C, the launcher Rust and TypeScript; shell is fine for small
   scripts.
 - **The three renderers stay equal.** A rendering feature or fix goes into
-  Metal, Vulkan and OpenGL / GLES together. If you can only test one, say so,
-  and the others can be done in review.
+  Metal, Vulkan and OpenGL / GLES together, in the same pull request.
 - **New dependencies must be GPL-compatible** and get a row in
   [`THIRD-PARTY.md`](THIRD-PARTY.md).
 - **Style:** `.clang-format` on the lines you add or change only

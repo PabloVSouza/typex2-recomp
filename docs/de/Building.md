@@ -104,7 +104,7 @@ Release-Stil mit ihrem Kit: `launcher/scripts/stage-kit.sh && cd launcher && npx
 
 ## Mitwirken {#contributing}
 
-Beiträge sind willkommen, auch kleine: [`CONTRIBUTING.md`](../../CONTRIBUTING.md) erklärt, wie man einen einreicht und warum das besser ist, als einen Fork zu pflegen.
+Beiträge sind willkommen: [`CONTRIBUTING.md`](../../CONTRIBUTING.md) erklärt, wie man einen einreicht, was ein Pull Request vor dem Öffnen erfüllen muss und warum das besser ist, als einen Fork zu pflegen.
 
 Agenten und Menschen: Lesen Sie [`CLAUDE.md`](../../CLAUDE.md) (auch `AGENTS.md`)
 für die Projektregeln. Der Stil ist `.clang-format`, nur auf neue und

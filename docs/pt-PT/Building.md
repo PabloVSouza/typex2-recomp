@@ -107,7 +107,7 @@ estilo de uma versão publicada, com o seu kit:
 
 ## Contribuir {#contributing}
 
-Contribuições são bem-vindas, também as pequenas: o [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explica como enviar uma e porque é melhor do que manter um fork.
+Contribuições são bem-vindas: o [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explica como enviar uma, o que um pull request tem de cumprir antes de ser aberto e porque é melhor do que manter um fork.
 
 Agentes e pessoas: leiam [`CLAUDE.md`](../../CLAUDE.md) (também `AGENTS.md`)
 para conhecer as regras do projeto. O estilo é o `.clang-format`, aplicado

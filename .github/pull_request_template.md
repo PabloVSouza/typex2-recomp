@@ -1,13 +1,13 @@
-<!-- Thanks for contributing! Drafts are welcome: if something's unfinished, say where. See CONTRIBUTING.md. -->
+<!-- Thanks for contributing! Pull requests should be finished and follow CONTRIBUTING.md. -->
 
 **What this changes**
 
 
-**Tested on** (games, platform, standalone / RetroArch / launcher; "not tested" is fine, say so)
+**Tested on** (games, platform, standalone / RetroArch / launcher)
 
 
-**Checklist** (tick what applies; ask if unsure)
+**Checklist**
 
 - [ ] No game files, generated code (`games/*/gen/`) or keys in the diff
-- [ ] Rendering changes: Metal, Vulkan and OpenGL / GLES (or say which you couldn't test)
+- [ ] Rendering changes: in Metal, Vulkan and OpenGL / GLES
 - [ ] A line in `CHANGELOG.md` and the affected `docs/` pages, if players will notice it
