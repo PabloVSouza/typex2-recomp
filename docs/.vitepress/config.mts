@@ -91,13 +91,13 @@ for (const l of translated)
 export default defineConfig({
   title: "typex2-recomp",
   description: "Taito Type X / X2 arcade games recompiled to native code for macOS, Android, Windows and Linux",
-  base: "/typex2-recomp/",
+  base: "/",
   cleanUrls: true,
   lastUpdated: true,
   // each language's home page is its index; release notes and the sidebars are no pages
   rewrites: Object.fromEntries([["Home.md", "index.md"], ...translated.map((l) => [`${l}/Home.md`, `${l}/index.md`])]),
   srcExclude: ["**/_Sidebar.md", "releases/**", "node_modules/**", ...unfinished.map((l) => `${l}/**`)],
-  head: [["link", { rel: "icon", href: "/typex2-recomp/favicon.png" }]],
+  head: [["link", { rel: "icon", href: "/favicon.png" }]],
   markdown: {
     config(md) {
       // links out of docs/ (../README.md from a page, ../../README.md from a translation) go to the
