@@ -1,8 +1,8 @@
-<!-- translated from docs/Building.md at 94cebc6 -->
+<!-- translated from docs/Building.md at ee854d2 -->
 
 # 从源码构建
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Building.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Building.md)。 <!-- i18n-notice -->
 
 大多数玩家用不到这些：[启动器](Launcher.md)会从发布版本构建一切。本页面向开发：从代码检出构建重编译器、运行时和游戏。
 

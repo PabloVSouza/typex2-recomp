@@ -1,8 +1,8 @@
-<!-- translated from docs/Building.md at 94cebc6 -->
+<!-- translated from docs/Building.md at ee854d2 -->
 
 # 소스에서 빌드하기
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Building.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Building.md)를 참고하세요. <!-- i18n-notice -->
 
 대부분의 플레이어에게는 필요 없습니다. [런처](Launcher.md)가 릴리스에서 모든 것을
 빌드합니다. 이 페이지는 개발용입니다. checkout에서 recompiler, 런타임, 게임을

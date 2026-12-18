@@ -1,8 +1,8 @@
-<!-- translated from docs/Building.md at 94cebc6 -->
+<!-- translated from docs/Building.md at ee854d2 -->
 
 # Compilar desde el código fuente
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Building.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-18.** Puede que esta página no esté al día: la [página en inglés](../Building.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 La mayoría de los jugadores no lo necesitan: el [launcher](Launcher.md) lo compila todo
 a partir de una versión publicada. Esta página es para desarrollo: el recompilador,

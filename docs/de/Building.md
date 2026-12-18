@@ -1,8 +1,8 @@
-<!-- translated from docs/Building.md at 94cebc6 -->
+<!-- translated from docs/Building.md at ee854d2 -->
 
 # Aus dem Quellcode bauen
 
-> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Building.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-18.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Building.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 Die meisten Spieler brauchen das nicht: Der [Launcher](Launcher.md) baut alles
 aus einem Release. Diese Seite ist für die Entwicklung gedacht: den Recompiler,
