@@ -2,6 +2,8 @@
 
 # Save states
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Save-States.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 Salve o jogo em qualquer momento de uma luta e volte para esse momento, para
 treinar ou tentar um round de novo. Isso funciona no app independente (F5 salva,
 F7 carrega) e no RetroArch (o Save State e o Load State dele).

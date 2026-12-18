@@ -2,6 +2,8 @@
 
 # Problèmes connus
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Known-Issues.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 Ce qui ne fonctionne pas encore, ou fonctionne avec une réserve, dans la
 version actuelle. La page de chaque jeu donne les détails ; les problèmes
 corrigés quittent cette liste. Vous avez trouvé quelque chose qui n'y figure

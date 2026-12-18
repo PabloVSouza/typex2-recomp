@@ -2,6 +2,8 @@
 
 # Registro de progresso
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Progress-Log.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 Marcos, do mais recente para o mais antigo. O `git log` tem os detalhes.
 
 ## 2026-12-17: Layouts de controle dos consoles por padrão {#2026-12-17-console-controller-layouts-by-default}

@@ -2,6 +2,8 @@
 
 # The King of Fighters '98 Ultimate Match
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-98-UM.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 ![The King of Fighters '98 Ultimate Match, a correr no typex2-recomp](../images/kof98um.jpg)
 
 | | |

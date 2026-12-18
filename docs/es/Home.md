@@ -2,6 +2,8 @@
 
 # Documentación de typex2-recomp
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Home.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 typex2-recomp convierte los juegos arcade Taito Type X2, que son programas
 x86 de 32 bits para Windows XP, en programas nativos para macOS y Android. Es
 recompilación estática, no emulación:

@@ -2,6 +2,8 @@
 
 # Bekannte Probleme
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Known-Issues.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 Was in der aktuellen Version noch nicht oder nur mit Einschränkungen funktioniert. Die Seite
 jedes Spiels hat die Details; behobene Probleme verschwinden von dieser Liste. Sie haben etwas gefunden,
 das hier fehlt? Melden Sie es in den

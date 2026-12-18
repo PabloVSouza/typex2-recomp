@@ -2,6 +2,8 @@
 
 # Sauvegardes d'état
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Save-States.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 Sauvegardez le jeu à n'importe quel moment d'un combat et revenez à ce
 moment, pour vous entraîner ou rejouer une manche. Cela fonctionne dans
 l'application autonome (F5 sauvegarde, F7 charge) et dans RetroArch (ses

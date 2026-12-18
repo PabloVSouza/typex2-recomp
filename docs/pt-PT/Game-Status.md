@@ -2,6 +2,8 @@
 
 # Estado dos jogos
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-Status.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 Progresso de todos os jogos preservados das placas Taito Type X, Type X+ e
 Type X2, incluindo os títulos NESiCAxLive. Cada jogo tem um estado: jogável,
 planeado ou ainda não iniciado.

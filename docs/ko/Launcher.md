@@ -2,6 +2,8 @@
 
 # 런처
 
+> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Launcher.md)를 참고하세요. <!-- i18n-notice -->
+
 ![Mac에서 본 런처의 라이브러리](../images/launcher-library.jpg)
 
 런처는 macOS, Linux, Windows용 데스크톱 앱이자, Android의 Type X2 앱입니다.

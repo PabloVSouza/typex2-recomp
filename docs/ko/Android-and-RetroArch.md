@@ -2,6 +2,8 @@
 
 # Android와 RetroArch
 
+> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Android-and-RetroArch.md)를 참고하세요. <!-- i18n-notice -->
+
 ## 빌드 {#building}
 
 런타임에는 NDK가 필요합니다. 앱(Tauri로 빌드한 런처)에는 추가로 SDK, JDK, 그리고

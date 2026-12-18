@@ -2,6 +2,8 @@
 
 # Proposta: compilar os jogos no próprio dispositivo Android
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../On-Device-Builds.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 **Status: em aberto, a decidir.** Esta é uma direção possível, não um trabalho
 planejado: precisamos decidir se é um caminho que queremos seguir. Opiniões são
 bem-vindas no [Discord](https://discord.gg/bEQYMsEe9A) ou nas

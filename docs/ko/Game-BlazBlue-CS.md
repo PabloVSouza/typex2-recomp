@@ -2,6 +2,8 @@
 
 # BlazBlue: Continuum Shift
 
+> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-BlazBlue-CS.md)를 참고하세요. <!-- i18n-notice -->
+
 ![typex2-recomp에서 실행 중인 BlazBlue: Continuum Shift](../images/bbcs.jpg)
 
 | | |

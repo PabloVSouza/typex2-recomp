@@ -2,6 +2,8 @@
 
 # Portar un juego
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Porting-a-Game.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 Esto es lo que hizo falta, paso a paso, para portar los seis juegos
 compatibles. Ten presentes las [reglas del proyecto](../../CLAUDE.md): solo C / C++,
 nada con copyright en git y nunca escribir en la carpeta del juego.

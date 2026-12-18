@@ -2,6 +2,8 @@
 
 # The King of Fighters XIII Climax
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-XIII-Climax.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 ![The King of Fighters XIII Climax, a correr no typex2-recomp](../images/kof13cl.jpg)
 
 | | |

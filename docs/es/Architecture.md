@@ -2,6 +2,8 @@
 
 # Arquitectura
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Architecture.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
                                                                            ├─► x2-<size>-<entry>.so (game pack for the Android app)

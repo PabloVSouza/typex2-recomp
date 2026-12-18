@@ -2,6 +2,8 @@
 
 # Spielstatus
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Status.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 Der Fortschritt für jedes erhaltene Spiel auf Taitos Boards Type X, Type X+ und Type X2,
 einschließlich der NESiCAxLive-Titel. Jedes Spiel hat einen Status: spielbar,
 geplant oder noch nicht begonnen.

@@ -2,6 +2,8 @@
 
 # Chaos Breaker
 
+> **Übersetzung vom Stand 2026-12-14.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Chaos-Breaker.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 ![Chaos Breaker, in typex2-recomp](../images/chaosbreaker.jpg)
 
 | | |

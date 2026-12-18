@@ -2,6 +2,8 @@
 
 # Débogage
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Debugging.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 Les switches `X2_*` sont à la [fin de cette page](#switches) ; avant eux, les
 méthodes qui ont permis de trouver de vrais bugs.
 

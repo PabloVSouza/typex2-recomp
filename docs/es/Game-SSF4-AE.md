@@ -2,6 +2,8 @@
 
 # Super Street Fighter IV Arcade Edition
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Game-SSF4-AE.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 ![Super Street Fighter IV Arcade Edition, ejecutándose en typex2-recomp](../images/ssf4ae.jpg)
 
 | | |

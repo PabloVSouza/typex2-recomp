@@ -2,6 +2,8 @@
 
 # Projektrichtlinie: keine Piraterie
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Policy.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 typex2-recomp gibt es, damit Menschen Arcade-Spiele, die sie besitzen, auf den Geräten spielen können,
 die sie haben. Diese Seite legt die Regeln fest, denen das Projekt folgt, und was es
 von allen erwartet, die darauf aufbauen. Der Code steht unter der

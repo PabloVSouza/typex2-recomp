@@ -2,6 +2,8 @@
 
 # 提案：在 Android 设备上构建游戏
 
+> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../On-Device-Builds.md)。 <!-- i18n-notice -->
+
 **状态：未定，有待决定。** 这是一个可能的方向，而不是已计划的工作：我们需要决定是否要走这条路。欢迎在 [Discord](https://discord.gg/bEQYMsEe9A) 或
 [GitHub issues](https://github.com/PabloVSouza/typex2-recomp/issues) 上发表意见。
 

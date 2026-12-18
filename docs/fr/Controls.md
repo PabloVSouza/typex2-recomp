@@ -2,6 +2,8 @@
 
 # Commandes
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Controls.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 ## Clavier (application autonome) {#keyboard-standalone-app}
 
 Deux joueurs sur un même clavier. Les touches de chaque joueur font office

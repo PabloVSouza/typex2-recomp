@@ -2,6 +2,8 @@
 
 # Android y RetroArch
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Android-and-RetroArch.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 ## Compilación {#building}
 
 El runtime necesita el NDK; la app (el launcher, construido con Tauri) también

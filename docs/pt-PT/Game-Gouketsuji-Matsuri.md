@@ -2,6 +2,8 @@
 
 # Gouketsuji Ichizoku Matsuri Senzo Kuyou
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-Gouketsuji-Matsuri.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 ![Gouketsuji Ichizoku Matsuri Senzo Kuyou, a correr no typex2-recomp](../images/goketsuji.jpg)
 
 | | |

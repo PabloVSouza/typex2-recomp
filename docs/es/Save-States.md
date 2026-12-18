@@ -2,6 +2,8 @@
 
 # Estados guardados
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Save-States.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 Guarda la partida en cualquier momento de un combate y vuelve a ese momento,
 para practicar o para repetir un asalto. Funciona en la app independiente (F5
 guarda, F7 carga) y en RetroArch (su Save State y Load State).

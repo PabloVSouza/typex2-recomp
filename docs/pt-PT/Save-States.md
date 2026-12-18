@@ -2,6 +2,8 @@
 
 # Estados guardados
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Save-States.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 Guarde o jogo em qualquer momento de um combate e volte a esse momento, para
 treinar ou para repetir um round. Funciona na aplicação autónoma (F5 guarda,
 F7 carrega) e no RetroArch (o seu Save State e Load State).

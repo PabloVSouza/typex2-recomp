@@ -2,6 +2,8 @@
 
 # typex2-recomp 문서
 
+> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Home.md)를 참고하세요. <!-- i18n-notice -->
+
 typex2-recomp는 32비트 x86 Windows XP 프로그램인 Taito Type X2 아케이드 게임을
 macOS와 Android용 네이티브 프로그램으로 바꿉니다. 에뮬레이션이 아니라 정적
 재컴파일입니다.

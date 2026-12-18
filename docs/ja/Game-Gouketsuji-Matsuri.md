@@ -2,6 +2,8 @@
 
 # Gouketsuji Ichizoku Matsuri Senzo Kuyou
 
+> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Gouketsuji-Matsuri.md)を参照してください。 <!-- i18n-notice -->
+
 ![typex2-recomp で動作する Gouketsuji Ichizoku Matsuri Senzo Kuyou](../images/goketsuji.jpg)
 
 | | |

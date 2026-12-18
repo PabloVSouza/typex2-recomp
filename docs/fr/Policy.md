@@ -2,6 +2,8 @@
 
 # Politique du projet : pas de piratage
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Policy.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 typex2-recomp existe pour que chacun puisse jouer aux jeux d'arcade qu'il
 possède sur les appareils qu'il a. Cette page expose les règles que suit le
 projet et ce qu'il demande à quiconque s'appuie sur lui. Le code est sous

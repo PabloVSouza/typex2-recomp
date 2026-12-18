@@ -2,6 +2,8 @@
 
 # Vorschlag: Spiele auf dem Android-Gerät bauen
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../On-Device-Builds.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 **Status: offen, noch zu entscheiden.** Dies ist eine mögliche Richtung, keine
 geplante Arbeit: Wir müssen entscheiden, ob wir diesen Weg gehen wollen.
 Meinungen sind willkommen auf [Discord](https://discord.gg/bEQYMsEe9A) oder in den

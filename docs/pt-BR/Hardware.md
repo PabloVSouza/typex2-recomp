@@ -2,6 +2,8 @@
 
 # Hardware
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Hardware.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 ## Dispositivos de teste {#test-devices}
 
 Todos os números de status e desempenho desta documentação foram medidos nestas duas

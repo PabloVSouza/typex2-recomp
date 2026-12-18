@@ -2,6 +2,8 @@
 
 # 架构
 
+> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Architecture.md)。 <!-- i18n-notice -->
+
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
                                                                            ├─► x2-<size>-<entry>.so (game pack for the Android app)

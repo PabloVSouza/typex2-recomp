@@ -2,6 +2,8 @@
 
 # Save States
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Save-States.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 Speichern Sie das Spiel in jedem Moment eines Kampfes und kehren Sie zu diesem Moment zurück, zum
 Üben oder um eine Runde zu wiederholen. Das funktioniert in der eigenständigen App (F5 speichert, F7
 lädt) und in RetroArch (dessen Save State und Load State).

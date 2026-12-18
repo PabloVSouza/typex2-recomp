@@ -2,6 +2,8 @@
 
 # Ein Spiel portieren
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Porting-a-Game.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 Hier steht Schritt für Schritt, was die Portierung der sechs unterstützten
 Spiele erfordert hat. Behalten Sie die [Projektregeln](../../CLAUDE.md) im Blick:
 nur C / C++, nichts urheberrechtlich Geschütztes in git und niemals in den

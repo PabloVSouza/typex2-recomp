@@ -2,6 +2,8 @@
 
 # Samurai Shodown: Edge of Destiny
 
+> **2026-12-11 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Samurai-Shodown-EoD.md)를 참고하세요. <!-- i18n-notice -->
+
 ![typex2-recomp에서 실행 중인 Samurai Shodown: Edge of Destiny](../images/sse.jpg)
 
 Samurai Shodown: Edge of Destiny(サムライスピリッツ閃, *사무라이 스피리츠

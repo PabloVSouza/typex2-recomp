@@ -2,6 +2,8 @@
 
 # Depuración
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Debugging.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 Los switches `X2_*` están al [final de esta página](#switches); antes, los
 métodos que han encontrado errores reales.
 

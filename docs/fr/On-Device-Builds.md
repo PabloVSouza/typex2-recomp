@@ -2,6 +2,8 @@
 
 # Proposition : compiler les jeux sur l'appareil Android
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../On-Device-Builds.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 **État : ouvert, à décider.** C'est une direction possible, pas un travail
 prévu : il faut décider si c'est une voie que nous voulons suivre. Les avis
 sont les bienvenus sur [Discord](https://discord.gg/bEQYMsEe9A) ou dans les

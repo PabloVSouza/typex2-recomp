@@ -42,6 +42,10 @@ sidebar from `docs/_Sidebar.md`; `cd docs && npm install && npm run build` must 
 on dead links): `docs/Game-Status.md` tracks every Type X / X2 game,
 each supported game has a `docs/Game-*.md` page, and `docs/Progress-Log.md`
 gets an entry per milestone. Update them with the README.
+Translations live in `docs/<lang>/` (es, fr, pt-BR, pt-PT, de, ja, ko, zh-CN), each page naming
+the English commit it follows on its first line and carrying a dated "may be out of date, see the
+English page" notice under its title: `tools/docs_i18n.sh` lists pages missing, behind or with a
+stale notice; `tools/docs_i18n.sh stamp` rewrites the notices after a translation is updated.
 
 ## Hard rules
 

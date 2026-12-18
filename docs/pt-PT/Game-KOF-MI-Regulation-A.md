@@ -2,6 +2,8 @@
 
 # The King of Fighters: Maximum Impact Regulation A
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-MI-Regulation-A.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 ![The King of Fighters: Maximum Impact Regulation A, a correr no typex2-recomp](../images/kofmira.jpg)
 
 | | |

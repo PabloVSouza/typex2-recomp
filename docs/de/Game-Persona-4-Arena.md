@@ -2,6 +2,8 @@
 
 # Persona 4 The Ultimate in Mayonaka Arena
 
+> **Übersetzung vom Stand 2026-12-07.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Persona-4-Arena.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 ![Persona 4 The Ultimate in Mayonaka Arena, in typex2-recomp](../images/p4u.jpg)
 
 | | |

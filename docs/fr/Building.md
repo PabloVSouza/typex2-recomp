@@ -2,6 +2,8 @@
 
 # Compiler depuis les sources
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Building.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 La plupart des joueurs n'en ont pas besoin : le [launcher](Launcher.md) compile
 tout à partir d'une release. Cette page concerne le développement : le
 recompilateur, le runtime et les jeux compilés depuis un checkout.

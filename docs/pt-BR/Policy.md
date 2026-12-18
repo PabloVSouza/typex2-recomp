@@ -2,6 +2,8 @@
 
 # Política do projeto: sem pirataria
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Policy.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 O typex2-recomp existe para que as pessoas possam jogar os jogos de fliperama
 que possuem nos dispositivos que têm. Esta página descreve as regras que o
 projeto segue e o que ele pede a quem construir algo a partir dele. O código é

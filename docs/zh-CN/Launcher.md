@@ -2,6 +2,8 @@
 
 # 启动器
 
+> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Launcher.md)。 <!-- i18n-notice -->
+
 ![Mac 上启动器的游戏库](../images/launcher-library.jpg)
 
 启动器是一个适用于 macOS、Linux 和 Windows 的桌面应用，在 Android 上则是 Type X2

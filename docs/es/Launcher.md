@@ -2,6 +2,8 @@
 
 # Launcher
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Launcher.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 ![La biblioteca del launcher en un Mac](../images/launcher-library.jpg)
 
 El launcher es una app de escritorio para macOS, Linux y Windows, y la app

@@ -2,6 +2,8 @@
 
 # The King of Fighters XII
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-XII.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 ![The King of Fighters XII, rodando no typex2-recomp](../images/kof12.jpg)
 
 | | |

@@ -9,6 +9,11 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **Documentation in nine languages** at https://x2recomp.pablosouza.dev/: English plus Spanish,
+  French, Portuguese (Brazil and Portugal), German, Japanese, Korean and Simplified Chinese. Each
+  translated page shows the date of the English version it follows and links to the English page,
+  which is always the most accurate and current.
+
 - **Full screen at start works with a changed display mode.** A game set to start in full
   screen with a display mode of its own (a CRT at 640×480, for example) flickered and showed the
   picture too large until F11 was pressed twice; it now goes full screen cleanly

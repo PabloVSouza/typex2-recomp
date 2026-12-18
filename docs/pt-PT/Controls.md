@@ -2,6 +2,8 @@
 
 # Controlos
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Controls.md) é a referência mais exata e atual. <!-- i18n-notice -->
+
 ## Teclado (aplicação autónoma) {#keyboard-standalone-app}
 
 Dois jogadores num só teclado. As teclas de cada jogador funcionam como um

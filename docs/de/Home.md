@@ -2,6 +2,8 @@
 
 # typex2-recomp-Dokumentation
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Home.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 typex2-recomp macht aus Arcade-Spielen für Taitos Type X2, also 32-Bit-x86-Programmen
 für Windows XP, native Programme für macOS und Android. Das ist statische
 Rekompilierung, keine Emulation:

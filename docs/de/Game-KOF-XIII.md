@@ -2,6 +2,8 @@
 
 # The King of Fighters XIII
 
+> **Übersetzung vom Stand 2026-12-07.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-XIII.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 ![The King of Fighters XIII, in typex2-recomp](../images/kof13.jpg)
 
 | | |

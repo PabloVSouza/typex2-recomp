@@ -2,6 +2,8 @@
 
 # Registro de progreso
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Progress-Log.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 Hitos, del más reciente al más antiguo. `git log` tiene los detalles.
 
 ## 2026-12-17: distribuciones de mando de consola por defecto {#2026-12-17-console-controller-layouts-by-default}

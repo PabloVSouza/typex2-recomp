@@ -2,6 +2,8 @@
 
 # typex2-recomp 文档
 
+> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Home.md)。 <!-- i18n-notice -->
+
 typex2-recomp 把 Taito Type X2 街机游戏（32 位 x86 Windows XP 程序）转换成
 macOS 和 Android 上的原生程序。它是静态重编译，而不是模拟：
 - `x2recomp` 提前把游戏的 `game.exe` 一次性翻译成 C 代码。

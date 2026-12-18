@@ -106,7 +106,10 @@ export default defineConfig({
         const dir = posix.dirname((state.env as { relativePath?: string }).relativePath ?? "");
         for (const block of state.tokens)
           for (const t of block.children ?? []) {
-            const href = t.type === "link_open" ? t.attrGet("href") : null;
+            let href = t.type === "link_open" ? t.attrGet("href") : null;
+            // links resolve against the rewritten paths: Home.md (the translations' notice) is index.md
+            if (href && !/^[a-z]+:/.test(href) && /(^|\/)Home\.md(#|$)/.test(href))
+              t.attrSet("href", (href = href.replace(/(^|\/)Home\.md(#|$)/, "$1index.md$2")));
             if (!href?.startsWith("../")) continue;
             const path = posix.normalize(posix.join(dir, href));
             if (path.startsWith("../")) t.attrSet("href", `${repo}/blob/main/${path.slice(3)}`);

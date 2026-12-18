@@ -2,6 +2,8 @@
 
 # Samurai Shodown: Edge of Destiny
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-Samurai-Shodown-EoD.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 ![Samurai Shodown: Edge of Destiny, en fonctionnement dans typex2-recomp](../images/sse.jpg)
 
 Samurai Shodown: Edge of Destiny (サムライスピリッツ閃, *Samurai Spirits

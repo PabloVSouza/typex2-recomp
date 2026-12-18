@@ -2,6 +2,8 @@
 
 # 提案: Android 端末上でのゲームのビルド
 
+> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../On-Device-Builds.md)を参照してください。 <!-- i18n-notice -->
+
 **状況: 検討中、未決定。** これは考えられる方向性の 1 つで、予定された作業ではありません: この道を進みたいか
 どうかを決める必要があります。ご意見は [Discord](https://discord.gg/bEQYMsEe9A) または
 [GitHub issues](https://github.com/PabloVSouza/typex2-recomp/issues) でお寄せください。

@@ -2,6 +2,8 @@
 
 # Android 与 RetroArch
 
+> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Android-and-RetroArch.md)。 <!-- i18n-notice -->
+
 ## 构建 {#building}
 
 运行时需要 NDK；应用（即用 Tauri 构建的启动器）还需要 SDK、JDK 以及 Rust 的

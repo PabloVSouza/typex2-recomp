@@ -2,6 +2,8 @@
 
 # Persona 4 The Ultimate in Mayonaka Arena
 
+> **本译文对应 2026-12-07 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Persona-4-Arena.md)。 <!-- i18n-notice -->
+
 ![在 typex2-recomp 中运行的 Persona 4 The Ultimate in Mayonaka Arena](../images/p4u.jpg)
 
 | | |

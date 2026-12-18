@@ -2,6 +2,8 @@
 
 # BlazBlue: Calamity Trigger
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-BlazBlue-CT.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 ![BlazBlue: Calamity Trigger, rodando no typex2-recomp](../images/bbct.jpg)
 
 | | |

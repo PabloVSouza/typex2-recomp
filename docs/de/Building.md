@@ -2,6 +2,8 @@
 
 # Aus dem Quellcode bauen
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Building.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 Die meisten Spieler brauchen das nicht: Der [Launcher](Launcher.md) baut alles
 aus einem Release. Diese Seite ist für die Entwicklung gedacht: den Recompiler,
 die Runtime und die Spiele aus einem Checkout gebaut.

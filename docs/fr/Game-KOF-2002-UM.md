@@ -2,6 +2,8 @@
 
 # The King of Fighters 2002 Unlimited Match
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-2002-UM.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 ![The King of Fighters 2002 Unlimited Match, en fonctionnement dans typex2-recomp](../images/kof2002um.jpg)
 
 | | |

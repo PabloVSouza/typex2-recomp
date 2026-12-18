@@ -2,6 +2,8 @@
 
 # Compilar desde el código fuente
 
+> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Building.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+
 La mayoría de los jugadores no lo necesitan: el [launcher](Launcher.md) lo compila todo
 a partir de una versión publicada. Esta página es para desarrollo: el recompilador,
 el runtime y los juegos compilados desde una copia del repositorio.

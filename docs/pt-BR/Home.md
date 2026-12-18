@@ -2,6 +2,8 @@
 
 # Documentação do typex2-recomp
 
+> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Home.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+
 O typex2-recomp transforma jogos de fliperama da Taito Type X2, que são
 programas x86 de 32 bits para Windows XP, em programas nativos para macOS e
 Android. É recompilação estática, não emulação:

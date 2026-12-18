@@ -2,6 +2,8 @@
 
 # Chaos Breaker
 
+> **本译文对应 2026-12-14 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Chaos-Breaker.md)。 <!-- i18n-notice -->
+
 ![在 typex2-recomp 中运行的 Chaos Breaker](../images/chaosbreaker.jpg)
 
 | | |

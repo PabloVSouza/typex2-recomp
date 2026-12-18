@@ -2,6 +2,8 @@
 
 # Steuerung
 
+> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Controls.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+
 ## Tastatur (eigenständige App) {#keyboard-standalone-app}
 
 Zwei Spieler an einer Tastatur. Die Tasten jedes Spielers wirken wie ein Controller: Die

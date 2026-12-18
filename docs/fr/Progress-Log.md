@@ -2,6 +2,8 @@
 
 # Journal des progrès
 
+> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Progress-Log.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+
 Les étapes, de la plus récente à la plus ancienne. `git log` a les détails.
 
 ## 2026-12-17 : dispositions de manette des consoles par défaut {#2026-12-17-console-controller-layouts-by-default}
