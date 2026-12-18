@@ -62,29 +62,29 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 
 <table>
   <tr>
-    <td align="center"><a href="docs/Game-KOF-XII.md"><img src="docs/images/kof12.jpg" width="280" alt="The King of Fighters XII"></a><br><sub>The King of Fighters XII</sub></td>
-    <td align="center"><a href="docs/Game-KOF-XIII.md"><img src="docs/images/kof13.jpg" width="280" alt="The King of Fighters XIII"></a><br><sub>The King of Fighters XIII</sub></td>
-    <td align="center"><a href="docs/Game-KOF-XIII-Climax.md"><img src="docs/images/kof13cl.jpg" width="280" alt="The King of Fighters XIII Climax"></a><br><sub>The King of Fighters XIII Climax</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-XII"><img src="docs/images/kof12.jpg" width="280" alt="The King of Fighters XII"></a><br><sub>The King of Fighters XII</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-XIII"><img src="docs/images/kof13.jpg" width="280" alt="The King of Fighters XIII"></a><br><sub>The King of Fighters XIII</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-XIII-Climax"><img src="docs/images/kof13cl.jpg" width="280" alt="The King of Fighters XIII Climax"></a><br><sub>The King of Fighters XIII Climax</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="docs/Game-SSF4-AE.md"><img src="docs/images/ssf4ae.jpg" width="280" alt="Super Street Fighter IV Arcade Edition"></a><br><sub>Super Street Fighter IV Arcade Edition</sub></td>
-    <td align="center"><a href="docs/Game-BlazBlue-CS.md"><img src="docs/images/bbcs.jpg" width="280" alt="BlazBlue: Continuum Shift"></a><br><sub>BlazBlue: Continuum Shift</sub></td>
-    <td align="center"><a href="docs/Game-BlazBlue-CT.md"><img src="docs/images/bbct.jpg" width="280" alt="BlazBlue: Calamity Trigger"></a><br><sub>BlazBlue: Calamity Trigger</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-SSF4-AE"><img src="docs/images/ssf4ae.jpg" width="280" alt="Super Street Fighter IV Arcade Edition"></a><br><sub>Super Street Fighter IV Arcade Edition</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-BlazBlue-CS"><img src="docs/images/bbcs.jpg" width="280" alt="BlazBlue: Continuum Shift"></a><br><sub>BlazBlue: Continuum Shift</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-BlazBlue-CT"><img src="docs/images/bbct.jpg" width="280" alt="BlazBlue: Calamity Trigger"></a><br><sub>BlazBlue: Calamity Trigger</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="docs/Game-KOF-98-UM.md"><img src="docs/images/kof98um.jpg" width="280" alt="The King of Fighters '98 Ultimate Match"></a><br><sub>The King of Fighters '98 Ultimate Match</sub></td>
-    <td align="center"><a href="docs/Game-KOF-MI-Regulation-A.md"><img src="docs/images/kofmira.jpg" width="280" alt="KOF Maximum Impact Regulation A"></a><br><sub>KOF Maximum Impact Regulation A</sub></td>
-    <td align="center"><a href="docs/Game-Samurai-Shodown-EoD.md"><img src="docs/images/sse.jpg" width="280" alt="Samurai Shodown: Edge of Destiny"></a><br><sub>Samurai Shodown: Edge of Destiny</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-98-UM"><img src="docs/images/kof98um.jpg" width="280" alt="The King of Fighters '98 Ultimate Match"></a><br><sub>The King of Fighters '98 Ultimate Match</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-MI-Regulation-A"><img src="docs/images/kofmira.jpg" width="280" alt="KOF Maximum Impact Regulation A"></a><br><sub>KOF Maximum Impact Regulation A</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Samurai-Shodown-EoD"><img src="docs/images/sse.jpg" width="280" alt="Samurai Shodown: Edge of Destiny"></a><br><sub>Samurai Shodown: Edge of Destiny</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="docs/Game-Gouketsuji-Matsuri.md"><img src="docs/images/goketsuji.jpg" width="280" alt="Gouketsuji Ichizoku Matsuri Senzo Kuyou"></a><br><sub>Gouketsuji Ichizoku Matsuri Senzo Kuyou</sub></td>
-    <td align="center"><a href="docs/Game-KOF-2002-UM.md"><img src="docs/images/kof2002um.jpg" width="280" alt="The King of Fighters 2002 Unlimited Match"></a><br><sub>The King of Fighters 2002 Unlimited Match</sub></td>
-    <td align="center"><a href="docs/Game-KOF-98-UM-FE.md"><img src="docs/images/kof98umfe.jpg" width="280" alt="The King of Fighters '98 Ultimate Match Final Edition"></a><br><sub>The King of Fighters '98 Ultimate Match Final Edition</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Gouketsuji-Matsuri"><img src="docs/images/goketsuji.jpg" width="280" alt="Gouketsuji Ichizoku Matsuri Senzo Kuyou"></a><br><sub>Gouketsuji Ichizoku Matsuri Senzo Kuyou</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-2002-UM"><img src="docs/images/kof2002um.jpg" width="280" alt="The King of Fighters 2002 Unlimited Match"></a><br><sub>The King of Fighters 2002 Unlimited Match</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-KOF-98-UM-FE"><img src="docs/images/kof98umfe.jpg" width="280" alt="The King of Fighters '98 Ultimate Match Final Edition"></a><br><sub>The King of Fighters '98 Ultimate Match Final Edition</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="docs/Game-Chaos-Breaker.md"><img src="docs/images/chaosbreaker.jpg" width="280" alt="Chaos Breaker"></a><br><sub>Chaos Breaker</sub></td>
-    <td align="center"><a href="docs/Game-Persona-4-Arena.md"><img src="docs/images/p4u.jpg" width="280" alt="Persona 4 The Ultimate in Mayonaka Arena"></a><br><sub>Persona 4 The Ultimate in Mayonaka Arena</sub></td>
-    <td align="center"><a href="docs/Launcher.md"><img src="docs/images/launcher-library.jpg" width="280" alt="The launcher's library"></a><br><sub>The launcher</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Chaos-Breaker"><img src="docs/images/chaosbreaker.jpg" width="280" alt="Chaos Breaker"></a><br><sub>Chaos Breaker</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Persona-4-Arena"><img src="docs/images/p4u.jpg" width="280" alt="Persona 4 The Ultimate in Mayonaka Arena"></a><br><sub>Persona 4 The Ultimate in Mayonaka Arena</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Launcher"><img src="docs/images/launcher-library.jpg" width="280" alt="The launcher's library"></a><br><sub>The launcher</sub></td>
   </tr>
 </table>
 
@@ -92,25 +92,25 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 
 | Game | Android | macOS | |
 |---|---|---|---|
-| The King of Fighters XII | ✅ | ✅ | [page](docs/Game-KOF-XII.md) |
-| The King of Fighters XIII | ✅ | ✅ | [page](docs/Game-KOF-XIII.md) |
-| The King of Fighters XIII Climax | ✅ | ✅ | [page](docs/Game-KOF-XIII-Climax.md) |
-| Super Street Fighter IV Arcade Edition | ✅ | ✅ | [page](docs/Game-SSF4-AE.md) |
-| BlazBlue: Continuum Shift | ✅ | ✅ | [page](docs/Game-BlazBlue-CS.md) |
-| BlazBlue: Calamity Trigger | ✅ | ✅ | [page](docs/Game-BlazBlue-CT.md) |
-| The King of Fighters '98 Ultimate Match | ✅ | ✅ | [page](docs/Game-KOF-98-UM.md) |
-| The King of Fighters Maximum Impact Regulation A | ✅ | ✅ | [page](docs/Game-KOF-MI-Regulation-A.md) |
-| Samurai Shodown: Edge of Destiny | fights run, 60 fps (SD mode) | arcade runs (scripted) | [page](docs/Game-Samurai-Shodown-EoD.md) |
-| Gouketsuji Ichizoku Matsuri Senzo Kuyou | ✅ | ✅ | [page](docs/Game-Gouketsuji-Matsuri.md) |
-| The King of Fighters 2002 Unlimited Match | ✅ | ✅ | [page](docs/Game-KOF-2002-UM.md) |
-| The King of Fighters '98 Ultimate Match Final Edition | ✅ | ✅ | [page](docs/Game-KOF-98-UM-FE.md) |
-| Chaos Breaker | ✅ | ✅ | [page](docs/Game-Chaos-Breaker.md) |
-| Persona 4 The Ultimate in Mayonaka Arena | ✅ | ✅ | [page](docs/Game-Persona-4-Arena.md) |
+| The King of Fighters XII | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-XII) |
+| The King of Fighters XIII | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-XIII) |
+| The King of Fighters XIII Climax | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-XIII-Climax) |
+| Super Street Fighter IV Arcade Edition | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-SSF4-AE) |
+| BlazBlue: Continuum Shift | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-BlazBlue-CS) |
+| BlazBlue: Calamity Trigger | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-BlazBlue-CT) |
+| The King of Fighters '98 Ultimate Match | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-98-UM) |
+| The King of Fighters Maximum Impact Regulation A | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-MI-Regulation-A) |
+| Samurai Shodown: Edge of Destiny | fights run, 60 fps (SD mode) | arcade runs (scripted) | [page](https://x2recomp.pablosouza.dev/Game-Samurai-Shodown-EoD) |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Gouketsuji-Matsuri) |
+| The King of Fighters 2002 Unlimited Match | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-2002-UM) |
+| The King of Fighters '98 Ultimate Match Final Edition | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-98-UM-FE) |
+| Chaos Breaker | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Chaos-Breaker) |
+| Persona 4 The Ultimate in Mayonaka Arena | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Persona-4-Arena) |
 
 ✅ playable start to finish. Android is tested on a Samsung Galaxy Tab A11
 (Helio G99, Mali-G57), where these games run at 60 fps. The status of every
 Type X / X2 game, including the ones not supported yet:
-[Game status](docs/Game-Status.md); what doesn't work yet: [Known issues](docs/Known-Issues.md).
+[Game status](https://x2recomp.pablosouza.dev/Game-Status); what doesn't work yet: [Known issues](https://x2recomp.pablosouza.dev/Known-Issues).
 
 ## Platforms
 
@@ -144,43 +144,43 @@ Type X / X2 game, including the ones not supported yet:
    - For Android, install the **Type X2 app** from the releases page and
      export **game packs** for it, or export the **RetroArch core**, with
      the games you choose; Send to device puts either on the device:
-     [Android and RetroArch](docs/Android-and-RetroArch.md).
+     [Android and RetroArch](https://x2recomp.pablosouza.dev/Android-and-RetroArch).
 
 The launcher downloads the build tools it needs (clang, CMake, Ninja, the
-Android NDK) into its own folder: [Launcher](docs/Launcher.md).
+Android NDK) into its own folder: [Launcher](https://x2recomp.pablosouza.dev/Launcher).
 
 On an arcade cabinet or from a front end, a built game also starts without the
 launcher's window, with the settings made in the launcher:
 `x2-player "<game folder>"`. Settings → General → **Add to PATH** makes `x2-player` a command
-on macOS, Linux and Windows ([Playing without the launcher](docs/Launcher.md#playing-without-the-launcher)).
+on macOS, Linux and Windows ([Playing without the launcher](https://x2recomp.pablosouza.dev/Launcher#playing-without-the-launcher)).
 Settings → General → Data folder → **Change…** keeps the launcher's settings and builds wherever you
-like, and a `portable.txt` next to the app keeps them beside it ([The data folder](docs/Launcher.md#the-data-folder)).
+like, and a `portable.txt` next to the app keeps them beside it ([The data folder](https://x2recomp.pablosouza.dev/Launcher#the-data-folder)).
 
 ## Controls
 
 Gamepads and arcade sticks work out of the box, with a layout per game that
 matches its arcade panel (four buttons for KOF and BlazBlue, six for Street
 Fighter). Hold Select / Back for the game's test menu. Custom layouts and
-keyboard keys: [Controls](docs/Controls.md).
+keyboard keys: [Controls](https://x2recomp.pablosouza.dev/Controls).
 
 Save states work in the standalone app (F5 / F7) and in RetroArch, on the
 screen they were saved on, until the game is closed:
-[Save states](docs/Save-States.md).
+[Save states](https://x2recomp.pablosouza.dev/Save-States).
 
 ## Documentation
 
 **[x2recomp.pablosouza.dev](https://x2recomp.pablosouza.dev/)**, in English, Spanish, French, Portuguese, German,
-Japanese, Korean and Simplified Chinese (the pages live in [`docs/`](docs/Home.md)):
+Japanese, Korean and Simplified Chinese (the pages live in [`docs/`](docs/)):
 
-- [Android and RetroArch](docs/Android-and-RetroArch.md): installing the core
+- [Android and RetroArch](https://x2recomp.pablosouza.dev/Android-and-RetroArch): installing the core
   and the app, ES-DE, settings.
-- [Controls](docs/Controls.md) · [Launcher](docs/Launcher.md) ·
-  [Game status](docs/Game-Status.md) · [Known issues](docs/Known-Issues.md) ·
+- [Controls](https://x2recomp.pablosouza.dev/Controls) · [Launcher](https://x2recomp.pablosouza.dev/Launcher) ·
+  [Game status](https://x2recomp.pablosouza.dev/Game-Status) · [Known issues](https://x2recomp.pablosouza.dev/Known-Issues) ·
   a page per game.
-- For developers: [Building from source](docs/Building.md),
-  [Architecture](docs/Architecture.md),
-  [Porting a game](docs/Porting-a-Game.md), [Debugging](docs/Debugging.md),
-  [Hardware](docs/Hardware.md), and the [progress log](docs/Progress-Log.md).
+- For developers: [Building from source](https://x2recomp.pablosouza.dev/Building),
+  [Architecture](https://x2recomp.pablosouza.dev/Architecture),
+  [Porting a game](https://x2recomp.pablosouza.dev/Porting-a-Game), [Debugging](https://x2recomp.pablosouza.dev/Debugging),
+  [Hardware](https://x2recomp.pablosouza.dev/Hardware), and the [progress log](https://x2recomp.pablosouza.dev/Progress-Log).
 
 What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 
@@ -214,7 +214,7 @@ typex2-recomp is for playing games you own. It contains no game files, and
 the project never shares, requests or links to them, in issues, discussions or
 on Discord. Builds or platforms that hand out games alongside this code are
 not supported, and the project's name and logo may not be used with them. The
-rules for forks and other projects: [Project policy](docs/Policy.md).
+rules for forks and other projects: [Project policy](https://x2recomp.pablosouza.dev/Policy).
 
 ## Legal
 
@@ -226,6 +226,6 @@ games you play.
 ## License
 
 [GPL-3.0-or-later](LICENSE). It gives no rights to the project's names or logo
-(GPL-3.0 section 7(e)): see [Project policy](docs/Policy.md). The libraries the builds include keep their own
+(GPL-3.0 section 7(e)): see [Project policy](https://x2recomp.pablosouza.dev/Policy). The libraries the builds include keep their own
 licenses: [THIRD-PARTY.md](THIRD-PARTY.md). Game files and recompiled game code
 are never part of this project or its releases.

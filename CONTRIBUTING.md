@@ -24,7 +24,7 @@ Anything that helps players, for example:
 
 - bug fixes, and fixes for a device or OS the maintainer doesn't have;
 - controls: a stick or pad layout, a game's button map, keyboard defaults;
-- a game that doesn't run yet ([Porting a game](docs/Porting-a-Game.md));
+- a game that doesn't run yet ([Porting a game](https://x2recomp.pablosouza.dev/Porting-a-Game));
 - performance work, with measurements;
 - translations of the launcher (`launcher/src/i18n/locales/`) or the
   documentation (`docs/<lang>/`), and fixes to either;
@@ -35,13 +35,13 @@ Anything that helps players, for example:
 [Discord](https://discord.gg/bEQYMsEe9A). What you need may already exist as a
 setting (button layouts, for example, are configurable per game through
 `X2_PAD`, `X2_KEYS` and the launcher's Controllers page:
-[Controls](docs/Controls.md)), or there may be a way to do it that fits
+[Controls](https://x2recomp.pablosouza.dev/Controls)), or there may be a way to do it that fits
 every game and platform. A short conversation first saves you a rewrite later.
 
 ## How
 
 1. Fork, then make a branch from an up-to-date `main`.
-2. Build and run it: [Building from source](docs/Building.md). The games are
+2. Build and run it: [Building from source](https://x2recomp.pablosouza.dev/Building). The games are
    your own; nothing from them goes into the repository.
 3. Test what you changed, and say in the pull request what you tested and
    where (game, platform, standalone or RetroArch).
