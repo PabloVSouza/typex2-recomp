@@ -95,6 +95,8 @@ build --config src-tauri/tauri.release.conf.json`.
 
 ## Contributing
 
+Changes are welcome, small ones too: [`CONTRIBUTING.md`](../CONTRIBUTING.md) says how to send one and why upstream beats keeping a fork.
+
 Agents and humans: read [`CLAUDE.md`](../CLAUDE.md) (also `AGENTS.md`) for the
 project rules. Style is `.clang-format` on new and changed lines only
 (`tools/lint.sh format`, `tools/lint.sh fix`); bug-finding checks are

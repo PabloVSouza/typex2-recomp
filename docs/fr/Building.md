@@ -106,6 +106,8 @@ application de type release avec son kit : `launcher/scripts/stage-kit.sh && cd 
 
 ## Contribuer {#contributing}
 
+Les contributions sont les bienvenues, même petites : [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explique comment en proposer une et pourquoi c'est mieux que de garder un fork.
+
 Agents et humains : lisez [`CLAUDE.md`](../../CLAUDE.md) (aussi `AGENTS.md`)
 pour les règles du projet. Le style est `.clang-format`, sur les lignes
 nouvelles et modifiées uniquement (`tools/lint.sh format`, `tools/lint.sh fix`) ;

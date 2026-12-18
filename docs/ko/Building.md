@@ -98,6 +98,8 @@ RetroArch core를 만듭니다.
 
 ## 기여하기 {#contributing}
 
+작은 변경도 환영합니다: 보내는 방법과, 포크를 유지하는 것보다 본 저장소에 보내는 것이 나은 이유는 [`CONTRIBUTING.md`](../../CONTRIBUTING.md)에 있습니다.
+
 에이전트와 사람 모두: 프로젝트 규칙은 [`CLAUDE.md`](../../CLAUDE.md)(`AGENTS.md`이기도
 합니다)를 읽으세요. 스타일은 새로 추가하거나 변경한 줄에만 `.clang-format`을
 적용합니다(`tools/lint.sh format`, `tools/lint.sh fix`). 버그 탐지 검사는

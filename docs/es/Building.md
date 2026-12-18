@@ -99,6 +99,8 @@ build --config src-tauri/tauri.release.conf.json`.
 
 ## Contribuir {#contributing}
 
+Los cambios son bienvenidos, también los pequeños: [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explica cómo enviarlos y por qué es mejor que mantener un fork.
+
 Agentes y personas: leed [`CLAUDE.md`](../../CLAUDE.md) (también `AGENTS.md`) para
 conocer las reglas del proyecto. El estilo es `.clang-format` solo en las líneas nuevas y modificadas
 (`tools/lint.sh format`, `tools/lint.sh fix`); las comprobaciones que buscan errores son

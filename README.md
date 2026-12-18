@@ -179,8 +179,9 @@ What changed in each release: [CHANGELOG.md](CHANGELOG.md).
   [GitHub issues](https://github.com/PabloVSouza/typex2-recomp/issues).
   Please include your device, how you run it (RetroArch, the app, the
   launcher), the game, and the log.
-- **Contributing:** start with [Building from source](docs/Building.md) and
-  [`CLAUDE.md`](CLAUDE.md), the project's working rules.
+- **Contributing:** changed something for yourself? Send it as a pull request,
+  even a small or unfinished one: merged, it reaches every player and stays
+  maintained with the rest. How: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Supporting the project
 

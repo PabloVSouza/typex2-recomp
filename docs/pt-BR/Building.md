@@ -98,6 +98,8 @@ com o seu kit: `launcher/scripts/stage-kit.sh && cd launcher && npx tauri build 
 
 ## Contribuindo {#contributing}
 
+Contribuições são bem-vindas, inclusive as pequenas: o [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explica como enviar uma e por que isso é melhor do que manter um fork.
+
 Agentes e humanos: leiam o [`CLAUDE.md`](../../CLAUDE.md) (também `AGENTS.md`) para as
 regras do projeto. O estilo é o `.clang-format`, só nas linhas novas e alteradas
 (`tools/lint.sh format`, `tools/lint.sh fix`); as verificações que procuram bugs são o
