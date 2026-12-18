@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at 44af84a -->
+<!-- translated from docs/Building.md at 5310400 -->
 
 # 소스에서 빌드하기
 
