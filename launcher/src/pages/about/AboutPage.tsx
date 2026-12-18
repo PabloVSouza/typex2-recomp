@@ -7,7 +7,7 @@ import { openUrl } from "@/lib";
 import { SupportSection } from "@/pages/about/SupportSection";
 
 /** the project's rules on piracy, for forks and other projects (docs/Policy.md) */
-const POLICY = "https://github.com/PabloVSouza/typex2-recomp/blob/main/docs/Policy.md";
+const POLICY = "https://x2recomp.pablosouza.dev/Policy";
 
 export function AboutPage() {
   const { t } = useTranslation();

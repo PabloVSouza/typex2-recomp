@@ -64,7 +64,7 @@ body=$(printf '%s\n' "$notes" | awk -v repo="$repo" -v version="$version" -v mod
         if (summary != "") print "\n" summary
         if (new != "") print "\nWhat'"'"'s new" new
         print "@@TAIL@@" # the links and steps below are kept whole when the post is shortened
-        print "\nKnown issues: https://github.com/" repo "/blob/main/docs/Known-Issues.md"
+        print "\nKnown issues: https://x2recomp.pablosouza.dev/Known-Issues"
         print "\nDownload: " url
         if (mode == "notes")
             print "\nTo update: install the new launcher (your library and settings stay), rebuild your games, then send new game packs or the RetroArch core to Android. Steps on the release page. Bring your own games: none are included."

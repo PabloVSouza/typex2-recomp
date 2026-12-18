@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://x2recomp.pablosouza.dev/"><img src="https://img.shields.io/badge/docs-x2recomp.pablosouza.dev-3E63DD?logo=readthedocs&logoColor=white" alt="Documentation"></a>
   <a href="https://github.com/PabloVSouza/typex2-recomp/releases"><img src="https://img.shields.io/github/v/release/PabloVSouza/typex2-recomp?include_prereleases&label=release" alt="Latest release"></a>
   <a href="https://github.com/PabloVSouza/typex2-recomp/actions/workflows/ci.yml"><img src="https://github.com/PabloVSouza/typex2-recomp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://discord.gg/bEQYMsEe9A"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
@@ -155,9 +156,8 @@ screen they were saved on, until the game is closed:
 
 ## Documentation
 
-Everything is in [`docs/`](docs/Home.md), also published as the
-[documentation site](https://x2recomp.pablosouza.dev/) and the
-[wiki](https://github.com/PabloVSouza/typex2-recomp/wiki):
+**[x2recomp.pablosouza.dev](https://x2recomp.pablosouza.dev/)**, in English, Spanish, French, Portuguese, German,
+Japanese, Korean and Simplified Chinese (the pages live in [`docs/`](docs/Home.md)):
 
 - [Android and RetroArch](docs/Android-and-RetroArch.md): installing the core
   and the app, ES-DE, settings.
