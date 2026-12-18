@@ -13,20 +13,19 @@
  * - Memory comes from 64 MB blocks per memory type (games create thousands of
  *   textures: more than the driver's allocation limit).
  * - Shaders: sm3_translate / hlsl_translate with SH_VKGLSL, compiled to SPIR-V
- *   by glslang on first use. Clip space is flipped to Vulkan's y-down in the
+ *   by glsl_spv.c on first use. Clip space is flipped to Vulkan's y-down in the
  *   shader, so render targets keep row 0 at the top as in D3D. */
 #ifdef X2_VK_SDL /* the standalone app's window; the libretro core uses RetroArch's context */
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_vulkan.h>
 #endif
 #include <dirent.h>
-#include <glslang/Include/glslang_c_interface.h>
-#include <glslang/Public/resource_limits_c.h>
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "gfx_cmd.h"
+#include "glsl_spv.h"
 #include "sm3_glsl.h"
 #include "vk_api.h"
 
@@ -1097,10 +1096,10 @@ static void do_shader_destroy(GfxId id) {
     free(s);
     shaders[id] = NULL;
 }
-/* GLSL -> SPIR-V with defines inserted after #version */
+/* GLSL -> SPIR-V (glsl_spv.c) with defines inserted after #version */
 /* compiled shaders and pipelines are kept in the GL backend's cache folder (gfx_gl_set_cache_dir):
- * glslang on a phone costs milliseconds per shader, and a stall during a movie made its
- * decoder drop frames */
+ * compiling a shader on a phone costs time in the frame that first draws with it (glslang took
+ * milliseconds), and a stall during a movie made its decoder drop frames */
 extern char gfx_gl_cache_dir[512];
 static u64 fnv64(const void *p, size_t n) {
     u64 h = 0xcbf29ce484222325ull;
@@ -1137,10 +1136,10 @@ static void *read_file(const char *path, size_t *n) {
     return d;
 }
 
-/* SPIR-V cache: one pack file (vk-spirv.pack: records of u64 key, u32 bytes, code) read into
+/* SPIR-V cache: one pack file (vk-spv.pack: records of u64 key, u32 bytes, code) read into
  * memory at the first lookup. A file per shader cost milliseconds per open on Android's shared
- * storage, paid in the frame that first draws with the shader; older vk-*.spv files are moved
- * into the pack as they are used. */
+ * storage, paid in the frame that first draws with the shader. glslang's SPIR-V (vk-spirv.pack, and
+ * vk-*.spv files before it) is deleted: keyed by the same sources, it would hide glsl_spv.c's. */
 typedef struct {
     u64 key;
     u32 n;
@@ -1173,7 +1172,7 @@ static void spv_put(u64 key, const void *code, u32 n) {
     spv_n++;
 }
 static void spv_append(u64 key, const void *code, u32 n);
-static void spv_pack_path(char *path, size_t n) { snprintf(path, n, "%s/vk-spirv.pack", gfx_gl_cache_dir); }
+static void spv_pack_path(char *path, size_t n) { snprintf(path, n, "%s/vk-spv.pack", gfx_gl_cache_dir); }
 static void spv_load(void) {
     spv_loaded = true;
     if (!gfx_gl_cache_dir[0]) return;
@@ -1192,29 +1191,20 @@ static void spv_load(void) {
         at += 12 + n;
     }
     free(d);
-    /* the cache from before the pack, all at once (each file open costs milliseconds) */
-    u32 moved = 0;
+    /* SPIR-V from before glsl_spv.c (glslang's: the old pack and the files before it), all at once: each file open
+     * costs milliseconds */
     DIR *dir = opendir(gfx_gl_cache_dir);
     for (struct dirent *de; dir && (de = readdir(dir));) {
         unsigned long long h;
         char kind;
-        if (strlen(de->d_name) != 25 || sscanf(de->d_name, "vk-%16llx-%c.spv", &h, &kind) != 2) continue;
+        bool old_file = strlen(de->d_name) == 25 && sscanf(de->d_name, "vk-%16llx-%c.spv", &h, &kind) == 2;
+        if (!old_file && strcmp(de->d_name, "vk-spirv.pack")) continue;
         char old[1024];
         snprintf(old, sizeof old, "%s/%s", gfx_gl_cache_dir, de->d_name);
-        u8 *code = read_file(old, &sz);
-        if (code && sz >= 20 && sz % 4 == 0) {
-            u64 key = h ^ (kind == 'p' ? 0x9e3779b97f4a7c15ull : 0);
-            if (!spv_cap || !spv_slot(key)->code) {
-                spv_put(key, code, (u32)sz);
-                spv_append(key, code, (u32)sz);
-                moved++;
-            }
-        }
-        free(code);
         remove(old);
     }
     if (dir) closedir(dir);
-    if (spv_n) x2_log("vulkan: %u cached shaders (%u moved into the pack)", spv_n, moved);
+    if (spv_n) x2_log("vulkan: %u cached shaders", spv_n);
 }
 static void spv_append(u64 key, const void *code, u32 n) {
     if (!gfx_gl_cache_dir[0]) return;
@@ -1255,40 +1245,21 @@ static VkShaderModule compile(VShader *s, const char *defines) {
             }
         }
     }
-    glslang_stage_t stage = s->pixel ? GLSLANG_STAGE_FRAGMENT : GLSLANG_STAGE_VERTEX;
-    glslang_input_t in = {0};
-    in.language = GLSLANG_SOURCE_GLSL;
-    in.stage = stage;
-    in.client = GLSLANG_CLIENT_VULKAN;
-    in.client_version = GLSLANG_TARGET_VULKAN_1_1;
-    in.target_language = GLSLANG_TARGET_SPV;
-    in.target_language_version = GLSLANG_TARGET_SPV_1_3;
-    in.code = src;
-    in.default_version = 450;
-    in.default_profile = GLSLANG_NO_PROFILE;
-    in.messages = GLSLANG_MSG_DEFAULT_BIT;
-    in.resource = glslang_default_resource();
-    glslang_shader_t *sh = glslang_shader_create(&in);
     VkShaderModule m = VK_NULL_HANDLE;
-    if (!glslang_shader_preprocess(sh, &in) || !glslang_shader_parse(sh, &in)) {
-        x2_log("vulkan: shader failed to compile: %s\n--- source ---\n%s", glslang_shader_get_info_log(sh), src);
+    uint32_t *words;
+    size_t nw;
+    char err[512];
+    if (!glsl_spv(src, s->pixel, &words, &nw, err, sizeof err)) {
+        x2_log("vulkan: shader failed to compile: %s\n--- source ---\n%s", err, src);
     } else {
-        glslang_program_t *p = glslang_program_create();
-        glslang_program_add_shader(p, sh);
-        if (!glslang_program_link(p, GLSLANG_MSG_SPV_RULES_BIT | GLSLANG_MSG_VULKAN_RULES_BIT)) {
-            x2_log("vulkan: shader failed to link: %s", glslang_program_get_info_log(p));
-        } else {
-            glslang_program_SPIRV_generate(p, stage);
-            VkShaderModuleCreateInfo mi = {VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-            mi.codeSize = glslang_program_SPIRV_get_size(p) * 4;
-            mi.pCode = glslang_program_SPIRV_get_ptr(p);
-            VK_CHECK(vkCreateShaderModule(dev, &mi, NULL, &m));
-            spv_put(key, mi.pCode, (u32)mi.codeSize);
-            spv_append(key, mi.pCode, (u32)mi.codeSize);
-        }
-        glslang_program_delete(p);
+        VkShaderModuleCreateInfo mi = {VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+        mi.codeSize = nw * 4;
+        mi.pCode = words;
+        VK_CHECK(vkCreateShaderModule(dev, &mi, NULL, &m));
+        spv_put(key, words, (u32)mi.codeSize);
+        spv_append(key, words, (u32)mi.codeSize);
+        free(words);
     }
-    glslang_shader_delete(sh);
     free(src);
     if (!m) s->ok = false;
     return m;
@@ -1830,7 +1801,7 @@ static VkPipeline get_pipeline(const PipeKey *k, VShader *vs, VShader *ps) {
     if (together < 0) together = !getenv("X2_PREBUILD") || atoi(getenv("X2_PREBUILD")) != 0;
     u64 t0 = x2_time_ns();
     VkShaderModule vm = module_for(vs, k->vtkey), fm = module_for(ps, k->atest | k->shadow << 1);
-    u64 t_mod = x2_time_ns() - t0; /* shader modules: translation, SPIR-V (glslang or the disk cache) */
+    u64 t_mod = x2_time_ns() - t0; /* shader modules: translation, SPIR-V (glsl_spv.c or the disk cache) */
     VkPipeline p;
     if (vm && fm && together && replay_f)
         p = build_ahead(k, vm, fm); /* enters k's and the others it built */
@@ -3444,7 +3415,6 @@ VkDevice gfx_vk_make_device(VkPhysicalDevice gpu, VkSurfaceKHR surf, VkDeviceWra
 
 /* everything after the device: entry points, layouts, pools, frames, built-in textures */
 static void setup(u32 w, u32 h) {
-    if (!glslang_initialize_process()) x2_fatal("vulkan: glslang");
     VkPhysicalDeviceProperties pp;
     vkGetPhysicalDeviceProperties(phys, &pp);
     ssbo_align = (u32)pp.limits.minStorageBufferOffsetAlignment;

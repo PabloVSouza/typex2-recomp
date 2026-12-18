@@ -2,6 +2,12 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-18: Our own GLSL → SPIR-V compiler; no C++ left in the build
+
+- `gfx/glsl_spv.c` (about 2,700 lines of C) replaces glslang in the Vulkan backend: a preprocessor, a parser and a SPIR-V 1.3 generator for the GLSL subset our translators and the backend's own shaders use (std140 / std430 blocks, push constants, samplers including shadow, structured control flow, user functions inlined at their calls, constant folding). The build no longer compiles any C++ of ours: the root project is C only, and the Android core no longer links libc++ (SDL still compiles its own few C++ files on Android).
+- Verified offline against glslang: every shader dumped from the 14 games (plus the backend's DXT and overlay shaders), in every define variant, 3,143 modules: all pass `spirv-val --target-env vulkan1.1`, and the operation counts match glslang's (after inlining its output) except selects used for side-effect-free `?:`. RelaxedPrecision decorations match glslang's on every arithmetic operation of the mediump variants.
+- On the tablet (Vulkan): KOF XII, XIII, XIII Climax, BlazBlue CS, KOF MI RA and KOF 2002 UM run their attract modes with no compile failure; KOF MI RA's movie matches the GL renderer. The SPIR-V cache moved to `vk-spv.pack` (the old glslang caches are deleted on load).
+
 ## 2026-12-18: The recompiler in Rust
 
 - `x2recomp` (2,300 lines of C++) and the C++ tools (`arc`, `kofarc`, `lifttest`) are now Rust, in one Cargo workspace at the top of the repository (the launcher stays a separate Cargo project). The project's languages are C (runtime) and Rust (recompiler, tools, launcher back end), plus TypeScript for the launcher's front end. glslang, linked into the runtime for Vulkan, is the only C++ left, and it is third-party.

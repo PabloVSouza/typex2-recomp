@@ -17,6 +17,7 @@ endif()
 add_executable(fxdump fxdump.c ${CMAKE_SOURCE_DIR}/runtime/src/gfx/fx.c)
 # offline shader translation over shaders saved with X2_SHADER_DUMP
 add_executable(shadertest shadertest.c ${CMAKE_SOURCE_DIR}/runtime/src/gfx/sm3_glsl.c ${CMAKE_SOURCE_DIR}/runtime/src/gfx/hlsl_glsl.c
+  ${CMAKE_SOURCE_DIR}/runtime/src/gfx/glsl_spv.c
   ${CMAKE_SOURCE_DIR}/runtime/src/gfx/d3dasm.c)
 target_link_libraries(shadertest PRIVATE m)
 if(APPLE) # msl: compiled by the Metal compiler

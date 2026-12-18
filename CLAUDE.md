@@ -113,7 +113,7 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
   names to HLE tables), `thread.c`, `hle/*.c` (one file per DLL family),
   `gfx/` (`gfx_record.c` recording shared by the backends, `gfx_gl*.c` GL and
   `gfx_metal.m` Metal and `gfx_vk.c` Vulkan backends, `gfx_texconv.c` DXT / 16-bit
-  conversions, `sm3_glsl.c` bytecode → GLSL / MSL / Vulkan GLSL, `hlsl_glsl.c`
+  conversions, `sm3_glsl.c` bytecode → GLSL / MSL / Vulkan GLSL, `glsl_spv.c` Vulkan GLSL → SPIR-V, `hlsl_glsl.c`
   HLSL → GLSL, `d3dasm.c` shader assembly, `ffp.c` fixed-function pipeline as
   generated shaders), `jvs.c` + `padmap.c` (inputs),
   `platform_sdl.c` / `platform_libretro.c` (front ends; the core runs each
@@ -228,7 +228,11 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
   (`X2_SHADER_DUMP=<dir>` while running them), then `build/tools/shadertest`
   translates the whole set offline: GLSL output must stay byte-identical
   (`diff -r` against a run of the old translator), MSL must pass the Metal
-  compiler. Faster and stricter than screenshots.
+  compiler. Faster and stricter than screenshots. `glsl_spv.c` (our GLSL →
+  SPIR-V compiler) changes: `shadertest spv <dumps> <out>` compiles every
+  define variant; each module must pass `spirv-val --target-env vulkan1.1`, and
+  glslangValidator's output (after `spirv-opt --inline-entry-points-exhaustive`)
+  is the reference for operations and RelaxedPrecision decorations.
 * First-play shader stalls: macOS caches Metal libraries by exact source, so
   measure with `X2_MTL_COLD=1 X2_PACELOG=1` (empty-cache behaviour). Compile
   time is mostly fixed cost per library (stdlib, sample() templates): keep the

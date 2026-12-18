@@ -643,9 +643,8 @@ pub fn export(ctx: &Ctx, data: &Path, kit: &Kit, target: &Target, games: &[(&'st
             .map(|l| l.clang)
             .or_else(|| kit::cc().filter(|c| targets_mingw(c)))
             .ok_or("No MinGW C compiler: download LLVM clang in Settings → Tools.")?;
-        let cxx = cc.with_file_name(format!("clang++{}", kit::EXE));
         let slash = |p: &Path| p.display().to_string().replace('\\', "/");
-        cfg.arg(format!("-DCMAKE_C_COMPILER={}", slash(&cc))).arg(format!("-DCMAKE_CXX_COMPILER={}", slash(&cxx)));
+        cfg.arg(format!("-DCMAKE_C_COMPILER={}", slash(&cc)));
         compiler_bin.extend(cc.parent().map(Path::to_path_buf));
     }
     // With the downloaded tools, the build sees them and the OS's base folders only (no user

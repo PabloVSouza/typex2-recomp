@@ -1,7 +1,6 @@
 /* The libretro core's heap on ELF platforms (Android, Linux), linked with
  * --wrap=malloc,free,... so that every allocation of this library instance,
- * its statically linked C++ runtime, glslang and FFmpeg included, comes
- * through here.
+ * FFmpeg included, comes through here.
  *
  * A closed game's instance stays loaded with its threads parked (see
  * platform_libretro.c), so its heap cannot simply be freed: a parked thread

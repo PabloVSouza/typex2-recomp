@@ -49,7 +49,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | Threads, sync, the dispatcher for indirect calls | `thread.c`, `dispatch.c`, `hle/k32_sync.c` |
 | Win32 | `hle/k32_*.c`, `hle/user32.c`, `hle/gdi32.c`, ... |
 | Direct3D 9, D3DX, effects | `hle/d3d9.c`, `hle/d3dx9.c`, `hle/d3dx_effect.c`, `gfx/fx.c` |
-| Shader translation | `gfx/sm3_glsl.c` (bytecode → GLSL), `gfx/d3dasm.c` (assembly, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (HLSL source) |
+| Shader translation | `gfx/sm3_glsl.c` (bytecode → GLSL / MSL / Vulkan GLSL), `gfx/d3dasm.c` (assembly, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (HLSL source), `gfx/glsl_spv.c` (Vulkan GLSL → SPIR-V, no external compiler) |
 | Fixed-function pipeline | `gfx/ffp.c`: FVF → vertex declaration, vertex format and texture stage states → generated vs_2_0 / ps_2_0 bytecode (cached per state in `hle/d3d9.c`); its constants live in reserved registers (c248-c252, ps c222) that the game's own values are restored to before its next shader draw |
 | Renderer | `gfx/gfx_gl*.c`: commands recorded per frame by the guest, replayed on the platform thread |
 | Sound, movies | `hle/dsound.c`, `hle/dmusic.c` (MIDI music), `hle/xact.c`, `hle/dshow.c`, `video_ffmpeg.c` |

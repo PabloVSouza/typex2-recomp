@@ -15,6 +15,12 @@ games are recompiled on your computer from your own files.
   crate), so the launcher's kit carries no Capstone library, and building from source needs
   Rust ([rustup](https://rustup.rs)) instead of a Capstone package.
 
+- **No more C++ in the build.** The Vulkan renderer compiles its shaders to SPIR-V with a small
+  compiler of its own (`gfx/glsl_spv.c`) instead of glslang, so building needs only a C compiler
+  and Rust, and the Android packs and RetroArch core no longer carry the C++ library. Shaders
+  compiled once are cached in a new file: the first run of each game after updating compiles
+  them again.
+
 - **Documentation in nine languages** at https://x2recomp.pablosouza.dev/: English plus Spanish,
   French, Portuguese (Brazil and Portugal), German, Japanese, Korean and Simplified Chinese. Each
   translated page shows the date of the English version it follows and links to the English page,

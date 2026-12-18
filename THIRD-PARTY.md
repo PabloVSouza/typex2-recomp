@@ -11,7 +11,6 @@ or link the following projects, under their own licenses.
 | [Capstone](https://github.com/capstone-engine/capstone) (5.0.6, built into `x2recomp` from the copy in the [`capstone-sys`](https://crates.io/crates/capstone-sys) crate) | x86 disassembly in the recompiler | BSD-3-Clause |
 | The recompiler's and tools' Rust crates: `capstone-sys`, [`flate2`](https://crates.io/crates/flate2) (zlib streams in `arc`), [`cc`](https://crates.io/crates/cc) (build scripts) | the recompiler, `arc`, `kofarc` | MIT and/or Apache-2.0 (see `Cargo.lock`) |
 | [Unicorn](https://www.unicorn-engine.org) and its [`unicorn-engine`](https://crates.io/crates/unicorn-engine) bindings | `tools/lifttest` only, a developer test linked against the system's Unicorn (not part of any release) | GPL-2.0 |
-| [glslang](https://github.com/KhronosGroup/glslang) (16.6.0) | shader compilation for Vulkan | BSD-3-Clause, with parts under Apache-2.0 and other permissive licenses (see its `LICENSE.txt`) |
 | [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) (vulkan-sdk-1.4.363.0) | the Vulkan API declarations for the desktop RetroArch core, fetched when the system has none | Apache-2.0 or MIT |
 | [stb_truetype](https://github.com/nothings/stb) (`runtime/src/third_party`) | font rendering on Android, Linux and Windows | public domain or MIT |
 | [zlib](https://zlib.net) (1.3.1) | PNG reading and writing; the system's when present, else built from its release (the launcher's Windows toolchain has none) | zlib |

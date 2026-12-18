@@ -134,8 +134,7 @@ else()
   target_link_libraries(x2rt_common PUBLIC OpenGL::GL)
 endif()
 
-# ---- Vulkan (Android, Linux, Windows): shaders compiled to SPIR-V by glslang -------
-# its library only: no SPIRV-Tools, no standalone tools (those need Python).
+# ---- Vulkan (Android, Linux, Windows): shaders compiled to SPIR-V by gfx/glsl_spv.c -------
 # Apple uses Metal (no MoltenVK). The desktop libretro core links no Vulkan library: it takes
 # the entry points from RetroArch (gfx/vk_api.h), so a core export needs only the headers
 # (the system's, else Vulkan-Headers fetched), not a Vulkan SDK.
@@ -156,22 +155,10 @@ if(X2_HAVE_VK OR X2_CORE_VK)
     find_package(Vulkan REQUIRED)
   endif()
   include(FetchContent)
-  set(ENABLE_OPT OFF CACHE BOOL "" FORCE)
-  set(ENABLE_HLSL OFF CACHE BOOL "" FORCE)
-  set(ENABLE_GLSLANG_BINARIES OFF CACHE BOOL "" FORCE)
-  set(ENABLE_SPVREMAPPER OFF CACHE BOOL "" FORCE)
-  set(GLSLANG_TESTS OFF CACHE BOOL "" FORCE)
-  set(GLSLANG_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
-  set(BUILD_EXTERNAL OFF CACHE BOOL "" FORCE)
-  FetchContent_Declare(glslang
-    URL https://github.com/KhronosGroup/glslang/archive/refs/tags/16.6.0.tar.gz
-    URL_HASH SHA256=9c09b901149c729df745057dafa815278aaa101b84d2b6e14f16a42de52f97f2
-    DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-  FetchContent_MakeAvailable(glslang)
   if(ANDROID)
-    set(X2_VK_LIBS glslang glslang-default-resource-limits vulkan)
+    set(X2_VK_LIBS vulkan)
   else()
-    set(X2_VK_LIBS glslang glslang-default-resource-limits Vulkan::Vulkan)
+    set(X2_VK_LIBS Vulkan::Vulkan)
   endif()
   if(X2_CORE_VK AND NOT ANDROID) # the desktop core: headers only
     find_path(X2_VK_INCLUDE vulkan/vulkan.h HINTS ${Vulkan_INCLUDE_DIRS} $ENV{VULKAN_SDK}/include)
@@ -230,7 +217,7 @@ if(X2_STANDALONE)
   target_compile_options(x2rt PRIVATE -Wall -Wextra -Wno-unused-parameter)
   target_link_libraries(x2rt PUBLIC x2rt_common SDL3::SDL3)
   if(X2_HAVE_VK) # the Vulkan backend (the default renderer there) with its SDL window
-    target_sources(x2rt PRIVATE src/gfx/gfx_vk.c)
+    target_sources(x2rt PRIVATE src/gfx/gfx_vk.c src/gfx/glsl_spv.c)
     target_compile_definitions(x2rt PRIVATE X2_VULKAN X2_VK_SDL)
     target_link_libraries(x2rt PUBLIC ${X2_VK_LIBS})
   endif()
@@ -280,7 +267,7 @@ if(X2_LIBRETRO)
     target_compile_definitions(x2rt_retro PRIVATE X2_INSTANCE_HEAP)
   endif()
   if(X2_CORE_VK) # the Vulkan backend in RetroArch's context (its video driver vulkan; X2_RENDERER=gl: GL)
-    target_sources(x2rt_retro PRIVATE src/gfx/gfx_vk.c)
+    target_sources(x2rt_retro PRIVATE src/gfx/gfx_vk.c src/gfx/glsl_spv.c)
     target_compile_definitions(x2rt_retro PRIVATE X2_VULKAN)
     target_include_directories(x2rt_retro PRIVATE src/libretro) # libretro_vulkan.h includes <libretro.h>
     if(ANDROID)
@@ -288,7 +275,6 @@ if(X2_LIBRETRO)
     else() # entry points from RetroArch: no Vulkan library (gfx/vk_api.h)
       target_compile_definitions(x2rt_retro PRIVATE X2_VK_LOAD)
       target_include_directories(x2rt_retro PRIVATE ${X2_VK_INCLUDE})
-      target_link_libraries(x2rt_retro PUBLIC glslang glslang-default-resource-limits)
     endif()
   endif()
 endif()
@@ -499,12 +485,6 @@ function(x2_add_libretro_core)
 
   add_library(typex2_libretro SHARED ${objs})
   set_target_properties(typex2_libretro PROPERTIES PREFIX "" LINKER_LANGUAGE C)
-  if(X2_CORE_VK) # glslang (Vulkan) is C++
-    set_target_properties(typex2_libretro PROPERTIES LINKER_LANGUAGE CXX)
-    if(NOT ANDROID AND NOT APPLE AND NOT WIN32) # loads on distributions with an older libstdc++
-      target_link_options(typex2_libretro PRIVATE -static-libstdc++ -static-libgcc)
-    endif()
-  endif()
   if(ANDROID)
     set_target_properties(typex2_libretro PROPERTIES OUTPUT_NAME typex2_libretro_android)
   endif()
