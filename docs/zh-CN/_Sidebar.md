@@ -4,6 +4,7 @@
 - [游戏状态](Game-Status.md)
 - [已知问题](Known-Issues.md)
 - [进展日志](Progress-Log.md)
+- [更新日志（英文）](../Changelog.md)
 - [项目政策：拒绝盗版](Policy.md)
 - [提案：在设备上构建](On-Device-Builds.md)
 
@@ -36,3 +37,4 @@
 - [移植游戏](Porting-a-Game.md)
 - [调试](Debugging.md)
 - [硬件](Hardware.md)
+- [第三方软件（英文）](../Third-Party.md)

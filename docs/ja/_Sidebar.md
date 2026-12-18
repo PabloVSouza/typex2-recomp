@@ -4,6 +4,7 @@
 - [ゲームの状況](Game-Status.md)
 - [既知の問題](Known-Issues.md)
 - [進捗ログ](Progress-Log.md)
+- [変更履歴（英語）](../Changelog.md)
 - [プロジェクトの方針: 海賊版禁止](Policy.md)
 - [提案: 端末上でのビルド](On-Device-Builds.md)
 
@@ -36,3 +37,4 @@
 - [ゲームの移植](Porting-a-Game.md)
 - [デバッグ](Debugging.md)
 - [ハードウェア](Hardware.md)
+- [サードパーティーソフトウェア（英語）](../Third-Party.md)

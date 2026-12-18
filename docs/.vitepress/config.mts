@@ -52,7 +52,8 @@ function sidebar(dir: string): DefaultTheme.SidebarItem[] {
   const groups: DefaultTheme.SidebarItem[] = [];
   for (const line of readFileSync(`${docs}/${dir ? `${dir}/` : ""}_Sidebar.md`, "utf8").split("\n")) {
     const link = line.match(/\[([^\]]+)\]\(([^)]+)\.md\)/);
-    const page = link && (link[2] === "Home" ? prefix : `${prefix}${link[2]}`);
+    // ../Page.md in a translated sidebar: an English-only page
+    const page = link && (link[2] === "Home" ? prefix : link[2].startsWith("../") ? `/${link[2].slice(3)}` : `${prefix}${link[2]}`);
     if (/^\*\*[^[]+\*\*$/.test(line.trim())) groups.push({ text: line.trim().slice(2, -2), items: [] });
     else if (link && line.trim().startsWith("-")) groups.at(-1)?.items?.push({ text: link[1], link: page! });
     else if (link) groups.push({ text: link[1], link: page! });
@@ -66,9 +67,13 @@ const nav = (download: string): DefaultTheme.NavItem[] => [
 ];
 const DOWNLOAD: Record<string, string> = { de: "Download", es: "Descargar", fr: "Télécharger", ja: "ダウンロード", ko: "다운로드", "pt-BR": "Baixar", "pt-PT": "Transferir", "zh-CN": "下载" };
 
+/** Pages shown in English only, the same files as at the repository's root (each includes its root file):
+ *  the translated sidebars link to them. tools/docs_i18n.sh skips them too. */
+const ENGLISH_ONLY = ["Changelog.md", "Third-Party.md"];
+
 /** The languages on the site: those with every English page translated. A language still being
  *  translated stays in its folder, out of the site, until its last page is there. */
-const pages = readdirSync(docs).filter((f) => f.endsWith(".md"));
+const pages = readdirSync(docs).filter((f) => f.endsWith(".md") && !ENGLISH_ONLY.includes(f));
 const translated = Object.keys(LANGS).filter((l) => pages.every((p) => existsSync(`${docs}/${l}/${p}`)));
 const unfinished = Object.keys(LANGS).filter((l) => !translated.includes(l));
 const locales: Record<string, LocaleSpecificConfig<DefaultTheme.Config> & { label: string }> = {
@@ -102,10 +107,14 @@ export default defineConfig({
       // links out of docs/ (../README.md from a page, ../../README.md from a translation) go to the
       // repository
       md.core.ruler.push("repo-links", (state) => {
-        const dir = posix.dirname((state.env as { relativePath?: string }).relativePath ?? "");
+        const rel = (state.env as { relativePath?: string }).relativePath ?? "";
+        const dir = posix.dirname(rel);
+        const fromRoot = ENGLISH_ONLY.includes(rel); // their text is the root file's: links are relative to the root
         for (const block of state.tokens)
           for (const t of block.children ?? []) {
             let href = t.type === "link_open" ? t.attrGet("href") : null;
+            if (fromRoot && href && !/^([a-z]+:|#)/.test(href))
+              t.attrSet("href", (href = href.startsWith("docs/") ? href.slice(5) : `../${href}`));
             // links resolve against the rewritten paths: Home.md (the translations' notice) is index.md
             if (href && !/^[a-z]+:/.test(href) && /(^|\/)Home\.md(#|$)/.test(href))
               t.attrSet("href", (href = href.replace(/(^|\/)Home\.md(#|$)/, "$1index.md$2")));

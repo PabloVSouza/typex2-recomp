@@ -45,6 +45,10 @@ Translations live in `docs/<lang>/` (es, fr, pt-BR, pt-PT, de, ja, ko, zh-CN), e
 the English commit it follows on its first line and carrying a dated "may be out of date, see the
 English page" notice under its title: `tools/docs_i18n.sh` lists pages missing, behind or with a
 stale notice; `tools/docs_i18n.sh stamp` rewrites the notices after a translation is updated.
+Changes go into the English pages; the translations are brought up to date from time to time, in
+batches, not with every change (maintainer's decision). `docs/Changelog.md` and
+`docs/Third-Party.md` include the root `CHANGELOG.md` / `THIRD-PARTY.md` and are English only
+(`ENGLISH_ONLY` in the site config): edit the root files.
 
 ## Hard rules
 

@@ -182,7 +182,7 @@ Japanese, Korean and Simplified Chinese (the pages live in [`docs/`](docs/)):
   [Porting a game](https://x2recomp.pablosouza.dev/Porting-a-Game), [Debugging](https://x2recomp.pablosouza.dev/Debugging),
   [Hardware](https://x2recomp.pablosouza.dev/Hardware), and the [progress log](https://x2recomp.pablosouza.dev/Progress-Log).
 
-What changed in each release: [CHANGELOG.md](CHANGELOG.md).
+What changed in each release: [Changelog](https://x2recomp.pablosouza.dev/Changelog).
 
 ## Community and help
 
@@ -227,5 +227,5 @@ games you play.
 
 [GPL-3.0-or-later](LICENSE). It gives no rights to the project's names or logo
 (GPL-3.0 section 7(e)): see [Project policy](https://x2recomp.pablosouza.dev/Policy). The libraries the builds include keep their own
-licenses: [THIRD-PARTY.md](THIRD-PARTY.md). Game files and recompiled game code
+licenses: [Third-party software](https://x2recomp.pablosouza.dev/Third-Party). Game files and recompiled game code
 are never part of this project or its releases.

@@ -4,6 +4,7 @@
 - [Spielstatus](Game-Status.md)
 - [Bekannte Probleme](Known-Issues.md)
 - [Fortschrittsprotokoll](Progress-Log.md)
+- [Änderungsprotokoll (Englisch)](../Changelog.md)
 - [Projektrichtlinie: keine Piraterie](Policy.md)
 - [Vorschlag: Builds auf dem Gerät](On-Device-Builds.md)
 
@@ -36,3 +37,4 @@
 - [Ein Spiel portieren](Porting-a-Game.md)
 - [Debugging](Debugging.md)
 - [Hardware](Hardware.md)
+- [Software von Drittanbietern (Englisch)](../Third-Party.md)
