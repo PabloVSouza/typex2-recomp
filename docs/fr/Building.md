@@ -106,7 +106,7 @@ application de type release avec son kit : `launcher/scripts/stage-kit.sh && cd 
 
 ## Contribuer {#contributing}
 
-Les contributions sont les bienvenues : [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explique comment en proposer une, ce qu'une pull request doit remplir avant d'être ouverte et pourquoi c'est mieux que de garder un fork.
+Les contributions sont les bienvenues : [Contribuer](Contributing.md) explique comment en proposer une, ce qu'une pull request doit remplir avant d'être ouverte et pourquoi c'est mieux que de garder un fork.
 
 Agents et humains : lisez [`CLAUDE.md`](../../CLAUDE.md) (aussi `AGENTS.md`)
 pour les règles du projet. Le style est `.clang-format`, sur les lignes

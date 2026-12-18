@@ -31,6 +31,7 @@
 
 **Desenvolvimento**
 - [Compilando a partir do código-fonte](Building.md)
+- [Contribuindo](Contributing.md)
 - [Arquitetura](Architecture.md)
 - [Portando um jogo](Porting-a-Game.md)
 - [Depuração](Debugging.md)

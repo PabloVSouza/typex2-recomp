@@ -91,7 +91,7 @@ Gradle は使いません。全ゲーム共通の APK 1 つと、RetroArch の c
 
 ## コントリビュート {#contributing}
 
-変更を歓迎します: 送り方、プルリクエストを開く前に満たすべきこと、フォークを持ち続けるより本家に送るほうがよい理由は [`CONTRIBUTING.md`](../../CONTRIBUTING.md) にあります。
+変更を歓迎します: 送り方、プルリクエストを開く前に満たすべきこと、フォークを持ち続けるより本家に送るほうがよい理由は [コントリビュート](Contributing.md) にあります。
 
 エージェントも人間も、プロジェクトのルールについては [`CLAUDE.md`](../../CLAUDE.md)（`AGENTS.md` も同じ）を
 読んでください。スタイルは新規・変更行のみに適用する `.clang-format`（`tools/lint.sh format`、

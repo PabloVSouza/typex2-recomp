@@ -194,7 +194,7 @@ What changed in each release: [CHANGELOG.md](CHANGELOG.md).
   launcher), the game, and the log.
 - **Contributing:** changed something for yourself? Send it as a pull request:
   merged, it reaches every player and stays maintained with the rest. How:
-  [CONTRIBUTING.md](CONTRIBUTING.md).
+  [Contributing](https://x2recomp.pablosouza.dev/Contributing).
 
 ## Supporting the project
 

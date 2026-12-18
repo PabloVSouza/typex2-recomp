@@ -99,7 +99,7 @@ build --config src-tauri/tauri.release.conf.json`.
 
 ## Contribuir {#contributing}
 
-Los cambios son bienvenidos: [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explica cómo enviarlos, qué necesita un pull request antes de abrirse y por qué es mejor que mantener un fork.
+Los cambios son bienvenidos: [Contribuir](Contributing.md) explica cómo enviarlos, qué necesita un pull request antes de abrirse y por qué es mejor que mantener un fork.
 
 Agentes y personas: leed [`CLAUDE.md`](../../CLAUDE.md) (también `AGENTS.md`) para
 conocer las reglas del proyecto. El estilo es `.clang-format` solo en las líneas nuevas y modificadas

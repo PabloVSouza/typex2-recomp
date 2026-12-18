@@ -31,6 +31,7 @@
 
 **開発**
 - [ソースからのビルド](Building.md)
+- [コントリビュート](Contributing.md)
 - [アーキテクチャ](Architecture.md)
 - [ゲームの移植](Porting-a-Game.md)
 - [デバッグ](Debugging.md)

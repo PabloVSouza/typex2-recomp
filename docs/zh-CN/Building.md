@@ -74,7 +74,7 @@ build-tools，不需要 Gradle；所有游戏共用一个 APK，外加 RetroArch
 
 ## 参与贡献 {#contributing}
 
-欢迎提交改动：[`CONTRIBUTING.md`](../../CONTRIBUTING.md) 说明了如何提交、拉取请求在打开前需要满足什么，以及为什么提交到主仓库比维护一个分叉更好。
+欢迎提交改动：[参与贡献](Contributing.md) 说明了如何提交、拉取请求在打开前需要满足什么，以及为什么提交到主仓库比维护一个分叉更好。
 
 AI 代理和人类：请阅读 [`CLAUDE.md`](../../CLAUDE.md)（也是 `AGENTS.md`）了解项目规则。代码风格是只对新增和修改的行应用 `.clang-format`
 （`tools/lint.sh format`、`tools/lint.sh fix`）；查找 bug 的检查是

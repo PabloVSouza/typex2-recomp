@@ -31,6 +31,7 @@
 
 **Entwicklung**
 - [Aus dem Quellcode bauen](Building.md)
+- [Mitwirken](Contributing.md)
 - [Architektur](Architecture.md)
 - [Ein Spiel portieren](Porting-a-Game.md)
 - [Debugging](Debugging.md)

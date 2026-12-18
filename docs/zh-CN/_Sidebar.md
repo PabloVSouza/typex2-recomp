@@ -31,6 +31,7 @@
 
 **开发**
 - [从源码构建](Building.md)
+- [参与贡献](Contributing.md)
 - [架构](Architecture.md)
 - [移植游戏](Porting-a-Game.md)
 - [调试](Debugging.md)

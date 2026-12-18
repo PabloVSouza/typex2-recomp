@@ -31,6 +31,7 @@
 
 **개발**
 - [소스에서 빌드하기](Building.md)
+- [기여하기](Contributing.md)
 - [아키텍처](Architecture.md)
 - [게임 포팅하기](Porting-a-Game.md)
 - [디버깅](Debugging.md)
