@@ -1,6 +1,8 @@
-<!-- translated from docs/Contributing.md at HASH -->
+<!-- translated from docs/Contributing.md at b46d3d6 -->
 
 # 参与贡献
+
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Contributing.md)。 <!-- i18n-notice -->
 
 感谢你想让 typex2-recomp 变得更好。如果你为自己改了些东西（按键布局、针对你设备的修复、翻译、
 新游戏），请把它作为拉取请求发送到这里。

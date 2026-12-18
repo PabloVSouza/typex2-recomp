@@ -1,6 +1,8 @@
-<!-- translated from docs/Contributing.md at HASH -->
+<!-- translated from docs/Contributing.md at b46d3d6 -->
 
 # Contribuindo
+
+> **Tradução de 2026-12-18.** Esta página pode estar desatualizada: a [página em inglês](../Contributing.md) é a referência mais precisa e atual. <!-- i18n-notice -->
 
 Obrigado por querer melhorar o typex2-recomp. Se você mudou algo para si mesmo
 (um layout de botões, uma correção para o seu aparelho, uma tradução, um jogo

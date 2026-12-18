@@ -1,6 +1,8 @@
-<!-- translated from docs/Contributing.md at HASH -->
+<!-- translated from docs/Contributing.md at b46d3d6 -->
 
 # 기여하기
+
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Contributing.md)를 참고하세요. <!-- i18n-notice -->
 
 typex2-recomp를 더 좋게 만들고 싶어 해 주셔서 고맙습니다. 자신을 위해 무언가를 바꿨다면(버튼
 배치, 기기에 맞춘 수정, 번역, 새 게임), 여기로 풀 리퀘스트를 보내 주세요.

@@ -1,6 +1,8 @@
-<!-- translated from docs/Contributing.md at HASH -->
+<!-- translated from docs/Contributing.md at b46d3d6 -->
 
 # コントリビュート
+
+> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Contributing.md)を参照してください。 <!-- i18n-notice -->
 
 typex2-recomp をよりよくしたいと思ってくれてありがとうございます。自分のために何かを変えたなら
 （ボタンの配置、自分のデバイス向けの修正、翻訳、新しいゲーム）、ここにプルリクエストとして

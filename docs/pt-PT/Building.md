@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at 5310400 -->
+<!-- translated from docs/Building.md at b46d3d6 -->
 
 # Compilar a partir do código-fonte
 
