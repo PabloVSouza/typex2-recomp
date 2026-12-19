@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.10.1 - 2026-12-19
 
 - **Vsync that stalls is no longer retried every 10 seconds** (OpenGL): when a swap stalls
   again right after the player turns vsync back on, vsync stays off for the rest of the session.
