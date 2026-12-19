@@ -7,7 +7,8 @@
 # The post, as the bloodborne-native releases are: "Version X is out", the summary, What's new (one
 # bullet per **Label:** paragraph or list), a link to docs/Known-Issues.md (known issues are not in the
 # notes), the download, how to update, the community
-# line. Plain text: Discord keeps the notes' line breaks, so lines are joined, links and bold dropped.
+# line. Plain text: Discord keeps the notes' line breaks, so lines are joined, links and bold dropped. Sent with
+# flags 4 (no link previews; #releases also denies Embed Links and Attach Files to @everyone).
 set -eu
 tag=${1:?usage: discord_release.sh vX.Y.Z}
 repo=PabloVSouza/typex2-recomp
@@ -88,7 +89,7 @@ $tail"
 fi
 
 json=$(jq -n --arg content "$body" --arg avatar "$icon" \
-    '{username: "Type X Recomp", avatar_url: $avatar, content: $content, allowed_mentions: {parse: []}}')
+    '{username: "Type X Recomp", avatar_url: $avatar, content: $content, flags: 4, allowed_mentions: {parse: []}}')
 if [ "${DRY_RUN:-}" = 1 ]; then
     printf '%s\n' "$body"
     exit 0
