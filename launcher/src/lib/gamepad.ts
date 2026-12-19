@@ -32,9 +32,11 @@ function pressedOn(p: Gamepad): string[] {
   return out;
 }
 
+const getGamepads = () => [...(navigator.getGamepads?.() ?? [])];
+
 /** The X2_PAD names of the buttons down on every connected pad. */
 function pressedNames(): string[] {
-  return [...navigator.getGamepads()].flatMap((p) => (p ? pressedOn(p) : []));
+  return getGamepads().flatMap((p) => (p ? pressedOn(p) : []));
 }
 
 /** What a controller's name (the Gamepad API's id: "Xbox Wireless Controller", "DualSense Wireless
@@ -56,13 +58,13 @@ export function samePad(a: string, b: string) {
 }
 
 /** The names of the controllers connected, as the page sees them. */
-export const connectedPads = () => [...navigator.getGamepads()].filter((p): p is Gamepad => !!p?.connected).map((p) => padName(p.id));
+export const connectedPads = () => getGamepads().filter((p): p is Gamepad => !!p?.connected).map((p) => padName(p.id));
 
 /** A player's controller: the one named in `device`, none for "keyboard", else as the games pick
  *  them (player 1 the first connected, player 2 the second); its name, and the X2_PAD names of its
  *  buttons held (the Android app's own reports count for player 1). */
 export function padSnapshot(player = 0, device = ""): { name: string | null; kind: PadKind; held: string[] } {
-  const pads = [...navigator.getGamepads()].filter((p): p is Gamepad => !!p?.connected);
+  const pads = getGamepads().filter((p): p is Gamepad => !!p?.connected);
   const pad = device === "keyboard" ? null : device ? (pads.find((p) => samePad(padName(p.id), device)) ?? null) : (pads[player] ?? null);
   const id = pad?.id ?? "";
   const name = padName(id) || null;

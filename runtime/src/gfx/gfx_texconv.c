@@ -109,3 +109,107 @@ u8 *gfx_rgba_to_565(u8 *rgba, u32 n) { /* in place: the result fits the first ha
     }
     return rgba;
 }
+
+static u16 to_rgb565(u8 r, u8 g, u8 b) {
+    return (u16)(((r * 31 + 127) / 255) << 11 | ((g * 63 + 127) / 255) << 5 | ((b * 31 + 127) / 255));
+}
+
+static void dxt_encode_color_block(const u8 px[16][4], bool dxt1, u8 *b) {
+    bool has_alpha = false;
+    u8 lo[3] = {255, 255, 255}, hi[3] = {0, 0, 0};
+    for (int i = 0; i < 16; i++) {
+        if (dxt1 && px[i][3] < 128) {
+            has_alpha = true;
+            continue;
+        }
+        for (int k = 0; k < 3; k++) {
+            if (px[i][k] < lo[k]) lo[k] = px[i][k];
+            if (px[i][k] > hi[k]) hi[k] = px[i][k];
+        }
+    }
+    if (lo[0] > hi[0]) { lo[0] = lo[1] = lo[2] = 0; } /* all transparent */
+    u16 c0 = to_rgb565(hi[0], hi[1], hi[2]), c1 = to_rgb565(lo[0], lo[1], lo[2]);
+    if (has_alpha) {
+        if (c0 > c1) { u16 t = c0; c0 = c1; c1 = t; } /* c0 <= c1 selects 3-colour + alpha mode */
+    } else {
+        if (c0 < c1) { u16 t = c0; c0 = c1; c1 = t; } /* c0 > c1 selects 4-colour opaque mode */
+        else if (c0 == c1 && c0 > 0) c1--;            /* keep c0 > c1 so decoders don't treat it as transparent */
+    }
+    u8 pal[4][4];
+    rgb565(c0, pal[0]);
+    rgb565(c1, pal[1]);
+    int n = has_alpha ? 3 : 4;
+    for (int k = 0; k < 3; k++) {
+        if (has_alpha) {
+            pal[2][k] = (u8)((pal[0][k] + pal[1][k]) / 2);
+        } else {
+            pal[2][k] = (u8)((2 * pal[0][k] + pal[1][k]) / 3);
+            pal[3][k] = (u8)((pal[0][k] + 2 * pal[1][k]) / 3);
+        }
+    }
+    u32 bits = 0;
+    for (int i = 0; i < 16; i++) {
+        u32 idx = 0;
+        if (has_alpha && px[i][3] < 128) {
+            idx = 3;
+        } else {
+            u32 best = 0xffffffffu;
+            for (int j = 0; j < n; j++) {
+                int dr = (int)px[i][0] - pal[j][0], dg = (int)px[i][1] - pal[j][1], db = (int)px[i][2] - pal[j][2];
+                u32 d = (u32)(dr * dr + dg * dg + db * db);
+                if (d < best) { best = d; idx = (u32)j; }
+            }
+        }
+        bits |= idx << (2 * i);
+    }
+    b[0] = (u8)c0; b[1] = (u8)(c0 >> 8);
+    b[2] = (u8)c1; b[3] = (u8)(c1 >> 8);
+    b[4] = (u8)bits; b[5] = (u8)(bits >> 8); b[6] = (u8)(bits >> 16); b[7] = (u8)(bits >> 24);
+}
+
+static void dxt_encode_alpha5_block(const u8 px[16][4], u8 *b) {
+    u8 a0 = 0, a1 = 255;
+    for (int i = 0; i < 16; i++) {
+        if (px[i][3] > a0) a0 = px[i][3];
+        if (px[i][3] < a1) a1 = px[i][3];
+    }
+    u8 a[8] = {a0, a1};
+    for (int k = 2; k < 8; k++)
+        a[k] = a0 > a1 ? (u8)(((8 - k) * a0 + (k - 1) * a1) / 7)
+               : k < 6 ? (u8)(((6 - k) * a0 + (k - 1) * a1) / 5)
+                       : (k == 6 ? 0 : 255);
+    u64 ab = 0;
+    for (int i = 0; i < 16; i++) {
+        u32 best = 256, idx = 0;
+        for (int j = 0; j < 8; j++) {
+            u32 d = (u32)(px[i][3] > a[j] ? px[i][3] - a[j] : a[j] - px[i][3]);
+            if (d < best) { best = d; idx = (u32)j; }
+        }
+        ab |= (u64)idx << (3 * i);
+    }
+    b[0] = a0; b[1] = a1;
+    for (int k = 0; k < 6; k++) b[2 + k] = (u8)(ab >> (8 * k));
+}
+
+/* encode w x h RGBA8 pixels into DXT1/3/5 blocks with row stride `pitch` */
+void gfx_dxt_encode(u32 fmt, const u8 *rgba, u32 w, u32 h, u8 *dst, u32 pitch) {
+    u32 bw = (w + 3) / 4, bh = (h + 3) / 4, bb = fmt == GFX_FMT_DXT1 ? 8 : 16;
+    for (u32 by = 0; by < bh; by++)
+        for (u32 bx = 0; bx < bw; bx++) {
+            u8 px[16][4];
+            for (int i = 0; i < 16; i++) {
+                u32 x = bx * 4 + (u32)(i & 3), y = by * 4 + (u32)(i >> 2);
+                if (x >= w) x = w - 1;
+                if (y >= h) y = h - 1;
+                memcpy(px[i], rgba + ((size_t)y * w + x) * 4, 4);
+            }
+            u8 *b = dst + (size_t)by * pitch + (size_t)bx * bb;
+            if (fmt == GFX_FMT_DXT3) {
+                memset(b, 0, 8);
+                for (int i = 0; i < 16; i++) b[i / 2] |= (u8)(((px[i][3] + 8) / 17) << (4 * (i & 1)));
+            } else if (fmt == GFX_FMT_DXT5) {
+                dxt_encode_alpha5_block(px, b);
+            }
+            dxt_encode_color_block(px, fmt == GFX_FMT_DXT1, fmt == GFX_FMT_DXT1 ? b : b + 8);
+        }
+}

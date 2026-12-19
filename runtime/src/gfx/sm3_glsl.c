@@ -409,7 +409,7 @@ static void translate_ins(Ctx *c) {
             break;
         }
 #define DST() dst(c, c->tok[c->pos++], &d)
-#define SRC(x, r) src(c, read_src(c, &r), r, x, sizeof x)
+#define SRC(x, r) do { uint32_t t_ = read_src(c, &r); src(c, t_, r, x, sizeof x); } while (0)
         case 1: case 46: DST(); SRC(a, ra); assign(c, &d, a); break; /* mov / mova */
         case 2: DST(); SRC(a, ra); SRC(b, rb); snprintf(expr, sizeof expr, "%s+%s", a, b); assign(c, &d, expr); break;
         case 3: DST(); SRC(a, ra); SRC(b, rb); snprintf(expr, sizeof expr, "%s-%s", a, b); assign(c, &d, expr); break;

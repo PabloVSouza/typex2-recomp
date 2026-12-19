@@ -21,6 +21,9 @@
  * RetroPad (per player): D-pad / left stick = joystick, Y B X A = A B C D
  * (KOF layout: bottom row A B, top row C D), L = button 5, R = button 6,
  * Start = start, Select = coin, L3 = test (service menu), R3 = service. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #ifdef _WIN32
 #include <dirent.h>
 #else

@@ -9,6 +9,7 @@
 
 #include "../com.h"
 #include "../gfx/d3dasm.h"
+#include "../gfx/gfx_cmd.h"
 #include "../image.h"
 
 static inline u32 RD32_HOST(const u8 *p) { u32 v; memcpy(&v, p, 4); return v; }
@@ -521,22 +522,56 @@ static void px_write(u32 f, u8 *p, u32 c) {
     }
 }
 
+static u32 dxt_gfx_fmt(u32 f) {
+    if (f == 0x31545844u) return GFX_FMT_DXT1;
+    if (f == 0x33545844u) return GFX_FMT_DXT3;
+    if (f == 0x35545844u) return GFX_FMT_DXT5;
+    return 0;
+}
+
 /* Copy a rectangle of pixels between formats with point sampling. Returns false
  * if the format pair is unsupported. */
 bool x2_blit(u32 dfmt, u8 *dst, u32 dpitch, u32 dw, u32 dh, u32 sfmt, const u8 *src, u32 spitch, u32 sw, u32 sh,
              u32 colorkey) {
     u32 bpp = fmt_bpp(dfmt);
-    if (dfmt == sfmt && dw == sw && dh == sh && colorkey && !bpp) {
-        static bool told; /* a key on compressed data would need a decode and re-encode */
-        if (!told) x2_log("d3dx9: colour key %08x ignored on a compressed texture", colorkey);
-        told = true;
-        colorkey = 0;
-    }
     if (dfmt == sfmt && dw == sw && dh == sh && !colorkey) {
         u32 row = bpp ? dw * bpp : (dfmt == 0x31545844u ? 8 : 16) * ((dw + 3) / 4);
         u32 rows = bpp ? dh : (dh + 3) / 4;
         for (u32 y = 0; y < rows; y++) memcpy(dst + y * dpitch, src + y * spitch, row);
         return true;
+    }
+    u32 sg = dxt_gfx_fmt(sfmt), dg = dxt_gfx_fmt(dfmt);
+    if (sg || dg) {
+        if ((!sg && !fmt_bpp(sfmt)) || (!dg && !fmt_bpp(dfmt))) return false;
+        const u8 *rgba_src = src;
+        u32 rgba_spitch = spitch, rgba_sfmt = sfmt;
+        u8 *decoded = NULL;
+        if (sg) {
+            u32 bw = (sw + 3) / 4, bh = (sh + 3) / 4, bb = sg == GFX_FMT_DXT1 ? 8 : 16;
+            const u8 *packed = src;
+            u8 *tmp = NULL;
+            if (spitch != bw * bb) {
+                tmp = malloc((size_t)bw * bh * bb);
+                for (u32 y = 0; y < bh; y++) memcpy(tmp + (size_t)y * bw * bb, src + (size_t)y * spitch, bw * bb);
+                packed = tmp;
+            }
+            decoded = gfx_dxt_decode(sg, packed, sw, sh);
+            free(tmp);
+            rgba_src = decoded;
+            rgba_spitch = sw * 4;
+            rgba_sfmt = F_A8B8G8R8;
+        }
+        bool ok;
+        if (dg) {
+            u8 *out_rgba = malloc((size_t)dw * dh * 4);
+            ok = x2_blit(F_A8B8G8R8, out_rgba, dw * 4, dw, dh, rgba_sfmt, rgba_src, rgba_spitch, sw, sh, colorkey);
+            if (ok) gfx_dxt_encode(dg, out_rgba, dw, dh, dst, dpitch);
+            free(out_rgba);
+        } else {
+            ok = x2_blit(dfmt, dst, dpitch, dw, dh, rgba_sfmt, rgba_src, rgba_spitch, sw, sh, colorkey);
+        }
+        free(decoded);
+        return ok;
     }
     u32 sb = fmt_bpp(sfmt), db = fmt_bpp(dfmt);
     if (!sb || !db) return false;
@@ -560,8 +595,8 @@ static void D3DXLoadSurfaceFromMemory(X2Cpu *c) {
     if (drect) { dx = RD32(drect); dy = RD32(drect + 4); dx1 = RD32(drect + 8); dy1 = RD32(drect + 12); }
     u32 sx = RD32(srect), sy = RD32(srect + 4), sx1 = RD32(srect + 8), sy1 = RD32(srect + 12);
     u32 sbpp = fmt_bpp(sfmt), dbpp = fmt_bpp(dfmt);
-    const u8 *sp = X2P(src) + sy * spitch + sx * (sbpp ? sbpp : 0);
-    u8 *dp = X2P(dmem) + dy * dpitch + dx * (dbpp ? dbpp : 0);
+    const u8 *sp = X2P(src) + (sbpp ? sy * spitch + sx * sbpp : (sy / 4) * spitch + (sx / 4) * (sfmt == 0x31545844u ? 8 : 16));
+    u8 *dp = X2P(dmem) + (dbpp ? dy * dpitch + dx * dbpp : (dy / 4) * dpitch + (dx / 4) * (dfmt == 0x31545844u ? 8 : 16));
     if (!x2_blit(dfmt, dp, dpitch, dx1 - dx, dy1 - dy, sfmt, sp, spitch, sx1 - sx, sy1 - sy, colorkey)) {
         x2_log("d3dx9: D3DXLoadSurfaceFromMemory %08x -> %08x not supported", sfmt, dfmt);
         RET(0x8876086Cu);
