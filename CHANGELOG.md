@@ -9,6 +9,17 @@ games are recompiled on your computer from your own files.
 
 ## 0.10.0 - 2026-12-19
 
+- **Fixes from [neneHC](https://github.com/neneHC)'s fork, with thanks:**
+  - KOF XII's characters were missing on Linux: the shader translator relied on an order of
+    evaluation C doesn't guarantee, which GCC builds got wrong.
+  - Compressed (DXT) textures that a game loads at another size or with a colour key were left
+    empty ("cannot convert texture" in the log); SSF4 loads some this way. They are now decoded,
+    scaled and compressed again.
+  - The RetroArch core builds on Linux again, and the launcher's game page no longer comes up
+    blank on Linux (WebKitGTK).
+
+  Everyone who has contributed is now listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 - **The recompiler is Rust.** `x2recomp` and the archive tools (`arc`, `kofarc`, and the
   lifter test) moved from C++ to Rust; the C they generate is byte for byte what the C++
   version wrote, for every game. Capstone is now built into `x2recomp` (5.0.6, from its Rust

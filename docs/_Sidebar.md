@@ -38,3 +38,4 @@
 - [Debugging](Debugging.md)
 - [Hardware](Hardware.md)
 - [Third-party software](Third-Party.md)
+- [Contributors](Contributors.md)

@@ -46,8 +46,8 @@ the English commit it follows on its first line and carrying a dated "may be out
 English page" notice under its title: `tools/docs_i18n.sh` lists pages missing, behind or with a
 stale notice; `tools/docs_i18n.sh stamp` rewrites the notices after a translation is updated.
 Changes go into the English pages; the translations are brought up to date from time to time, in
-batches, not with every change (maintainer's decision). `docs/Changelog.md` and
-`docs/Third-Party.md` include the root `CHANGELOG.md` / `THIRD-PARTY.md` and are English only
+batches, not with every change (maintainer's decision). `docs/Changelog.md`, `docs/Contributors.md` and
+`docs/Third-Party.md` include the root `CHANGELOG.md` / `CONTRIBUTORS.md` / `THIRD-PARTY.md` and are English only
 (`ENGLISH_ONLY` in the site config): edit the root files.
 
 ## Hard rules
@@ -62,6 +62,10 @@ batches, not with every change (maintainer's decision). `docs/Changelog.md` and
   agreement first.
 * **License: GPL-3.0-or-later** (`LICENSE`). A new dependency must be
   GPL-compatible and gets a row in `THIRD-PARTY.md`.
+* **Credit contributors.** Code taken from a pull request or a fork keeps its
+  author in git (commit with `--author`) and gets a row in `CONTRIBUTORS.md`
+  (with what and where), as do bug reports that lead to a fix; the release
+  notes thank them too.
 * **Nothing copyrighted in git.** Game executables, assets, dumps and generated
   code (`games/*/gen/`, gitignored) never get committed. Screenshots of the
   games running are fine in the docs and README (`docs/images/`).

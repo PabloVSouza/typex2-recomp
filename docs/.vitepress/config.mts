@@ -69,7 +69,7 @@ const DOWNLOAD: Record<string, string> = { de: "Download", es: "Descargar", fr: 
 
 /** Pages shown in English only, the same files as at the repository's root (each includes its root file):
  *  the translated sidebars link to them. tools/docs_i18n.sh skips them too. */
-const ENGLISH_ONLY = ["Changelog.md", "Third-Party.md"];
+const ENGLISH_ONLY = ["Changelog.md", "Third-Party.md", "Contributors.md"];
 
 /** The languages on the site: those with every English page translated. A language still being
  *  translated stays in its folder, out of the site, until its last page is there. */
