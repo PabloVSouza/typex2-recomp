@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.10.0 - 2026-12-19
 
 - **The recompiler is Rust.** `x2recomp` and the archive tools (`arc`, `kofarc`, and the
   lifter test) moved from C++ to Rust; the C they generate is byte for byte what the C++
@@ -21,14 +21,23 @@ games are recompiled on your computer from your own files.
   compiled once are cached in a new file: the first run of each game after updating compiles
   them again.
 
+  **This is new code in every game's Vulkan renderer** (Android, Linux, Windows and the
+  RetroArch core; Metal on macOS doesn't use it). It was checked against glslang on every
+  shader of the 14 games, but if a game looks wrong, freezes, or logs "shader failed to
+  compile" on Vulkan, please report it, with the game and your device, in
+  [GitHub issues](https://github.com/PabloVSouza/typex2-recomp/issues) or on
+  [Discord](https://discord.gg/bEQYMsEe9A); every report helps, even "it works". Meanwhile,
+  the OpenGL renderer (`X2_RENDERER=gl`, or the core's Renderer option) avoids the new code.
+
 - **Documentation in nine languages** at https://x2recomp.pablosouza.dev/: English plus Spanish,
   French, Portuguese (Brazil and Portugal), German, Japanese, Korean and Simplified Chinese. Each
   translated page shows the date of the English version it follows and links to the English page,
   which is always the most accurate and current.
 
-- **Full screen at start works with a changed display mode.** A game set to start in full
-  screen with a display mode of its own (a CRT at 640×480, for example) flickered and showed the
-  picture too large until F11 was pressed twice; it now goes full screen cleanly
+- **Full screen at start works on CRTs and changed display modes.** A game set to start in
+  full screen could flicker and show the picture too large until F11 was pressed twice, with
+  the desktop's display mode or one of its own (a CRT at 640×480, for example); it now goes
+  full screen the way F11 does
   ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)). On a desktop smaller than
   1280×720 the window also fits the screen.
 

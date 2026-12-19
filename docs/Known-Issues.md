@@ -47,7 +47,11 @@ that isn't here? Report it in
   stages still lose frames in fights: 1-7 late per 120 on the test tablet.
   These come from occasional 20-30 ms frames; the game thread averages
   12-13.5 ms, and the GPU 10-12.5 ms. With OpenGL (devices without
-  Vulkan 1.3) a few stages run at 50-55 fps. No link play; the opening
+  Vulkan 1.3) a few stages run at 50-55 fps. While testing the new Vulkan
+  shader compiler, one scripted attract-mode run on the test tablet froze
+  during a load and another slowed down; other runs of the same build were
+  fine. The cause is under investigation (it may not be the compiler): if
+  it happens to you, a report helps. No link play; the opening
   movie's English audio track isn't in the game's files
   ([details](Game-SSF4-AE.md#known-issues)).
 - **RetroArch on Android, two buttons at once** (SSF4's Focus Attack and
