@@ -127,13 +127,47 @@ static void dxt_encode_color_block(const u8 px[16][4], bool dxt1, u8 *b) {
             if (px[i][k] > hi[k]) hi[k] = px[i][k];
         }
     }
-    if (lo[0] > hi[0]) { lo[0] = lo[1] = lo[2] = 0; } /* all transparent */
+    if (lo[0] > hi[0]) { /* all transparent */
+        lo[0] = lo[1] = lo[2] = 0;
+    } else {
+        /* the endpoints are the box's corners along the colours' main direction: a channel falling while
+         * the widest one rises (red to green) takes its corners the other way round, or the line goes
+         * through grey */
+        int m = 0, sum[3] = {0, 0, 0}, n = 0;
+        for (int k = 1; k < 3; k++)
+            if (hi[k] - lo[k] > hi[m] - lo[m]) m = k;
+        for (int i = 0; i < 16; i++)
+            if (!(dxt1 && px[i][3] < 128)) {
+                for (int k = 0; k < 3; k++) sum[k] += px[i][k];
+                n++;
+            }
+        for (int k = 0; k < 3; k++) {
+            if (k == m) continue;
+            long cov = 0;
+            for (int i = 0; i < 16; i++)
+                if (!(dxt1 && px[i][3] < 128)) cov += (long)(px[i][m] * n - sum[m]) * (px[i][k] * n - sum[k]);
+            if (cov < 0) {
+                u8 t = lo[k];
+                lo[k] = hi[k];
+                hi[k] = t;
+            }
+        }
+    }
     u16 c0 = to_rgb565(hi[0], hi[1], hi[2]), c1 = to_rgb565(lo[0], lo[1], lo[2]);
     if (has_alpha) {
-        if (c0 > c1) { u16 t = c0; c0 = c1; c1 = t; } /* c0 <= c1 selects 3-colour + alpha mode */
+        if (c0 > c1) {
+            u16 t = c0;
+            c0 = c1;
+            c1 = t;
+        } /* c0 <= c1 selects 3-colour + alpha mode */
     } else {
-        if (c0 < c1) { u16 t = c0; c0 = c1; c1 = t; } /* c0 > c1 selects 4-colour opaque mode */
-        else if (c0 == c1 && c0 > 0) c1--;            /* keep c0 > c1 so decoders don't treat it as transparent */
+        if (c0 < c1) {
+            u16 t = c0;
+            c0 = c1;
+            c1 = t;
+        } /* c0 > c1 selects 4-colour opaque mode */
+        else if (c0 == c1 && c0 > 0)
+            c1--; /* keep c0 > c1 so decoders don't treat it as transparent */
     }
     u8 pal[4][4];
     rgb565(c0, pal[0]);
@@ -157,14 +191,22 @@ static void dxt_encode_color_block(const u8 px[16][4], bool dxt1, u8 *b) {
             for (int j = 0; j < n; j++) {
                 int dr = (int)px[i][0] - pal[j][0], dg = (int)px[i][1] - pal[j][1], db = (int)px[i][2] - pal[j][2];
                 u32 d = (u32)(dr * dr + dg * dg + db * db);
-                if (d < best) { best = d; idx = (u32)j; }
+                if (d < best) {
+                    best = d;
+                    idx = (u32)j;
+                }
             }
         }
         bits |= idx << (2 * i);
     }
-    b[0] = (u8)c0; b[1] = (u8)(c0 >> 8);
-    b[2] = (u8)c1; b[3] = (u8)(c1 >> 8);
-    b[4] = (u8)bits; b[5] = (u8)(bits >> 8); b[6] = (u8)(bits >> 16); b[7] = (u8)(bits >> 24);
+    b[0] = (u8)c0;
+    b[1] = (u8)(c0 >> 8);
+    b[2] = (u8)c1;
+    b[3] = (u8)(c1 >> 8);
+    b[4] = (u8)bits;
+    b[5] = (u8)(bits >> 8);
+    b[6] = (u8)(bits >> 16);
+    b[7] = (u8)(bits >> 24);
 }
 
 static void dxt_encode_alpha5_block(const u8 px[16][4], u8 *b) {
@@ -183,11 +225,15 @@ static void dxt_encode_alpha5_block(const u8 px[16][4], u8 *b) {
         u32 best = 256, idx = 0;
         for (int j = 0; j < 8; j++) {
             u32 d = (u32)(px[i][3] > a[j] ? px[i][3] - a[j] : a[j] - px[i][3]);
-            if (d < best) { best = d; idx = (u32)j; }
+            if (d < best) {
+                best = d;
+                idx = (u32)j;
+            }
         }
         ab |= (u64)idx << (3 * i);
     }
-    b[0] = a0; b[1] = a1;
+    b[0] = a0;
+    b[1] = a1;
     for (int k = 0; k < 6; k++) b[2 + k] = (u8)(ab >> (8 * k));
 }
 

@@ -595,8 +595,10 @@ static void D3DXLoadSurfaceFromMemory(X2Cpu *c) {
     if (drect) { dx = RD32(drect); dy = RD32(drect + 4); dx1 = RD32(drect + 8); dy1 = RD32(drect + 12); }
     u32 sx = RD32(srect), sy = RD32(srect + 4), sx1 = RD32(srect + 8), sy1 = RD32(srect + 12);
     u32 sbpp = fmt_bpp(sfmt), dbpp = fmt_bpp(dfmt);
-    const u8 *sp = X2P(src) + (sbpp ? sy * spitch + sx * sbpp : (sy / 4) * spitch + (sx / 4) * (sfmt == 0x31545844u ? 8 : 16));
-    u8 *dp = X2P(dmem) + (dbpp ? dy * dpitch + dx * dbpp : (dy / 4) * dpitch + (dx / 4) * (dfmt == 0x31545844u ? 8 : 16));
+    const u8 *sp =
+        X2P(src) + (sbpp ? sy * spitch + sx * sbpp : (sy / 4) * spitch + (sx / 4) * (sfmt == 0x31545844u ? 8 : 16));
+    u8 *dp =
+        X2P(dmem) + (dbpp ? dy * dpitch + dx * dbpp : (dy / 4) * dpitch + (dx / 4) * (dfmt == 0x31545844u ? 8 : 16));
     if (!x2_blit(dfmt, dp, dpitch, dx1 - dx, dy1 - dy, sfmt, sp, spitch, sx1 - sx, sy1 - sy, colorkey)) {
         x2_log("d3dx9: D3DXLoadSurfaceFromMemory %08x -> %08x not supported", sfmt, dfmt);
         RET(0x8876086Cu);
