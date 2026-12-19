@@ -36,6 +36,7 @@ export const api = {
   readPad: () => call<string | null>("read_pad"),
   saveLanguage: (language: string) => call<void>("save_language", { language }),
   saveUpdateCheck: (enabled: boolean) => call<void>("save_update_check", { enabled }),
+  saveDiscord: (enabled: boolean) => call<void>("save_discord", { enabled }),
   /** The newest launcher release on GitHub, or null when there is none. */
   checkRelease: () => call<ReleaseInfo | null>("check_release"),
   openRelease: (tag: string) => call<void>("open_release", { tag }),

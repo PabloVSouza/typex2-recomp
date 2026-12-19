@@ -423,6 +423,8 @@
   "settings": {
     "title": "设置",
     "storage": "数据与命令行",
+    "discord": "在 Discord 上显示游戏",
+    "discordText": "游戏时，你的 Discord 个人资料会显示正在玩的游戏和时长（Discord 桌面应用）。不会发送其他任何内容。",
     "tabs": {
       "general": "常规",
       "controls": "控制器",

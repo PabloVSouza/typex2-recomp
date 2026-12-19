@@ -427,6 +427,8 @@
   "settings": {
     "title": "Réglages",
     "storage": "Données et ligne de commande",
+    "discord": "Afficher le jeu sur Discord",
+    "discordText": "Pendant que vous jouez, votre profil Discord affiche le jeu et depuis combien de temps (application Discord pour ordinateur). Rien d'autre n'est envoyé.",
     "tabs": {
       "general": "Général",
       "controls": "Manettes",

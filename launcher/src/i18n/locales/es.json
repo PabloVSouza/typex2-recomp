@@ -427,6 +427,8 @@
   "settings": {
     "title": "Ajustes",
     "storage": "Datos y línea de comandos",
+    "discord": "Mostrar el juego en Discord",
+    "discordText": "Mientras juegas, tu perfil de Discord muestra el juego y cuánto tiempo llevas (app de escritorio de Discord). No se envía nada más.",
     "tabs": {
       "general": "General",
       "controls": "Mandos",

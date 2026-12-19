@@ -425,6 +425,8 @@
   "settings": {
     "title": "Einstellungen",
     "storage": "Daten und Befehlszeile",
+    "discord": "Spiel auf Discord anzeigen",
+    "discordText": "Während du spielst, zeigt dein Discord-Profil das Spiel und wie lange schon (Discord-Desktop-App). Sonst wird nichts gesendet.",
     "tabs": {
       "general": "Allgemein",
       "controls": "Controller",

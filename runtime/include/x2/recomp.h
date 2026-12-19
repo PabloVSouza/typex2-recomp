@@ -77,6 +77,7 @@ typedef struct {
     /* the General MIDI SoundFont embedded for games with MIDI music (DirectMusic), or NULL */
     const unsigned char *sf2;
     u32 sf2_size;
+    const char *title; /* as players see it, e.g. "The King of Fighters XII" (Discord's Rich Presence) */
 } X2GameTables;
 extern const X2GameTables *x2_game; /* the running game */
 

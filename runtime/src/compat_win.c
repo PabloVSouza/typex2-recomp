@@ -96,4 +96,22 @@ void *x2_module_load(const char *path) { return (void *)LoadLibraryA(path); }
 void *x2_module_sym(void *module, const char *name) { return (void *)GetProcAddress((HMODULE)module, name); }
 void x2_module_free(void *module) { FreeLibrary((HMODULE)module); }
 unsigned x2_module_error(void) { return (unsigned)GetLastError(); }
+
+void *x2_pipe_open(const char *name) {
+    HANDLE h = CreateFileA(name, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0, NULL);
+    return h == INVALID_HANDLE_VALUE ? NULL : (void *)h;
+}
+bool x2_pipe_write(void *pipe, const void *buf, size_t n) {
+    DWORD done;
+    return WriteFile((HANDLE)pipe, buf, (DWORD)n, &done, NULL) && done == n;
+}
+bool x2_pipe_read(void *pipe, void *buf, size_t n) {
+    for (size_t got = 0; got < n;) {
+        DWORD k;
+        if (!ReadFile((HANDLE)pipe, (char *)buf + got, (DWORD)(n - got), &k, NULL) || !k) return false;
+        got += k;
+    }
+    return true;
+}
+void x2_pipe_close(void *pipe) { CloseHandle((HANDLE)pipe); }
 #endif

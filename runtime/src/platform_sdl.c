@@ -735,8 +735,13 @@ static void open_pads(void) {
 }
 
 /* ---- main loop ------------------------------------------------------------------- */
+void x2_discord_start(void); /* discord.c: the game on the player's Discord profile (desktop) */
+
 int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) x2_fatal("SDL_Init: %s", SDL_GetError());
+#ifndef __ANDROID__
+    x2_discord_start();
+#endif
 #ifdef X2_GLES
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);

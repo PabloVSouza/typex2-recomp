@@ -427,6 +427,8 @@
   "settings": {
     "title": "Definições",
     "storage": "Dados e linha de comandos",
+    "discord": "Mostrar o jogo no Discord",
+    "discordText": "Enquanto jogas, o teu perfil do Discord mostra o jogo e há quanto tempo (aplicação do Discord para computador). Mais nada é enviado.",
     "tabs": {
       "general": "Geral",
       "controls": "Comandos",

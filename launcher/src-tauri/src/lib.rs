@@ -157,6 +157,7 @@ fn load_state(state: State<AppState>) -> Result<Value> {
         "language": config.language,
         "controls": config.controls,
         "check_updates": !config.no_update_check,
+        "discord": !config.no_discord,
         "job": state.jobs.running(),
         "running": running,
         "targets": recomp::TARGETS,
@@ -328,21 +329,21 @@ fn save_game_settings(state: State<AppState>, id: String, settings: GameSettings
         let g = c.games.iter_mut().find(|g| g.id == id).ok_or("Unknown game.")?;
         g.settings = settings;
         let g = c.games.iter().find(|g| g.id == id).ok_or("Unknown game.")?;
-        write_game_env(&state.data, g, &c.controls)
+        write_game_env(&state.data, g, c)
     })
 }
 
 /// Where the game's settings (with its controls, or the controller settings') are read when the
 /// launcher is not the one starting it. Android: the game folder's x2.env, for ES-DE launches too;
 /// desktop: a copy in the data folder, for x2-player started without the launcher.
-fn write_game_env(data: &Path, g: &GameEntry, controls: &config::Controls) -> Result<()> {
+fn write_game_env(data: &Path, g: &GameEntry, c: &Config) -> Result<()> {
     #[cfg(target_os = "android")]
     {
         let _ = data;
-        android::write_env(g, controls)
+        android::write_env(g, &c.controls)
     }
     #[cfg(not(target_os = "android"))]
-    recomp::write_player_env(data, &g.id, &g.settings.resolved(&g.id, controls)).map_err(|e| e.to_string())
+    recomp::write_player_env(data, &g.id, &c.settings(g)).map_err(|e| e.to_string())
 }
 
 /// The controller settings: saved, then written for every game that follows it.
@@ -352,7 +353,7 @@ fn save_controls(state: State<AppState>, controls: config::Controls) -> Result<(
         c.controls = controls;
         for g in c.games.iter().filter(|g| !g.settings.owns_controls()) {
             // a game whose folder is gone (Android: not mounted) is written when next saved
-            if let Err(e) = write_game_env(&state.data, g, &c.controls) {
+            if let Err(e) = write_game_env(&state.data, g, c) {
                 eprintln!("{}: {e}", g.id);
             }
         }
@@ -373,6 +374,22 @@ fn save_build_settings(state: State<AppState>, ndk: String, jobs: u32) -> Result
 fn save_language(state: State<AppState>, language: String) -> Result<()> {
     state.update(|c| {
         c.language = language;
+        Ok(())
+    })
+}
+
+/// Discord Rich Presence on or off: saved, then written into every game's settings for x2-player
+/// started without the launcher.
+#[tauri::command]
+fn save_discord(state: State<AppState>, enabled: bool) -> Result<()> {
+    state.update(|c| {
+        c.no_discord = !enabled;
+        #[cfg(not(target_os = "android"))]
+        for g in &c.games {
+            if let Err(e) = write_game_env(&state.data, g, c) {
+                eprintln!("{}: {e}", g.id);
+            }
+        }
         Ok(())
     })
 }
@@ -500,7 +517,7 @@ fn launch_desktop(app: AppHandle, state: &AppState, config: &Config, entry: Game
     if running.is_some() {
         return Err("A game is already running.".into());
     }
-    let (env, args) = entry.settings.resolved(&entry.id, &config.controls).launch();
+    let (env, args) = config.settings(&entry).launch();
     let mut cmd = Command::new(&player);
     cmd.arg(&entry.path)
         .arg("--game-lib")
@@ -604,7 +621,7 @@ pub fn run() {
             // settings saved before x2-player could read them from the data folder
             #[cfg(not(target_os = "android"))]
             for g in &config.games {
-                let _ = recomp::write_player_env(&data, &g.id, &g.settings.resolved(&g.id, &config.controls));
+                let _ = recomp::write_player_env(&data, &g.id, &config.settings(g));
             }
             // x2-player on PATH follows the app if it moved
             #[cfg(not(target_os = "android"))]
@@ -638,6 +655,7 @@ pub fn run() {
             save_controls,
             save_language,
             save_update_check,
+            save_discord,
             list_devices,
             send_export,
             updates::check_release,

@@ -57,4 +57,10 @@ void *x2_module_load(const char *path);
 void *x2_module_sym(void *module, const char *name);
 void x2_module_free(void *module);
 unsigned x2_module_error(void); /* GetLastError */
+/* a named pipe for discord.c (\\.\pipe\discord-ipc-N): NULL when there is none; reads and writes
+ * move all n bytes or fail */
+void *x2_pipe_open(const char *name);
+bool x2_pipe_write(void *pipe, const void *buf, size_t n);
+bool x2_pipe_read(void *pipe, void *buf, size_t n);
+void x2_pipe_close(void *pipe);
 #endif

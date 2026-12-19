@@ -23,7 +23,7 @@ export interface Package { id: string; name: string; version: string; size: numb
 export interface Kit { source: string; x2recomp: string | null; player: string | null; kind: "checkout" | "bundled" }
 export interface AppStateData {
   version: string; os: string; arch: string; data: string; data_kind: "default" | "chosen" | "portable" | "env"; kit: Kit | null; can_play: boolean; android: AndroidInfo | null;
-  catalog: GameInfo[]; games: GameEntry[]; ndk: string; jobs: number; language: string; controls: Controls; check_updates: boolean; job: string | null; running: string | null;
+  catalog: GameInfo[]; games: GameEntry[]; ndk: string; jobs: number; language: string; controls: Controls; check_updates: boolean; discord: boolean; job: string | null; running: string | null;
   targets: Target[]; exports: ExportRecord[]; tools: Tool[]; packages: Package[]; tools_size: number;
 }
 /** A "job" event: one step of a build, download or export. */

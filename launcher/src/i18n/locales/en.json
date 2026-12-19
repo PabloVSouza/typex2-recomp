@@ -425,6 +425,8 @@
   "settings": {
     "title": "Settings",
     "storage": "Data and command line",
+    "discord": "Show the game on Discord",
+    "discordText": "While you play, your Discord profile shows the game and for how long (Discord desktop app). Nothing else is sent.",
     "tabs": {
       "general": "General",
       "controls": "Controllers",

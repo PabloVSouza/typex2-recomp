@@ -2,6 +2,10 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-19: Discord Rich Presence
+
+- The desktop player shows the game and the time played on the player's Discord profile, through the Discord app's local IPC (a Unix socket, a named pipe on Windows), written in C on its own thread (`runtime/src/discord.c`) rather than with Discord's proprietary SDK. Each game's descriptor now carries its title (`X2GameTables.title`, from the label chain in `runtime/CMakeLists.txt`). Off with `X2_DISCORD=0` or the launcher's Settings → General.
+
 ## 2026-12-19: Cabinets and arcade encoders without a fork
 
 - A fork had changed the input code to fit its own stick; now the pad map fits any cabinet without code changes: `X2_PAD` takes coin (`k`) and Start (`s`) as targets, maps back, start, misc and the four paddles, and names the buttons of a controller SDL has no gamepad mapping for `b0`-`b31`. Such a controller opens as a plain joystick (hat or first axes as the stick); a gamepad's raw buttons count only where `X2_PAD` names them, and only when SDL reports no gamepad button for the same press.

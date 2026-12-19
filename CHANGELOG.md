@@ -7,6 +7,12 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Discord shows what you play** (desktop): with the Discord app running, your profile shows
+  "Playing Type X2 Recomp", the game and how long you have played it. Settings → General →
+  Show the game on Discord turns it off (`X2_DISCORD=0`).
+
 ## 0.10.1 - 2026-12-19
 
 - **Vsync that stalls is no longer retried every 10 seconds** (OpenGL): when a swap stalls

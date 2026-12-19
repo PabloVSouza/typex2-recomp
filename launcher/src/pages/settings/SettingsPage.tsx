@@ -6,6 +6,7 @@ import { BuildSettings } from "@/pages/settings/BuildSettings";
 import { CommandLineRow } from "@/pages/settings/CommandLineRow";
 import { ControlsSettings } from "@/pages/settings/ControlsSettings";
 import { DataFolderRow } from "@/pages/settings/DataFolderRow";
+import { DiscordRow } from "@/pages/settings/DiscordRow";
 import { LanguageRow } from "@/pages/settings/LanguageRow";
 import { UpdatesSection } from "@/pages/settings/UpdatesSection";
 import { useUi, type SettingsTab } from "@/stores";
@@ -41,6 +42,7 @@ export function SettingsPage() {
         <div className="space-y-6">
           <Section title={t("about.settings")}>
             <LanguageRow language={data.language} />
+            {desktop && <DiscordRow enabled={data.discord} />}
           </Section>
           <UpdatesSection version={data.version} automatic={data.check_updates} />
           <Section title={t("settings.storage")}>

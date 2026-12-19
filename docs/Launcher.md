@@ -33,6 +33,8 @@ It is a Tauri app (Rust back end, React front end) in `launcher/`.
 
 **Updates.** The launcher asks GitHub for the latest release at start and every six hours (Settings → General → Updates turns that off; Check now works either way). A newer one shows a banner with its notes (Markdown without HTML or images) and a button to its release page; nothing is downloaded or installed by the launcher. A release-candidate build (its tag baked in as `X2_RELEASE_TAG` by `release.yml`) also learns of newer candidates. `updates.rs`.
 
+**Discord.** While a game runs on the desktop, the player's Discord profile shows "Playing Type X2 Recomp" with the game's title and the time played, when the Discord desktop app is running (Rich Presence over its local IPC, `runtime/src/discord.c`; nothing goes anywhere else). Settings → General → Show the game on Discord turns it off (`X2_DISCORD=0` in each game's settings).
+
 ## How a game is built
 
 1. **Generate:** `x2recomp` turns the executable into C in the launcher's

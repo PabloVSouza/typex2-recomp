@@ -423,6 +423,8 @@
   "settings": {
     "title": "설정",
     "storage": "데이터와 명령줄",
+    "discord": "Discord에 게임 표시",
+    "discordText": "플레이하는 동안 Discord 프로필에 게임과 플레이 시간이 표시됩니다(Discord 데스크톱 앱). 그 밖에는 아무것도 보내지 않습니다.",
     "tabs": {
       "general": "일반",
       "controls": "컨트롤러",

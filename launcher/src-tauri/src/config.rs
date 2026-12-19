@@ -43,6 +43,10 @@ pub struct GameSettings {
     /// per game, filled in by resolved().
     #[serde(skip)]
     pub players: [String; 2],
+    /// Discord Rich Presence off (X2_DISCORD=0), from the launcher's settings: not saved per game,
+    /// filled in by Config::settings().
+    #[serde(skip)]
+    pub no_discord: bool,
 }
 
 /// The controller settings (Settings → Controllers): the player's controller and the layouts every game follows unless it has
@@ -91,6 +95,8 @@ pub struct Config {
     pub jobs: u32,
     /// No automatic check for new releases (on by default).
     pub no_update_check: bool,
+    /// No Discord Rich Presence (the game on the player's Discord profile; on by default).
+    pub no_discord: bool,
     /// The launcher's language ("" = the system's).
     pub language: String,
     pub controls: Controls,
@@ -113,6 +119,14 @@ impl Config {
 
     pub fn game(&self, id: &str) -> Option<&GameEntry> {
         self.games.iter().find(|g| g.id == id)
+    }
+
+    /// The settings a game runs with: its own, the controller settings' (GameSettings::resolved) and
+    /// the launcher-wide ones.
+    pub fn settings(&self, g: &GameEntry) -> GameSettings {
+        let mut s = g.settings.resolved(&g.id, &self.controls);
+        s.no_discord = self.no_discord;
+        s
     }
 
     pub fn ndk_setting(&self) -> Option<&str> {
@@ -192,6 +206,9 @@ impl GameSettings {
         }
         if !self.touch_buttons.trim().is_empty() {
             env.push(("X2_TOUCH_BUTTONS".into(), self.touch_buttons.trim().into()));
+        }
+        if self.no_discord {
+            env.push(("X2_DISCORD".into(), "0".into()));
         }
         for line in self.env.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
             if let Some((k, v)) = line.split_once('=') {
@@ -324,6 +341,8 @@ mod tests {
         c.device2 = "keyboard".into();
         assert!(own.resolved("kof13", &c).env_file().contains("X2_PLAYER2=keyboard\n"));
         assert!(!own.resolved("kof13", &c).env_file().contains("X2_PLAYER1"));
+        let cfg = Config { no_discord: true, games: vec![GameEntry { id: "kof13".into(), path: String::new(), settings: GameSettings::default() }], ..Default::default() };
+        assert!(cfg.settings(&cfg.games[0]).player_env().contains("X2_DISCORD=0\n"));
         // its x2.env says so, and reads back as following
         let text = follows.env_file();
         assert!(text.starts_with(FROM_CONTROLS));

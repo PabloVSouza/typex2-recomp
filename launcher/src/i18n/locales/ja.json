@@ -423,6 +423,8 @@
   "settings": {
     "title": "設定",
     "storage": "データとコマンドライン",
+    "discord": "Discordにゲームを表示",
+    "discordText": "プレイ中、Discordのプロフィールにゲーム名とプレイ時間が表示されます（Discordデスクトップアプリ）。それ以外は送信されません。",
     "tabs": {
       "general": "一般",
       "controls": "コントローラー",
