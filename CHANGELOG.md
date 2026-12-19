@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Vsync that stalls is no longer retried every 10 seconds** (OpenGL): when a swap stalls
+  again right after the player turns vsync back on, vsync stays off for the rest of the session.
+  Each switch could flash a full screen window; this is the likely cause of the flicker on a
+  Windows cabinet with a CRT and an older Radeon card
+  ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)).
+
 ## 0.10.0 - 2026-12-19
 
 - **Fixes from [neneHC](https://github.com/neneHC)'s fork, with thanks:**

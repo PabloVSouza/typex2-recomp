@@ -1002,16 +1002,24 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
             u64 t0 = x2_time_ns();
             SDL_GL_SwapWindow(win);
             u64 dt = x2_time_ns() - t0;
-            static bool vsync_off;
-            static u64 vsync_off_at;
+            /* A stalled swap turns vsync off; X2_VSYNC tries it again 10 s later (a locked screen or a
+             * sleeping display stalls swaps for a while). Stalling again within 5 s of that means the
+             * driver can't keep it: each switch flashed a full screen GL window on Windows (#19), so
+             * it stays off for the session. */
+            static bool vsync_off, vsync_given_up;
+            static u64 vsync_off_at, vsync_on_at;
             if (!vsync_off && dt > 100000000ull) {
-                x2_log("swap took %llu ms; disabling vsync", (unsigned long long)(dt / 1000000ull));
+                vsync_given_up = vsync_on_at && x2_time_ns() - vsync_on_at < 5000000000ull;
+                x2_log("swap took %llu ms; disabling vsync%s", (unsigned long long)(dt / 1000000ull),
+                       vsync_given_up ? " for this session (it stalled again when turned back on)" : "");
                 SDL_GL_SetSwapInterval(0);
                 vsync_off = true;
                 vsync_off_at = x2_time_ns();
-            } else if (vsync_off && getenv("X2_VSYNC") && x2_time_ns() - vsync_off_at > 10000000000ull) {
+            } else if (vsync_off && !vsync_given_up && getenv("X2_VSYNC") &&
+                       x2_time_ns() - vsync_off_at > 10000000000ull) {
                 SDL_GL_SetSwapInterval(1);
                 vsync_off = false;
+                vsync_on_at = x2_time_ns();
             }
             if (vsync_off) SDL_Delay(1);
         }
