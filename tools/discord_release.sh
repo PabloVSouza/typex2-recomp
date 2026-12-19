@@ -43,9 +43,9 @@ body=$(printf '%s\n' "$notes" | awk -v repo="$repo" -v version="$version" -v mod
     }
     # paragraphs and list items, each joined into one line
     /^[[:space:]]*$/ { flush(); next }
-    mode == "notes" && /^- / { flush(); cur = "TOP " substr($0, 3); next }    # a point
-    mode == "notes" && /^ +- / { flush(); sub(/^ +- /, ""); cur = "SUB " $0; next } # a sub-point
-    /^- / { flush(); cur = $0; next }
+    /^- / { flush(); cur = "TOP " substr($0, 3); next }    # a point
+    /^ +- / { flush(); sub(/^ +- /, ""); cur = "SUB " $0; next } # a sub-point
+    cur == "" && /^ +[^ ]/ { sub(/^ +/, ""); cur = "MORE " $0; next } # another paragraph of the point above
     { sub(/^[[:space:]]+/, ""); cur = cur == "" ? $0 : cur " " $0 }
     function flush() { if (cur != "") items[n++] = cur; cur = "" }
     END {
@@ -57,7 +57,7 @@ body=$(printf '%s\n' "$notes" | awk -v repo="$repo" -v version="$version" -v mod
             if (s ~ /^\*\*Known issues:\*\*/) continue # the page below has them
             if (s ~ /^TOP /) { new = new "\n• " plain(substr(s, 5)); continue }
             if (s ~ /^SUB /) { new = new "\n   ◦ " plain(substr(s, 5)); continue }
-            if (s ~ /^- /) { new = new "\n   ◦ " plain(substr(s, 3)); continue }
+            if (s ~ /^MORE /) { new = new "\n   " plain(substr(s, 6)); continue }
             if (s ~ /^\*\*/) { new = new "\n• " plain(s); continue }
             if (new == "") summary = summary (summary == "" ? "" : "\n\n") plain(s)
             else new = new "\n" plain(s)
