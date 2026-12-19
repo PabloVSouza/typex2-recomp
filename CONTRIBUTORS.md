@@ -24,6 +24,7 @@ under the maintainer's direction and review; its commits carry a `Co-Authored-By
 | Who | What | Where |
 |---|---|---|
 | [neneHC](https://github.com/neneHC) | KOF XII's missing characters on Linux (an evaluation-order bug in the shader translator that GCC exposed); DXT textures loaded at another size or with a colour key (`D3DXLoadSurfaceFromMemory`, which SSF4 uses too); the RetroArch core's Linux build; the launcher's game page on WebKitGTK | Fork commits [`bd13ab6`](https://github.com/neneHC/typex2-recomp/commit/bd13ab6), [`6747bf6`](https://github.com/neneHC/typex2-recomp/commit/6747bf6); in 0.10.0 |
+| [neneHC](https://github.com/neneHC) (Ronaldo Barbosa) | The idea of mapping the panel's two spare buttons as KOF buttons E and F, for 6-button sticks; reimplemented as `e` / `f` in `X2_PAD` and the launcher | Fork commit [`11c419e`](https://github.com/neneHC/typex2-recomp/commit/11c419e); in 0.9.7 (`8ef5457`) |
 
 ## Reports that led to fixes
 
