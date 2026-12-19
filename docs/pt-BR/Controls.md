@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # Controles
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Controls.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-19.** Esta página pode estar desatualizada: a [página em inglês](../Controls.md) é a referência mais precisa e atual. <!-- i18n-notice -->
 
 ## Teclado (app independente) {#keyboard-standalone-app}
 
@@ -34,7 +34,7 @@ Teclado: clique numa tecla e aperte a nova), salvas como `X2_KEYS` (veja
 ## Controles {#pads}
 
 - **Jogadores.** Os controles são atribuídos aos jogadores 1-2.
-- **Select / Back.**
+- **Select / Back** (a não ser que o `X2_PAD` o atribua a outra coisa; veja [Gabinetes e encoders de fliperama](#cabinets-and-arcade-encoders)):
   - Apertado: ficha.
   - Segurado por 2 s: menu de teste (cada jogo confirma os seus itens com o seu próprio botão: no KOF Maximum Impact Regulation A, o C nas subpáginas; veja as páginas dos jogos).
   - Com Start (app independente): sair.
@@ -69,7 +69,7 @@ então ele se joga como no PS3 ou no Xbox 360.
 `X2_PAD=<pad button>=<cabinet buttons>,...` muda o layout. Ele vai no ambiente
 ou no `x2.env` da pasta do jogo. No Android, a tela de configurações do app
 (aberta pela tela inicial) grava os presets abaixo para você.
-- **Botões do controle:** `south east west north l1 r1 l2 r2 l3 r3`.
+- **Botões do controle:** `south east west north l1 r1 l2 r2 l3 r3`, e `back start misc p1-p4`; `b0`-`b31` num controle sem layout conhecido (veja [Gabinetes e encoders de fliperama](#cabinets-and-arcade-encoders)).
 - **Botões do gabinete:**
 
 | Valor | Significado |
@@ -77,6 +77,7 @@ ou no `x2.env` da pasta do jogo. No Android, a tela de configurações do app
 | `a`-`f` | A-D do KOF, mais E F nos dois botões sobrando do painel (SHOT3 e SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | SHOT1-6 do gabinete |
 | `t` / `v` | test / service |
+| `k` / `s` | ficha (segurado: menu de teste) / Start |
 | `-` | nada |
 
 Vários valores juntos fazem um botão apertar vários de uma vez
@@ -132,6 +133,38 @@ para os outros layouts). Um stick de 4 botões é desenhado enviando A B X Y da
 esquerda para a direita. Ele salva o layout inteiro como uma linha `X2_PAD`.
 
 No RetroArch, os remapeamentos são aplicados por cima, exatamente como no FBNeo.
+
+### Gabinetes e encoders de fliperama {#cabinets-and-arcade-encoders}
+
+Um gabinete ou um controle caseiro ligado a um encoder (Zero Delay, Xin-Mo, uma
+placa Brook ou I-PAC em modo gamepad) não precisa de um fork do projeto:
+
+- **Ficha e Start são botões como os outros.** `k` é ficha (segurado por 2 s: o
+  menu de teste) e `s` é Start, então os botões COIN e START do painel podem ficar
+  onde a fiação os colocar: `X2_PAD=b8=k,b9=s`. Back / Select e Start continuam
+  ficha e Start a não ser que a linha os atribua a outra coisa (`back=-` libera o Back).
+- **Test e Service** (`t`, `v`) também vão em qualquer botão, para um painel de operador.
+- **Encoders que o SDL não tem mapeados** também funcionam: o player os abre como
+  um joystick simples, usa o hat (ou os dois primeiros eixos) como direcional e
+  chama os botões de `b0`, `b1`, ... na numeração do encoder. O log avisa quando
+  abre um ("no gamepad mapping: raw, 12 buttons as b0-b11"). O *Atribuir* do
+  launcher também lê esses botões: aperte Atribuir e depois o botão do painel.
+- **Descubra o número de um botão** com `X2_PADLOG=1`: cada aperto registra o
+  nome do botão e o que ele envia ao jogo.
+- **Dois encoders, dois jogadores:** `X2_PLAYER1` / `X2_PLAYER2` escolhem cada
+  um pelo nome (Configurações → Controles faz isso a partir de uma lista);
+  `X2_PAD2` dá ao jogador 2 um layout próprio.
+
+Um painel com oito botões em `b0`-`b7`, COIN em `b8` e START em `b9`, jogando
+KOF XIII com A C sobre B D:
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+No core do RetroArch, Select e Start seguem `back` e `start` do mesmo jeito. Os
+botões extras de um controle também têm nome: `back`, `start`, `misc`
+(Share / microfone) e as paletas traseiras `p1`-`p4`.
 
 ## Números dos botões do gabinete {#cabinet-button-numbers}
 

@@ -1,8 +1,8 @@
-<!-- translated from docs/Architecture.md at 94cebc6 -->
+<!-- translated from docs/Architecture.md at dbe9f70 -->
 
 # Arquitectura
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Architecture.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-18.** Puede que esta página no esté al día: la [página en inglés](../Architecture.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
@@ -11,16 +11,16 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
               JVS I/O, GL renderer; SDL3 or libretro platform layer
 ```
 
-## Recompilador (`recompiler/`, C++20, capstone) {#recompiler-recompiler-c20-capstone}
+## Recompilador (`recompiler/`, Rust, Capstone) {#recompiler-recompiler-rust-capstone}
 
-1. **Descubrimiento** (`discover.cpp`). Un descenso recursivo desde el punto de entrada,
+1. **Descubrimiento** (`discover.rs`). Un descenso recursivo desde el punto de entrada,
    las exportaciones, los punteros a código reubicados y patrones de tablas conocidos
    encuentra todas las funciones.
    - Los descriptores `_trandisp` del CRT de MSVC se convierten en puntos de entrada.
    - Los huecos entre funciones conocidas se prueban como candidatos, una vez cada uno.
    - El código que el descubrimiento sigue sin encontrar aparece en tiempo de ejecución como "jump to unknown
      guest address". Pasa `--entry 0xADDR` o enseña el patrón al descubrimiento.
-2. **Lifting** (`lift.cpp`). Cada función x86 se convierte en una función C.
+2. **Lifting** (`lift.rs`, SSE y MMX en `lift_vec.rs`). Cada función x86 se convierte en una función C.
    - **Registros y flags.** Los registros generales y EFLAGS son variables locales de C; el
      compilador elimina los cálculos de flags que no se usan.
    - **FPU y vectores.** x87 se modela con doubles; SSE y MMX usan uniones.
@@ -53,7 +53,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | Hilos, sincronización, el dispatcher de llamadas indirectas | `thread.c`, `dispatch.c`, `hle/k32_sync.c` |
 | Win32 | `hle/k32_*.c`, `hle/user32.c`, `hle/gdi32.c`, ... |
 | Direct3D 9, D3DX, efectos | `hle/d3d9.c`, `hle/d3dx9.c`, `hle/d3dx_effect.c`, `gfx/fx.c` |
-| Traducción de shaders | `gfx/sm3_glsl.c` (bytecode → GLSL), `gfx/d3dasm.c` (ensamblador, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (código fuente HLSL) |
+| Traducción de shaders | `gfx/sm3_glsl.c` (bytecode → GLSL / MSL / Vulkan GLSL), `gfx/d3dasm.c` (ensamblador, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (código fuente HLSL), `gfx/glsl_spv.c` (Vulkan GLSL → SPIR-V, sin compilador externo) |
 | Pipeline de función fija | `gfx/ffp.c`: FVF → declaración de vértices, formato de vértices y estados de las etapas de textura → bytecode vs_2_0 / ps_2_0 generado (en caché por estado en `hle/d3d9.c`); sus constantes viven en registros reservados (c248-c252, ps c222), que recuperan los valores propios del juego antes de su siguiente dibujado con shader |
 | Renderizador | `gfx/gfx_gl*.c`: comandos grabados por el juego en cada frame, reproducidos en el hilo de la plataforma |
 | Sonido, vídeos | `hle/dsound.c`, `hle/dmusic.c` (música MIDI), `hle/xact.c`, `hle/dshow.c`, `video_ffmpeg.c` |

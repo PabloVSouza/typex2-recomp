@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 2a9dc93 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **本译文对应 2026-12-15 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-MI-Regulation-A.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-MI-Regulation-A.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters: Maximum Impact Regulation A](../images/kofmira.jpg)
 
@@ -27,7 +27,7 @@ SAVE&EXIT 和 EXIT 只响应 **C**（机台 SHOT2），不响应 A、Start 或�
 
 - **帧节奏。** 主循环（0x40a8b0）在 `timeGetTime` 上自旋，每当经过的毫秒数 × 60
   超过 1000 时运行一帧。与显示器的时钟相比，它时不时会连续运行两帧：在 Android 上，
-  选择画面和对战前场景中有三分之一的帧迟到（修复后为每 120 帧 12-17 帧）。`lift.cpp`
+  选择画面和对战前场景中有三分之一的帧迟到（修复后为每 120 帧 12-17 帧）。`lift.rs`
   中的字节补丁让它每次只运行一帧。
 
 - **作为 DLL 的 C 运行时。** 它链接 `MSVCR80.dll`，而不是把 CRT 放进可执行文件。

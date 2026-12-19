@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 94cebc6 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-Samurai-Shodown-EoD.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-18.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-Samurai-Shodown-EoD.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![Samurai Shodown: Edge of Destiny, en fonctionnement dans typex2-recomp](../images/sse.jpg)
 
@@ -62,7 +62,7 @@ dans `Bin/MOVIE` (WMV ; `J_SD` contient les versions SD).
   `main`) et l'attente de sa première réponse remplacés par des NOP, donc
   `main` lisait les switches avant toute interrogation et le jeu tournait
   toujours en SD. Le recompilateur remet les instructions d'origine quand il
-  reconnaît ces octets (`kPatches` dans `lift.cpp`).
+  reconnaît ces octets (`PATCHES` dans `lift.rs`).
 - **Maillages `.X`.** Les niveaux sont des maillages `.X` :
   `D3DXLoadMeshFromXInMemory` lit les fichiers `.X` binaires (templates,
   normales, coordonnées de texture, couleurs des sommets, matériaux,

@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 94cebc6 -->
+<!-- translated from docs/Known-Issues.md at 6de485e -->
 
 # Problemas conocidos
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Known-Issues.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-19.** Puede que esta página no esté al día: la [página en inglés](../Known-Issues.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 Lo que aún no funciona, o funciona con alguna pega, en la versión actual. La
 página de cada juego tiene los detalles; los problemas resueltos salen de esta
@@ -53,7 +53,7 @@ lista. ¿Has encontrado algo que no está aquí? Infórmalo en
   lentos algunos escenarios aún pierden frames en los combates: 1-7 tardíos de
   cada 120 en la tablet de pruebas. Vienen de frames ocasionales de 20-30 ms;
   el hilo del juego promedia 12-13.5 ms, y la GPU 10-12.5 ms. Con OpenGL
-  (dispositivos sin Vulkan 1.3) unos pocos escenarios van a 50-55 fps. No hay
+  (dispositivos sin Vulkan 1.3) unos pocos escenarios van a 50-55 fps. Probando el nuevo compilador de shaders de Vulkan, una ejecución automática del modo attract en la tablet de pruebas se congeló durante una carga y otra se ralentizó; otras ejecuciones de la misma build fueron bien. La causa se está investigando (puede que no sea el compilador): si te pasa, un reporte ayuda. No hay
   juego en red (link play); la pista de audio en inglés del vídeo de apertura no
   está en los archivos del juego ([detalles](Game-SSF4-AE.md#known-issues)).
 - **RetroArch en Android, dos botones a la vez** (el Focus Attack y los

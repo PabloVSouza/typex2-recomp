@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-MI-Regulation-A.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-MI-Regulation-A.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters: Maximum Impact Regulation A](../images/kofmira.jpg)
 
@@ -29,7 +29,7 @@ A では何も起きません。SAVE&EXIT は設定をゲームフォルダの `
 - **フレームペーシング。** メインループ (0x40a8b0) は `timeGetTime` で空回りし、経過 ms × 60
   が 1000 を超えるたびに 1 フレームを実行します。ディスプレイのクロックと合わせると、
   ときどき 2 フレームを連続で実行していました: Android では、選択画面と対戦前のシーンで
-  フレームの 3 分の 1 が遅れていました (修正後は 120 中 12-17)。`lift.cpp` のバイトパッチで、
+  フレームの 3 分の 1 が遅れていました (修正後は 120 中 12-17)。`lift.rs` のバイトパッチで、
   1 回ごとに 1 フレームだけ実行するようにしています。
 
 - **DLL としての C ランタイム。** CRT を実行ファイルに含めず、`MSVCR80.dll` をリンクします。

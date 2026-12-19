@@ -1,10 +1,10 @@
-<!-- translated from docs/Porting-a-Game.md at 94cebc6 -->
+<!-- translated from docs/Porting-a-Game.md at 4f5b983 -->
 
 # 移植一款游戏
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Porting-a-Game.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Porting-a-Game.md)。 <!-- i18n-notice -->
 
-以下是移植这六款受支持游戏所需的步骤。请牢记[项目规则](../../CLAUDE.md)：只用 C / C++，git 中不放任何受版权保护的内容，并且绝不往游戏文件夹里写东西。
+以下是移植这六款受支持游戏所需的步骤。请牢记[项目规则](../../CLAUDE.md)：只用项目的语言（C、Rust、TypeScript、shell），git 中不放任何受版权保护的内容，并且绝不往游戏文件夹里写东西。
 
 ## 1. 重编译 {#1-recompile}
 

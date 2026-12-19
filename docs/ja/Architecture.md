@@ -1,8 +1,8 @@
-<!-- translated from docs/Architecture.md at 94cebc6 -->
+<!-- translated from docs/Architecture.md at dbe9f70 -->
 
 # アーキテクチャ
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Architecture.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Architecture.md)を参照してください。 <!-- i18n-notice -->
 
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
@@ -11,15 +11,15 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
               JVS I/O, GL renderer; SDL3 or libretro platform layer
 ```
 
-## リコンパイラ（`recompiler/`、C++20、capstone） {#recompiler-recompiler-c20-capstone}
+## リコンパイラ（`recompiler/`、Rust、Capstone） {#recompiler-recompiler-rust-capstone}
 
-1. **関数の検出**（`discover.cpp`）。エントリポイント、エクスポート、リロケーションされたコードポインタ、
+1. **関数の検出**（`discover.rs`）。エントリポイント、エクスポート、リロケーションされたコードポインタ、
    既知のテーブルパターンから再帰下降で辿り、すべての関数を見つけます。
    - MSVC CRT の `_trandisp` ディスクリプタはエントリポイントになります。
    - 既知の関数どうしの隙間は候補として 1 回ずつ試されます。
    - それでも検出されなかったコードは、実行時に "jump to unknown guest address" として現れます。
      `--entry 0xADDR` を渡すか、そのパターンを検出処理に教えてください。
-2. **リフティング**（`lift.cpp`）。x86 の各関数は 1 つの C 関数になります。
+2. **リフティング**（`lift.rs`、SSE と MMX は `lift_vec.rs`）。x86 の各関数は 1 つの C 関数になります。
    - **レジスタとフラグ。** 汎用レジスタと EFLAGS は C のローカル変数です。使われないフラグ計算は
      コンパイラが取り除きます。
    - **FPU とベクトル。** x87 は double でモデル化し、SSE と MMX は共用体を使います。
@@ -47,7 +47,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | スレッド、同期、間接呼び出しのディスパッチャ | `thread.c`、`dispatch.c`、`hle/k32_sync.c` |
 | Win32 | `hle/k32_*.c`、`hle/user32.c`、`hle/gdi32.c`、... |
 | Direct3D 9、D3DX、エフェクト | `hle/d3d9.c`、`hle/d3dx9.c`、`hle/d3dx_effect.c`、`gfx/fx.c` |
-| シェーダー変換 | `gfx/sm3_glsl.c`（バイトコード → GLSL）、`gfx/d3dasm.c`（アセンブリ、ps_1_x → ps_2_0）、`gfx/hlsl_glsl.c`（HLSL ソース） |
+| シェーダー変換 | `gfx/sm3_glsl.c`（バイトコード → GLSL / MSL / Vulkan GLSL）、`gfx/d3dasm.c`（アセンブリ、ps_1_x → ps_2_0）、`gfx/hlsl_glsl.c`（HLSL ソース）、`gfx/glsl_spv.c`（Vulkan GLSL → SPIR-V、外部コンパイラー不要） |
 | 固定機能パイプライン | `gfx/ffp.c`: FVF → 頂点宣言、頂点フォーマットとテクスチャステージステート → 生成された vs_2_0 / ps_2_0 バイトコード（`hle/d3d9.c` でステートごとにキャッシュ）。その定数は予約レジスタ（c248-c252、ps c222）に置かれ、ゲームの次のシェーダー描画の前にゲーム自身の値に戻されます |
 | レンダラー | `gfx/gfx_gl*.c`: ゲストがフレームごとに記録したコマンドを、プラットフォームスレッドで再生します |
 | サウンド、ムービー | `hle/dsound.c`、`hle/dmusic.c`（MIDI 音楽）、`hle/xact.c`、`hle/dshow.c`、`video_ffmpeg.c` |

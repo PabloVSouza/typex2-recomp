@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at 94cebc6 -->
+<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Game-SSF4-AE.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-18.** Puede que esta página no esté al día: la [página en inglés](../Game-SSF4-AE.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 ![Super Street Fighter IV Arcade Edition, ejecutándose en typex2-recomp](../images/ssf4ae.jpg)
 
@@ -54,7 +54,7 @@ X2_PAD=l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6
   desactivado.
 - **Limitador de frames.** El juego da vueltas sobre
   `QueryPerformanceCounter` hasta que pasa 1/60 s. Frente al reloj propio de
-  RetroArch eso perdía frames, así que un parche de bytes en `lift.cpp` se salta
+  RetroArch eso perdía frames, así que un parche de bytes en `lift.rs` se salta
   la espera.
 - **Hilo de audio.** El mezclador de audio corre con prioridad TIME_CRITICAL.
   Respetar `SetThreadPriority` lo pone en los núcleos grandes, así que el hilo

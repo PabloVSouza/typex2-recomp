@@ -1,10 +1,27 @@
-<!-- translated from docs/Progress-Log.md at 06ee979 -->
+<!-- translated from docs/Progress-Log.md at e2053f0 -->
 
 # 进度日志
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Progress-Log.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Progress-Log.md)。 <!-- i18n-notice -->
 
 里程碑，按从新到旧排列。详细内容见 `git log`。
+
+## 2026-12-19：无需 fork 即支持机台与街机编码器 {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
+
+- 有一个 fork 为了适配自己的摇杆改了输入代码；现在不改代码，按键映射就能适配任何机台：`X2_PAD` 接受投币（`k`）和开始（`s`）作为目标，可以映射 back、start、misc 和四个背键，并把 SDL 没有手柄映射的控制器的按键称为 `b0`-`b31`。这样的控制器以普通摇杆打开（帽子开关或前几个轴作为摇杆）；有映射的手柄的原始按键只有在 `X2_PAD` 点名时才算，而且只在 SDL 没有为同一次按下报告手柄按键时才算。
+- 在 RetroArch core 中，Select 和 Start 跟随同一映射中的 `back` 和 `start`。启动器的布局编辑器新增了投币和开始两行，并能通过分配读取原始按键。
+
+## 2026-12-18：自研 GLSL → SPIR-V 编译器；构建中不再有 C++ {#2026-12-18-our-own-glsl-spir-v-compiler-no-c-left-in-the-build}
+
+- `gfx/glsl_spv.c`（约 2,700 行 C）在 Vulkan 后端取代 glslang：为我们的翻译器和后端自身着色器所用的 GLSL 子集（std140 / std430 块、push constant、包括阴影采样器在内的采样器、结构化控制流、在调用处内联的用户函数、常量折叠）提供预处理器、解析器和 SPIR-V 1.3 生成器。构建不再编译我们自己的任何 C++：根项目只有 C，Android core 也不再链接 libc++（SDL 在 Android 上仍会编译它自己的少量 C++ 文件）。
+- 已离线与 glslang 对照：从 14 款游戏导出的所有着色器（加上后端的 DXT 和叠加层着色器），在所有 define 组合下，共 3,143 个模块：全部通过 `spirv-val --target-env vulkan1.1`，运算数量也与 glslang（内联其输出后）一致，只有用于无副作用 `?:` 的 select 例外。在 mediump 变体的每个算术运算上，RelaxedPrecision 修饰都与 glslang 一致。
+- 在平板（Vulkan）上：KOF XII、XIII、XIII Climax、BlazBlue CS、KOF MI RA 和 KOF 2002 UM 运行演示模式时没有任何编译失败；KOF MI RA 的影片与 GL 渲染器一致。SPIR-V 缓存改为 `vk-spv.pack`（旧的 glslang 缓存会在加载时删除）。
+
+## 2026-12-18：用 Rust 重写的重编译器 {#2026-12-18-the-recompiler-in-rust}
+
+- `x2recomp`（2,300 行 C++）和 C++ 工具（`arc`、`kofarc`、`lifttest`）现在都是 Rust，位于仓库顶层的同一个 Cargo 工作区中（启动器仍是单独的 Cargo 项目）。项目的语言是 C（运行时）和 Rust（重编译器、工具、启动器后端），再加上启动器前端的 TypeScript。为 Vulkan 链接进运行时的 glslang 是唯一剩下的 C++，而且它来自第三方。
+- 逐行移植：Capstone 通过其原始 C API 使用（`capstone-sys`，从源码编译随附的 Capstone 5.0.6），相同的映射和集合、相同的顺序、相同的格式字符串。已与链接同一 Capstone 的 C++ 构建对照：全部 13 个游戏和启动器可执行文件生成的 `gen/` 输出逐字节相同（使用 `--no-natives` 和 `--entry` 时也一样），lifter 测试生成器写出相同的 `tests.c` 文件，`lifttest` 在 SSF4 AE 的 2,362 个测试中、相同的随机输入下输出相同的结果（`std::mt19937` 也已移植）。之前用 Homebrew 的 Capstone 5.0.9 构建生成的 `gen/` 文件夹也相同。
+- `kofarc` 仍通过运行时的 `txac.c` 解密 TXAC，并自行查找密钥（在 MSVC 下不用 `dirent.h`）；`arc` 用 `flate2` 解压。CMake 为每个程序调用 cargo，并把它复制到原来的路径（`build/recompiler/x2recomp`、`build/tools/arc` 等），因此套件、CI 和文档的路径都不变；`X2_FETCH_CAPSTONE` 和 Capstone 软件包已不再需要。
 
 ## 2026-12-17：默认使用家用机手柄布局 {#2026-12-17-console-controller-layouts-by-default}
 

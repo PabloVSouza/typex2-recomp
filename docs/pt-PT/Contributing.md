@@ -1,4 +1,4 @@
-<!-- translated from docs/Contributing.md at b46d3d6 -->
+<!-- translated from docs/Contributing.md at 4f5b983 -->
 
 # Contribuir
 
@@ -70,9 +70,10 @@ integrado.
 - **Nada com direitos de autor dos jogos**, nunca: nem executáveis, recursos,
   dumps, código gerado (`games/*/gen/`) nem chaves de desencriptação. Capturas de
   ecrã de um jogo a correr podem ir na documentação.
-- **Nada de Python** em lado nenhum, scripts incluídos. O recompilador e as
-  ferramentas são C++20, o runtime C, o launcher Rust e TypeScript; shell serve
-  para scripts pequenos.
+- **Mantenha-se nas linguagens do projeto**: C para o runtime, Rust para o
+  recompilador, as suas ferramentas e o back end do launcher, TypeScript para o
+  front end do launcher, shell para scripts. Pergunte antes de trazer outra
+  linguagem, scripts incluídos.
 - **Os três renderizadores mantêm-se iguais.** Uma funcionalidade ou correção de
   renderização vai para Metal, Vulkan e OpenGL / GLES em conjunto, no mesmo
   pull request.

@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at b46d3d6 -->
+<!-- translated from docs/Building.md at 4f5b983 -->
 
 # 소스에서 빌드하기
 
@@ -10,10 +10,14 @@
 
 ## 데스크톱 (macOS, Linux, Windows) {#desktop-macos-linux-windows}
 
+리컴파일러와 그 도구는 Rust입니다. 어느 시스템에서든 먼저 [rustup](https://rustup.rs)(stable)으로
+설치하세요. CMake가 이들을 위해 cargo를 실행하므로 `cmake --build`는 예전처럼 전부 빌드합니다.
+체크아웃 최상위에서 `cargo build --release`를 실행하면 Rust 프로그램만(`target/`에) 빌드합니다.
+
 macOS:
 
 ```sh
-brew install capstone sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
+brew install sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
 cmake -S . -B build -G Ninja
 cmake --build build --target x2recomp
 build/recompiler/x2recomp "<game dir>/game.exe" games/kof12/gen
@@ -22,11 +26,11 @@ cmake -S . -B build && cmake --build build
 
 Linux(Ubuntu 24.04, 다른 배포판도 같은 패키지가 필요합니다): 패키지 목록은
 [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)의 `linux` job을
-참고하세요. 시스템의 capstone이 5보다 오래된 경우 `-DX2_FETCH_CAPSTONE=ON`으로
-구성하세요. 시스템에 SDL3가 없으면 고정된 릴리스에서 SDL3를 빌드합니다.
+참고하세요. 시스템에 SDL3가 없으면 고정된 릴리스에서 SDL3를 빌드합니다.
 
-Windows: 같은 파일의 `windows` job에 나열된 패키지를 설치한 MSYS2의 CLANG64 환경을
-사용합니다. Windows 포트는 CI에서 빌드되지만 아직 게임을 실행해 본 적은 없습니다.
+Windows: 같은 파일의 `windows` job에 나열된 패키지를 설치한 MSYS2의 CLANG64 환경과 rustup의
+MSVC 툴체인을 사용합니다(CMake는 `%USERPROFILE%\.cargo\bin`에서 `cargo`를 찾습니다). Windows 포트는
+CI에서 빌드되지만 아직 게임을 실행해 본 적은 없습니다.
 
 게임은 `games/<id>/gen`으로 재컴파일됩니다: `kof12`, `kof13`, `kof13cl`(XIII
 Climax), `kof98um`, `kofmira`, `ssf4ae`, `bbcs`, `bbct`(BlazBlue Continuum
@@ -80,7 +84,11 @@ RetroArch core를 만듭니다.
 - `arc`: `gamediskimg.arc`의 압축을 풉니다.
 - `kofarc`: KOF XIII의 `media.kof`를 나열하고 추출하며, 게임의
   `TypeXmulti/txac` 키로 TXAC 항목을 복호화합니다.
-- `lifttest`: Unicorn을 기준으로 lifter를 검증하는 차등 테스트입니다.
+- `lifttest`: Unicorn을 기준으로 lifter를 검증하는 차등 테스트입니다(Unicorn은 pkg-config로
+  설치). 게임에서 테스트를 생성한 다음 빌드하고 실행하세요:
+  `build/recompiler/x2recomp <game.exe> build/lifttest/tests.c`,
+  `cmake -S . -B build && cmake --build build --target lifttest`,
+  `build/tools/lifttest <game.exe> [trials] [filter]`.
 - `fxdump`: 파일(예: `game.exe`) 안의 컴파일된 D3DX effect를 나열합니다.
 - `shadertest`: 덤프한 shader 폴더를 오프라인으로 변환합니다
   ([디버깅](Debugging.md#switches), `X2_SHADER_DUMP`).

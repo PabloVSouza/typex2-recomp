@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 94cebc6 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Samurai-Shodown-EoD.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Samurai-Shodown-EoD.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する Samurai Shodown: Edge of Destiny](../images/sse.jpg)
 
@@ -52,7 +52,7 @@ R を置いた同じパッド配置です ([操作](Controls.md))。
 - **I/O ボードの起動処理。** 出回っている `game.exe` のコピーでは、ボードのポーリングを
   設定する呼び出し (`main` 内の 0x40117a) と最初の応答の待機が NOP に置き換えられており、
   `main` がポーリング前にスイッチを読むため、ゲームは常に SD で動いていました。リコンパイラは
-  そのバイト列を認識すると元の命令に戻します (`lift.cpp` の `kPatches`)。
+  そのバイト列を認識すると元の命令に戻します (`lift.rs` の `PATCHES`)。
 - **`.X` メッシュ。** ステージは `.X` メッシュです: `D3DXLoadMeshFromXInMemory` がバイナリの
   `.X` ファイル (テンプレート、法線、テクスチャ座標、頂点カラー、マテリアル、`DeclData`) を
   読み込んで `ID3DXMesh` にし、ゲームがその `DrawSubset` を呼びます (`hle/d3dx_mesh.c`)。

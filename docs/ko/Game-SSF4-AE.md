@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at f4d7c1a -->
+<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-SSF4-AE.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-SSF4-AE.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Super Street Fighter IV Arcade Edition](../images/ssf4ae.jpg)
 
@@ -51,7 +51,7 @@ X2_PAD=l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6
   "스탠드얼론" 빌드라 링크 플레이가 꺼져 있습니다.
 - **프레임 리미터.** 게임은 1/60초가 지날 때까지 `QueryPerformanceCounter`에서
   돌며 기다립니다. RetroArch의 자체 시계와 맞물려 프레임을 잃었기 때문에,
-  `lift.cpp`의 바이트 패치가 이 대기를 건너뜁니다.
+  `lift.rs`의 바이트 패치가 이 대기를 건너뜁니다.
 - **오디오 스레드.** 오디오 믹서는 TIME_CRITICAL 우선순위로 돕니다.
   `SetThreadPriority`를 따르면 빅 코어에서 돌게 되어, 메인 스레드가 그 락을 덜
   기다립니다.

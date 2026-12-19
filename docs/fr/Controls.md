@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # Commandes
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Controls.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-19.** Cette page n'est peut-être pas à jour : la [page en anglais](../Controls.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ## Clavier (application autonome) {#keyboard-standalone-app}
 
@@ -36,7 +36,7 @@ la nouvelle), enregistrées dans `X2_KEYS` (voir
 ## Manettes {#pads}
 
 - **Joueurs.** Les manettes correspondent aux joueurs 1-2.
-- **Select / Back.**
+- **Select / Back** (sauf si `X2_PAD` l'affecte à autre chose ; voir [Bornes et encodeurs arcade](#cabinets-and-arcade-encoders)) :
   - Appuyé : pièce.
   - Maintenu 2 s : menu de test (chaque jeu valide ses entrées avec son propre bouton : KOF Maximum Impact Regulation A, C dans les sous-pages ; voir les pages des jeux).
   - Avec Start (application autonome) : quitter.
@@ -74,7 +74,7 @@ une), donc il se joue comme sur PS3 ou Xbox 360.
 met dans l'environnement ou dans le `x2.env` du dossier du jeu. Sur Android,
 l'écran de réglages de l'app (ouvrez-le depuis l'écran d'accueil) écrit pour
 vous les préréglages ci-dessous.
-- **Boutons de la manette :** `south east west north l1 r1 l2 r2 l3 r3`.
+- **Boutons de la manette :** `south east west north l1 r1 l2 r2 l3 r3`, et `back start misc p1-p4` ; `b0`-`b31` sur une manette sans disposition connue (voir [Bornes et encodeurs arcade](#cabinets-and-arcade-encoders)).
 - **Boutons de la borne :**
 
 | Valeur | Signification |
@@ -82,6 +82,7 @@ vous les préréglages ci-dessous.
 | `a`-`f` | A-D de KOF, plus E F sur les deux boutons libres du panneau (SHOT3 et SHOT6 ; KOF 2002 UM : SHOT5, SHOT6) |
 | `1`-`6` | SHOT1-6 de la borne |
 | `t` / `v` | test / service |
+| `k` / `s` | pièce (maintenu : menu de test) / Start |
 | `-` | rien |
 
 Plusieurs valeurs ensemble font qu'un bouton en actionne plusieurs à la fois
@@ -141,6 +142,40 @@ page enregistre toute la disposition sur une seule ligne `X2_PAD`.
 
 Dans RetroArch, les remappages s'appliquent par-dessus, exactement comme
 avec FBNeo.
+
+### Bornes et encodeurs arcade {#cabinets-and-arcade-encoders}
+
+Une borne ou un stick fait maison branché sur un encodeur (Zero Delay, Xin-Mo, une
+carte Brook ou I-PAC en mode manette) n'a pas besoin d'un fork du projet :
+
+- **Pièce et Start sont des boutons comme les autres.** `k` est la pièce (maintenu
+  2 s : le menu de test) et `s` Start, donc les boutons COIN et START du panneau
+  peuvent être là où le câblage les met : `X2_PAD=b8=k,b9=s`. Back / Select et
+  Start gardent pièce et Start sauf si la ligne les affecte à autre chose
+  (`back=-` libère Back).
+- **Test et Service** (`t`, `v`) se placent aussi sur n'importe quel bouton, pour un panneau d'opérateur.
+- **Les encodeurs que SDL ne connaît pas** fonctionnent aussi : le player les ouvre
+  comme un simple joystick, prend le hat (ou les deux premiers axes) comme stick et
+  nomme leurs boutons `b0`, `b1`, ... dans la numérotation de l'encodeur. Le
+  journal le signale à l'ouverture (« no gamepad mapping: raw, 12 buttons as
+  b0-b11 »). *Attribuer* dans le launcher les lit aussi : appuyez sur Attribuer,
+  puis sur le bouton du panneau.
+- **Trouvez le numéro d'un bouton** avec `X2_PADLOG=1` : chaque appui journalise
+  le nom du bouton et ce qu'il envoie au jeu.
+- **Deux encodeurs, deux joueurs :** `X2_PLAYER1` / `X2_PLAYER2` choisissent
+  chacun par son nom (Réglages → Manettes le fait depuis une liste) ; `X2_PAD2`
+  donne au joueur 2 sa propre disposition.
+
+Un panneau à huit boutons sur `b0`-`b7`, COIN sur `b8` et START sur `b9`, pour
+KOF XIII avec A C au-dessus de B D :
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+Dans le core RetroArch, Select et Start suivent `back` et `start` de la même façon.
+Les boutons supplémentaires d'une manette ont aussi un nom : `back`, `start`,
+`misc` (Share / micro) et les palettes `p1`-`p4`.
 
 ## Numéros des boutons de la borne {#cabinet-button-numbers}
 

@@ -1,8 +1,8 @@
-<!-- translated from docs/On-Device-Builds.md at 94cebc6 -->
+<!-- translated from docs/On-Device-Builds.md at dbe9f70 -->
 
 # 提案: Android 端末上でのゲームのビルド
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../On-Device-Builds.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../On-Device-Builds.md)を参照してください。 <!-- i18n-notice -->
 
 **状況: 検討中、未決定。** これは考えられる方向性の 1 つで、予定された作業ではありません: この道を進みたいか
 どうかを決める必要があります。ご意見は [Discord](https://discord.gg/bEQYMsEe9A) または
@@ -17,8 +17,8 @@ Android アプリなら、すべてを端末上で行えます: ゲームフォ�
 
 ## 必要なもの {#what-it-takes}
 
-- **Android 上のリコンパイラ。** `x2recomp`（C++20 と Capstone）とランタイムのライブラリ（runtime、
-  glslang、FFmpeg）は、問題なく Android 向けにクロスコンパイルできます。ランタイムはビルド済みのものを
+- **Android 上のリコンパイラ。** `x2recomp`（Rust と Capstone）とランタイムのライブラリ（runtime、
+  FFmpeg）は、問題なく Android 向けにクロスコンパイルできます。ランタイムはビルド済みのものを
   アプリに同梱するので、端末では各ゲームの生成された C をコンパイルしてリンクするだけです。
 - **端末上の C コンパイラ。** アプリには Android 向けにビルドした clang と lld を入れます。およそ
   150-250 MB です（アプリに含めるか、初回使用時にダウンロード）。Android ではアプリが書き込み可能な

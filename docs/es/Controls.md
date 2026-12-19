@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # Controles
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Controls.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-19.** Puede que esta página no esté al día: la [página en inglés](../Controls.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 ## Teclado (app independiente) {#keyboard-standalone-app}
 
@@ -34,7 +34,7 @@ pestaña Teclado: haz clic en una tecla y pulsa la nueva), que se guardan como
 ## Mandos {#pads}
 
 - **Jugadores.** Los mandos se asignan a los jugadores 1-2.
-- **Select / Back.**
+- **Select / Back** (salvo que `X2_PAD` lo asigne a otra cosa; consulta [Recreativas y encoders arcade](#cabinets-and-arcade-encoders)):
   - Pulsado: moneda.
   - Mantenido 2 s: menú de test (cada juego confirma sus opciones con su propio botón: KOF Maximum Impact Regulation A, C en las subpáginas; consulta las páginas de los juegos).
   - Con Start (app independiente): salir.
@@ -70,7 +70,7 @@ que se juega como en PS3 o Xbox 360.
 entorno o en el `x2.env` de la carpeta del juego. En Android, la pantalla de
 ajustes de la app (ábrela desde la pantalla de inicio) escribe por ti los
 preajustes de abajo.
-- **Botones del mando:** `south east west north l1 r1 l2 r2 l3 r3`.
+- **Botones del mando:** `south east west north l1 r1 l2 r2 l3 r3`, y `back start misc p1-p4`; `b0`-`b31` en un mando sin distribución conocida (consulta [Recreativas y encoders arcade](#cabinets-and-arcade-encoders)).
 - **Botones de la recreativa:**
 
 | Valor | Significado |
@@ -78,6 +78,7 @@ preajustes de abajo.
 | `a`-`f` | A-D de KOF, más E F en los dos botones libres del panel (SHOT3 y SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | SHOT1-6 de la recreativa |
 | `t` / `v` | test / servicio |
+| `k` / `s` | moneda (mantenido: menú de test) / Start |
 | `-` | nada |
 
 Varios valores juntos hacen que un botón pulse varios a la vez (`r2=123`). En
@@ -135,6 +136,39 @@ enviara A B X Y de izquierda a derecha. Guarda toda la distribución como una
 sola línea `X2_PAD`.
 
 En RetroArch, las reasignaciones se aplican encima, exactamente como con FBNeo.
+
+### Recreativas y encoders arcade {#cabinets-and-arcade-encoders}
+
+Una recreativa o un stick casero conectado a un encoder (Zero Delay, Xin-Mo, una
+placa Brook o I-PAC en modo mando) no necesita un fork del proyecto:
+
+- **Moneda y Start son botones como los demás.** `k` es moneda (mantenido 2 s:
+  el menú de test) y `s` es Start, así que los botones COIN y START del panel
+  pueden estar donde los ponga el cableado: `X2_PAD=b8=k,b9=s`. Back / Select y
+  Start conservan moneda y Start salvo que la línea los asigne a otra cosa
+  (`back=-` libera Back).
+- **Test y Service** (`t`, `v`) también van en cualquier botón, para un panel de operador.
+- **Los encoders que SDL no tiene mapeados** también funcionan: el reproductor los
+  abre como un joystick simple, toma el hat (o los dos primeros ejes) como stick y
+  llama a sus botones `b0`, `b1`, ... tal como el encoder los numera. El log lo
+  indica al abrir uno ("no gamepad mapping: raw, 12 buttons as b0-b11"). El
+  *Asignar* del launcher también los lee: pulsa Asignar y luego el botón del panel.
+- **Encuentra el número de un botón** con `X2_PADLOG=1`: cada pulsación registra
+  el nombre del botón y lo que envía al juego.
+- **Dos encoders, dos jugadores:** `X2_PLAYER1` / `X2_PLAYER2` eligen cada uno
+  por nombre (Ajustes → Mandos lo hace desde una lista); `X2_PAD2` da al jugador 2
+  una distribución propia.
+
+Un panel con ocho botones en `b0`-`b7`, COIN en `b8` y START en `b9`, jugando
+a KOF XIII con A C sobre B D:
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+En el core de RetroArch, Select y Start siguen a `back` y `start` del mismo modo.
+Los botones extra de un mando también tienen nombre: `back`, `start`, `misc`
+(Share / micro) y las palancas traseras `p1`-`p4`.
 
 ## Números de botón de la recreativa {#cabinet-button-numbers}
 

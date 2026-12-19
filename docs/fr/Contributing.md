@@ -1,4 +1,4 @@
-<!-- translated from docs/Contributing.md at b46d3d6 -->
+<!-- translated from docs/Contributing.md at 4f5b983 -->
 
 # Contribuer
 
@@ -72,9 +72,10 @@ enfreint une n'est pas fusionnée.
   exécutables, ressources, dumps, code généré (`games/*/gen/`) ni clés de
   déchiffrement. Les captures d'écran d'un jeu en cours sont acceptées dans la
   documentation.
-- **Pas de Python**, nulle part, scripts compris. Le recompilateur et les outils
-  sont en C++20, le runtime en C, le launcher en Rust et TypeScript ; le shell
-  convient pour de petits scripts.
+- **Restez dans les langages du projet** : C pour le runtime, Rust pour le
+  recompilateur, ses outils et le back end du launcher, TypeScript pour le front
+  end du launcher, shell pour les scripts. Demandez avant d'apporter un autre
+  langage, scripts compris.
 - **Les trois moteurs de rendu restent égaux.** Une fonction ou un correctif de
   rendu va dans Metal, Vulkan et OpenGL / GLES ensemble, dans la même pull
   request.

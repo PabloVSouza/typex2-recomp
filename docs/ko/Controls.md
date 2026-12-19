@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # 조작
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Controls.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-19 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Controls.md)를 참고하세요. <!-- i18n-notice -->
 
 ## 키보드(독립 실행형 앱) {#keyboard-standalone-app}
 
@@ -33,7 +33,7 @@ LP MP HP, 아래에 LK MK HK가 옵니다. 런처의 게임 페이지에서 키�
 ## 패드 {#pads}
 
 - **플레이어.** 패드는 플레이어 1-2에 대응합니다.
-- **Select / Back.**
+- **Select / Back** (`X2_PAD`가 다른 역할을 지정하지 않은 경우. [기판과 아케이드 인코더](#cabinets-and-arcade-encoders) 참고):
   - 누르기: 코인.
   - 2 s 길게 누르기: 테스트 메뉴(각 게임은 자체 버튼으로 항목을 확정합니다: KOF Maximum Impact Regulation A는 하위 페이지에서 C. 게임 페이지 참고).
   - Start와 함께(독립 실행형 앱): 종료.
@@ -66,7 +66,7 @@ LP MP HP, 아래에 LK MK HK가 옵니다. 런처의 게임 페이지에서 키�
 `X2_PAD=<pad button>=<cabinet buttons>,...`로 배치를 바꿉니다. 환경 변수나 게임 폴더의
 `x2.env`에 넣습니다. Android에서는 앱의 설정 화면(홈 화면에서 열기)이 아래의 프리셋을
 대신 써 줍니다.
-- **패드 버튼:** `south east west north l1 r1 l2 r2 l3 r3`.
+- **패드 버튼:** `south east west north l1 r1 l2 r2 l3 r3`, 그리고 `back start misc p1-p4`. 배치를 알 수 없는 컨트롤러는 `b0`-`b31`([기판과 아케이드 인코더](#cabinets-and-arcade-encoders) 참고).
 - **기판 버튼:**
 
 | 값 | 의미 |
@@ -74,6 +74,7 @@ LP MP HP, 아래에 LK MK HK가 옵니다. 런처의 게임 페이지에서 키�
 | `a`-`f` | KOF의 A-D, 그리고 패널의 예비 버튼 두 개에 있는 E F(SHOT3과 SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | 기판 SHOT1-6 |
 | `t` / `v` | 테스트 / 서비스 |
+| `k` / `s` | 코인(길게 누르면 테스트 메뉴) / 스타트 |
 | `-` | 없음 |
 
 여러 값을 함께 쓰면 버튼 하나로 여러 버튼을 동시에 누릅니다(`r2=123`). KOF에서 `e`와
@@ -122,6 +123,34 @@ PlayStation; 컨트롤러의 버튼을 한 번 누르면 감지되며, 직접 �
 보내는 것으로 그려집니다. 전체 배치는 `X2_PAD` 한 줄로 저장됩니다.
 
 RetroArch에서는 FBNeo와 똑같이 리맵이 그 위에 적용됩니다.
+
+### 기판과 아케이드 인코더 {#cabinets-and-arcade-encoders}
+
+기판이나 인코더(Zero Delay, Xin-Mo, 게임패드 모드의 Brook 또는 I-PAC 보드)에 연결한 자작 스틱도
+프로젝트를 포크할 필요가 없습니다.
+
+- **코인과 스타트도 다른 버튼과 같습니다.** `k`는 코인(2초 길게 누르면 테스트 메뉴), `s`는
+  스타트이므로, 패널의 COIN과 START 버튼은 배선한 자리 어디에 있어도 됩니다: `X2_PAD=b8=k,b9=s`.
+  줄에서 다른 역할을 지정하지 않는 한 Back / Select와 Start는 코인과 스타트로 남습니다
+  (`back=-`로 Back을 비울 수 있습니다).
+- **테스트와 서비스**(`t`, `v`)도 운영자 패널용으로 어느 버튼에나 둘 수 있습니다.
+- **SDL에 매핑이 없는 인코더**도 동작합니다. 플레이어가 단순한 조이스틱으로 열어, 햇(없으면 첫 두
+  축)을 스틱으로 쓰고, 버튼을 인코더의 번호대로 `b0`, `b1`, ...로 부릅니다. 열 때 로그에
+  표시됩니다("no gamepad mapping: raw, 12 buttons as b0-b11"). 런처의 *지정*도 이 버튼을
+  읽습니다. 지정을 누른 다음 패널 버튼을 누르세요.
+- **버튼 번호 찾기**: `X2_PADLOG=1`이면 누를 때마다 버튼 이름과 게임에 보내는 내용이 로그에 남습니다.
+- **인코더 두 개, 플레이어 두 명:** `X2_PLAYER1` / `X2_PLAYER2`로 각각을 이름으로 고릅니다
+  (설정 → 컨트롤러에서 목록으로 고를 수 있습니다). `X2_PAD2`로 플레이어 2에게 따로 배치를 줍니다.
+
+`b0`-`b7`에 버튼 여덟 개, `b8`에 COIN, `b9`에 START가 있는 패널로 A C를 B D 위에 두고 KOF XIII를
+하는 경우:
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+RetroArch core에서도 Select와 Start는 같은 방식으로 `back`과 `start`를 따릅니다. 패드의 추가
+버튼에도 이름이 있습니다: `back`, `start`, `misc`(Share / 마이크), 뒷면 패들 `p1`-`p4`.
 
 ## 기판 버튼 번호 {#cabinet-button-numbers}
 

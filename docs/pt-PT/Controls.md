@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # Controlos
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Controls.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-19.** Esta página pode estar desatualizada: a [página em inglês](../Controls.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 ## Teclado (aplicação autónoma) {#keyboard-standalone-app}
 
@@ -35,7 +35,7 @@ separador Teclado: clique numa tecla e prima a nova), guardadas como
 ## Comandos {#pads}
 
 - **Jogadores.** Os comandos correspondem aos jogadores 1-2.
-- **Select / Back.**
+- **Select / Back** (a menos que o `X2_PAD` o atribua a outra coisa; veja [Máquinas e encoders arcade](#cabinets-and-arcade-encoders)):
   - Premido: moeda.
   - Mantido premido 2 s: menu de teste (cada jogo confirma os seus itens com o seu próprio botão: KOF Maximum Impact Regulation A, C nas subpáginas; consulte as páginas dos jogos).
   - Com Start (aplicação autónoma): sair.
@@ -70,7 +70,7 @@ se jogar como na PS3 ou na Xbox 360.
 `X2_PAD=<pad button>=<cabinet buttons>,...` muda o esquema. Vai no ambiente
 ou no `x2.env` da pasta do jogo. No Android, o ecrã de definições da app
 (abra-o a partir do ecrã inicial) escreve por si as predefinições abaixo.
-- **Botões do comando:** `south east west north l1 r1 l2 r2 l3 r3`.
+- **Botões do comando:** `south east west north l1 r1 l2 r2 l3 r3`, e `back start misc p1-p4`; `b0`-`b31` num comando sem esquema conhecido (veja [Máquinas e encoders arcade](#cabinets-and-arcade-encoders)).
 - **Botões da máquina:**
 
 | Valor | Significado |
@@ -78,6 +78,7 @@ ou no `x2.env` da pasta do jogo. No Android, o ecrã de definições da app
 | `a`-`f` | A-D do KOF, mais E F nos dois botões de reserva do painel (SHOT3 e SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | SHOT1-6 da máquina |
 | `t` / `v` | test / service |
+| `k` / `s` | moeda (premido: menu de teste) / Start |
 | `-` | nada |
 
 Vários valores juntos fazem um botão premir vários ao mesmo tempo
@@ -134,6 +135,38 @@ desenhado como enviando A B X Y da esquerda para a direita. Guarda o esquema
 inteiro numa única linha `X2_PAD`.
 
 No RetroArch, os remaps aplicam-se por cima, exatamente como no FBNeo.
+
+### Máquinas e encoders arcade {#cabinets-and-arcade-encoders}
+
+Uma máquina ou um stick feito em casa ligado a um encoder (Zero Delay, Xin-Mo, uma
+placa Brook ou I-PAC em modo comando) não precisa de um fork do projeto:
+
+- **Moeda e Start são botões como os outros.** `k` é moeda (premido 2 s: o menu
+  de teste) e `s` é Start, por isso os botões COIN e START do painel podem ficar
+  onde a cablagem os puser: `X2_PAD=b8=k,b9=s`. Back / Select e Start mantêm
+  moeda e Start a menos que a linha os atribua a outra coisa (`back=-` liberta o Back).
+- **Test e Service** (`t`, `v`) também vão em qualquer botão, para um painel de operador.
+- **Encoders que o SDL não tem mapeados** também funcionam: o player abre-os como
+  um joystick simples, usa o hat (ou os dois primeiros eixos) como stick e chama aos
+  botões `b0`, `b1`, ... pela numeração do encoder. O registo indica-o quando abre
+  um ("no gamepad mapping: raw, 12 buttons as b0-b11"). O *Atribuir* do launcher
+  também os lê: prima Atribuir e depois o botão do painel.
+- **Descubra o número de um botão** com `X2_PADLOG=1`: cada toque regista o nome
+  do botão e o que envia ao jogo.
+- **Dois encoders, dois jogadores:** `X2_PLAYER1` / `X2_PLAYER2` escolhem cada
+  um pelo nome (Definições → Comandos fá-lo a partir de uma lista); `X2_PAD2` dá
+  ao jogador 2 um esquema próprio.
+
+Um painel com oito botões em `b0`-`b7`, COIN em `b8` e START em `b9`, a jogar
+KOF XIII com A C sobre B D:
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+No core do RetroArch, Select e Start seguem `back` e `start` da mesma forma. Os
+botões extra de um comando também têm nome: `back`, `start`, `misc`
+(Share / microfone) e as patilhas traseiras `p1`-`p4`.
 
 ## Números dos botões da máquina {#cabinet-button-numbers}
 

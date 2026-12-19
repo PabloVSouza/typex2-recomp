@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at 94cebc6 -->
+<!-- translated from docs/Debugging.md at e2053f0 -->
 
 # Depuração
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Debugging.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-19.** Esta página pode estar desatualizada: a [página em inglês](../Debugging.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 As variáveis `X2_*` estão no [fim desta página](#switches); antes delas, os
 métodos que encontraram bugs reais.
@@ -12,7 +12,7 @@ métodos que encontraram bugs reais.
 | Sintoma | Onde procurar |
 |---|---|
 | "unimplemented import DLL!Name" | Implemente-a na tabela `hle/*.c` correspondente (`-vv` lista-as todas no carregamento). |
-| "jump to unknown guest address" | Código alcançado apenas através de uma tabela que a descoberta não encontrou. Descubra quem guarda o endereço, ensine o padrão ao `discover.cpp`, ou passe `--entry 0xADDR`. |
+| "jump to unknown guest address" | Código alcançado apenas através de uma tabela que a descoberta não encontrou. Descubra quem guarda o endereço, ensine o padrão ao `discover.rs`, ou passe `--entry 0xADDR`. |
 | Pilha desequilibrada / convenção de chamada errada | Instrumente o C gerado com verificações do esp em torno de cada chamada. |
 | Texturas procedimentais transformam-se em grelhas de 0/255 | O `analyze_flag_exports` não detetou uma função chamada cujas flags o chamador lê (auxiliares x87 do CRT do MSVC). |
 | "the game called DebugBreak" | Muitas vezes, uma verificação `/RTC` do MSVC a falhar (`_RTC_CheckEsp`, `failwithmessage`). Veja o que a verificação compara antes de culpar o HLE. |
@@ -98,7 +98,7 @@ Core Options em vez do `x2.env`.
 | `X2_HEAP_MID=0` | core libretro (ELF): blocos de 4-256 KB do alocador do sistema em vez dos blocos por classe de tamanho, libertáveis, da instância (A/B) |
 | `X2_TOUCH=0/1` | comando tátil no ecrã desligado / ligado |
 | `X2_TOUCH_BUTTONS=neogeo` / `1=a,2=c,5=b,6=d` | botões do comando tátil: sem definir, o esquema do jogo; `neogeo` A B C D em linha (não no SSF4); ou as posições 1-4 (linha de cima) e 5-8 (de baixo), cada uma a premir teclas como em `X2_PAD` |
-| `X2_PAD=south=b,east=ab,...` | botões do comando (south east west north l1 r1 l2 r2 l3 r3) → botões da máquina (qualquer de a-f = A-F do KOF, 1-6 = SHOT1-6 da máquina, t teste, v serviço, `-` para nenhum; cada jogo tem uma predefinição); veja `runtime/src/padmap.h` |
+| `X2_PAD=south=b,east=ab,...` | botões do comando (south east west north l1 r1 l2 r2 l3 r3 back start misc p1-p4, e b0-b31 num comando que o SDL não tem mapeado) → botões da máquina (qualquer de a-f = A-F do KOF, 1-6 = SHOT1-6 da máquina, t teste, v serviço, k moeda (premido: teste), s Start, `-` para nenhum; cada jogo tem uma predefinição, e em todos back = k e start = s); veja `runtime/src/padmap.h` e [Controlos](Controls.md#cabinets-and-arcade-encoders) |
 | `X2_PLAYER1=<name>` / `X2_PLAYER2=<name>` | o comando que cada jogador usa, pelo nome (sem distinguir maiúsculas, bastando que um nome contenha o outro; `x2-player --list-pads` lista-os), ou `keyboard` para nenhum; sem definir, ou não ligado: o 1.º / 2.º ligado. Só no player SDL (o RetroArch atribui ele próprio os comandos às portas) |
 | `X2_PAD2=...` | o esquema do jogador 2 (segundo comando, teclas do jogador 2 no teclado), com a mesma sintaxe de `X2_PAD`, sobre a predefinição do jogo; sem definir: o jogador 2 usa `X2_PAD` |
 | `X2_KEYS=1west=KeyQ,2start=Enter,...` | teclas do teclado (player autónomo): `<player 1 or 2><action>=<key>`, ações up down left right start coin e os botões do comando south east west north l1 r1 l2 r2 l3 r3 (que premem então o que `X2_PAD` indica); teclas com os nomes que os browsers lhes dão (KeyboardEvent.code: KeyA, Digit1, ArrowUp, Numpad4, Semicolon), `-` para nenhuma; altera entradas individuais das predefinições em [Controlos](Controls.md) |
@@ -131,7 +131,7 @@ Core Options em vez do `x2.env`.
 | `X2_TRACE_READS=1` | regista as leituras de ficheiros (encaminhe os offsets para `arc locate`) |
 | `X2_CALL="addr:args"` (+ `X2_POKE`, `X2_CALL_DELAY`) | chama uma função do guest |
 | `X2_GIL=1` | serializa as threads do guest |
-| `X2_RENDERER=gl` / `metal` / `vulkan` | o renderer. Linux e Windows: Vulkan por predefinição no player autónomo e no core do RetroArch (o core obtém as funções Vulkan do RetroArch, `X2_VK_LOAD`, por isso também carrega num computador sem driver Vulkan, onde a opção do core Renderer definida como OpenGL o mantém em GL); `gl` seleciona OpenGL 3.3. Android: Vulkan por predefinição (`gfx/gfx_vk.c`, Vulkan 1.3, shaders compilados pelo glslang; a app, e o core do RetroArch através do driver Vulkan do RetroArch, para o qual muda sozinho quando a troca de driver está ativa); `gl` seleciona OpenGL ES (a app também recorre a ele sem Vulkan 1.3). macOS: Metal por predefinição (`gfx/gfx_metal.m`, app autónoma; GL se não houver dispositivo Metal), `gl` para OpenGL 3.3. Vulkan: `X2_GPUTIME=1` (ms de GPU por frame), `X2_PS_MEDIUMP=0`, `X2_DXT565=0` como em GL. O Vulkan e o Metal também desenham os overlays de FPS e tátil. Metal: os frames de regressão determinísticos coincidem com os de GL pixel a pixel. `X2_DRAWLOG`, `X2_DUMPTEX` (BGRA8 / R8), `X2_SHADERLOG` (imprime MSL) e `X2_UPLOADLOG` funcionam com ele |
+| `X2_RENDERER=gl` / `metal` / `vulkan` | o renderer. Linux e Windows: Vulkan por predefinição no player autónomo e no core do RetroArch (o core obtém as funções Vulkan do RetroArch, `X2_VK_LOAD`, por isso também carrega num computador sem driver Vulkan, onde a opção do core Renderer definida como OpenGL o mantém em GL); `gl` seleciona OpenGL 3.3. Android: Vulkan por predefinição (`gfx/gfx_vk.c`, Vulkan 1.3, shaders compilados para SPIR-V pelo `gfx/glsl_spv.c`; a app, e o core do RetroArch através do driver Vulkan do RetroArch, para o qual muda sozinho quando a troca de driver está ativa); `gl` seleciona OpenGL ES (a app também recorre a ele sem Vulkan 1.3). macOS: Metal por predefinição (`gfx/gfx_metal.m`, app autónoma; GL se não houver dispositivo Metal), `gl` para OpenGL 3.3. Vulkan: `X2_GPUTIME=1` (ms de GPU por frame), `X2_PS_MEDIUMP=0`, `X2_DXT565=0` como em GL. O Vulkan e o Metal também desenham os overlays de FPS e tátil. Metal: os frames de regressão determinísticos coincidem com os de GL pixel a pixel. `X2_DRAWLOG`, `X2_DUMPTEX` (BGRA8 / R8), `X2_SHADERLOG` (imprime MSL) e `X2_UPLOADLOG` funcionam com ele |
 | `X2_VK_VALIDATE=1` | Vulkan, player autónomo (Windows, Linux, a app Android): a camada de validação da Khronos com validação de sincronização, com as mensagens no nosso registo ("vulkan validation ..."; cada id de mensagem no máximo 3 vezes, 500 no total). Precisa da camada: em Windows / Linux, o [Vulkan SDK](https://vulkan.lunarg.com/sdk/home); no Android, a app de debug com `libVkLayer_khronos_validation.so` (da versão `android-binaries` da Khronos) copiado para a sua pasta de dados com `run-as`, e `settings put global enable_gpu_debug_layers 1`, `gpu_debug_app com.typex2.recomp.dev`, `gpu_debug_layers VK_LAYER_KHRONOS_validation` (apague as três depois). Várias vezes mais lento |
 | `X2_VSYNC=1` / `X2_NOPRESENT=1` | apresentação com vsync / nunca apresenta (execuções sem ecrã, janela oculta; acrescente `SDL_AUDIO_DRIVER=dummy` para silêncio) |
 | `X2_BB_SCALE=n` | renderiza o backbuffer a n× (predefinição: o maior múltiplo que cabe em 1280×1024, por isso os jogos de 640×480 ficam a 2×; Gouketsuji 1×, já que constrói os seus sprites à sua própria resolução) |

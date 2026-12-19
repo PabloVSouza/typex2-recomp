@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 94cebc6 -->
+<!-- translated from docs/Known-Issues.md at 6de485e -->
 
 # Problemas conhecidos
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Known-Issues.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-19.** Esta página pode estar desatualizada: a [página em inglês](../Known-Issues.md) é a referência mais precisa e atual. <!-- i18n-notice -->
 
 O que ainda não funciona, ou funciona com alguma ressalva, na versão atual. A
 página de cada jogo tem os detalhes; problemas corrigidos saem desta lista.
@@ -52,7 +52,7 @@ Encontrou algo que não está aqui? Relate nas
   lentos, algumas fases ainda perdem frames nas lutas: 1-7 atrasados a cada 120
   no tablet de teste. Eles vêm de frames ocasionais de 20-30 ms; a thread do
   jogo tem média de 12-13,5 ms, e a GPU de 10-12,5 ms. Com OpenGL (dispositivos
-  sem Vulkan 1.3) algumas fases rodam a 50-55 fps. Sem jogo em rede (link); a
+  sem Vulkan 1.3) algumas fases rodam a 50-55 fps. Testando o novo compilador de shaders do Vulkan, uma execução automática do modo attract no tablet de testes travou durante um carregamento e outra ficou lenta; outras execuções da mesma build foram normais. A causa está sendo investigada (pode não ser o compilador): se acontecer com você, um relato ajuda. Sem jogo em rede (link); a
   faixa de áudio em inglês do vídeo de abertura não está nos arquivos do jogo
   ([detalhes](Game-SSF4-AE.md#known-issues)).
 - **RetroArch no Android, dois botões ao mesmo tempo** (Focus Attack e

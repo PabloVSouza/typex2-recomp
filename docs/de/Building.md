@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at b46d3d6 -->
+<!-- translated from docs/Building.md at 4f5b983 -->
 
 # Aus dem Quellcode bauen
 
@@ -10,10 +10,15 @@ die Runtime und die Spiele aus einem Checkout gebaut.
 
 ## Desktop (macOS, Linux, Windows) {#desktop-macos-linux-windows}
 
+Der Recompiler und seine Werkzeuge sind in Rust: Installieren Sie es zuerst mit [rustup](https://rustup.rs)
+(stable), auf jedem System. CMake ruft für sie cargo auf, daher baut `cmake --build`
+alles wie bisher; `cargo build --release` im Wurzelverzeichnis des Checkouts
+baut nur die Rust-Programme (nach `target/`).
+
 macOS:
 
 ```sh
-brew install capstone sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
+brew install sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
 cmake -S . -B build -G Ninja
 cmake --build build --target x2recomp
 build/recompiler/x2recomp "<game dir>/game.exe" games/kof12/gen
@@ -22,12 +27,12 @@ cmake -S . -B build && cmake --build build
 
 Linux (Ubuntu 24.04; andere Distributionen brauchen dieselben Pakete): Die
 Paketliste steht im `linux`-Job in
-[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). Konfigurieren Sie mit
-`-DX2_FETCH_CAPSTONE=ON`, wenn das capstone des Systems älter als 5 ist. SDL3
-wird aus dem festgelegten Release gebaut, wenn das System keines hat.
+[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). SDL3 wird aus dem
+festgelegten Release gebaut, wenn das System keines hat.
 
 Windows: die CLANG64-Umgebung von MSYS2 mit den Paketen, die im `windows`-Job
-derselben Datei aufgeführt sind. Die Windows-Portierung baut in der CI, hat
+derselben Datei aufgeführt sind, und die MSVC-Toolchain von rustup (CMake findet
+`cargo` in `%USERPROFILE%\.cargo\bin`). Die Windows-Portierung baut in der CI, hat
 aber noch kein Spiel ausgeführt.
 
 Die Spiele werden nach `games/<id>/gen` rekompiliert: `kof12`, `kof13`,
@@ -83,7 +88,11 @@ NDK und SDK, kein Gradle; ein APK für alle Spiele, dazu der RetroArch-Core.
 - `kofarc`: `media.kof` von KOF XIII auflisten und entpacken, wobei
   TXAC-Einträge mit dem Schlüssel `TypeXmulti/txac` des Spiels entschlüsselt
   werden.
-- `lifttest`: Differenztest des Lifters gegen Unicorn.
+- `lifttest`: Differenztest des Lifters gegen Unicorn (über pkg-config
+  installiert). Erzeugen Sie seine Tests aus einem Spiel, dann bauen und starten Sie ihn:
+  `build/recompiler/x2recomp <game.exe> build/lifttest/tests.c`,
+  `cmake -S . -B build && cmake --build build --target lifttest`,
+  `build/tools/lifttest <game.exe> [trials] [filter]`.
 - `fxdump`: die kompilierten D3DX-Effekte in einer Datei auflisten (z. B. in
   einer `game.exe`).
 - `shadertest`: einen Ordner mit gedumpten Shadern offline übersetzen

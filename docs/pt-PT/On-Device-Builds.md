@@ -1,8 +1,8 @@
-<!-- translated from docs/On-Device-Builds.md at 94cebc6 -->
+<!-- translated from docs/On-Device-Builds.md at dbe9f70 -->
 
 # Proposta: compilar os jogos no dispositivo Android
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../On-Device-Builds.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-18.** Esta página pode estar desatualizada: a [página em inglês](../On-Device-Builds.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 **Estado: em aberto, por decidir.** Isto é uma direção possível, não trabalho
 planeado: temos de decidir se é um caminho que queremos seguir. As opiniões são
@@ -19,8 +19,8 @@ resultado e jogá-lo, sem nenhum computador envolvido.
 
 ## O que é preciso {#what-it-takes}
 
-- **O recompilador no Android.** O `x2recomp` (C++20 e Capstone) e as
-  bibliotecas do runtime (runtime, glslang, FFmpeg) compilam para Android sem
+- **O recompilador no Android.** O `x2recomp` (Rust e Capstone) e as
+  bibliotecas do runtime (runtime, FFmpeg) compilam para Android sem
   problemas. O runtime viria pré-compilado na app, pelo que o dispositivo só
   compila o C gerado de cada jogo e faz a ligação.
 - **Um compilador de C no dispositivo.** A app traz clang e lld compilados

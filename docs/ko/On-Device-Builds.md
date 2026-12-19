@@ -1,8 +1,8 @@
-<!-- translated from docs/On-Device-Builds.md at 94cebc6 -->
+<!-- translated from docs/On-Device-Builds.md at dbe9f70 -->
 
 # 제안: Android 기기에서 게임 빌드하기
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../On-Device-Builds.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../On-Device-Builds.md)를 참고하세요. <!-- i18n-notice -->
 
 **상태: 미결, 결정 예정.** 이것은 가능한 방향일 뿐 계획된 작업이 아닙니다.
 이 길을 따를지 결정해야 합니다. 의견은
@@ -19,8 +19,8 @@
 
 ## 필요한 것 {#what-it-takes}
 
-- **Android에서 동작하는 recompiler.** `x2recomp`(C++20과 Capstone)와
-  런타임 라이브러리(runtime, glslang, FFmpeg)는 문제없이 Android용으로
+- **Android에서 동작하는 recompiler.** `x2recomp`(Rust과 Capstone)와
+  런타임 라이브러리(runtime, FFmpeg)는 문제없이 Android용으로
   크로스 컴파일됩니다. 런타임은 미리 빌드된 상태로 앱에 포함되므로, 기기에서는
   각 게임의 생성된 C를 컴파일하고 링크하기만 하면 됩니다.
 - **기기 위의 C 컴파일러.** 앱에 Android용으로 빌드한 clang과 lld를 넣으며,

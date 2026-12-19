@@ -1,8 +1,8 @@
-<!-- translated from docs/On-Device-Builds.md at 94cebc6 -->
+<!-- translated from docs/On-Device-Builds.md at dbe9f70 -->
 
 # 提案：在 Android 设备上构建游戏
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../On-Device-Builds.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../On-Device-Builds.md)。 <!-- i18n-notice -->
 
 **状态：未定，有待决定。** 这是一个可能的方向，而不是已计划的工作：我们需要决定是否要走这条路。欢迎在 [Discord](https://discord.gg/bEQYMsEe9A) 或
 [GitHub issues](https://github.com/PabloVSouza/typex2-recomp/issues) 上发表意见。
@@ -13,7 +13,7 @@
 
 ## 需要什么 {#what-it-takes}
 
-- **Android 上的重编译器。** `x2recomp`（C++20 和 Capstone）以及运行时库（runtime、glslang、FFmpeg）都可以顺利交叉编译到 Android。运行时会以预构建的形式随应用提供，因此设备只需编译每款游戏生成的 C 代码并链接。
+- **Android 上的重编译器。** `x2recomp`（Rust 和 Capstone）以及运行时库（runtime、FFmpeg）都可以顺利交叉编译到 Android。运行时会以预构建的形式随应用提供，因此设备只需编译每款游戏生成的 C 代码并链接。
 - **设备上的 C 编译器。** 应用携带为 Android 构建的 clang 和 lld，大约 150-250 MB（作为应用的一部分，或在首次使用时下载）。Android 不允许应用运行其可写存储中的程序，所以它们以应用原生库的形式提供（APK 中的 `lib*.so`，从原生库文件夹运行），就像 Termux 那样。
 - **加载构建出的内容。** 应用从自己的存储中加载它编译出的游戏库，这是 Android 允许的。
 - **界面。** 启动器的前端大概可以沿用：Tauri 2 可在 Android 上运行。读取游戏文件夹需要广泛的存储访问权限，现有应用已经具备。

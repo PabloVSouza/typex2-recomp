@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at b46d3d6 -->
+<!-- translated from docs/Building.md at 4f5b983 -->
 
 # Compiler depuis les sources
 
@@ -10,10 +10,15 @@ recompilateur, le runtime et les jeux compilés depuis un checkout.
 
 ## Ordinateur (macOS, Linux, Windows) {#desktop-macos-linux-windows}
 
+Le recompilateur et ses outils sont en Rust : installez-le d'abord avec [rustup](https://rustup.rs)
+(stable), sur tous les systèmes. CMake lance cargo pour eux, donc `cmake --build`
+compile tout comme avant ; `cargo build --release` à la racine du checkout ne
+compile que les programmes Rust (dans `target/`).
+
 macOS :
 
 ```sh
-brew install capstone sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
+brew install sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
 cmake -S . -B build -G Ninja
 cmake --build build --target x2recomp
 build/recompiler/x2recomp "<game dir>/game.exe" games/kof12/gen
@@ -22,12 +27,12 @@ cmake -S . -B build && cmake --build build
 
 Linux (Ubuntu 24.04 ; les autres distributions ont besoin des mêmes paquets) :
 voir le job `linux` dans [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
-pour la liste des paquets. Configurez avec `-DX2_FETCH_CAPSTONE=ON` là où le
-capstone du système est antérieur à la version 5. SDL3 est compilé depuis la
-release épinglée quand le système n'en a pas.
+pour la liste des paquets. SDL3 est compilé depuis la release épinglée quand le
+système n'en a pas.
 
 Windows : l'environnement CLANG64 de MSYS2 avec les paquets listés dans le job
-`windows` du même fichier. Le portage Windows se compile en CI mais n'a encore
+`windows` du même fichier, et la toolchain MSVC de rustup (CMake trouve `cargo`
+dans `%USERPROFILE%\.cargo\bin`). Le portage Windows se compile en CI mais n'a encore
 lancé aucun jeu.
 
 Les jeux sont recompilés dans `games/<id>/gen` : `kof12`, `kof13`, `kof13cl`
@@ -85,7 +90,11 @@ RetroArch.
 - `arc` : décompresse `gamediskimg.arc`.
 - `kofarc` : liste et extrait le `media.kof` de KOF XIII, en déchiffrant les
   entrées TXAC avec la clé `TypeXmulti/txac` du jeu.
-- `lifttest` : test différentiel du lifter contre Unicorn.
+- `lifttest` : test différentiel du lifter contre Unicorn (installé avec
+  pkg-config). Générez ses tests à partir d'un jeu, puis compilez-le et lancez-le :
+  `build/recompiler/x2recomp <game.exe> build/lifttest/tests.c`,
+  `cmake -S . -B build && cmake --build build --target lifttest`,
+  `build/tools/lifttest <game.exe> [trials] [filter]`.
 - `fxdump` : liste les effets D3DX compilés d'un fichier (par exemple un
   `game.exe`).
 - `shadertest` : traduit hors ligne un dossier de shaders extraits

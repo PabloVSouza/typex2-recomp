@@ -1,10 +1,27 @@
-<!-- translated from docs/Progress-Log.md at 94cebc6 -->
+<!-- translated from docs/Progress-Log.md at e2053f0 -->
 
 # 진행 기록
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Progress-Log.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-19 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Progress-Log.md)를 참고하세요. <!-- i18n-notice -->
 
 마일스톤을 최신순으로 정리했습니다. 자세한 내용은 `git log`에 있습니다.
+
+## 2026-12-19: 포크 없이 기판과 아케이드 인코더 지원 {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
+
+- 한 포크가 자기 스틱에 맞추려고 입력 코드를 고쳤습니다. 이제는 코드를 바꾸지 않아도 버튼 배치로 어떤 기판에든 맞출 수 있습니다. `X2_PAD`는 코인(`k`)과 스타트(`s`)를 대상으로 받고, back, start, misc와 뒷면 패들 네 개를 배치하며, SDL에 게임패드 매핑이 없는 컨트롤러의 버튼을 `b0`-`b31`로 부릅니다. 그런 컨트롤러는 단순한 조이스틱으로 열립니다(햇이나 첫 축들이 스틱). 매핑이 있는 게임패드의 원시 버튼은 `X2_PAD`가 이름을 댄 경우에만, 그리고 같은 입력에 대해 SDL이 게임패드 버튼을 보고하지 않을 때만 셉니다.
+- RetroArch core에서는 Select와 Start가 같은 배치의 `back`과 `start`를 따릅니다. 런처의 배치 편집기에 코인과 스타트 줄이 생겼고, 지정으로 원시 버튼도 읽습니다.
+
+## 2026-12-18: 자체 GLSL → SPIR-V 컴파일러, 빌드에서 C++가 사라짐 {#2026-12-18-our-own-glsl-spir-v-compiler-no-c-left-in-the-build}
+
+- `gfx/glsl_spv.c`(C로 약 2,700줄)가 Vulkan 백엔드에서 glslang을 대신합니다. 우리 변환기와 백엔드 자체 셰이더가 쓰는 GLSL 부분 집합(std140 / std430 블록, push constant, 그림자 샘플러를 포함한 샘플러, 구조화된 제어 흐름, 호출 위치에 펼치는 사용자 함수, 상수 접기)을 위한 전처리기, 파서, SPIR-V 1.3 생성기입니다. 빌드는 더 이상 우리 C++를 컴파일하지 않습니다. 루트 프로젝트는 C만 쓰고, Android core는 libc++를 링크하지 않습니다(SDL은 Android에서 자체 C++ 파일 몇 개를 아직 컴파일합니다).
+- glslang과 오프라인으로 대조했습니다. 14개 게임에서 덤프한 모든 셰이더(와 백엔드의 DXT·오버레이 셰이더)를 모든 define 조합으로, 모듈 3,143개: 모두 `spirv-val --target-env vulkan1.1`을 통과하며, 연산 수도 glslang(출력을 인라인한 뒤)과 일치합니다. 예외는 부작용 없는 `?:`에 쓰는 select뿐입니다. RelaxedPrecision 장식도 mediump 변형의 모든 산술 연산에서 glslang과 일치합니다.
+- 태블릿(Vulkan)에서 KOF XII, XIII, XIII Climax, BlazBlue CS, KOF MI RA, KOF 2002 UM이 컴파일 실패 없이 어트랙트 모드를 돌립니다. KOF MI RA의 무비는 GL 렌더러와 일치합니다. SPIR-V 캐시는 `vk-spv.pack`이 되었습니다(예전 glslang 캐시는 로드할 때 지워집니다).
+
+## 2026-12-18: Rust로 옮긴 리컴파일러 {#2026-12-18-the-recompiler-in-rust}
+
+- `x2recomp`(C++ 2,300줄)와 C++ 도구(`arc`, `kofarc`, `lifttest`)가 이제 Rust이며, 저장소 최상위의 Cargo 워크스페이스 하나에 들어 있습니다(런처는 별도 Cargo 프로젝트로 남습니다). 프로젝트의 언어는 C(런타임)와 Rust(리컴파일러, 도구, 런처 백엔드), 그리고 런처 프런트엔드의 TypeScript입니다. Vulkan을 위해 런타임에 링크되는 glslang이 남은 유일한 C++이며, 서드파티입니다.
+- 줄 단위 이식입니다. Capstone은 원시 C API로(`capstone-sys`, 포함된 Capstone 5.0.6을 소스에서 빌드), 같은 맵과 집합을 같은 순서로, 같은 형식 문자열로. 같은 Capstone에 링크한 C++ 빌드와 대조했습니다. 게임과 런처 실행 파일 13개 모두 `gen/` 출력이 바이트 단위로 같고(`--no-natives`와 `--entry`로도), lifter 테스트 생성기는 같은 `tests.c`를 쓰며, `lifttest`는 SSF4 AE의 테스트 2,362개에서 같은 무작위 입력에 같은 결과를 냅니다(`std::mt19937`도 이식). 예전 Homebrew Capstone 5.0.9 빌드가 만든 `gen/` 폴더와도 같습니다.
+- `kofarc`는 예전처럼 런타임의 `txac.c`로 TXAC를 복호화하고 키를 스스로 찾습니다(MSVC에서 `dirent.h` 없이). `arc`는 `flate2`로 압축을 풉니다. CMake가 프로그램마다 cargo를 실행하고 원래 경로(`build/recompiler/x2recomp`, `build/tools/arc` 등)로 복사하므로 키트, CI, 문서의 경로는 그대로입니다. `X2_FETCH_CAPSTONE`과 Capstone 패키지는 없어졌습니다.
 
 ## 2026-12-17: 기본값이 된 콘솔 컨트롤러 배치 {#2026-12-17-console-controller-layouts-by-default}
 

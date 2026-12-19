@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 94cebc6 -->
+<!-- translated from docs/Known-Issues.md at 6de485e -->
 
 # Problèmes connus
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Known-Issues.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-19.** Cette page n'est peut-être pas à jour : la [page en anglais](../Known-Issues.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 Ce qui ne fonctionne pas encore, ou fonctionne avec une réserve, dans la
 version actuelle. La page de chaque jeu donne les détails ; les problèmes
@@ -58,7 +58,7 @@ pas ? Signalez-le dans les
   sur 120 sur la tablette de test. Elles viennent de frames occasionnelles de
   20-30 ms ; le thread du jeu tourne en moyenne à 12-13,5 ms, et le GPU à
   10-12,5 ms. Avec OpenGL (appareils sans Vulkan 1.3), quelques niveaux
-  tournent à 50-55 fps. Pas de jeu en réseau (link) ; la piste audio anglaise
+  tournent à 50-55 fps. En testant le nouveau compilateur de shaders Vulkan, une exécution scriptée du mode attract sur la tablette de test s'est figée pendant un chargement et une autre a ralenti ; d'autres exécutions du même build se sont bien passées. La cause est à l'étude (ce n'est peut-être pas le compilateur) : si cela vous arrive, un rapport aide. Pas de jeu en réseau (link) ; la piste audio anglaise
   de la vidéo d'introduction n'est pas dans les fichiers du jeu
   ([détails](Game-SSF4-AE.md#known-issues)).
 - **RetroArch sur Android, deux boutons à la fois** (le Focus Attack et les

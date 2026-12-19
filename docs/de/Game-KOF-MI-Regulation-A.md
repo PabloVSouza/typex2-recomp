@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 2a9dc93 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **Übersetzung vom Stand 2026-12-15.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-MI-Regulation-A.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-18.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-MI-Regulation-A.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![The King of Fighters: Maximum Impact Regulation A, in typex2-recomp](../images/kofmira.jpg)
 
@@ -33,7 +33,7 @@ Spielordner, das beim Start wieder gelesen wird.
   überschreiten. Gegen die Uhr des Bildschirms liefen dabei ab und zu zwei Frames
   direkt hintereinander: Auf Android kam ein Drittel der Frames in den
   Auswahlbildschirmen und der Szene vor dem Kampf zu spät (12-17 von 120 nach der
-  Korrektur). Ein Byte-Patch in `lift.cpp` lässt es einen Frame pro Durchlauf
+  Korrektur). Ein Byte-Patch in `lift.rs` lässt es einen Frame pro Durchlauf
   ausführen.
 
 - **C-Runtime als DLL.** Es bindet `MSVCR80.dll` ein, statt die CRT in der

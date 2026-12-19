@@ -1,11 +1,11 @@
-<!-- translated from docs/Porting-a-Game.md at 94cebc6 -->
+<!-- translated from docs/Porting-a-Game.md at 4f5b983 -->
 
 # Portar um jogo
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Porting-a-Game.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-18.** Esta página pode estar desatualizada: a [página em inglês](../Porting-a-Game.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 Eis o que foi preciso para portar os seis jogos suportados, passo a passo.
-Tenha presentes as [regras do projeto](../../CLAUDE.md): apenas C / C++, nada
+Tenha presentes as [regras do projeto](../../CLAUDE.md): apenas as linguagens do projeto (C, Rust, TypeScript, shell), nada
 protegido por direitos de autor no git, e nunca escrever na pasta do jogo.
 
 ## 1. Recompilar {#1-recompile}

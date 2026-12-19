@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at 94cebc6 -->
+<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-SSF4-AE.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-SSF4-AE.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する Super Street Fighter IV Arcade Edition](../images/ssf4ae.jpg)
 
@@ -51,7 +51,7 @@ X2_PAD=l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6
 - **ネットワーク。** Winsock のスタブはネットワークが切断されていると報告します。この
   ビルドは "stand-alone" ビルドなので、通信対戦はオフです。
 - **フレームリミッター。** ゲームは 1/60 s が経つまで `QueryPerformanceCounter` で空回り
-  します。RetroArch 自身のクロックと競合してフレームを落としていたため、`lift.cpp` の
+  します。RetroArch 自身のクロックと競合してフレームを落としていたため、`lift.rs` の
   バイトパッチでこの空回りを飛ばします。
 - **オーディオスレッド。** オーディオミキサーは TIME_CRITICAL の優先度で動きます。
   `SetThreadPriority` を尊重するとビッグコアに載るので、メインスレッドがそのロックを待つ

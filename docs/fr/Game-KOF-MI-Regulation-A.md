@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-MI-Regulation-A.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-18.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-MI-Regulation-A.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![The King of Fighters: Maximum Impact Regulation A, en fonctionnement dans typex2-recomp](../images/kofmira.jpg)
 
@@ -33,7 +33,7 @@ avec A, rien ne se passe. SAVE&EXIT écrit les réglages dans
   dépassent 1000. Face à l'horloge de l'écran, cela exécutait de temps en
   temps deux frames d'affilée : sur Android, un tiers des frames des écrans
   de sélection et de la scène d'avant-combat arrivaient en retard (12-17 sur
-  120 après la correction). Un patch d'octets dans `lift.cpp` lui fait
+  120 après la correction). Un patch d'octets dans `lift.rs` lui fait
   exécuter une frame par passage.
 
 - **Le runtime C en DLL.** Il lie `MSVCR80.dll` au lieu d'embarquer la CRT

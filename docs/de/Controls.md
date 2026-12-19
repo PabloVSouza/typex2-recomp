@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # Steuerung
 
-> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Controls.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-19.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Controls.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ## Tastatur (eigenständige App) {#keyboard-standalone-app}
 
@@ -34,7 +34,7 @@ Taste anklicken, die neue drücken), gespeichert als `X2_KEYS` (siehe
 ## Pads {#pads}
 
 - **Spieler.** Pads werden den Spielern 1-2 zugeordnet.
-- **Select / Back.**
+- **Select / Back** (sofern `X2_PAD` die Taste nicht anders belegt; siehe [Automaten und Arcade-Encoder](#cabinets-and-arcade-encoders)):
   - Gedrückt: Münze.
   - 2 s gehalten: Testmenü (jedes Spiel bestätigt seine Einträge mit seiner eigenen Taste: KOF Maximum Impact Regulation A mit C in den Unterseiten; siehe die Spielseiten).
   - Mit Start (eigenständige App): beenden.
@@ -69,7 +69,7 @@ es sich so spielt wie auf PS3 oder Xbox 360.
 `X2_PAD=<pad button>=<cabinet buttons>,...` ändert die Belegung. Die Zeile gehört in die
 Umgebung oder in die `x2.env` des Spielordners. Unter Android schreibt der Einstellungsbildschirm
 der App (vom Startbildschirm aus zu öffnen) die Voreinstellungen unten für Sie.
-- **Pad-Tasten:** `south east west north l1 r1 l2 r2 l3 r3`.
+- **Pad-Tasten:** `south east west north l1 r1 l2 r2 l3 r3` sowie `back start misc p1-p4`; `b0`-`b31` an einem Controller ohne bekanntes Layout (siehe [Automaten und Arcade-Encoder](#cabinets-and-arcade-encoders)).
 - **Automatentasten:**
 
 | Wert | Bedeutung |
@@ -77,6 +77,7 @@ der App (vom Startbildschirm aus zu öffnen) die Voreinstellungen unten für Sie
 | `a`-`f` | A-D von KOF, dazu E F auf den beiden freien Tasten des Panels (SHOT3 und SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | Automatentasten SHOT1-6 |
 | `t` / `v` | Test / Service |
+| `k` / `s` | Münze (gehalten: Testmenü) / Start |
 | `-` | nichts |
 
 Mehrere Werte zusammen lassen eine Taste mehrere auf einmal drücken
@@ -132,6 +133,40 @@ Stick, und *Belegung dieses Spiels verwenden* legt die Tasten des Spiels auf sei
 ganze Belegung wird als eine `X2_PAD`-Zeile gespeichert.
 
 In RetroArch gelten Remaps zusätzlich, genau wie bei FBNeo.
+
+### Automaten und Arcade-Encoder {#cabinets-and-arcade-encoders}
+
+Ein Automat oder ein selbstgebauter Stick an einem Encoder (Zero Delay, Xin-Mo, eine
+Brook- oder I-PAC-Platine im Gamepad-Modus) braucht keinen Fork des Projekts:
+
+- **Münze und Start sind Tasten wie alle anderen.** `k` ist Münze (2 s gehalten:
+  das Testmenü) und `s` Start, also können die COIN- und START-Tasten des Panels
+  liegen, wo die Verkabelung sie hinlegt: `X2_PAD=b8=k,b9=s`. Back / Select und
+  Start bleiben Münze und Start, sofern die Zeile sie nicht anders belegt
+  (`back=-` gibt Back frei).
+- **Test und Service** (`t`, `v`) lassen sich ebenfalls auf jede Taste legen, für ein Bedienpanel.
+- **Encoder, für die SDL keine Zuordnung hat,** funktionieren trotzdem: Der Player
+  öffnet sie als einfachen Joystick, nimmt den Hat (oder die ersten beiden Achsen)
+  als Stick und nennt ihre Tasten `b0`, `b1`, ... so, wie der Encoder sie
+  nummeriert. Das Log meldet es beim Öffnen ("no gamepad mapping: raw, 12 buttons
+  as b0-b11"). *Zuweisen* im Launcher liest sie auch: Zuweisen drücken, dann die
+  Taste am Panel.
+- **Die Nummer einer Taste finden** Sie mit `X2_PADLOG=1`: Jeder Druck loggt den
+  Namen der Taste und was sie an das Spiel sendet.
+- **Zwei Encoder, zwei Spieler:** `X2_PLAYER1` / `X2_PLAYER2` wählen jeden per
+  Namen (Einstellungen → Controller tut das aus einer Liste); `X2_PAD2` gibt
+  Spieler 2 ein eigenes Layout.
+
+Ein Panel mit acht Tasten auf `b0`-`b7`, COIN auf `b8` und START auf `b9`, für
+KOF XIII mit A C über B D:
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+Im RetroArch-Core folgen Select und Start ebenso `back` und `start`. Die
+zusätzlichen Tasten eines Pads haben auch Namen: `back`, `start`, `misc`
+(Share / Mikrofon) und die Paddles `p1`-`p4`.
 
 ## Nummern der Automatentasten {#cabinet-button-numbers}
 

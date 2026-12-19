@@ -1,8 +1,8 @@
-<!-- translated from docs/Architecture.md at 94cebc6 -->
+<!-- translated from docs/Architecture.md at dbe9f70 -->
 
 # 아키텍처
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Architecture.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Architecture.md)를 참고하세요. <!-- i18n-notice -->
 
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
@@ -11,15 +11,15 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
               JVS I/O, GL renderer; SDL3 or libretro platform layer
 ```
 
-## Recompiler (`recompiler/`, C++20, capstone) {#recompiler-recompiler-c20-capstone}
+## Recompiler (`recompiler/`, Rust, Capstone) {#recompiler-recompiler-rust-capstone}
 
-1. **탐색(Discovery)** (`discover.cpp`). 진입점, export, 재배치된 코드 포인터,
+1. **탐색(Discovery)** (`discover.rs`). 진입점, export, 재배치된 코드 포인터,
    알려진 테이블 패턴에서 시작하는 재귀 하강으로 모든 함수를 찾습니다.
    - MSVC CRT `_trandisp` 디스크립터는 진입점이 됩니다.
    - 알려진 함수 사이의 빈 공간은 후보로서 각각 한 번씩 시도합니다.
    - 그래도 탐색이 놓친 코드는 실행 중에 "jump to unknown guest address"로
      나타납니다. `--entry 0xADDR`를 넘기거나, 탐색에 그 패턴을 가르치세요.
-2. **리프팅(Lifting)** (`lift.cpp`). 각 x86 함수는 C 함수 하나가 됩니다.
+2. **리프팅(Lifting)** (`lift.rs`, SSE와 MMX는 `lift_vec.rs`). 각 x86 함수는 C 함수 하나가 됩니다.
    - **레지스터와 플래그.** 범용 레지스터와 EFLAGS는 C 지역 변수이며,
      컴파일러가 쓰이지 않는 플래그 계산을 제거합니다.
    - **FPU와 벡터.** x87은 double로 모델링하고, SSE와 MMX는 union을 사용합니다.
@@ -51,7 +51,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | 스레드, 동기화, 간접 호출용 디스패처 | `thread.c`, `dispatch.c`, `hle/k32_sync.c` |
 | Win32 | `hle/k32_*.c`, `hle/user32.c`, `hle/gdi32.c`, ... |
 | Direct3D 9, D3DX, effect | `hle/d3d9.c`, `hle/d3dx9.c`, `hle/d3dx_effect.c`, `gfx/fx.c` |
-| shader 변환 | `gfx/sm3_glsl.c`(bytecode → GLSL), `gfx/d3dasm.c`(어셈블리, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c`(HLSL 소스) |
+| shader 변환 | `gfx/sm3_glsl.c` (bytecode → GLSL / MSL / Vulkan GLSL), `gfx/d3dasm.c`(어셈블리, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c`(HLSL 소스), `gfx/glsl_spv.c`(Vulkan GLSL → SPIR-V, 외부 컴파일러 없음) |
 | 고정 기능 파이프라인 | `gfx/ffp.c`: FVF → 정점 선언, 정점 형식과 텍스처 스테이지 상태 → 생성된 vs_2_0 / ps_2_0 bytecode(`hle/d3d9.c`에서 상태별로 캐시). 그 상수는 예약된 레지스터(c248-c252, ps c222)에 있으며, 게임 자체의 다음 shader draw 전에 게임의 원래 값으로 복원됩니다 |
 | 렌더러 | `gfx/gfx_gl*.c`: 게스트가 프레임마다 기록한 명령을 플랫폼 스레드에서 재생 |
 | 사운드, 동영상 | `hle/dsound.c`, `hle/dmusic.c`(MIDI 음악), `hle/xact.c`, `hle/dshow.c`, `video_ffmpeg.c` |

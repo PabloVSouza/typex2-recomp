@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at a584370 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **2026-12-11 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Samurai-Shodown-EoD.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Samurai-Shodown-EoD.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Samurai Shodown: Edge of Destiny](../images/sse.jpg)
 
@@ -53,7 +53,7 @@ RetroArch 모두 60 fps입니다. 런처와 Android 앱에 들어 있습니다. 
 - **I/O 보드 시작.** 흔한 `game.exe` 사본에서는 보드 폴링을 설정하는 호출(`main`의
   0x40117a)과 첫 응답을 기다리는 부분이 NOP로 바뀌어 있어, `main`이 폴링 전에
   스위치를 읽었고 게임은 늘 SD로 돌았습니다. 리컴파일러는 그 바이트를 알아보면
-  원래 명령을 되돌려 놓습니다(`lift.cpp`의 `kPatches`).
+  원래 명령을 되돌려 놓습니다(`lift.rs`의 `PATCHES`).
 - **`.X` 메시.** 스테이지는 `.X` 메시입니다: `D3DXLoadMeshFromXInMemory`가 바이너리
   `.X` 파일(템플릿, 법선, 텍스처 좌표, 정점 색, 머티리얼, `DeclData`)을
   `ID3DXMesh`로 읽고, 게임은 그 `DrawSubset`을 호출합니다(`hle/d3dx_mesh.c`).

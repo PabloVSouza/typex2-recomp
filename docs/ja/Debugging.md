@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at 94cebc6 -->
+<!-- translated from docs/Debugging.md at e2053f0 -->
 
 # デバッグ
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Debugging.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-19 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Debugging.md)を参照してください。 <!-- i18n-notice -->
 
 `X2_*` スイッチは [このページの最後](#switches) にあります。その前に、実際のバグを見つけた方法を紹介します。
 
@@ -11,7 +11,7 @@
 | 症状 | 調べる場所 |
 |---|---|
 | "unimplemented import DLL!Name" | 対応する `hle/*.c` のテーブルに実装します（`-vv` で読み込み時にすべて一覧表示されます）。 |
-| "jump to unknown guest address" | 検出処理が見落としたテーブル経由でしか到達しないコードです。そのアドレスを格納している箇所を見つけ、`discover.cpp` にそのパターンを教えるか、`--entry 0xADDR` を渡します。 |
+| "jump to unknown guest address" | 検出処理が見落としたテーブル経由でしか到達しないコードです。そのアドレスを格納している箇所を見つけ、`discover.rs` にそのパターンを教えるか、`--entry 0xADDR` を渡します。 |
 | スタックの不整合 / 呼び出し規約の誤り | 生成された C の各呼び出しの前後に esp のチェックを仕込みます。 |
 | プロシージャルなテクスチャが 0/255 の格子になる | 呼び出し元がそのフラグを読む呼び出し先を `analyze_flag_exports` が見落としています（MSVC CRT の x87 ヘルパー）。 |
 | "the game called DebugBreak" | 多くの場合、MSVC `/RTC` のチェックの失敗です（`_RTC_CheckEsp`、`failwithmessage`）。HLE を疑う前に、そのチェックが何を比較しているかを見てください。 |
@@ -83,7 +83,7 @@ Core Options から受け取ります。
 | `X2_HEAP_MID=0` | libretro core（ELF）: 4-256 KB のブロックを、インスタンスの解放可能なサイズクラス別チャンクではなくシステムのアロケーターから確保（A/B） |
 | `X2_TOUCH=0/1` | 画面上のタッチパッドをオフ / オン |
 | `X2_TOUCH_BUTTONS=neogeo` / `1=a,2=c,5=b,6=d` | タッチパッドのボタン: 未設定ならゲームの配置。`neogeo` は A B C D を 1 列に（SSF4 以外）。またはスロット 1-4（上段）と 5-8（下段）がそれぞれ `X2_PAD` と同じ書き方でキーを押します |
-| `X2_PAD=south=b,east=ab,...` | ゲームパッドのボタン（south east west north l1 r1 l2 r2 l3 r3）→ 筐体のボタン（a-f のいずれか = KOF の A-F、1-6 = 筐体の SHOT1-6、t テスト、v サービス、`-` はなし。ゲームごとにデフォルトがあります）。`runtime/src/padmap.h` を参照 |
+| `X2_PAD=south=b,east=ab,...` | ゲームパッドのボタン（south east west north l1 r1 l2 r2 l3 r3 back start misc p1-p4。SDL にマッピングのないコントローラーでは b0-b31）→ 筐体のボタン（a-f のいずれか = KOF の A-F、1-6 = 筐体の SHOT1-6、t テスト、v サービス、k コイン（長押しでテスト）、s スタート、`-` はなし。ゲームごとにデフォルトがあり、どのゲームでも back = k、start = s）。`runtime/src/padmap.h` と[操作](Controls.md#cabinets-and-arcade-encoders)を参照 |
 | `X2_PLAYER1=<name>` / `X2_PLAYER2=<name>` | 各プレイヤーが使うコントローラーを名前で指定（大文字小文字は無視、どちらかの名前がもう一方を含めば一致。`x2-player --list-pads` で一覧表示）。`keyboard` ならコントローラーなし。未設定または未接続の場合: 1 台目 / 2 台目に接続されたもの。SDL プレイヤーのみ（RetroArch はコントローラーを自分でポートに割り当てます） |
 | `X2_PAD2=...` | プレイヤー 2 の配置（2 台目のコントローラー、キーボードのプレイヤー 2 のキー）。書き方は `X2_PAD` と同じで、ゲームのデフォルトに上書きします。未設定の場合、プレイヤー 2 は `X2_PAD` を使います |
 | `X2_KEYS=1west=KeyQ,2start=Enter,...` | キーボードのキー（スタンドアロンプレイヤー）: `<player 1 or 2><action>=<key>`。アクションは up down left right start coin と、パッドのボタン south east west north l1 r1 l2 r2 l3 r3（その場合 `X2_PAD` で指定したものを押します）。キーはブラウザーでの名前（KeyboardEvent.code: KeyA、Digit1、ArrowUp、Numpad4、Semicolon）、`-` はなし。[操作](Controls.md) のデフォルトの個々の項目を変更します |
@@ -116,7 +116,7 @@ Core Options から受け取ります。
 | `X2_TRACE_READS=1` | ファイルの読み込みをログに出します（オフセットを `arc locate` にパイプ） |
 | `X2_CALL="addr:args"`（+ `X2_POKE`、`X2_CALL_DELAY`） | ゲストの関数を呼び出します |
 | `X2_GIL=1` | ゲストスレッドを直列化します |
-| `X2_RENDERER=gl` / `metal` / `vulkan` | レンダラー。Linux と Windows: スタンドアロンプレイヤーと RetroArch の core では Vulkan がデフォルト（core は Vulkan の関数を RetroArch から受け取るので（`X2_VK_LOAD`）、Vulkan ドライバーのないコンピューターでも読み込めます。その場合は core オプションの Renderer を OpenGL にすると GL のままになります）。`gl` は OpenGL 3.3 を選びます。Android: Vulkan がデフォルト（`gfx/gfx_vk.c`、Vulkan 1.3、シェーダーは glslang でコンパイル。アプリと、RetroArch の Vulkan ドライバー経由の RetroArch core。ドライバーの切り替えがオンなら core が自分で切り替えます）。`gl` は OpenGL ES を選びます（Vulkan 1.3 がない場合、アプリもこれにフォールバックします）。macOS: Metal がデフォルト（`gfx/gfx_metal.m`、スタンドアロンアプリ。Metal デバイスがなければ GL）、`gl` で OpenGL 3.3。Vulkan: `X2_GPUTIME=1`（フレームごとの GPU の ms）、`X2_PS_MEDIUMP=0`、`X2_DXT565=0` は GL と同様です。Vulkan と Metal も FPS とタッチのオーバーレイを描画します。Metal: 決定的なリグレッション用フレームは GL とピクセル単位で一致します。`X2_DRAWLOG`、`X2_DUMPTEX`（BGRA8 / R8）、`X2_SHADERLOG`（MSL を表示）、`X2_UPLOADLOG` も使えます |
+| `X2_RENDERER=gl` / `metal` / `vulkan` | レンダラー。Linux と Windows: スタンドアロンプレイヤーと RetroArch の core では Vulkan がデフォルト（core は Vulkan の関数を RetroArch から受け取るので（`X2_VK_LOAD`）、Vulkan ドライバーのないコンピューターでも読み込めます。その場合は core オプションの Renderer を OpenGL にすると GL のままになります）。`gl` は OpenGL 3.3 を選びます。Android: Vulkan がデフォルト（`gfx/gfx_vk.c`、Vulkan 1.3、シェーダーは `gfx/glsl_spv.c` で SPIR-V にコンパイル。アプリと、RetroArch の Vulkan ドライバー経由の RetroArch core。ドライバーの切り替えがオンなら core が自分で切り替えます）。`gl` は OpenGL ES を選びます（Vulkan 1.3 がない場合、アプリもこれにフォールバックします）。macOS: Metal がデフォルト（`gfx/gfx_metal.m`、スタンドアロンアプリ。Metal デバイスがなければ GL）、`gl` で OpenGL 3.3。Vulkan: `X2_GPUTIME=1`（フレームごとの GPU の ms）、`X2_PS_MEDIUMP=0`、`X2_DXT565=0` は GL と同様です。Vulkan と Metal も FPS とタッチのオーバーレイを描画します。Metal: 決定的なリグレッション用フレームは GL とピクセル単位で一致します。`X2_DRAWLOG`、`X2_DUMPTEX`（BGRA8 / R8）、`X2_SHADERLOG`（MSL を表示）、`X2_UPLOADLOG` も使えます |
 | `X2_VK_VALIDATE=1` | Vulkan、スタンドアロンプレイヤー（Windows、Linux、Android アプリ）: 同期検証付きの Khronos のバリデーションレイヤーを使い、そのメッセージをこちらのログに出します（"vulkan validation ..."。メッセージ ID ごとに最大 3 回、全体で 500 件）。レイヤーが必要です: Windows / Linux では [Vulkan SDK](https://vulkan.lunarg.com/sdk/home)。Android ではデバッグ版アプリで、`libVkLayer_khronos_validation.so`（Khronos の `android-binaries` リリース）を `run-as` でそのデータフォルダにコピーし、`settings put global enable_gpu_debug_layers 1`、`gpu_debug_app com.typex2.recomp.dev`、`gpu_debug_layers VK_LAYER_KHRONOS_validation` を設定します（終わったら 3 つとも削除）。数倍遅くなります |
 | `X2_VSYNC=1` / `X2_NOPRESENT=1` | 垂直同期した表示 / 一切表示しない（ヘッドレス実行、非表示のウィンドウ。無音にするには `SDL_AUDIO_DRIVER=dummy` を追加） |
 | `X2_BB_SCALE=n` | バックバッファを n 倍で描画します（デフォルト: 1280×1024 に収まる最大の倍率なので、640×480 のゲームは 2 倍。Gouketsuji は自身の解像度でスプライトを組み立てるので 1 倍） |

@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 94cebc6 -->
+<!-- translated from docs/Known-Issues.md at 6de485e -->
 
 # 已知问题
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Known-Issues.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Known-Issues.md)。 <!-- i18n-notice -->
 
 当前版本中尚不能工作、或能工作但有附加条件的内容。每款游戏的页面上有详细说明；
 已修复的问题会从这个列表中移除。发现了这里没有列出的问题？请在
@@ -43,7 +43,7 @@
 - **Super Street Fighter IV Arcade Edition：** 在较慢的 Android 设备上，部分场地的
   对战仍会掉帧：在测试平板上每 120 帧有 1-7 帧延迟。这些来自偶尔出现的
   20-30 ms 帧；游戏线程平均 12-13.5 ms，GPU 平均 10-12.5 ms。使用 OpenGL 时
-  （没有 Vulkan 1.3 的设备），少数场地以 50-55 fps 运行。不支持联机对战；开场
+  （没有 Vulkan 1.3 的设备），少数场地以 50-55 fps 运行。测试新的 Vulkan shader 编译器时，测试平板上一次脚本驱动的演示模式运行在加载时卡住，另一次变慢；同一构建的其他运行都正常。原因仍在调查（不一定是编译器）：如果你遇到这种情况，欢迎报告。不支持联机对战；开场
   影片的英语音轨不在游戏文件中
   （[详情](Game-SSF4-AE.md#known-issues)）。
 - **Android 上的 RetroArch，同时按两个键**（SSF4 的 Focus Attack 和投技）：

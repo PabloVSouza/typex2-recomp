@@ -1,8 +1,8 @@
-<!-- translated from docs/On-Device-Builds.md at 94cebc6 -->
+<!-- translated from docs/On-Device-Builds.md at dbe9f70 -->
 
 # Vorschlag: Spiele auf dem Android-Gerät bauen
 
-> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../On-Device-Builds.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-18.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../On-Device-Builds.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 **Status: offen, noch zu entscheiden.** Dies ist eine mögliche Richtung, keine
 geplante Arbeit: Wir müssen entscheiden, ob wir diesen Weg gehen wollen.
@@ -19,8 +19,8 @@ Ergebnis kompilieren und es spielen, ganz ohne Computer.
 
 ## Was es braucht {#what-it-takes}
 
-- **Der Recompiler auf Android.** `x2recomp` (C++20 und Capstone) und die
-  Runtime-Bibliotheken (Runtime, glslang, FFmpeg) lassen sich problemlos für
+- **Der Recompiler auf Android.** `x2recomp` (Rust und Capstone) und die
+  Runtime-Bibliotheken (Runtime, FFmpeg) lassen sich problemlos für
   Android cross-kompilieren. Die Runtime würde vorgebaut in der App
   mitgeliefert, sodass das Gerät nur den generierten C-Code jedes Spiels
   kompiliert und linkt.

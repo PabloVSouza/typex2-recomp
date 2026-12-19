@@ -1,4 +1,4 @@
-<!-- translated from docs/Contributing.md at b46d3d6 -->
+<!-- translated from docs/Contributing.md at 4f5b983 -->
 
 # Mitwirken
 
@@ -73,9 +73,10 @@ verletzt, wird nicht gemergt.
   Programmdateien, Assets, Dumps, kein generierter Code (`games/*/gen/`) und
   keine Entschlüsselungsschlüssel. Screenshots eines laufenden Spiels sind in
   der Dokumentation erlaubt.
-- **Kein Python**, nirgends, auch nicht in Skripten. Recompiler und Werkzeuge
-  sind C++20, die Runtime C, der Launcher Rust und TypeScript; Shell ist für
-  kleine Skripte in Ordnung.
+- **Bleiben Sie bei den Sprachen des Projekts**: C für die Runtime, Rust für
+  den Recompiler, seine Werkzeuge und das Back-End des Launchers, TypeScript für
+  das Front-End des Launchers, Shell für Skripte. Fragen Sie, bevor Sie eine
+  weitere Sprache einführen, auch für Skripte.
 - **Die drei Renderer bleiben gleich.** Ein Rendering-Feature oder eine
   Korrektur geht zusammen in Metal, Vulkan und OpenGL / GLES, im selben Pull
   Request.

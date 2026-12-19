@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at b46d3d6 -->
+<!-- translated from docs/Building.md at 4f5b983 -->
 
 # ソースからのビルド
 
@@ -9,10 +9,15 @@
 
 ## デスクトップ（macOS、Linux、Windows） {#desktop-macos-linux-windows}
 
+リコンパイラーとそのツールは Rust です。どのシステムでも、まず [rustup](https://rustup.rs)（stable）で
+Rust を入れてください。CMake がそれらのために cargo を実行するので、`cmake --build` で以前どおり
+すべてビルドされます。チェックアウトの最上位で `cargo build --release` を実行すると、Rust のプログラムだけを
+（`target/` に）ビルドします。
+
 macOS:
 
 ```sh
-brew install capstone sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
+brew install sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
 cmake -S . -B build -G Ninja
 cmake --build build --target x2recomp
 build/recompiler/x2recomp "<game dir>/game.exe" games/kof12/gen
@@ -21,10 +26,10 @@ cmake -S . -B build && cmake --build build
 
 Linux（Ubuntu 24.04。他のディストリビューションでも同じパッケージが必要です）: パッケージの一覧は
 [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) の `linux` ジョブを参照してください。
-システムの capstone が 5 より古い場合は `-DX2_FETCH_CAPSTONE=ON` を付けて configure します。
 システムに SDL3 がない場合は、固定されたリリースからビルドされます。
 
-Windows: MSYS2 の CLANG64 環境に、同じファイルの `windows` ジョブにあるパッケージを入れます。
+Windows: MSYS2 の CLANG64 環境に、同じファイルの `windows` ジョブにあるパッケージと、rustup の MSVC
+ツールチェーンを入れます（CMake は `%USERPROFILE%\.cargo\bin` から `cargo` を見つけます）。
 Windows 版は CI でビルドされますが、まだゲームを動かしたことはありません。
 
 ゲームは `games/<id>/gen` にリコンパイルされます: `kof12`、`kof13`、`kof13cl`（XIII Climax）、
@@ -73,7 +78,11 @@ Gradle は使いません。全ゲーム共通の APK 1 つと、RetroArch の c
 
 - `arc`: `gamediskimg.arc` を展開します。
 - `kofarc`: KOF XIII の `media.kof` を一覧・展開し、TXAC エントリをゲームの `TypeXmulti/txac` キーで復号します。
-- `lifttest`: リフターを Unicorn と比較する差分テストです。
+- `lifttest`: リフターを Unicorn と比較する差分テストです（Unicorn は pkg-config で見つけます）。
+  ゲームからテストを生成し、ビルドして実行します:
+  `build/recompiler/x2recomp <game.exe> build/lifttest/tests.c`,
+  `cmake -S . -B build && cmake --build build --target lifttest`,
+  `build/tools/lifttest <game.exe> [trials] [filter]`.
 - `fxdump`: ファイル（`game.exe` など）内のコンパイル済み D3DX エフェクトを一覧表示します。
 - `shadertest`: ダンプしたシェーダーのフォルダをオフラインで変換します
   （[デバッグ](Debugging.md#switches)、`X2_SHADER_DUMP`）。

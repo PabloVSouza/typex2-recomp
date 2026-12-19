@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 94cebc6 -->
+<!-- translated from docs/Controls.md at 924783b -->
 
 # 操作
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Controls.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Controls.md)。 <!-- i18n-notice -->
 
 ## 键盘（独立应用） {#keyboard-standalone-app}
 
@@ -33,7 +33,7 @@ LP MP HP 在上、LK MK HK 在下。在启动器的游戏页面可以更改按�
 ## 手柄 {#pads}
 
 - **玩家。** 手柄对应玩家 1-2。
-- **Select / Back。**
+- **Select / Back**（除非 `X2_PAD` 把它设为别的功能；参见[机台与街机编码器](#cabinets-and-arcade-encoders)）：
   - 按下：投币。
   - 按住 2 s：测试菜单（每款游戏用自己的按键确认菜单项：KOF Maximum Impact Regulation A 在子页面中用 C；参见各游戏页面）。
   - 与 Start 同按（独立应用）：退出。
@@ -66,7 +66,7 @@ Xbox 360 上一样。
 `X2_PAD=<pad button>=<cabinet buttons>,...` 用于更改布局。它可以写在环境变量中，
 或写在游戏文件夹的 `x2.env` 里。在 Android 上，应用的设置界面（从主屏幕打开）会
 替你写入下面的预设。
-- **手柄按键：** `south east west north l1 r1 l2 r2 l3 r3`。
+- **手柄按键：** `south east west north l1 r1 l2 r2 l3 r3`，以及 `back start misc p1-p4`；没有已知布局的控制器用 `b0`-`b31`（参见[机台与街机编码器](#cabinets-and-arcade-encoders)）。
 - **机台按键：**
 
 | 值 | 含义 |
@@ -74,6 +74,7 @@ Xbox 360 上一样。
 | `a`-`f` | KOF 的 A-D，外加面板上两个备用按钮 E F（SHOT3 和 SHOT6；KOF 2002 UM：SHOT5、SHOT6） |
 | `1`-`6` | 机台的 SHOT1-6 |
 | `t` / `v` | 测试 / 服务 |
+| `k` / `s` | 投币（长按：测试菜单）/ 开始 |
 | `-` | 无 |
 
 多个值写在一起，表示按一个键同时按下多个按键（`r2=123`）。在 KOF 中，`e` 和 `f`
@@ -119,6 +120,32 @@ RetroArch 以及单独启动的 `x2-player` 也都能用上。
 在图中按从左到右发送 A B X Y 绘制。整个布局保存为一行 `X2_PAD`。
 
 在 RetroArch 中，按键重映射叠加在其上生效，与 FBNeo 完全相同。
+
+### 机台与街机编码器 {#cabinets-and-arcade-encoders}
+
+机台，或接在编码器（Zero Delay、Xin-Mo、手柄模式下的 Brook 或 I-PAC 板）上的自制摇杆，都不需要
+fork 本项目：
+
+- **投币和开始与其他按键一样。** `k` 是投币（长按 2 秒：测试菜单），`s` 是开始，因此面板上的 COIN
+  和 START 按键可以放在接线所在的任何位置：`X2_PAD=b8=k,b9=s`。除非这一行把它们设为别的功能，
+  Back / Select 和 Start 仍是投币和开始（`back=-` 可以空出 Back）。
+- **测试和服务**（`t`、`v`）也可以放在任何按键上，用作操作员面板。
+- **SDL 没有映射的编码器**同样可用：播放器把它当作普通摇杆打开，用帽子开关（没有时用前两个轴）作为
+  摇杆，并按编码器的编号把按键称为 `b0`、`b1`……打开时日志会说明（"no gamepad mapping: raw,
+  12 buttons as b0-b11"）。启动器的*分配*也能读取它们：按下分配，再按面板上的按键。
+- **查找按键编号**用 `X2_PADLOG=1`：每次按下都会记录按键名称以及它发送给游戏的内容。
+- **两个编码器，两名玩家：** `X2_PLAYER1` / `X2_PLAYER2` 按名称分别选择（设置 → 控制器可以从列表中选）；
+  `X2_PAD2` 为玩家 2 设置单独的布局。
+
+一个面板在 `b0`-`b7` 上有八个按键，COIN 在 `b8`，START 在 `b9`，以 A C 在上、B D 在下的方式玩
+KOF XIII：
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+在 RetroArch core 中，Select 和 Start 也同样跟随 `back` 和 `start`。手柄的额外按键也有名称：
+`back`、`start`、`misc`（Share / 麦克风）和背键 `p1`-`p4`。
 
 ## 机台按键编号 {#cabinet-button-numbers}
 

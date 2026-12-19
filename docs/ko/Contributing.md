@@ -1,4 +1,4 @@
-<!-- translated from docs/Contributing.md at b46d3d6 -->
+<!-- translated from docs/Contributing.md at 4f5b983 -->
 
 # 기여하기
 
@@ -57,8 +57,9 @@ AI의 도움을 받은 작업도 괜찮습니다. [`CLAUDE.md`](../../CLAUDE.md)
 
 - **게임의 저작물은 절대 넣지 않습니다**: 실행 파일, 에셋, 덤프, 생성된 코드(`games/*/gen/`),
   복호화 키 모두. 실행 중인 게임의 스크린샷은 문서에 넣어도 됩니다.
-- **Python은 어디에도 쓰지 않습니다**. 스크립트도 마찬가지입니다. 리컴파일러와 도구는 C++20,
-  런타임은 C, 런처는 Rust와 TypeScript입니다. 작은 스크립트라면 셸이면 됩니다.
+- **프로젝트의 언어 안에서 작업합니다**: 런타임은 C, 리컴파일러와 그 도구, 런처의 백엔드는 Rust,
+  런처의 프런트엔드는 TypeScript, 스크립트는 셸입니다. 다른 언어를 들여오기 전에는 스크립트도
+  포함해 먼저 물어보세요.
 - **세 렌더러는 같은 상태를 유지합니다.** 렌더링 기능이나 수정은 Metal, Vulkan, OpenGL / GLES에
   함께, 같은 풀 리퀘스트로 들어갑니다.
 - **새 의존성은 GPL과 호환되어야 하며** [`THIRD-PARTY.md`](../../THIRD-PARTY.md)에 한 줄을

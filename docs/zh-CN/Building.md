@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at b46d3d6 -->
+<!-- translated from docs/Building.md at 4f5b983 -->
 
 # 从源码构建
 
@@ -8,10 +8,14 @@
 
 ## 桌面（macOS、Linux、Windows） {#desktop-macos-linux-windows}
 
+重编译器及其工具是 Rust 写的：无论哪个系统，都先用 [rustup](https://rustup.rs)（stable）安装 Rust。
+CMake 会为它们调用 cargo，所以 `cmake --build` 仍像以前一样构建全部内容；在检出目录的顶层运行
+`cargo build --release` 只构建 Rust 程序（输出到 `target/`）。
+
 macOS：
 
 ```sh
-brew install capstone sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
+brew install sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
 cmake -S . -B build -G Ninja
 cmake --build build --target x2recomp
 build/recompiler/x2recomp "<game dir>/game.exe" games/kof12/gen
@@ -19,9 +23,9 @@ cmake -S . -B build && cmake --build build
 ```
 
 Linux（Ubuntu 24.04；其他发行版需要相同的软件包）：软件包列表见
-[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) 中的 `linux` 任务。如果系统的 capstone 版本低于 5，配置时加上 `-DX2_FETCH_CAPSTONE=ON`。系统没有 SDL3 时，会从固定的发布版本构建 SDL3。
+[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) 中的 `linux` 任务。系统没有 SDL3 时，会从固定的发布版本构建 SDL3。
 
-Windows：使用 MSYS2 的 CLANG64 环境，安装同一文件中 `windows` 任务列出的软件包。Windows 移植版能在 CI 中构建，但还没有运行过任何游戏。
+Windows：使用 MSYS2 的 CLANG64 环境，安装同一文件中 `windows` 任务列出的软件包，再加上 rustup 的 MSVC 工具链（CMake 会在 `%USERPROFILE%\.cargo\bin` 中找到 `cargo`）。Windows 移植版能在 CI 中构建，但还没有运行过任何游戏。
 
 游戏被重编译到 `games/<id>/gen`：`kof12`、`kof13`、`kof13cl`（XIII
 Climax）、`kof98um`、`kofmira`、`ssf4ae`、`bbcs`、`bbct`（BlazBlue Continuum
@@ -61,7 +65,10 @@ build-tools，不需要 Gradle；所有游戏共用一个 APK，外加 RetroArch
 
 - `arc`：解包 `gamediskimg.arc`。
 - `kofarc`：列出并提取 KOF XIII 的 `media.kof`，用游戏的 `TypeXmulti/txac` 密钥解密 TXAC 条目。
-- `lifttest`：将 lifter 与 Unicorn 对比的差分测试。
+- `lifttest`：将 lifter 与 Unicorn 对比的差分测试（Unicorn 通过 pkg-config 查找）。先从游戏生成测试，再构建并运行：
+  `build/recompiler/x2recomp <game.exe> build/lifttest/tests.c`,
+  `cmake -S . -B build && cmake --build build --target lifttest`,
+  `build/tools/lifttest <game.exe> [trials] [filter]`.
 - `fxdump`：列出文件（例如 `game.exe`）中已编译的 D3DX effect。
 - `shadertest`：离线翻译一个文件夹中转储出的 shader
   （[调试](Debugging.md#switches)，`X2_SHADER_DUMP`）。

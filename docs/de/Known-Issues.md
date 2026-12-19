@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 94cebc6 -->
+<!-- translated from docs/Known-Issues.md at 6de485e -->
 
 # Bekannte Probleme
 
-> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Known-Issues.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-19.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Known-Issues.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 Was in der aktuellen Version noch nicht oder nur mit Einschränkungen funktioniert. Die Seite
 jedes Spiels hat die Details; behobene Probleme verschwinden von dieser Liste. Sie haben etwas gefunden,
@@ -51,7 +51,7 @@ das hier fehlt? Melden Sie es in den
   Stages in Kämpfen noch Frames: 1-7 verspätete von 120 auf dem Test-Tablet.
   Sie stammen von gelegentlichen Frames mit 20-30 ms; der Spiel-Thread braucht im Schnitt
   12-13,5 ms und die GPU 10-12,5 ms. Mit OpenGL (Geräte ohne
-  Vulkan 1.3) laufen einige Stages mit 50-55 fps. Kein Link-Play; die englische Tonspur
+  Vulkan 1.3) laufen einige Stages mit 50-55 fps. Beim Testen des neuen Vulkan-Shader-Compilers fror ein skriptgesteuerter Attract-Mode-Lauf auf dem Test-Tablet während eines Ladevorgangs ein, ein anderer wurde langsamer; andere Läufe desselben Builds liefen normal. Die Ursache wird untersucht (es muss nicht der Compiler sein): Wenn es bei Ihnen auftritt, hilft ein Bericht. Kein Link-Play; die englische Tonspur
   des Eröffnungsvideos ist nicht in den Dateien des Spiels
   ([Details](Game-SSF4-AE.md#known-issues)).
 - **RetroArch unter Android, zwei Tasten gleichzeitig** (Focus Attack und Würfe in SSF4):

@@ -1,10 +1,27 @@
-<!-- translated from docs/Progress-Log.md at 94cebc6 -->
+<!-- translated from docs/Progress-Log.md at e2053f0 -->
 
 # Journal des progrès
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Progress-Log.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-19.** Cette page n'est peut-être pas à jour : la [page en anglais](../Progress-Log.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 Les étapes, de la plus récente à la plus ancienne. `git log` a les détails.
+
+## 2026-12-19 : bornes et encodeurs arcade sans fork {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
+
+- Un fork avait modifié le code d'entrée pour l'adapter à son propre stick ; désormais la table des boutons convient à n'importe quelle borne sans toucher au code : `X2_PAD` accepte la pièce (`k`) et Start (`s`) comme cibles, affecte back, start, misc et les quatre palettes, et nomme `b0`-`b31` les boutons d'une manette que SDL ne connaît pas. Une telle manette s'ouvre comme un simple joystick (hat ou premiers axes comme stick) ; les boutons bruts d'une manette reconnue ne comptent que là où `X2_PAD` les nomme, et seulement quand SDL ne signale aucun bouton de manette pour le même appui.
+- Dans le core RetroArch, Select et Start suivent `back` et `start` de la même table. L'éditeur de disposition du launcher a des lignes Pièce et Start et lit les boutons bruts via Attribuer.
+
+## 2026-12-18 : notre propre compilateur GLSL → SPIR-V ; plus de C++ dans le build {#2026-12-18-our-own-glsl-spir-v-compiler-no-c-left-in-the-build}
+
+- `gfx/glsl_spv.c` (environ 2 700 lignes de C) remplace glslang dans le backend Vulkan : un préprocesseur, un parseur et un générateur SPIR-V 1.3 pour le sous-ensemble de GLSL qu'utilisent nos traducteurs et les shaders propres au backend (blocs std140 / std430, push constants, samplers y compris d'ombre, flot de contrôle structuré, fonctions utilisateur intégrées à leurs appels, repli des constantes). Le build ne compile plus de C++ à nous : le projet racine est en C uniquement, et le core Android ne lie plus libc++ (SDL compile encore ses quelques fichiers C++ sur Android).
+- Vérifié hors ligne contre glslang : tous les shaders extraits des 14 jeux (plus les shaders DXT et d'overlay du backend), dans toutes leurs variantes de defines, 3 143 modules : tous passent `spirv-val --target-env vulkan1.1`, et le nombre d'opérations correspond à celui de glslang (après intégration de sa sortie) sauf les selects utilisés pour des `?:` sans effet de bord. Les décorations RelaxedPrecision correspondent à celles de glslang sur chaque opération arithmétique des variantes mediump.
+- Sur la tablette (Vulkan) : KOF XII, XIII, XIII Climax, BlazBlue CS, KOF MI RA et KOF 2002 UM font tourner leur mode attract sans aucun échec de compilation ; la vidéo de KOF MI RA correspond au rendu GL. Le cache SPIR-V passe à `vk-spv.pack` (les anciens caches glslang sont supprimés au chargement).
+
+## 2026-12-18 : le recompilateur en Rust {#2026-12-18-the-recompiler-in-rust}
+
+- `x2recomp` (2 300 lignes de C++) et les outils C++ (`arc`, `kofarc`, `lifttest`) sont désormais en Rust, dans un seul workspace Cargo à la racine du dépôt (le launcher reste un projet Cargo séparé). Les langages du projet sont le C (runtime) et Rust (recompilateur, outils, back end du launcher), plus TypeScript pour le front end du launcher. glslang, lié au runtime pour Vulkan, est le seul C++ restant, et il vient d'un tiers.
+- Un portage ligne à ligne : Capstone via son API C brute (`capstone-sys`, qui compile le Capstone 5.0.6 fourni depuis les sources), les mêmes tables et ensembles dans le même ordre, les mêmes chaînes de format. Vérifié contre le build C++ lié au même Capstone : les 13 exécutables de jeux et de launchers donnent une sortie `gen/` identique à l'octet près (aussi avec `--no-natives` et `--entry`), le générateur de tests du lifter écrit des fichiers `tests.c` identiques, et `lifttest` affiche des résultats identiques pour les 2 362 tests de SSF4 AE avec les mêmes entrées aléatoires (`std::mt19937` porté). Les dossiers `gen/` produits par l'ancien build avec le Capstone 5.0.9 de Homebrew sont identiques aussi.
+- `kofarc` déchiffre TXAC via le `txac.c` du runtime comme avant, en trouvant la clé lui-même (pas de `dirent.h` sous MSVC) ; `arc` décompresse avec `flate2`. CMake lance cargo pour chaque programme et le copie à son ancien chemin (`build/recompiler/x2recomp`, `build/tools/arc`, ...), donc le kit, la CI et la documentation gardent leurs chemins ; `X2_FETCH_CAPSTONE` et les paquets Capstone disparaissent.
 
 ## 2026-12-17 : dispositions de manette des consoles par défaut {#2026-12-17-console-controller-layouts-by-default}
 

@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at 94cebc6 -->
+<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-SSF4-AE.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-SSF4-AE.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 Super Street Fighter IV Arcade Edition](../images/ssf4ae.jpg)
 
@@ -50,7 +50,7 @@ X2_PAD=l1=123,west=1,north=2,r1=3,l2=456,south=4,east=5,r2=6
 - **网络。** Winsock 存根报告网络不可用。这个版本是 "stand-alone" 版本，因此联机对战
   是关闭的。
 - **帧率限制器。** 游戏会在 `QueryPerformanceCounter` 上空转，直到过去 1/60 s。与
-  RetroArch 自己的时钟配合时这会丢帧，所以 `lift.cpp` 中的一个字节补丁跳过了这段空转。
+  RetroArch 自己的时钟配合时这会丢帧，所以 `lift.rs` 中的一个字节补丁跳过了这段空转。
 - **音频线程。** 混音器以 TIME_CRITICAL 优先级运行。遵循 `SetThreadPriority` 会把它
   放到大核上，因此主线程等待它的锁的时间更少。
 - **Android 上的 GPU 优化。**

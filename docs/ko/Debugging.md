@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at 94cebc6 -->
+<!-- translated from docs/Debugging.md at e2053f0 -->
 
 # 디버깅
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Debugging.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-19 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Debugging.md)를 참고하세요. <!-- i18n-notice -->
 
 `X2_*` 스위치는 [이 페이지의 끝](#switches)에 있습니다. 그 앞에는 실제 버그를
 찾아낸 방법들을 정리했습니다.
@@ -12,7 +12,7 @@
 | 증상 | 살펴볼 곳 |
 |---|---|
 | "unimplemented import DLL!Name" | 해당하는 `hle/*.c` 테이블에 구현하세요(`-vv`가 로드 시 전부 나열합니다). |
-| "jump to unknown guest address" | 탐색이 놓친 테이블을 통해서만 도달하는 코드입니다. 그 주소를 저장하는 곳을 찾아 `discover.cpp`에 패턴을 가르치거나, `--entry 0xADDR`를 넘기세요. |
+| "jump to unknown guest address" | 탐색이 놓친 테이블을 통해서만 도달하는 코드입니다. 그 주소를 저장하는 곳을 찾아 `discover.rs`에 패턴을 가르치거나, `--entry 0xADDR`를 넘기세요. |
 | 스택 불균형 / 잘못된 호출 규약 | 생성된 C의 각 호출 전후에 esp 검사를 넣어 계측하세요. |
 | 절차적 텍스처가 0/255 격자로 바뀜 | 호출자가 플래그를 읽는 피호출 함수를 `analyze_flag_exports`가 놓쳤습니다(MSVC CRT x87 헬퍼). |
 | "the game called DebugBreak" | 대개 MSVC `/RTC` 검사의 실패입니다(`_RTC_CheckEsp`, `failwithmessage`). HLE를 탓하기 전에 그 검사가 무엇을 비교하는지 보세요. |
@@ -90,7 +90,7 @@ RetroArch core는 `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`, `X2
 | `X2_HEAP_MID=0` | libretro core(ELF): 4-256 KB 블록을 인스턴스의 해제 가능한 크기별 청크 대신 시스템 할당자에서 가져옴(A/B) |
 | `X2_TOUCH=0/1` | 화면 터치 패드 끄기 / 켜기 |
 | `X2_TOUCH_BUTTONS=neogeo` / `1=a,2=c,5=b,6=d` | 터치 패드 버튼: 지정하지 않으면 게임의 배치, `neogeo`는 A B C D를 한 줄로(SSF4 제외), 또는 슬롯 1-4(윗줄)와 5-8(아랫줄)이 각각 `X2_PAD`처럼 키를 누름 |
-| `X2_PAD=south=b,east=ab,...` | 게임패드 버튼(south east west north l1 r1 l2 r2 l3 r3) → 캐비닛 버튼(a-f 중 어느 것이든 = KOF의 A-F, 1-6 = 캐비닛 SHOT1-6, t 테스트, v 서비스, `-`는 없음. 게임마다 기본값이 있음). `runtime/src/padmap.h` 참고 |
+| `X2_PAD=south=b,east=ab,...` | 게임패드 버튼(south east west north l1 r1 l2 r2 l3 r3 back start misc p1-p4, SDL에 매핑이 없는 컨트롤러는 b0-b31) → 캐비닛 버튼(a-f 중 어느 것이든 = KOF의 A-F, 1-6 = 캐비닛 SHOT1-6, t 테스트, v 서비스, k 코인(길게 누르면 테스트), s 스타트, `-`는 없음. 게임마다 기본값이 있고, 모든 게임에서 back = k, start = s). `runtime/src/padmap.h`와 [조작](Controls.md#cabinets-and-arcade-encoders) 참고 |
 | `X2_PLAYER1=<name>` / `X2_PLAYER2=<name>` | 각 플레이어가 사용하는 컨트롤러를 이름으로 지정(대소문자 무시, 한 이름이 다른 이름을 포함하면 일치. `x2-player --list-pads`가 목록을 보여 줌), 없으면 `keyboard`. 지정하지 않았거나 연결되지 않았으면 첫 번째 / 두 번째로 연결된 컨트롤러. SDL 플레이어 전용(RetroArch는 컨트롤러를 포트에 직접 할당함) |
 | `X2_PAD2=...` | 플레이어 2의 배치(두 번째 컨트롤러, 키보드 플레이어 2 키), 게임 기본값 위에 `X2_PAD`와 같은 문법으로 적용. 지정하지 않으면 플레이어 2는 `X2_PAD`를 사용 |
 | `X2_KEYS=1west=KeyQ,2start=Enter,...` | 키보드 키(독립형 플레이어): `<player 1 or 2><action>=<key>`, 동작은 up down left right start coin과 패드 버튼 south east west north l1 r1 l2 r2 l3 r3(이 경우 `X2_PAD`가 지정한 것을 누름). 키는 브라우저가 부르는 이름(KeyboardEvent.code: KeyA, Digit1, ArrowUp, Numpad4, Semicolon), `-`는 없음. [컨트롤](Controls.md)의 기본값 중 개별 항목을 바꿉니다 |
@@ -123,7 +123,7 @@ RetroArch core는 `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`, `X2
 | `X2_TRACE_READS=1` | 파일 읽기 기록(오프셋을 `arc locate`로 파이프) |
 | `X2_CALL="addr:args"` (+ `X2_POKE`, `X2_CALL_DELAY`) | 게스트 함수 호출 |
 | `X2_GIL=1` | 게스트 스레드를 직렬화 |
-| `X2_RENDERER=gl` / `metal` / `vulkan` | 렌더러. Linux와 Windows: 독립형 플레이어와 RetroArch core 모두 기본값 Vulkan(core는 Vulkan 함수를 RetroArch에서 가져오므로(`X2_VK_LOAD`) Vulkan 드라이버가 없는 컴퓨터에서도 로드되며, 그 경우 core 옵션 Renderer를 OpenGL로 설정하면 GL을 유지). `gl`은 OpenGL 3.3을 선택. Android: 기본값 Vulkan(`gfx/gfx_vk.c`, Vulkan 1.3, glslang으로 컴파일한 shader. 앱과, RetroArch의 Vulkan 드라이버를 통한 RetroArch core. driver switching이 켜져 있으면 core가 스스로 전환). `gl`은 OpenGL ES를 선택(Vulkan 1.3이 없으면 앱도 이것으로 폴백). macOS: 기본값 Metal(`gfx/gfx_metal.m`, 독립형 앱. Metal 디바이스가 없으면 GL), `gl`은 OpenGL 3.3. Vulkan: `X2_GPUTIME=1`(프레임당 GPU ms), `X2_PS_MEDIUMP=0`, `X2_DXT565=0`은 GL과 같음. Vulkan과 Metal도 FPS와 터치 오버레이를 그림. Metal: 결정적인 회귀 프레임이 GL과 픽셀 단위로 일치. `X2_DRAWLOG`, `X2_DUMPTEX`(BGRA8 / R8), `X2_SHADERLOG`(MSL 출력), `X2_UPLOADLOG`가 동작 |
+| `X2_RENDERER=gl` / `metal` / `vulkan` | 렌더러. Linux와 Windows: 독립형 플레이어와 RetroArch core 모두 기본값 Vulkan(core는 Vulkan 함수를 RetroArch에서 가져오므로(`X2_VK_LOAD`) Vulkan 드라이버가 없는 컴퓨터에서도 로드되며, 그 경우 core 옵션 Renderer를 OpenGL로 설정하면 GL을 유지). `gl`은 OpenGL 3.3을 선택. Android: 기본값 Vulkan(`gfx/gfx_vk.c`, Vulkan 1.3, `gfx/glsl_spv.c`가 SPIR-V로 컴파일한 shader. 앱과, RetroArch의 Vulkan 드라이버를 통한 RetroArch core. driver switching이 켜져 있으면 core가 스스로 전환). `gl`은 OpenGL ES를 선택(Vulkan 1.3이 없으면 앱도 이것으로 폴백). macOS: 기본값 Metal(`gfx/gfx_metal.m`, 독립형 앱. Metal 디바이스가 없으면 GL), `gl`은 OpenGL 3.3. Vulkan: `X2_GPUTIME=1`(프레임당 GPU ms), `X2_PS_MEDIUMP=0`, `X2_DXT565=0`은 GL과 같음. Vulkan과 Metal도 FPS와 터치 오버레이를 그림. Metal: 결정적인 회귀 프레임이 GL과 픽셀 단위로 일치. `X2_DRAWLOG`, `X2_DUMPTEX`(BGRA8 / R8), `X2_SHADERLOG`(MSL 출력), `X2_UPLOADLOG`가 동작 |
 | `X2_VK_VALIDATE=1` | Vulkan, 독립형 플레이어(Windows, Linux, Android 앱): Khronos의 validation layer를 synchronisation validation과 함께 사용하며, 메시지를 우리 로그에 기록("vulkan validation ...". 메시지 id마다 최대 3회, 전체 500개). layer가 필요: Windows / Linux에서는 [Vulkan SDK](https://vulkan.lunarg.com/sdk/home), Android에서는 `libVkLayer_khronos_validation.so`(Khronos의 `android-binaries` 릴리스)를 `run-as`로 데이터 폴더에 복사한 debug 앱과 `settings put global enable_gpu_debug_layers 1`, `gpu_debug_app com.typex2.recomp.dev`, `gpu_debug_layers VK_LAYER_KHRONOS_validation`(끝나면 세 가지를 삭제). 몇 배 느려짐 |
 | `X2_VSYNC=1` / `X2_NOPRESENT=1` | vsync 출력 / 출력하지 않음(headless 실행, 숨겨진 창. 무음으로 하려면 `SDL_AUDIO_DRIVER=dummy` 추가) |
 | `X2_BB_SCALE=n` | backbuffer를 n배로 렌더링(기본값: 1280×1024에 맞는 가장 큰 배수이므로 640×480 게임은 2배. Gouketsuji는 자체 해상도로 스프라이트를 만들기 때문에 1배) |

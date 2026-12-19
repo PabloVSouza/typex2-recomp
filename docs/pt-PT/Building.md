@@ -1,4 +1,4 @@
-<!-- translated from docs/Building.md at b46d3d6 -->
+<!-- translated from docs/Building.md at 4f5b983 -->
 
 # Compilar a partir do código-fonte
 
@@ -11,10 +11,15 @@ checkout.
 
 ## Desktop (macOS, Linux, Windows) {#desktop-macos-linux-windows}
 
+O recompilador e as suas ferramentas são Rust: instale-o primeiro com o [rustup](https://rustup.rs)
+(stable), em qualquer sistema. O CMake corre o cargo para eles, por isso `cmake --build`
+compila tudo como antes; `cargo build --release` na raiz do checkout compila
+apenas os programas em Rust (em `target/`).
+
 macOS:
 
 ```sh
-brew install capstone sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
+brew install sdl3 ffmpeg ninja pkg-config     # unicorn too, for tools/lifttest
 cmake -S . -B build -G Ninja
 cmake --build build --target x2recomp
 build/recompiler/x2recomp "<game dir>/game.exe" games/kof12/gen
@@ -23,12 +28,12 @@ cmake -S . -B build && cmake --build build
 
 Linux (Ubuntu 24.04; as outras distribuições precisam dos mesmos pacotes): a
 lista de pacotes está no job `linux` de
-[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). Configure com
-`-DX2_FETCH_CAPSTONE=ON` quando o capstone do sistema for anterior à versão 5.
-O SDL3 é compilado a partir da versão fixada quando o sistema não o tem.
+[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). O SDL3 é compilado
+a partir da versão fixada quando o sistema não o tem.
 
 Windows: o ambiente CLANG64 do MSYS2 com os pacotes indicados no job `windows`
-do mesmo ficheiro. A versão para Windows compila no CI, mas ainda não executou
+do mesmo ficheiro, e a toolchain MSVC do rustup (o CMake encontra o `cargo` em
+`%USERPROFILE%\.cargo\bin`). A versão para Windows compila no CI, mas ainda não executou
 nenhum jogo.
 
 Os jogos são recompilados para `games/<id>/gen`: `kof12`, `kof13`, `kof13cl`
@@ -85,7 +90,11 @@ e do SDK, sem Gradle; um APK para todos os jogos, mais o core do RetroArch.
 - `arc`: desempacota `gamediskimg.arc`.
 - `kofarc`: lista e extrai o `media.kof` do KOF XIII, desencriptando as
   entradas TXAC com a chave `TypeXmulti/txac` do jogo.
-- `lifttest`: teste diferencial do lifter face ao Unicorn.
+- `lifttest`: teste diferencial do lifter face ao Unicorn (instalado com
+  pkg-config). Gere os testes a partir de um jogo e depois compile-o e execute-o:
+  `build/recompiler/x2recomp <game.exe> build/lifttest/tests.c`,
+  `cmake -S . -B build && cmake --build build --target lifttest`,
+  `build/tools/lifttest <game.exe> [trials] [filter]`.
 - `fxdump`: lista os efeitos D3DX compilados num ficheiro (por exemplo, um
   `game.exe`).
 - `shadertest`: traduz offline uma pasta de shaders extraídos

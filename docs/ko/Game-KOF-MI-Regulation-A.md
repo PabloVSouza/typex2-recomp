@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 2a9dc93 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **2026-12-15 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-MI-Regulation-A.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-MI-Regulation-A.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 The King of Fighters: Maximum Impact Regulation A](../images/kofmira.jpg)
 
@@ -29,7 +29,7 @@ SETTING에서 확인)의 SAVE&EXIT와 EXIT는 A, Start, 테스트 스위치가 �
 - **프레임 페이싱.** 메인 루프(0x40a8b0)는 `timeGetTime`에서 돌며, 경과 ms × 60이
   1000을 넘을 때마다 한 프레임을 실행합니다. 디스플레이의 시계와 맞물려 가끔 두
   프레임이 연달아 돌았습니다: Android에서는 선택 화면과 대전 전 장면에서 프레임의
-  3분의 1이 늦었습니다(수정 후 120 중 12-17). `lift.cpp`의 바이트 패치로 한 번에
+  3분의 1이 늦었습니다(수정 후 120 중 12-17). `lift.rs`의 바이트 패치로 한 번에
   한 프레임만 실행하게 했습니다.
 
 - **DLL로서의 C 런타임.** 실행 파일에 CRT를 넣지 않고 `MSVCR80.dll`을 링크합니다.

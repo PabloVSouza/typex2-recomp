@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at 94cebc6 -->
+<!-- translated from docs/Debugging.md at e2053f0 -->
 
 # 调试
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Debugging.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Debugging.md)。 <!-- i18n-notice -->
 
 `X2_*` 开关在[本页末尾](#switches)；在那之前是曾经找出真实 bug 的方法。
 
@@ -11,7 +11,7 @@
 | 症状 | 从哪里查 |
 |---|---|
 | "unimplemented import DLL!Name" | 在对应的 `hle/*.c` 表中实现它（`-vv` 会在加载时把它们全部列出）。 |
-| "jump to unknown guest address" | 只能通过发现阶段漏掉的某张表到达的代码。找出是谁存储了这个地址，让 `discover.cpp` 学会这种模式，或者传入 `--entry 0xADDR`。 |
+| "jump to unknown guest address" | 只能通过发现阶段漏掉的某张表到达的代码。找出是谁存储了这个地址，让 `discover.rs` 学会这种模式，或者传入 `--entry 0xADDR`。 |
 | 栈不平衡 / 调用约定错误 | 在生成的 C 代码中，于每次调用前后插入 esp 检查。 |
 | 程序生成的纹理变成 0/255 网格 | 有一个调用者会读取其标志位的被调用函数被 `analyze_flag_exports` 漏掉了（MSVC CRT x87 辅助函数）。 |
 | "the game called DebugBreak" | 通常是 MSVC `/RTC` 检查失败（`_RTC_CheckEsp`、`failwithmessage`）。在怪罪 HLE 之前，先看看这个检查比较的是什么。 |
@@ -68,7 +68,7 @@
 | `X2_HEAP_MID=0` | libretro core（ELF）：4-256 KB 的块从系统分配器分配，而不是从实例的可释放分级块中分配（A/B） |
 | `X2_TOUCH=0/1` | 屏幕触控手柄 关 / 开 |
 | `X2_TOUCH_BUTTONS=neogeo` / `1=a,2=c,5=b,6=d` | 触控手柄按钮：不设置时使用游戏的布局；`neogeo` 为一排 A B C D（不适用于 SSF4）；或者槽位 1-4（上排）和 5-8（下排），每个按 `X2_PAD` 的方式按下按键 |
-| `X2_PAD=south=b,east=ab,...` | 手柄按钮（south east west north l1 r1 l2 r2 l3 r3）→ 机台按钮（a-f 中任意一个 = KOF 的 A-F，1-6 = 机台 SHOT1-6，t 测试，v 服务，`-` 表示无；每款游戏都有默认值）；参见 `runtime/src/padmap.h` |
+| `X2_PAD=south=b,east=ab,...` | 手柄按钮（south east west north l1 r1 l2 r2 l3 r3 back start misc p1-p4；SDL 没有映射的控制器用 b0-b31）→ 机台按钮（a-f 中任意一个 = KOF 的 A-F，1-6 = 机台 SHOT1-6，t 测试，v 服务，k 投币（长按：测试），s 开始，`-` 表示无；每款游戏都有默认值，所有游戏中 back = k、start = s）；参见 `runtime/src/padmap.h` 和[操作](Controls.md#cabinets-and-arcade-encoders) |
 | `X2_PLAYER1=<name>` / `X2_PLAYER2=<name>` | 每个玩家使用的控制器，按名字指定（忽略大小写，两个名字互相包含即可；`x2-player --list-pads` 会列出它们），或 `keyboard` 表示不用控制器；未设置或未连接时：第 1 / 第 2 个已连接的控制器。仅限 SDL 播放器（RetroArch 自己把控制器分配到端口） |
 | `X2_PAD2=...` | 玩家 2 的布局（第二个控制器、键盘玩家 2 的按键），语法与 `X2_PAD` 相同，覆盖在游戏的默认值之上；未设置时：玩家 2 使用 `X2_PAD` |
 | `X2_KEYS=1west=KeyQ,2start=Enter,...` | 键盘按键（独立播放器）：`<player 1 or 2><action>=<key>`，动作有 up down left right start coin 以及手柄按钮 south east west north l1 r1 l2 r2 l3 r3（之后按下 `X2_PAD` 所指定的按键）；按键名称与浏览器的命名一致（KeyboardEvent.code：KeyA、Digit1、ArrowUp、Numpad4、Semicolon），`-` 表示无；修改的是[操作](Controls.md)中默认值的单个条目 |
@@ -101,7 +101,7 @@
 | `X2_TRACE_READS=1` | 记录文件读取（把偏移量通过管道传给 `arc locate`） |
 | `X2_CALL="addr:args"`（+ `X2_POKE`、`X2_CALL_DELAY`） | 调用一个客体函数 |
 | `X2_GIL=1` | 串行化客体线程 |
-| `X2_RENDERER=gl` / `metal` / `vulkan` | 渲染器。Linux 和 Windows：独立播放器和 RetroArch core 默认使用 Vulkan（core 从 RetroArch 获取 Vulkan 函数，`X2_VK_LOAD`，因此在没有 Vulkan 驱动的电脑上也能加载，此时 core 选项 Renderer 设为 OpenGL 会让它保持使用 GL）；`gl` 选择 OpenGL 3.3。Android：默认 Vulkan（`gfx/gfx_vk.c`，Vulkan 1.3，shader 由 glslang 编译；应用如此，RetroArch core 则通过 RetroArch 的 Vulkan 驱动，开启驱动切换时它会自己切换过去）；`gl` 选择 OpenGL ES（没有 Vulkan 1.3 时应用也会回退到它）。macOS：默认 Metal（`gfx/gfx_metal.m`，独立应用；没有 Metal 设备时用 GL），`gl` 选择 OpenGL 3.3。Vulkan：`X2_GPUTIME=1`（每帧 GPU 毫秒数）、`X2_PS_MEDIUMP=0`、`X2_DXT565=0` 与 GL 相同。Vulkan 和 Metal 也会绘制 FPS 和触控叠加层。Metal：确定性的回归帧与 GL 逐像素一致。`X2_DRAWLOG`、`X2_DUMPTEX`（BGRA8 / R8）、`X2_SHADERLOG`（打印 MSL）和 `X2_UPLOADLOG` 都能配合它使用 |
+| `X2_RENDERER=gl` / `metal` / `vulkan` | 渲染器。Linux 和 Windows：独立播放器和 RetroArch core 默认使用 Vulkan（core 从 RetroArch 获取 Vulkan 函数，`X2_VK_LOAD`，因此在没有 Vulkan 驱动的电脑上也能加载，此时 core 选项 Renderer 设为 OpenGL 会让它保持使用 GL）；`gl` 选择 OpenGL 3.3。Android：默认 Vulkan（`gfx/gfx_vk.c`，Vulkan 1.3，shader 由 `gfx/glsl_spv.c` 编译为 SPIR-V；应用如此，RetroArch core 则通过 RetroArch 的 Vulkan 驱动，开启驱动切换时它会自己切换过去）；`gl` 选择 OpenGL ES（没有 Vulkan 1.3 时应用也会回退到它）。macOS：默认 Metal（`gfx/gfx_metal.m`，独立应用；没有 Metal 设备时用 GL），`gl` 选择 OpenGL 3.3。Vulkan：`X2_GPUTIME=1`（每帧 GPU 毫秒数）、`X2_PS_MEDIUMP=0`、`X2_DXT565=0` 与 GL 相同。Vulkan 和 Metal 也会绘制 FPS 和触控叠加层。Metal：确定性的回归帧与 GL 逐像素一致。`X2_DRAWLOG`、`X2_DUMPTEX`（BGRA8 / R8）、`X2_SHADERLOG`（打印 MSL）和 `X2_UPLOADLOG` 都能配合它使用 |
 | `X2_VK_VALIDATE=1` | Vulkan，独立播放器（Windows、Linux、Android 应用）：Khronos 的验证层，带同步验证，其消息写入我们的日志（"vulkan validation ..."；每个消息 id 最多 3 次，总共 500 条）。需要该验证层：在 Windows / Linux 上是 [Vulkan SDK](https://vulkan.lunarg.com/sdk/home)；在 Android 上是调试版应用，用 `run-as` 把 `libVkLayer_khronos_validation.so`（Khronos 的 `android-binaries` 发布版）复制到其数据文件夹，并设置 `settings put global enable_gpu_debug_layers 1`、`gpu_debug_app com.typex2.recomp.dev`、`gpu_debug_layers VK_LAYER_KHRONOS_validation`（之后删除这三项）。会慢好几倍 |
 | `X2_VSYNC=1` / `X2_NOPRESENT=1` | 垂直同步呈现 / 从不呈现（无界面运行、隐藏窗口；加上 `SDL_AUDIO_DRIVER=dummy` 可静音） |
 | `X2_BB_SCALE=n` | 以 n× 渲染后台缓冲区（默认：能放进 1280×1024 的最大倍数，所以 640×480 的游戏得到 2×；Gouketsuji 为 1×，因为它按自己的分辨率生成 sprite） |

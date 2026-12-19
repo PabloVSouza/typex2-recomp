@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at a584370 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **本译文对应 2026-12-11 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Samurai-Shodown-EoD.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Samurai-Shodown-EoD.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 Samurai Shodown: Edge of Destiny](../images/sse.jpg)
 
@@ -46,8 +46,8 @@ Samurai Shodown: Edge of Destiny（サムライスピリッツ閃，*侍魂 闪*
   `X2_HD=0` 选择。提供的显示模式包括 1280×720。
 - **I/O 板的启动。** 常见的 `game.exe` 副本把设置 I/O 板轮询的调用（`main` 中的
   0x40117a）和等待首个回复的部分替换成了 NOP，于是 `main` 在任何轮询之前就读取开关，
-  游戏总是以 SD 运行。重编译器在识别出这些字节时会恢复原始指令（`lift.cpp` 中的
-  `kPatches`）。
+  游戏总是以 SD 运行。重编译器在识别出这些字节时会恢复原始指令（`lift.rs` 中的
+  `PATCHES`）。
 - **`.X` 网格。** 舞台是 `.X` 网格：`D3DXLoadMeshFromXInMemory` 把二进制 `.X` 文件
   （模板、法线、纹理坐标、顶点颜色、材质、`DeclData`）读入一个 `ID3DXMesh`，游戏调用
   其 `DrawSubset`（`hle/d3dx_mesh.c`）。

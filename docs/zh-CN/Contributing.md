@@ -1,4 +1,4 @@
-<!-- translated from docs/Contributing.md at b46d3d6 -->
+<!-- translated from docs/Contributing.md at 4f5b983 -->
 
 # 参与贡献
 
@@ -51,8 +51,8 @@
 
 - **绝不包含游戏中受版权保护的内容**：不要可执行文件、素材、转储、生成的代码（`games/*/gen/`）或
   解密密钥。游戏运行时的截图可以放在文档中。
-- **任何地方都不用 Python**，脚本也包括在内。重编译器和工具是 C++20，运行时是 C，启动器是 Rust 和
-  TypeScript；小脚本可以用 shell。
+- **只使用项目已有的语言**：运行时用 C，重编译器、它的工具和启动器后端用 Rust，启动器前端用
+  TypeScript，脚本用 shell。引入其他语言之前（包括脚本）请先询问。
 - **三个渲染器保持一致。** 渲染功能或修复要同时进入 Metal、Vulkan 和 OpenGL / GLES，放在同一个拉取
   请求中。
 - **新依赖必须与 GPL 兼容**，并在 [`THIRD-PARTY.md`](../../THIRD-PARTY.md) 中添加一行。

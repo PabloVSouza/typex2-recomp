@@ -1,8 +1,8 @@
-<!-- translated from docs/Architecture.md at 94cebc6 -->
+<!-- translated from docs/Architecture.md at dbe9f70 -->
 
 # Architecture
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Architecture.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-18.** Cette page n'est peut-être pas à jour : la [page en anglais](../Architecture.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
@@ -11,9 +11,9 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
               JVS I/O, GL renderer; SDL3 or libretro platform layer
 ```
 
-## Recompilateur (`recompiler/`, C++20, capstone) {#recompiler-recompiler-c20-capstone}
+## Recompilateur (`recompiler/`, Rust, Capstone) {#recompiler-recompiler-rust-capstone}
 
-1. **Découverte** (`discover.cpp`). Une descente récursive depuis le point
+1. **Découverte** (`discover.rs`). Une descente récursive depuis le point
    d'entrée, les exports, les pointeurs de code relogés et des motifs de
    tables connus trouve chaque fonction.
    - Les descripteurs `_trandisp` du CRT MSVC deviennent des points d'entrée.
@@ -22,7 +22,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
    - Le code que la découverte manque encore apparaît à l'exécution sous la
      forme « jump to unknown guest address ». Passez `--entry 0xADDR`, ou
      apprenez le motif à la découverte.
-2. **Lifting** (`lift.cpp`). Chaque fonction x86 devient une fonction C.
+2. **Lifting** (`lift.rs`, SSE et MMX dans `lift_vec.rs`). Chaque fonction x86 devient une fonction C.
    - **Registres et flags.** Les registres généraux et EFLAGS sont des
      variables locales C ; le compilateur supprime les calculs de flags
      inutilisés.
@@ -60,7 +60,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | Threads, synchronisation, le dispatcher des appels indirects | `thread.c`, `dispatch.c`, `hle/k32_sync.c` |
 | Win32 | `hle/k32_*.c`, `hle/user32.c`, `hle/gdi32.c`, ... |
 | Direct3D 9, D3DX, effets | `hle/d3d9.c`, `hle/d3dx9.c`, `hle/d3dx_effect.c`, `gfx/fx.c` |
-| Traduction des shaders | `gfx/sm3_glsl.c` (bytecode → GLSL), `gfx/d3dasm.c` (assembleur, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (source HLSL) |
+| Traduction des shaders | `gfx/sm3_glsl.c` (bytecode → GLSL / MSL / Vulkan GLSL), `gfx/d3dasm.c` (assembleur, ps_1_x → ps_2_0), `gfx/hlsl_glsl.c` (source HLSL), `gfx/glsl_spv.c` (Vulkan GLSL → SPIR-V, sans compilateur externe) |
 | Pipeline fixe | `gfx/ffp.c` : FVF → déclaration de vertex, format de vertex et états des étages de texture → bytecode vs_2_0 / ps_2_0 généré (mis en cache par état dans `hle/d3d9.c`) ; ses constantes vivent dans des registres réservés (c248-c252, ps c222) auxquels les valeurs propres du jeu sont restaurées avant son prochain draw avec shader |
 | Moteur de rendu | `gfx/gfx_gl*.c` : commandes enregistrées à chaque frame par l'invité, rejouées sur le thread de la plateforme |
 | Son, vidéos | `hle/dsound.c`, `hle/dmusic.c` (musique MIDI), `hle/xact.c`, `hle/dshow.c`, `video_ffmpeg.c` |

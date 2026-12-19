@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 94cebc6 -->
+<!-- translated from docs/Known-Issues.md at 6de485e -->
 
 # Problemas conhecidos
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Known-Issues.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-19.** Esta página pode estar desatualizada: a [página em inglês](../Known-Issues.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 O que ainda não funciona, ou funciona com uma ressalva, na versão atual. A
 página de cada jogo tem os pormenores; os problemas corrigidos saem desta
@@ -53,7 +53,7 @@ lista. Encontrou algo que não está aqui? Reporte-o nas
   lentos, alguns cenários ainda perdem frames nos combates: 1-7 atrasados em
   cada 120 no tablet de testes. Vêm de frames ocasionais de 20-30 ms; a
   thread do jogo tem em média 12-13.5 ms e a GPU 10-12.5 ms. Com OpenGL
-  (dispositivos sem Vulkan 1.3) alguns cenários correm a 50-55 fps. Sem jogo
+  (dispositivos sem Vulkan 1.3) alguns cenários correm a 50-55 fps. Ao testar o novo compilador de shaders do Vulkan, uma execução automática do modo attract no tablet de testes bloqueou durante um carregamento e outra abrandou; outras execuções da mesma build correram bem. A causa está a ser investigada (pode não ser o compilador): se lhe acontecer, um relatório ajuda. Sem jogo
   em rede; a faixa de áudio em inglês do vídeo de abertura não está nos
   ficheiros do jogo
   ([pormenores](Game-SSF4-AE.md#known-issues)).

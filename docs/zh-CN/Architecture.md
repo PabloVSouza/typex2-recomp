@@ -1,8 +1,8 @@
-<!-- translated from docs/Architecture.md at 94cebc6 -->
+<!-- translated from docs/Architecture.md at dbe9f70 -->
 
 # 架构
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Architecture.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Architecture.md)。 <!-- i18n-notice -->
 
 ```
 game.exe ──x2recomp──► games/<id>/gen/*.c ──clang──► x2gen_<id> (objects) ─┬─► x2-<id> (desktop executable)
@@ -11,14 +11,14 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
               JVS I/O, GL renderer; SDL3 or libretro platform layer
 ```
 
-## 重编译器（`recompiler/`，C++20，capstone） {#recompiler-recompiler-c20-capstone}
+## 重编译器（`recompiler/`，Rust，Capstone） {#recompiler-recompiler-rust-capstone}
 
-1. **发现**（`discover.cpp`）。从入口点、导出函数、重定位的代码指针以及已知的表模式出发做递归下降，找出每一个函数。
+1. **发现**（`discover.rs`）。从入口点、导出函数、重定位的代码指针以及已知的表模式出发做递归下降，找出每一个函数。
    - MSVC CRT 的 `_trandisp` 描述符会成为入口点。
    - 已知函数之间的空隙会被当作候选尝试，每处一次。
    - 发现阶段仍然漏掉的代码，会在运行时以 "jump to unknown
      guest address" 的形式出现。传入 `--entry 0xADDR`，或者让发现阶段学会这种模式。
-2. **提升（lifting）**（`lift.cpp`）。每个 x86 函数变成一个 C 函数。
+2. **提升（lifting）**（`lift.rs`，SSE 和 MMX 在 `lift_vec.rs`）。每个 x86 函数变成一个 C 函数。
    - **寄存器和标志位。** 通用寄存器和 EFLAGS 都是 C 局部变量；编译器会删掉无用的标志位计算。
    - **FPU 和向量。** x87 用 double 建模；SSE 和 MMX 使用 union。
    - **调用。** 直接调用就是 C 调用；间接调用经过运行时的分派器。
@@ -43,7 +43,7 @@ runtime/ (C): memory, threads, Win32/D3D9/DSound/DirectShow,               └�
 | 线程、同步、间接调用的分派器 | `thread.c`、`dispatch.c`、`hle/k32_sync.c` |
 | Win32 | `hle/k32_*.c`、`hle/user32.c`、`hle/gdi32.c`…… |
 | Direct3D 9、D3DX、effect | `hle/d3d9.c`、`hle/d3dx9.c`、`hle/d3dx_effect.c`、`gfx/fx.c` |
-| shader 翻译 | `gfx/sm3_glsl.c`（字节码 → GLSL）、`gfx/d3dasm.c`（汇编，ps_1_x → ps_2_0）、`gfx/hlsl_glsl.c`（HLSL 源码） |
+| shader 翻译 | `gfx/sm3_glsl.c`（字节码 → GLSL / MSL / Vulkan GLSL）、`gfx/d3dasm.c`（汇编，ps_1_x → ps_2_0）、`gfx/hlsl_glsl.c`（HLSL 源码）、`gfx/glsl_spv.c`（Vulkan GLSL → SPIR-V，无需外部编译器） |
 | 固定功能管线 | `gfx/ffp.c`：FVF → 顶点声明，顶点格式和纹理阶段状态 → 生成的 vs_2_0 / ps_2_0 字节码（在 `hle/d3d9.c` 中按状态缓存）；它的常量放在保留寄存器中（c248-c252，ps c222），在游戏下一次用自己的 shader 绘制之前，这些寄存器会恢复为游戏自己的值 |
 | 渲染器 | `gfx/gfx_gl*.c`：客体每帧录制命令，在平台线程上回放 |
 | 声音、影片 | `hle/dsound.c`、`hle/dmusic.c`（MIDI 音乐）、`hle/xact.c`、`hle/dshow.c`、`video_ffmpeg.c` |

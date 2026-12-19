@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at a584370 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **Übersetzung vom Stand 2026-12-11.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Samurai-Shodown-EoD.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-18.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Samurai-Shodown-EoD.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![Samurai Shodown: Edge of Destiny, in typex2-recomp](../images/sse.jpg)
 
@@ -58,8 +58,8 @@ die SD-Versionen).
   Aufruf, der die Abfrage des Boards einrichtet (0x40117a in `main`), und das
   Warten auf dessen erste Antwort durch NOPs ersetzt, also las `main` die Schalter
   vor jeder Abfrage, und das Spiel lief immer in SD. Der Recompiler setzt die
-  ursprünglichen Befehle wieder ein, wenn er diese Bytes erkennt (`kPatches` in
-  `lift.cpp`).
+  ursprünglichen Befehle wieder ein, wenn er diese Bytes erkennt (`PATCHES` in
+  `lift.rs`).
 - **`.X`-Meshes.** Die Stages sind `.X`-Meshes: `D3DXLoadMeshFromXInMemory` liest
   binäre `.X`-Dateien (Templates, Normalen, Texturkoordinaten, Vertexfarben,
   Materialien, `DeclData`) in ein `ID3DXMesh`, dessen `DrawSubset` das Spiel
