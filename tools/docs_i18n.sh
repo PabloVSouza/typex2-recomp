@@ -37,7 +37,7 @@ for lang in $langs; do
     for en in docs/*.md; do
         page=$(basename "$en")
         tr="docs/$lang/$page"
-        case $page in Changelog.md | Third-Party.md) continue ;; esac # English only (docs/.vitepress/config.mts)
+        case $page in Changelog.md | Contributors.md | Third-Party.md) continue ;; esac # English only (docs/.vitepress/config.mts)
         if [ ! -f "$tr" ]; then
             echo "$lang: missing $page"
             status=1

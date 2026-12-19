@@ -185,7 +185,6 @@ mic) and the paddles `p1`-`p4`.
 | `u d l r` | stick |
 | `a b x y 5 6` | cabinet SHOT1-6 |
 | `t` / `v` | test / service |
-| `k` / `s` | coin (held: test menu) / Start |
 | `p` | F9 capture |
 | `-` | release everything |
 
