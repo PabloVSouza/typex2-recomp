@@ -2,6 +2,11 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-19: Cabinets and arcade encoders without a fork
+
+- A fork had changed the input code to fit its own stick; now the pad map fits any cabinet without code changes: `X2_PAD` takes coin (`k`) and Start (`s`) as targets, maps back, start, misc and the four paddles, and names the buttons of a controller SDL has no gamepad mapping for `b0`-`b31`. Such a controller opens as a plain joystick (hat or first axes as the stick); a gamepad's raw buttons count only where `X2_PAD` names them, and only when SDL reports no gamepad button for the same press.
+- The RetroArch core's Select and Start follow `back` and `start` in the same map. The launcher's layout editor gained Coin and Start rows and reads raw buttons through Assign.
+
 ## 2026-12-18: Our own GLSL → SPIR-V compiler; no C++ left in the build
 
 - `gfx/glsl_spv.c` (about 2,700 lines of C) replaces glslang in the Vulkan backend: a preprocessor, a parser and a SPIR-V 1.3 generator for the GLSL subset our translators and the backend's own shaders use (std140 / std430 blocks, push constants, samplers including shadow, structured control flow, user functions inlined at their calls, constant folding). The build no longer compiles any C++ of ours: the root project is C only, and the Android core no longer links libc++ (SDL still compiles its own few C++ files on Android).

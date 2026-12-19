@@ -14,14 +14,16 @@
 static uint16_t maps[2][X2P_COUNT];
 static int ready[2];
 
-static const char *const names[X2P_COUNT] = {"south", "east", "west", "north", "l1", "r1", "l2", "r2", "l3", "r3"};
+/* the named buttons; b0-b31 (X2P_RAW...) are parsed by number */
+static const char *const names[X2P_RAW] = {"south", "east", "west",  "north", "l1", "r1", "l2", "r2", "l3",
+                                           "r3",    "back", "start", "misc",  "p1", "p2", "p3", "p4"};
 static const struct {
     char key;
     uint16_t bit;
 } keys[] = {
     /* the cabinet button number (letters a-f: KOF's A-F, kof_button below) */
-    {'1', JVS_B1}, {'2', JVS_B2}, {'3', JVS_B3},      {'4', JVS_B4},
-    {'5', JVS_B5}, {'6', JVS_B6}, {'t', X2_PAD_TEST}, {'v', JVS_SERVICE},
+    {'1', JVS_B1}, {'2', JVS_B2},      {'3', JVS_B3},      {'4', JVS_B4},    {'5', JVS_B5},
+    {'6', JVS_B6}, {'t', X2_PAD_TEST}, {'v', JVS_SERVICE}, {'s', JVS_START}, {'k', X2_PAD_COIN},
 };
 
 static const char *game_id(void) { return x2_game && x2_game->id ? x2_game->id : ""; }
@@ -82,8 +84,13 @@ static void parse(const char *spec, uint16_t *map) {
         if (!eq) continue;
         *eq = 0;
         int b = -1;
-        for (int i = 0; i < X2P_COUNT; i++)
+        for (int i = 0; i < X2P_RAW; i++)
             if (!strcasecmp(tok, names[i])) b = i;
+        if (b < 0 && (tok[0] | 0x20) == 'b' && tok[1] >= '0' && tok[1] <= '9') { /* b<n>: a raw button */
+            char *end;
+            long n = strtol(tok + 1, &end, 10);
+            if (!*end && n >= 0 && n < X2P_RAW_COUNT) b = X2P_RAW + (int)n;
+        }
         if (b < 0) {
             x2_log("X2_PAD%s: unknown button '%s'", map == maps[1] ? "2" : "", tok);
             continue;
@@ -136,6 +143,9 @@ const uint16_t *x2_padmap_player(int player) {
             map[X2P_R2] = kof_button(2) | kof_button(3);
         }
         /* L3 / R3 stay free: frontends commonly use them as hotkeys */
+        /* Back gives coin (held: Test) and Start gives Start, unless X2_PAD maps them */
+        map[X2P_BACK] = X2_PAD_COIN;
+        map[X2P_START] = JVS_START;
         const char *e = getenv("X2_PAD"), *e2 = getenv("X2_PAD2");
         if (p && e2 && *e2) e = e2;
         if (e && *e) parse(e, map);
@@ -148,13 +158,24 @@ void x2_padmap_label(uint16_t bits, char s[16]) {
     static const uint16_t shots[6] = {JVS_B1, JVS_B2, JVS_B3, JVS_B4, JVS_B5, JVS_B6};
     const char *const *nm = shot_names();
     s[0] = 0;
-    for (int k = 0; k < 8; k++) {
-        uint16_t bit = k < 6 ? shots[k] : k == 6 ? X2_PAD_TEST : JVS_SERVICE;
+    static const uint16_t sys[4] = {X2_PAD_TEST, JVS_SERVICE, JVS_START, X2_PAD_COIN};
+    static const char *const sysname[4] = {"Test", "Service", "Start", "Coin"};
+    for (int k = 0; k < 10; k++) {
+        uint16_t bit = k < 6 ? shots[k] : sys[k - 6];
         if (!(bits & bit)) continue;
         size_t l = strlen(s);
-        snprintf(s + l, 16 - l, "%s%s", l ? "+" : "", k < 6 ? nm[k] : k == 6 ? "Test" : "Service");
+        snprintf(s + l, 16 - l, "%s%s", l ? "+" : "", k < 6 ? nm[k] : sysname[k - 6]);
     }
     if (!s[0]) strcpy(s, "-");
+}
+
+void x2_padmap_button_name(int i, char out[8]) {
+    if (i >= 0 && i < X2P_RAW)
+        snprintf(out, 8, "%s", names[i]);
+    else if (i >= X2P_RAW && i < X2P_COUNT)
+        snprintf(out, 8, "b%d", i - X2P_RAW);
+    else
+        snprintf(out, 8, "?");
 }
 
 bool x2_padmap_hold_test(int slot, bool coin_down) {

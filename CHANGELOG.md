@@ -20,6 +20,13 @@ games are recompiled on your computer from your own files.
 
   Everyone who has contributed is now listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
+- **Cabinets and arcade encoders without a fork.** Coin (`k`) and Start (`s`) can now go on any
+  button in `X2_PAD`, as can Test and Service, and Back, Start, the Share button and the paddles
+  can be mapped like the other buttons. A controller SDL has no layout for (many arcade
+  encoders) is no longer ignored: it opens as a plain joystick with its buttons numbered `b0`,
+  `b1`, ..., which the launcher's *Assign* reads too. See
+  [Cabinets and arcade encoders](https://x2recomp.pablosouza.dev/Controls#cabinets-and-arcade-encoders).
+
 - **The recompiler is Rust.** `x2recomp` and the archive tools (`arc`, `kofarc`, and the
   lifter test) moved from C++ to Rust; the C they generate is byte for byte what the C++
   version wrote, for every game. Capstone is now built into `x2recomp` (5.0.6, from its Rust

@@ -422,14 +422,15 @@ static void context_destroy(void) {
 /* ---- input ------------------------------------------------------------------------- */
 static bool btn(unsigned port, unsigned id) { return input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, id) != 0; }
 
-/* RetroPad id of each padmap button (positions as in padmap.h) */
-static const unsigned pad_ids[X2P_COUNT] = {
-    RETRO_DEVICE_ID_JOYPAD_B,  RETRO_DEVICE_ID_JOYPAD_A,  RETRO_DEVICE_ID_JOYPAD_Y,  RETRO_DEVICE_ID_JOYPAD_X,
-    RETRO_DEVICE_ID_JOYPAD_L,  RETRO_DEVICE_ID_JOYPAD_R,  RETRO_DEVICE_ID_JOYPAD_L2, RETRO_DEVICE_ID_JOYPAD_R2,
-    RETRO_DEVICE_ID_JOYPAD_L3, RETRO_DEVICE_ID_JOYPAD_R3,
+/* RetroPad id of each padmap button (positions as in padmap.h): the pad's ten, Select (back), Start */
+enum { RP_COUNT = X2P_START + 1 };
+static const unsigned pad_ids[RP_COUNT] = {
+    RETRO_DEVICE_ID_JOYPAD_B,  RETRO_DEVICE_ID_JOYPAD_A,  RETRO_DEVICE_ID_JOYPAD_Y,      RETRO_DEVICE_ID_JOYPAD_X,
+    RETRO_DEVICE_ID_JOYPAD_L,  RETRO_DEVICE_ID_JOYPAD_R,  RETRO_DEVICE_ID_JOYPAD_L2,     RETRO_DEVICE_ID_JOYPAD_R2,
+    RETRO_DEVICE_ID_JOYPAD_L3, RETRO_DEVICE_ID_JOYPAD_R3, RETRO_DEVICE_ID_JOYPAD_SELECT, RETRO_DEVICE_ID_JOYPAD_START,
 };
 
-/* player switches; X2_PAD_TEST set when a button mapped to Test is down */
+/* player switches; X2_PAD_TEST / X2_PAD_COIN set when a button mapped to Test / coin is down */
 static u16 player_bits(unsigned port) {
     u16 v = 0;
     const int dead = 16000;
@@ -441,12 +442,11 @@ static u16 player_bits(unsigned port) {
     if (btn(port, RETRO_DEVICE_ID_JOYPAD_RIGHT) || lx > dead) v |= JVS_RIGHT;
     const u16 *map = x2_padmap_player((int)port);
     u32 pressed = 0;
-    for (int i = 0; i < X2P_COUNT; i++)
+    for (int i = 0; i < RP_COUNT; i++)
         if (btn(port, pad_ids[i])) {
             v |= map[i];
             pressed |= 1u << i;
         }
-    if (btn(port, RETRO_DEVICE_ID_JOYPAD_START)) v |= JVS_START;
     /* X2_PADLOG=1: each change of the RetroPad buttons the frontend reports, and what they press */
     static int padlog = -1;
     static u32 last[2];
@@ -455,13 +455,13 @@ static u16 player_bits(unsigned port) {
     pressed |= (v & JVS_UP ? 1u << 16 : 0) | (v & JVS_DOWN ? 1u << 17 : 0) | (v & JVS_LEFT ? 1u << 18 : 0) |
                (v & JVS_RIGHT ? 1u << 19 : 0);
     if (padlog && port < 2 && pressed != last[port]) {
-        static const char *const nm[X2P_COUNT] = {"south(B)", "east(A)", "west(Y)", "north(X)", "L1",
-                                                  "R1",       "L2",      "R2",      "L3",       "R3"};
+        static const char *const nm[RP_COUNT] = {"south(B)", "east(A)", "west(Y)", "north(X)", "L1",     "R1",
+                                                 "L2",       "R2",      "L3",      "R3",       "Select", "Start"};
         char s[160] = "", lab[16];
         static const char *const dn[4] = {" up", " down", " left", " right"};
         for (int i = 0; i < 4; i++)
             if (pressed & 1u << (16 + i)) strncat(s, dn[i], sizeof s - strlen(s) - 1);
-        for (int i = 0; i < X2P_COUNT; i++)
+        for (int i = 0; i < RP_COUNT; i++)
             if (pressed & 1u << i) {
                 x2_padmap_label(map[i], lab);
                 size_t l = strlen(s);
@@ -478,38 +478,41 @@ static void touch_poll(bool pad_pressed); /* the touch pad, below */
 static void update_inputs(void) {
     input_poll_cb();
     u16 p1 = player_bits(0), p2 = player_bits(1);
-    bool coin_btn = btn(0, RETRO_DEVICE_ID_JOYPAD_SELECT) || btn(1, RETRO_DEVICE_ID_JOYPAD_SELECT);
-    touch_poll(p1 || p2 || coin_btn);
+    touch_poll(p1 || p2);
     u16 tbits;
     bool tcoin, ttest;
     x2_touch_state(&tbits, &tcoin, &ttest);
-    p1 |= tbits;
-    bool coin1 = btn(0, RETRO_DEVICE_ID_JOYPAD_SELECT), coin2 = btn(1, RETRO_DEVICE_ID_JOYPAD_SELECT);
-    /* Test: a button mapped to it, or coin held down */
+    /* coin: a button mapped to it (Select by default, X2_PAD k); held down, Test */
+    bool coin1 = (p1 & X2_PAD_COIN) != 0, coin2 = (p2 & X2_PAD_COIN) != 0;
     bool held1 = x2_padmap_hold_test(0, coin1), held2 = x2_padmap_hold_test(1, coin2);
-    coin1 |= tcoin;
+    p1 |= tbits;
+    coin1 |= tcoin || (tbits & X2_PAD_COIN);
     bool test = ((p1 | p2) & X2_PAD_TEST) || held1 || held2 || ttest;
-    p1 &= (u16)~X2_PAD_TEST;
-    p2 &= (u16)~X2_PAD_TEST;
+    p1 &= (u16) ~(X2_PAD_TEST | X2_PAD_COIN);
+    p2 &= (u16) ~(X2_PAD_TEST | X2_PAD_COIN);
     test |= x2_script_input(gfx_frame_count(), &p1, &coin1, &p2, &coin2); /* X2_INPUT (tests), see padmap.h */
     jvs_set_inputs(test ? JVS_SYS_TEST : 0, p1, p2, coin1, coin2);
 }
 
 /* built after boot, so the labels follow X2_PAD (X2_PAD2 for player 2) from x2.env */
 static void set_input_descriptors(void) {
-    static char labels[2][X2P_COUNT][16];
-    static struct retro_input_descriptor desc[2 * (6 + X2P_COUNT) + 1];
-    static const struct { unsigned id; const char *name; } fixed[6] = {
-        {RETRO_DEVICE_ID_JOYPAD_UP, "Up"},       {RETRO_DEVICE_ID_JOYPAD_DOWN, "Down"},
-        {RETRO_DEVICE_ID_JOYPAD_LEFT, "Left"},   {RETRO_DEVICE_ID_JOYPAD_RIGHT, "Right"},
-        {RETRO_DEVICE_ID_JOYPAD_START, "Start"}, {RETRO_DEVICE_ID_JOYPAD_SELECT, "Coin (hold: Test)"},
+    static char labels[2][RP_COUNT][16];
+    static struct retro_input_descriptor desc[2 * (4 + RP_COUNT) + 1];
+    static const struct {
+        unsigned id;
+        const char *name;
+    } fixed[4] = {
+        {RETRO_DEVICE_ID_JOYPAD_UP, "Up"},
+        {RETRO_DEVICE_ID_JOYPAD_DOWN, "Down"},
+        {RETRO_DEVICE_ID_JOYPAD_LEFT, "Left"},
+        {RETRO_DEVICE_ID_JOYPAD_RIGHT, "Right"},
     };
     unsigned n = 0;
     for (unsigned port = 0; port < 2; port++) {
         const u16 *map = x2_padmap_player((int)port);
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 4; i++)
             desc[n++] = (struct retro_input_descriptor){port, RETRO_DEVICE_JOYPAD, 0, fixed[i].id, fixed[i].name};
-        for (int i = 0; i < X2P_COUNT; i++) {
+        for (int i = 0; i < RP_COUNT; i++) {
             x2_padmap_label(map[i], labels[port][i]);
             if (map[i])
                 desc[n++] = (struct retro_input_descriptor){port, RETRO_DEVICE_JOYPAD, 0, pad_ids[i], labels[port][i]};

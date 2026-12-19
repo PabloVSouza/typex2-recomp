@@ -30,7 +30,7 @@ key, press the new one), saved as `X2_KEYS` (see
 ## Pads
 
 - **Players.** Pads map to players 1-2.
-- **Select / Back.**
+- **Select / Back** (unless `X2_PAD` maps it to something else; see [Cabinets and arcade encoders](#cabinets-and-arcade-encoders)):
   - Pressed: coin.
   - Held for 2 s: test menu (each game confirms its items with its own button: KOF Maximum Impact Regulation A, C in the sub-pages; see the game pages).
   - With Start (standalone app): quit.
@@ -65,7 +65,7 @@ it plays as it does on PS3 or Xbox 360.
 `X2_PAD=<pad button>=<cabinet buttons>,...` changes the layout. It goes in the
 environment or in the game folder's `x2.env`. On Android, the app's settings
 screen (open it from the home screen) writes the presets below for you.
-- **Pad buttons:** `south east west north l1 r1 l2 r2 l3 r3`.
+- **Pad buttons:** `south east west north l1 r1 l2 r2 l3 r3`, and `back start misc p1-p4`; `b0`-`b31` on a controller with no known layout (see [Cabinets and arcade encoders](#cabinets-and-arcade-encoders)).
 - **Cabinet buttons:**
 
 | Value | Meaning |
@@ -73,6 +73,7 @@ screen (open it from the home screen) writes the presets below for you.
 | `a`-`f` | KOF's A-D, plus E F on the panel's two spare buttons (SHOT3 and SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
 | `1`-`6` | cabinet SHOT1-6 |
 | `t` / `v` | test / service |
+| `k` / `s` | coin (held: test menu) / Start |
 | `-` | nothing |
 
 Several values together make one button press several at once
@@ -129,6 +130,39 @@ saves the whole layout as one `X2_PAD` line.
 
 In RetroArch, remaps apply on top, exactly as with FBNeo.
 
+### Cabinets and arcade encoders
+
+A cabinet or a home-built stick wired to an encoder (Zero Delay, Xin-Mo, a
+Brook or I-PAC board in gamepad mode) needs no fork of the project:
+
+- **Coin and Start are buttons like the others.** `k` is coin (held for 2 s:
+  the test menu) and `s` is Start, so a panel's own COIN and START buttons can
+  be wherever the wiring puts them: `X2_PAD=b8=k,b9=s`. Back / Select and
+  Start keep coin and Start unless the line maps them to something else
+  (`back=-` frees Back).
+- **Test and Service** (`t`, `v`) go on any button too, for an operator panel.
+- **Encoders SDL has no mapping for** still work: the player opens them as a
+  plain joystick, takes the hat (or the first two axes) as the stick, and
+  names their buttons `b0`, `b1`, ... as the encoder numbers them. The log
+  says so when it opens one ("no gamepad mapping: raw, 12 buttons as b0-b11").
+  The launcher's *Assign* reads these too: press Assign, then the panel
+  button.
+- **Find a button's number** with `X2_PADLOG=1`: each press logs the button's
+  name and what it sends to the game.
+- **Two encoders, two players:** `X2_PLAYER1` / `X2_PLAYER2` pick each by
+  name (Settings → Controllers does it from a list); `X2_PAD2` gives player 2
+  a layout of their own.
+
+A panel with eight buttons on `b0`-`b7`, COIN on `b8` and START on `b9`,
+playing KOF XIII with A C over B D:
+
+```
+X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
+```
+
+In the RetroArch core, Select and Start follow `back` and `start` the same way. A pad's extra buttons have names as well: `back`, `start`, `misc` (Share /
+mic) and the paddles `p1`-`p4`.
+
 ## Cabinet button numbers
 
 | Game | SHOT1 | SHOT2 | SHOT3 | SHOT4 | SHOT5 | SHOT6 |
@@ -151,6 +185,7 @@ In RetroArch, remaps apply on top, exactly as with FBNeo.
 | `u d l r` | stick |
 | `a b x y 5 6` | cabinet SHOT1-6 |
 | `t` / `v` | test / service |
+| `k` / `s` | coin (held: test menu) / Start |
 | `p` | F9 capture |
 | `-` | release everything |
 

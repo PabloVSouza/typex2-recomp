@@ -278,8 +278,8 @@ static bool touch_visible(void) {
     int n = 0;
     SDL_TouchID *t = SDL_GetTouchDevices(&n);
     SDL_free(t);
-    extern SDL_Gamepad *x2_pad0(void);
-    return (n > 0 || touch_seen) && !x2_pad0();
+    extern bool x2_has_pad0(void);
+    return (n > 0 || touch_seen) && !x2_has_pad0();
 }
 
 /* An upright screen (a phone, a tablet held upright) with the touch pad: TEST in a strip at the
@@ -316,12 +316,11 @@ static void touch_draw(int ww, int wh) {
 
 /* ---- input ---------------------------------------------------------------------- */
 static SDL_Gamepad *pads[2];
-SDL_Gamepad *x2_pad0(void) { return pads[0]; }
+/* a player's device when SDL has no gamepad mapping for it (a cabinet encoder, a generic USB stick):
+ * read raw, its buttons as b0-b31 (X2_PAD) and its hat or first two axes as the stick */
+static SDL_Joystick *joys[2];
+bool x2_has_pad0(void) { return pads[0] || joys[0]; }
 
-/* x2-player --read-input (the launcher's button assignment): a small window asking for a
- * controller button; prints "pad <name>" with the name X2_PAD uses (south ... r3) for the first one
- * pressed, nothing when cancelled (Esc, the window closed, 15 s). Start, Back and the d-pad keep
- * their fixed roles and are not offered. */
 /* where compiled shaders and pipelines are kept (main.c): Android's app files folder, which is
  * fast internal storage; NULL elsewhere (XDG_CACHE_HOME / ~/.cache). Without it the Android app
  * kept no Vulkan cache and every run compiled as a first play. */
@@ -345,14 +344,22 @@ int x2_list_pads(void) {
         SDL_Delay(10);
     }
     int n = 0;
-    SDL_JoystickID *ids = SDL_GetGamepads(&n);
-    for (int i = 0; i < n; i++) printf("pad %s\n", SDL_GetGamepadNameForID(ids[i]));
+    SDL_JoystickID *ids = SDL_GetJoysticks(&n); /* gamepads and raw joysticks, in connection order */
+    for (int i = 0; i < n; i++) {
+        const char *name = SDL_IsGamepad(ids[i]) ? SDL_GetGamepadNameForID(ids[i]) : SDL_GetJoystickNameForID(ids[i]);
+        printf("pad %s\n", name ? name : "Joystick");
+    }
     SDL_free(ids);
     fflush(stdout);
     SDL_Quit();
     return 0;
 }
 
+/* x2-player --read-input (the launcher's button assignment): a small window asking for a
+ * controller button; prints "pad <name>" with the name X2_PAD uses for the first one pressed
+ * (south ... r3, back, start, misc, p1-p4; b<n> for a button the device's gamepad mapping leaves
+ * out, or any button of a device SDL has no mapping for), nothing when cancelled (Esc, the window
+ * closed, 15 s). The d-pad and stick keep their role and are not offered. */
 int x2_read_pad_input(void) {
     /* the launcher keeps focus (macOS does not give it to a process started in the background) */
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
@@ -364,18 +371,36 @@ int x2_read_pad_input(void) {
     SDL_Renderer *r = w ? SDL_CreateRenderer(w, NULL) : NULL;
     if (w) SDL_RaiseWindow(w);
     int n = 0;
-    SDL_JoystickID *ids = SDL_GetGamepads(&n);
-    for (int i = 0; i < n; i++) SDL_OpenGamepad(ids[i]);
+    SDL_JoystickID *ids = SDL_GetJoysticks(&n);
+    for (int i = 0; i < n; i++)
+        if (SDL_IsGamepad(ids[i]))
+            SDL_OpenGamepad(ids[i]);
+        else
+            SDL_OpenJoystick(ids[i]);
     SDL_free(ids);
     const char *got = NULL;
+    char raw[8];
+    /* a gamepad's raw button press arrives with (or just before) the gamepad event its mapping
+     * makes of it: it only counts as b<n> when no gamepad event follows within 100 ms */
+    int pending = -1;
+    Uint64 pending_at = 0;
     for (Uint64 end = SDL_GetTicks() + 15000; !got && SDL_GetTicks() < end;) {
         SDL_Event e;
         while (!got && SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.key == SDLK_ESCAPE))
                 end = 0;
-            else if (e.type == SDL_EVENT_GAMEPAD_ADDED)
-                SDL_OpenGamepad(e.gdevice.which);
-            else if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
+            else if (e.type == SDL_EVENT_JOYSTICK_ADDED) {
+                if (SDL_IsGamepad(e.jdevice.which))
+                    SDL_OpenGamepad(e.jdevice.which);
+                else
+                    SDL_OpenJoystick(e.jdevice.which);
+            } else if (e.type == SDL_EVENT_JOYSTICK_BUTTON_DOWN && e.jbutton.button < X2P_RAW_COUNT) {
+                if (SDL_IsGamepad(e.jbutton.which))
+                    pending = e.jbutton.button, pending_at = SDL_GetTicks();
+                else
+                    x2_padmap_button_name(X2P_RAW + e.jbutton.button, raw), got = raw;
+            } else if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
+                pending = -1;
                 switch (e.gbutton.button) {
                 case SDL_GAMEPAD_BUTTON_SOUTH: got = "south"; break;
                 case SDL_GAMEPAD_BUTTON_EAST: got = "east"; break;
@@ -385,13 +410,23 @@ int x2_read_pad_input(void) {
                 case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: got = "r1"; break;
                 case SDL_GAMEPAD_BUTTON_LEFT_STICK: got = "l3"; break;
                 case SDL_GAMEPAD_BUTTON_RIGHT_STICK: got = "r3"; break;
-                default: break;
+                case SDL_GAMEPAD_BUTTON_BACK: got = "back"; break;
+                case SDL_GAMEPAD_BUTTON_START: got = "start"; break;
+                case SDL_GAMEPAD_BUTTON_MISC1: got = "misc"; break;
+                case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1: got = "p1"; break;
+                case SDL_GAMEPAD_BUTTON_LEFT_PADDLE1: got = "p3"; break;
+                case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2: got = "p2"; break;
+                case SDL_GAMEPAD_BUTTON_LEFT_PADDLE2: got = "p4"; break;
+                default: break; /* the d-pad, Guide */
                 }
             } else if (e.type == SDL_EVENT_GAMEPAD_AXIS_MOTION && e.gaxis.value > 16000) {
                 if (e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER) got = "l2";
                 if (e.gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) got = "r2";
+                if (got) pending = -1;
             }
         }
+        if (!got && pending >= 0 && SDL_GetTicks() - pending_at > 100)
+            x2_padmap_button_name(X2P_RAW + pending, raw), got = raw;
         if (r) {
             SDL_SetRenderDrawColor(r, 27, 30, 62, 255);
             SDL_RenderClear(r);
@@ -409,55 +444,71 @@ int x2_read_pad_input(void) {
     return 0;
 }
 
-static u16 pad_bits(SDL_Gamepad *g, int player) {
-    if (!g) return 0;
+/* SDL's gamepad button for each named padmap button (X2P_SOUTH ... X2P_PADDLE4; the triggers are axes) */
+static const SDL_GamepadButton pad_button[X2P_RAW] = {
+    SDL_GAMEPAD_BUTTON_SOUTH,        SDL_GAMEPAD_BUTTON_EAST,          SDL_GAMEPAD_BUTTON_WEST,
+    SDL_GAMEPAD_BUTTON_NORTH,        SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER,
+    SDL_GAMEPAD_BUTTON_INVALID,      SDL_GAMEPAD_BUTTON_INVALID,       SDL_GAMEPAD_BUTTON_LEFT_STICK,
+    SDL_GAMEPAD_BUTTON_RIGHT_STICK,  SDL_GAMEPAD_BUTTON_BACK,          SDL_GAMEPAD_BUTTON_START,
+    SDL_GAMEPAD_BUTTON_MISC1,        SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1, SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2,
+    SDL_GAMEPAD_BUTTON_LEFT_PADDLE1, SDL_GAMEPAD_BUTTON_LEFT_PADDLE2,
+};
+
+/* a player's controller as cabinet bits (X2_PAD_COIN for coin, X2_PAD_TEST for Test): a gamepad's
+ * buttons by name, plus any raw buttons X2_PAD maps (b0-b31); a raw joystick's buttons, hat and
+ * first two axes */
+static u16 pad_bits(int player) {
+    SDL_Gamepad *g = pads[player];
+    SDL_Joystick *j = g ? SDL_GetGamepadJoystick(g) : joys[player];
+    if (!j) return 0;
     u16 v = 0;
-    const int dead = 16000;
-    s16 lx = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTX), ly = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTY);
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_UP) || ly < -dead) v |= JVS_UP;
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_DOWN) || ly > dead) v |= JVS_DOWN;
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_LEFT) || lx < -dead) v |= JVS_LEFT;
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_RIGHT) || lx > dead) v |= JVS_RIGHT;
-    /* buttons per padmap.h (default: FBNeo's Neo Geo pad layout, or X2_PAD / X2_PAD2) */
+    const int dead = 16000, trig = 16000;
+    bool down[X2P_COUNT] = {0};
+    if (g) {
+        s16 lx = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTX), ly = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTY);
+        if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_UP) || ly < -dead) v |= JVS_UP;
+        if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_DOWN) || ly > dead) v |= JVS_DOWN;
+        if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_LEFT) || lx < -dead) v |= JVS_LEFT;
+        if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_DPAD_RIGHT) || lx > dead) v |= JVS_RIGHT;
+        for (int i = 0; i < X2P_RAW; i++)
+            if (pad_button[i] != SDL_GAMEPAD_BUTTON_INVALID) down[i] = SDL_GetGamepadButton(g, pad_button[i]);
+        down[X2P_L2] = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) > trig;
+        down[X2P_R2] = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > trig;
+    } else { /* raw: the first hat, else the first two axes, as the stick */
+        Uint8 hat = SDL_GetNumJoystickHats(j) > 0 ? SDL_GetJoystickHat(j, 0) : 0;
+        int na = SDL_GetNumJoystickAxes(j);
+        s16 lx = na > 0 ? SDL_GetJoystickAxis(j, 0) : 0, ly = na > 1 ? SDL_GetJoystickAxis(j, 1) : 0;
+        if ((hat & SDL_HAT_UP) || ly < -dead) v |= JVS_UP;
+        if ((hat & SDL_HAT_DOWN) || ly > dead) v |= JVS_DOWN;
+        if ((hat & SDL_HAT_LEFT) || lx < -dead) v |= JVS_LEFT;
+        if ((hat & SDL_HAT_RIGHT) || lx > dead) v |= JVS_RIGHT;
+    }
+    /* buttons per padmap.h (the game's default, or X2_PAD / X2_PAD2) */
     const u16 *map = x2_padmap_player(player);
-    static const SDL_GamepadButton face[4] = {SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_WEST,
-                                              SDL_GAMEPAD_BUTTON_NORTH};
-    for (int i = 0; i < 4; i++)
-        if (SDL_GetGamepadButton(g, face[i])) v |= map[X2P_SOUTH + i];
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)) v |= map[X2P_L1];
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)) v |= map[X2P_R1];
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_LEFT_STICK)) v |= map[X2P_L3];
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_RIGHT_STICK)) v |= map[X2P_R3];
-    const s16 trig = 16000;
-    if (SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) > trig) v |= map[X2P_L2];
-    if (SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > trig) v |= map[X2P_R2];
-    if (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_START)) v |= JVS_START;
+    int nb = SDL_GetNumJoystickButtons(j);
+    for (int i = 0; i < X2P_RAW_COUNT && i < nb; i++)
+        if (!g || map[X2P_RAW + i])
+            down[X2P_RAW + i] = SDL_GetJoystickButton(j, i); /* a gamepad's: only those mapped */
+    for (int i = 0; i < X2P_COUNT; i++)
+        if (down[i]) v |= map[i];
     /* X2_PADLOG=1: each change of the controller buttons SDL reports, and what they press (as the
      * RetroArch core's X2_PADLOG; tells a layout problem from a controller naming one) */
     static int padlog = -1;
     if (padlog < 0) padlog = getenv("X2_PADLOG") != NULL;
     if (padlog) {
-        static const struct {
-            SDL_GamepadButton b;
-            const char *name;
-        } btns[] = {{SDL_GAMEPAD_BUTTON_SOUTH, "south"},      {SDL_GAMEPAD_BUTTON_EAST, "east"},
-                    {SDL_GAMEPAD_BUTTON_WEST, "west"},        {SDL_GAMEPAD_BUTTON_NORTH, "north"},
-                    {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, "l1"}, {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, "r1"},
-                    {SDL_GAMEPAD_BUTTON_LEFT_STICK, "l3"},    {SDL_GAMEPAD_BUTTON_RIGHT_STICK, "r3"},
-                    {SDL_GAMEPAD_BUTTON_START, "start"},      {SDL_GAMEPAD_BUTTON_BACK, "back"}};
-        char s[160] = "";
-        for (size_t i = 0; i < sizeof btns / sizeof btns[0]; i++)
-            if (SDL_GetGamepadButton(g, btns[i].b)) snprintf(s + strlen(s), sizeof s - strlen(s), " %s", btns[i].name);
-        if (SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) > trig)
-            snprintf(s + strlen(s), sizeof s - strlen(s), " l2");
-        if (SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > trig)
-            snprintf(s + strlen(s), sizeof s - strlen(s), " r2");
-        static char last[160];
-        if (strcmp(s, last)) {
+        char s[256] = "", nm[8];
+        for (int i = 0; i < X2P_COUNT; i++)
+            if (down[i]) {
+                x2_padmap_button_name(i, nm);
+                snprintf(s + strlen(s), sizeof s - strlen(s), " %s", nm);
+            }
+        static char last[2][256];
+        if (strcmp(s, last[player])) {
             char lab[16];
-            x2_padmap_label(v & ~(JVS_UP | JVS_DOWN | JVS_LEFT | JVS_RIGHT | JVS_START), lab);
-            x2_log("pad: %s (%s) -> %s", s[0] ? s + 1 : "-", SDL_GetGamepadName(g), lab);
-            snprintf(last, sizeof last, "%s", s);
+            x2_padmap_label(v & ~(JVS_UP | JVS_DOWN | JVS_LEFT | JVS_RIGHT), lab);
+            x2_log("pad %d: %s (%s) -> %s", player + 1, s[0] ? s + 1 : "-",
+                   g ? SDL_GetGamepadName(g) : SDL_GetJoystickName(j), lab);
+            snprintf(last[player], sizeof last[player], "%s", s);
         }
     }
     return v;
@@ -471,7 +522,7 @@ static u16 pad_bits(SDL_Gamepad *g, int player) {
  * any keyboard layout. X2_KEYS=1west=KeyU,2start=Digit2,1l2=-,... changes single entries;
  * actions: up down left right start coin and south east west north l1 r1 l2 r2 l3 r3,
  * after the player (1 or 2); "-" unbinds. */
-enum { KA_UP, KA_DOWN, KA_LEFT, KA_RIGHT, KA_START, KA_COIN, KA_PAD, KA_COUNT = KA_PAD + X2P_COUNT };
+enum { KA_UP, KA_DOWN, KA_LEFT, KA_RIGHT, KA_START, KA_COIN, KA_PAD, KA_COUNT = KA_PAD + X2P_PAD10 };
 static const char *const ka_names[KA_COUNT] = {"up",   "down",  "left", "right", "start", "coin", "south", "east",
                                                "west", "north", "l1",   "r1",    "l2",    "r2",   "l3",    "r3"};
 static SDL_Scancode keymap[2][KA_COUNT];
@@ -591,20 +642,21 @@ static void update_inputs(void) {
     bool kcoin1 = false, kcoin2 = false;
     u16 p1 = key_bits(k, 0, &kcoin1), p2 = key_bits(k, 1, &kcoin2);
     if (k[SDL_SCANCODE_F1]) p1 |= JVS_SERVICE;
-    p1 |= pad_bits(pads[0], 0);
+    u16 pad1 = pad_bits(0), pad2 = pad_bits(1);
+    p1 |= pad1;
+    p2 |= pad2;
     u16 touch_bits;
     bool touch_coin, touch_test;
     x2_touch_state(&touch_bits, &touch_coin, &touch_test);
     p1 |= touch_bits;
-    p2 |= pad_bits(pads[1], 1);
-    bool coin1 = kcoin1 || touch_coin || (pads[0] && SDL_GetGamepadButton(pads[0], SDL_GAMEPAD_BUTTON_BACK));
-    bool coin2 = kcoin2 || (pads[1] && SDL_GetGamepadButton(pads[1], SDL_GAMEPAD_BUTTON_BACK));
-    /* Test from the pad: a button mapped to it (X2_PAD), or Back held down */
+    /* coin: a key, the touch pad, or a button mapped to it (Back by default, X2_PAD k) */
+    bool coin1 = kcoin1 || touch_coin || (p1 & X2_PAD_COIN), coin2 = kcoin2 || (p2 & X2_PAD_COIN);
+    /* Test from the pad: a button mapped to it (X2_PAD), or the controller's coin button held down */
     bool pad_test = ((p1 | p2) & X2_PAD_TEST) != 0;
-    pad_test |= x2_padmap_hold_test(0, pads[0] && SDL_GetGamepadButton(pads[0], SDL_GAMEPAD_BUTTON_BACK));
-    pad_test |= x2_padmap_hold_test(1, pads[1] && SDL_GetGamepadButton(pads[1], SDL_GAMEPAD_BUTTON_BACK));
-    p1 &= (u16)~X2_PAD_TEST;
-    p2 &= (u16)~X2_PAD_TEST;
+    pad_test |= x2_padmap_hold_test(0, (pad1 & X2_PAD_COIN) != 0);
+    pad_test |= x2_padmap_hold_test(1, (pad2 & X2_PAD_COIN) != 0);
+    p1 &= (u16) ~(X2_PAD_TEST | X2_PAD_COIN);
+    p2 &= (u16) ~(X2_PAD_TEST | X2_PAD_COIN);
     bool script_test = x2_script_input(gfx_frame_count(), &p1, &coin1, &p2, &coin2); /* X2_INPUT, see padmap.h */
     jvs_set_inputs(k[SDL_SCANCODE_F2] || script_test || touch_test || pad_test ? JVS_SYS_TEST : 0, p1, p2, coin1, coin2);
 }
@@ -622,11 +674,18 @@ static bool pad_name_matches(const char *want, const char *name) {
     return strstr(a, b) || strstr(b, a);
 }
 
+/* a device's name: its gamepad name when SDL has a mapping for it, else the joystick's */
+static const char *device_name(SDL_JoystickID id) {
+    const char *n = SDL_IsGamepad(id) ? SDL_GetGamepadNameForID(id) : SDL_GetJoystickNameForID(id);
+    return n ? n : "Joystick";
+}
+
 /* each player's controller: X2_PLAYER1 / X2_PLAYER2 name one ("keyboard": none, the player uses
- * the keyboard); the others, and a named one not connected, go in connection order */
+ * the keyboard); the others, and a named one not connected, go in connection order, gamepads
+ * before raw joysticks (devices SDL has no mapping for: arcade encoders, generic USB sticks) */
 static void open_pads(void) {
     int n = 0;
-    SDL_JoystickID *ids = SDL_GetGamepads(&n);
+    SDL_JoystickID *ids = SDL_GetJoysticks(&n);
     const char *want[2] = {getenv("X2_PLAYER1"), getenv("X2_PLAYER2")};
     bool used[16] = {0}, keyboard[2] = {0};
     int pick[2] = {-1, -1};
@@ -638,19 +697,38 @@ static void open_pads(void) {
             continue;
         }
         for (int i = 0; i < n && pick[p] < 0; i++)
-            if (!used[i] && pad_name_matches(want[p], SDL_GetGamepadNameForID(ids[i]))) pick[p] = i, used[i] = true;
+            if (!used[i] && pad_name_matches(want[p], device_name(ids[i]))) pick[p] = i, used[i] = true;
         if (pick[p] < 0) x2_log("X2_PLAYER%d: no controller \"%s\" connected", p + 1, want[p]);
     }
-    for (int p = 0; p < 2; p++)
-        for (int i = 0; i < n && pick[p] < 0 && !keyboard[p]; i++)
-            if (!used[i]) pick[p] = i, used[i] = true;
+    for (int pass = 0; pass < 2; pass++) /* gamepads, then raw joysticks */
+        for (int p = 0; p < 2; p++)
+            for (int i = 0; i < n && pick[p] < 0 && !keyboard[p]; i++)
+                if (!used[i] && SDL_IsGamepad(ids[i]) == (pass == 0)) pick[p] = i, used[i] = true;
     for (int i = 0; i < 2; i++) {
         if (pads[i]) { SDL_CloseGamepad(pads[i]); pads[i] = NULL; }
-        if (pick[i] >= 0) pads[i] = SDL_OpenGamepad(ids[pick[i]]);
-        if (pads[i]) {
-            char *m = SDL_GetGamepadMapping(pads[i]);
-            x2_log("pad %d: %s (%s)", i, SDL_GetGamepadName(pads[i]), m ? m : "no mapping");
-            SDL_free(m);
+        if (joys[i]) {
+            SDL_CloseJoystick(joys[i]);
+            joys[i] = NULL;
+        }
+        if (pick[i] < 0) continue;
+        SDL_JoystickID id = ids[pick[i]];
+        if (SDL_IsGamepad(id)) {
+            pads[i] = SDL_OpenGamepad(id);
+            if (pads[i]) {
+                char *m = SDL_GetGamepadMapping(pads[i]);
+                x2_log("pad %d: %s (%s)", i, SDL_GetGamepadName(pads[i]), m ? m : "no mapping");
+                SDL_free(m);
+            }
+        } else if ((joys[i] = SDL_OpenJoystick(id)) != NULL) {
+            if (SDL_GetNumJoystickButtons(joys[i]) == 0) { /* a sensor or a wheel axis, not a controller */
+                SDL_CloseJoystick(joys[i]);
+                joys[i] = NULL;
+                continue;
+            }
+            x2_log("pad %d: %s (no gamepad mapping: raw, %d buttons as b0-b%d, %d hats, %d axes)", i,
+                   SDL_GetJoystickName(joys[i]), SDL_GetNumJoystickButtons(joys[i]),
+                   SDL_GetNumJoystickButtons(joys[i]) - 1, SDL_GetNumJoystickHats(joys[i]),
+                   SDL_GetNumJoystickAxes(joys[i]));
         }
     }
     SDL_free(ids);
@@ -797,10 +875,11 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
                     snprintf(win_shot, sizeof win_shot, "x2_capture-%d.png", ++ncap);
                     x2_log("F9: capture %d", ncap);
                 }
-            } else if (e.type == SDL_EVENT_GAMEPAD_ADDED || e.type == SDL_EVENT_GAMEPAD_REMOVED) {
+            } else if (e.type == SDL_EVENT_GAMEPAD_ADDED || e.type == SDL_EVENT_GAMEPAD_REMOVED ||
+                       e.type == SDL_EVENT_JOYSTICK_ADDED || e.type == SDL_EVENT_JOYSTICK_REMOVED) {
                 open_pads();
-            } else if (e.type == SDL_EVENT_FINGER_DOWN || e.type == SDL_EVENT_FINGER_MOTION || e.type == SDL_EVENT_FINGER_UP ||
-                       e.type == SDL_EVENT_FINGER_CANCELED) {
+            } else if (e.type == SDL_EVENT_FINGER_DOWN || e.type == SDL_EVENT_FINGER_MOTION ||
+                       e.type == SDL_EVENT_FINGER_UP || e.type == SDL_EVENT_FINGER_CANCELED) {
                 int ww, wh;
                 SDL_GetWindowSizeInPixels(win, &ww, &wh);
                 touch_event(&e, ww, wh);

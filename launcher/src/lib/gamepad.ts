@@ -3,7 +3,7 @@ import type { PadKind } from "@/lib/data";
 /** Android: the layout editor reads a controller button from the page (the Gamepad API's standard
  *  mapping), as there is no x2-player there. Resolves with the X2_PAD name of the first button
  *  newly pressed, or null after `timeout` ms. */
-const STANDARD: Record<number, string> = { 0: "south", 1: "east", 2: "west", 3: "north", 4: "l1", 5: "r1", 6: "l2", 7: "r2", 10: "l3", 11: "r3" };
+const STANDARD: Record<number, string> = { 0: "south", 1: "east", 2: "west", 3: "north", 4: "l1", 5: "r1", 6: "l2", 7: "r2", 8: "back", 9: "start", 10: "l3", 11: "r3" };
 /** A pad Android doesn't know (an arcade stick) has no standard mapping: its face buttons and
  *  shoulders keep the standard numbers, but L2 / R2 are triggers on axes 4 / 5, resting at -1 and
  *  at +1 when pressed. */

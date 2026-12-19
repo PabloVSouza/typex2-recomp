@@ -555,7 +555,8 @@ async fn list_pads(state: State<'_, AppState>) -> Result<Vec<String>> {
 }
 
 /// One controller button for the layout editor: x2-player opens a small window and prints
-/// "pad <name>" (south, east, west, north, l1, r1, l2, r2, l3, r3); None when cancelled.
+/// "pad <name>" (south ... r3, back, start, misc, p1-p4, or b<n> on a controller SDL has no mapping for);
+/// None when cancelled.
 #[tauri::command]
 async fn read_pad(state: State<'_, AppState>) -> Result<Option<String>> {
     let player = state.kit()?.player.clone().ok_or("No x2-player for this computer.")?;

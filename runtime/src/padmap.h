@@ -13,23 +13,50 @@
  * Persona 4 Arena A B C D on X A Y B, shoulders as BlazBlue.
  *
  * X2_PAD overrides the map as "button=keys" pairs, e.g.
- *   X2_PAD=south=b,east=ab,west=d,north=cd,l1=c,r1=bcd,l2=a,r2=abc,l3=t
- * buttons: south east west north l1 r1 l2 r2 l3 r3; keys: any of a b c d e f (KOF's
- * A-F), 1-6 (cabinet SHOT1-6, any game), t (Test),
- * v (Service), or "-" for nothing. Positions are physical: south = bottom
- * face button (RetroPad B, Xbox A), east = right (RetroPad A), west = left
- * (RetroPad Y), north = top (RetroPad X). The letters are KOF's A-F, which sit
- * on cabinet SHOT1 (A), SHOT4 (B), SHOT2 (C), SHOT5 (D), plus E F on the spare SHOT3, SHOT6; see
- * jvs.h. */
+ *   X2_PAD=south=b,east=ab,west=d,north=cd,l1=c,r1=bcd,l2=a,r2=abc,l3=t,b7=k
+ * buttons: south east west north l1 r1 l2 r2 l3 r3 (the pad's ten); back start
+ * misc (Share / Capture) p1-p4 (paddles); b0-b31, a controller's buttons by number as
+ * the device reports them (a cabinet encoder SDL has no gamepad mapping for, or a
+ * button the mapping leaves out). Keys: any of a b c d e f (KOF's A-F), 1-6 (cabinet
+ * SHOT1-6, any game), s (Start), k (coin; held: Test), t (Test), v (Service), or "-"
+ * for nothing. Back is coin and Start is Start unless X2_PAD says otherwise.
+ * Positions are physical: south = bottom face button (RetroPad B, Xbox A), east =
+ * right (RetroPad A), west = left (RetroPad Y), north = top (RetroPad X). The letters
+ * are KOF's A-F, which sit on cabinet SHOT1 (A), SHOT4 (B), SHOT2 (C), SHOT5 (D),
+ * plus E F on the spare SHOT3, SHOT6; see jvs.h. */
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { X2P_SOUTH, X2P_EAST, X2P_WEST, X2P_NORTH, X2P_L1, X2P_R1, X2P_L2, X2P_R2, X2P_L3, X2P_R3, X2P_COUNT };
+enum {
+    X2P_SOUTH,
+    X2P_EAST,
+    X2P_WEST,
+    X2P_NORTH,
+    X2P_L1,
+    X2P_R1,
+    X2P_L2,
+    X2P_R2,
+    X2P_L3,
+    X2P_R3,
+    X2P_PAD10, /* the pad's ten: the keyboard and RetroPad have these */
+    X2P_BACK = X2P_PAD10,
+    X2P_START,
+    X2P_MISC,
+    X2P_PADDLE1,
+    X2P_PADDLE2,
+    X2P_PADDLE3,
+    X2P_PADDLE4,
+    X2P_RAW, /* b0: raw button 0 */
+    X2P_RAW_COUNT = 32,
+    X2P_COUNT = X2P_RAW + X2P_RAW_COUNT
+};
 
 /* pseudo player bit for the Test switch (a system input, not a player one);
  * bit 0 is unused by the JVS player word */
 #define X2_PAD_TEST 0x0001
+/* pseudo player bit for coin (k): the front ends turn it into the coin input */
+#define X2_PAD_COIN         0x0002
 #define X2_PAD_HOLD_SECONDS 2.0
 
 /* JVS player bits for each button (read X2_PAD on first call): player 1's */
@@ -40,6 +67,8 @@ const uint16_t *x2_padmap_player(int player);
 void x2_padmap_reload(void);
 /* "A+B" style label of a bit set ("-" if none), for input descriptors */
 void x2_padmap_label(uint16_t bits, char out[16]);
+/* a button's X2_PAD name (X2P_*: "south", "back", "b7", ...) */
+void x2_padmap_button_name(int i, char out[8]);
 /* KOF's button A..F (0..5) as cabinet switch bits for the running game (KOF XII: SHOT1 4 2 5 3 6;
    KOF 2002 UM: SHOT1-6); 0 out of range */
 uint16_t x2_kof_button(int i);

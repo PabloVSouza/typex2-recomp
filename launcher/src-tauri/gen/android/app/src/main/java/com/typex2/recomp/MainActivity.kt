@@ -41,6 +41,8 @@ class MainActivity : TauriActivity() {
       KeyEvent.KEYCODE_BUTTON_R2 -> "r2"
       KeyEvent.KEYCODE_BUTTON_THUMBL -> "l3"
       KeyEvent.KEYCODE_BUTTON_THUMBR -> "r3"
+      KeyEvent.KEYCODE_BUTTON_SELECT -> "back"
+      KeyEvent.KEYCODE_BUTTON_START -> "start"
       else -> null
     }
     if (name != null && event.repeatCount == 0 && event.action != KeyEvent.ACTION_MULTIPLE)

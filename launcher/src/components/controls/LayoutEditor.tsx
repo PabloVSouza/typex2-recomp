@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { api, readGamepadButton } from "@/lib";
 import { useAppState } from "@/hooks";
-import { actionsFor, assign, buttonLabel, isDefault, layoutOf, padOf, PAD_BUTTONS, resetAction, type PadButton, type PadKind } from "@/lib/data";
+import { actionsFor, assign, buttonLabel, isDefault, layoutButtons, layoutOf, padOf, resetAction, type AnyButton, type PadKind } from "@/lib/data";
 import { errorText } from "@/lib";
 import { ActionRow } from "@/components/controls/ActionRow";
 
@@ -24,7 +24,7 @@ export function LayoutEditor({ game, pad, kind, onChange }: { game: string; pad:
     setWaiting(keys);
     try {
       const button = await (android ? readGamepadButton() : api.readPad());
-      if (button) onChange(padOf(assign(layout, button as PadButton, keys)));
+      if (button) onChange(padOf(assign(layout, button as AnyButton, keys)));
     } catch (error) {
       toast.error(t("controls.readFailed"), { description: errorText(error) });
     } finally {
@@ -34,7 +34,7 @@ export function LayoutEditor({ game, pad, kind, onChange }: { game: string; pad:
 
   // buttons pressing something no row names (an X2_PAD typed by hand, e.g. "a+c")
   const known = new Set(actions.map((a) => [...a.keys].sort().join("")));
-  const other = PAD_BUTTONS.filter((b) => layout[b.id] && !known.has(layout[b.id]));
+  const other = layoutButtons(layout).filter((b) => layout[b] && !known.has(layout[b]!));
 
   return (
     <div className="divide-y divide-border/60">
@@ -53,7 +53,7 @@ export function LayoutEditor({ game, pad, kind, onChange }: { game: string; pad:
       ))}
       {other.length > 0 && (
         <div className="px-5 py-2.5 text-xs text-muted-foreground">
-          {t("controls.other")}: {other.map((b) => `${buttonLabel(b.id, kind)} = ${layout[b.id]}`).join(" · ")}
+          {t("controls.other")}: {other.map((b) => `${buttonLabel(b, kind)} = ${layout[b]}`).join(" · ")}
         </div>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5">
