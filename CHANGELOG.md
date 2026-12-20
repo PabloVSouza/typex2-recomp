@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.10.2 - 2026-12-20
 
 - **Discord shows what you play** (desktop): with the Discord app running, your profile shows
   "Playing Type X2 Recomp", the game and how long you have played it. Settings → General →

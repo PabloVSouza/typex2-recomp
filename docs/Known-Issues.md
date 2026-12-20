@@ -16,8 +16,8 @@ that isn't here? Report it in
 - **Windows, full screen on a CRT:** with the full screen mode on Desktop,
   Chaos Breaker, Samurai Shodown: Edge of Destiny and KOF XIII flicker on a
   cabinet with an older Radeon card (OpenGL), with vsync on or off
-  ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)). The next
-  version goes full screen exclusively at the desktop's mode with OpenGL on
+  ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)). Version
+  0.10.2 goes full screen exclusively at the desktop's mode with OpenGL on
   Windows instead of a borderless window, the likely cause; until it is
   confirmed, setting the full screen mode to the display's resolution (640x480)
   avoids it.
