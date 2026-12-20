@@ -14,12 +14,13 @@ that isn't here? Report it in
   ([#6](https://github.com/PabloVSouza/typex2-recomp/issues/6)); the other
   games, and Linux, are untested. Reports are welcome, working or not.
 - **Windows, full screen on a CRT:** with the full screen mode on Desktop,
-  Chaos Breaker, Samurai Shodown: Edge of Destiny and KOF XIII flickered on a
-  cabinet with an older Radeon card (OpenGL, vsync on) until F11 was pressed
-  twice ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)). Version
-  0.10.1 stops retrying vsync once it stalls, the likely cause; until
-  it is confirmed, setting the full screen mode to the display's resolution
-  (640x480) or turning Vsync off avoids it.
+  Chaos Breaker, Samurai Shodown: Edge of Destiny and KOF XIII flicker on a
+  cabinet with an older Radeon card (OpenGL), with vsync on or off
+  ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)). The next
+  version goes full screen exclusively at the desktop's mode with OpenGL on
+  Windows instead of a borderless window, the likely cause; until it is
+  confirmed, setting the full screen mode to the display's resolution (640x480)
+  avoids it.
 - **Save states** load only on the screen they were saved on, and only until
   the game is closed; none during movies. No rewind or run-ahead
   ([details](Save-States.md)).

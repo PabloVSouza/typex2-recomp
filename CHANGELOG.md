@@ -12,6 +12,11 @@ games are recompiled on your computer from your own files.
 - **Discord shows what you play** (desktop): with the Discord app running, your profile shows
   "Playing Type X2 Recomp", the game and how long you have played it. Settings → General →
   Show the game on Discord turns it off (`X2_DISCORD=0`).
+- **Full screen should no longer flicker on older AMD cards** (Windows, OpenGL): with the full screen
+  mode on Desktop, the player now takes the screen exclusively at the desktop's resolution
+  instead of covering it with a borderless window, which flickered on a cabinet with a Radeon
+  HD 7800 and a CRT ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)).
+  `X2_EXCLUSIVE=0` brings back the borderless window.
 
 ## 0.10.1 - 2026-12-19
 

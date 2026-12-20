@@ -835,6 +835,18 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
         else
             x2_log("no display mode near %s: %s", dm, SDL_GetError());
     }
+#ifdef _WIN32
+    /* OpenGL on Windows: full screen at the desktop's mode is exclusive, not a borderless window
+     * covering the screen. Older AMD drivers flicker with the latter (a Radeon HD 7800 on a CRT,
+     * #19) and are fine with the former; same resolution, so nothing visible changes.
+     * X2_EXCLUSIVE=0 keeps the borderless window. */
+    const char *ex = getenv("X2_EXCLUSIVE");
+    if (!use_metal && !use_vk && !(dm && dw > 0 && dh > 0) && !(ex && !strcmp(ex, "0"))) {
+        const SDL_DisplayMode *desk = SDL_GetDesktopDisplayMode(SDL_GetDisplayForWindow(win));
+        if (desk && SDL_SetWindowFullscreenMode(win, desk))
+            x2_log("full screen exclusive at the desktop's mode %dx%d@%.0f", desk->w, desk->h, desk->refresh_rate);
+    }
+#endif
     if (fullscreen) {
         SDL_SetWindowFullscreen(win, true);
         if (!getenv("X2_NOPRESENT")) SDL_ShowWindow(win);
