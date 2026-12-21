@@ -116,14 +116,51 @@ static void on_fault(int sig, siginfo_t *si, void *uc) {
     raise(sig);
 }
 #else
-/* Windows: the same report from a vectored handler, then the normal crash */
+/* Windows: the same report from a vectored handler, then the normal crash. Addresses are
+ * named as module+offset, so a fault in a system or driver DLL says which one. */
+static void win_where(const char *what, DWORD64 a) {
+    HMODULE m = NULL;
+    char name[MAX_PATH] = "";
+    if (a &&
+        GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                           (LPCSTR)(uintptr_t)a, &m) &&
+        GetModuleFileNameA(m, name, sizeof name)) {
+        const char *base = strrchr(name, '\\');
+        fprintf(stderr, "[x2]   %s %p = %s+0x%llx\n", what, (void *)(uintptr_t)a, base ? base + 1 : name,
+                (unsigned long long)(a - (uintptr_t)m));
+    } else {
+        fprintf(stderr, "[x2]   %s %p\n", what, (void *)(uintptr_t)a);
+    }
+}
+
 static LONG WINAPI on_exception(EXCEPTION_POINTERS *e) {
     DWORD code = e->ExceptionRecord->ExceptionCode;
     if (code == EXCEPTION_ACCESS_VIOLATION || code == EXCEPTION_ILLEGAL_INSTRUCTION ||
         code == EXCEPTION_INT_DIVIDE_BY_ZERO || code == EXCEPTION_STACK_OVERFLOW) {
         void *addr = code == EXCEPTION_ACCESS_VIOLATION ? (void *)e->ExceptionRecord->ExceptionInformation[1] : NULL;
-        fprintf(stderr, "[x2] host fault (exception %08lx at %p, address %p)\n", (unsigned long)code,
-                e->ExceptionRecord->ExceptionAddress, addr);
+        fprintf(stderr, "[x2] host fault (exception %08lx at %p, address %p)%s backtrace:\n", (unsigned long)code,
+                e->ExceptionRecord->ExceptionAddress, addr, x2_self ? " in a guest thread" : "");
+        if (x2_self && x2_self->cpu.host_fn) fprintf(stderr, "[x2]   inside host function %s\n", x2_self->cpu.host_fn);
+#if defined(_M_X64) || defined(__x86_64__)
+        /* unwind from the faulting context (a stack overflow has no room left to do it) */
+        if (code != EXCEPTION_STACK_OVERFLOW) {
+            CONTEXT ctx = *e->ContextRecord;
+            for (int k = 0; k < 24 && ctx.Rip; k++) {
+                win_where(k ? "from" : "pc", ctx.Rip);
+                DWORD64 base = 0;
+                PRUNTIME_FUNCTION fn = RtlLookupFunctionEntry(ctx.Rip, &base, NULL);
+                if (!fn) { /* leaf function: the return address is on top of the stack */
+                    ctx.Rip = *(DWORD64 *)(uintptr_t)ctx.Rsp;
+                    ctx.Rsp += 8;
+                    continue;
+                }
+                void *handler_data;
+                DWORD64 frame;
+                RtlVirtualUnwind(UNW_FLAG_NHANDLER, base, ctx.Rip, fn, &ctx, &handler_data, &frame, NULL);
+            }
+        } else
+#endif
+            win_where("pc", (DWORD64)(uintptr_t)e->ExceptionRecord->ExceptionAddress);
         fflush(stderr);
     }
     return EXCEPTION_CONTINUE_SEARCH;
