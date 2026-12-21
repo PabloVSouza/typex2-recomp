@@ -144,8 +144,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # portable: no installer and nothing in the registry (cabinets, #21); portable.txt keeps the
+          # data in data\ beside the app (datadir.rs), the player finds it two folders above kit\bin
+          dir="$RUNNER_TEMP/Type X Recomp"
+          mkdir -p "$dir"
+          cp launcher/src-tauri/target/release/typex2-launcher.exe "$dir/Type X Recomp.exe"
+          cp -R launcher/src-tauri/kit "$dir/kit"
+          printf 'This file keeps the launcher portable: its settings and builds go in data\\ here.\r\n' > "$dir/portable.txt"
+          zip="$RUNNER_TEMP/Type.X.Recomp_${GITHUB_REF_NAME#v}_x64-portable.zip"
+          (cd "$RUNNER_TEMP" && 7z a -tzip "$zip" "Type X Recomp" >/dev/null)
           gh release upload "$GITHUB_REF_NAME" launcher/src-tauri/target/release/bundle/msi/*.msi \
-            launcher/src-tauri/target/release/bundle/nsis/*.exe --clobber
+            launcher/src-tauri/target/release/bundle/nsis/*.exe "$zip" --clobber
 
   android:
     # the Type X2 app: the launcher for Android with the runtime's game side (libmain, SDL),

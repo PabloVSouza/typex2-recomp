@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **A portable Windows download** (`x64-portable.zip`): unzip and run, with the settings and
+  builds kept in `data\` beside the app; no installer, nothing in the registry or in Add or
+  remove programs ([#21](https://github.com/PabloVSouza/typex2-recomp/issues/21), thanks to
+  [alex2005jp](https://github.com/alex2005jp)).
+
 ## 0.10.2 - 2026-12-20
 
 - **Discord shows what you play** (desktop): with the Discord app running, your profile shows
