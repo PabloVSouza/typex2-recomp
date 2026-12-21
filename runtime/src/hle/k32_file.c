@@ -1,7 +1,8 @@
 /* kernel32: files, directories, find, std handles and serial (COM) ports.
  *
  * Path mapping (guest -> host):
- *   relative paths and "C:\game\..."  -> <game_dir>/...
+ *   "C:\game\..." and relative paths -> <game_dir>/... (relative: against the current directory,
+ *                                      C:\game unless SetCurrentDirectory moved it)
  *   other drive letters "X:\..."       -> <game_dir>/drive_x/...
  * The guest sees its executable as C:\game\game.exe. */
 #define _GNU_SOURCE /* FNM_CASEFOLD (glibc) */
@@ -85,7 +86,56 @@ static void resolve_case(char *path, size_t n, size_t base) {
     pthread_mutex_unlock(&ci_lock);
 }
 
+/* the guest's current directory: C:\game (the game folder) unless the game moves */
+static char cur_dir[260] = "C:\\game";
+static bool cur_dir_moved(void) { return strcasecmp(cur_dir, "C:\\game") != 0; }
+
+/* the absolute guest path of `in` ("X:\a\b", backslashes, "." and ".." resolved) against the current
+ * directory; a trailing backslash stays. Returns the length. */
+static u32 full_path(const char *in, char *out, size_t n) {
+    char buf[1024];
+    bool drive = isalpha((unsigned char)in[0]) && in[1] == ':';
+    if (drive && (in[2] == '\\' || in[2] == '/'))
+        snprintf(buf, sizeof buf, "%s", in);
+    else if (drive && tolower((unsigned char)in[0]) == tolower((unsigned char)cur_dir[0]))
+        snprintf(buf, sizeof buf, "%s\\%s", cur_dir, in + 2); /* "C:x": that drive's current folder */
+    else if (drive)
+        snprintf(buf, sizeof buf, "%.2s\\%s", in, in + 2);
+    else if (in[0] == '\\' || in[0] == '/')
+        snprintf(buf, sizeof buf, "%.2s%s", cur_dir, in);
+    else
+        snprintf(buf, sizeof buf, "%s\\%s", cur_dir, in);
+    size_t len = strlen(buf);
+    bool trailing = len > 3 && (buf[len - 1] == '\\' || buf[len - 1] == '/');
+    size_t k = (size_t)snprintf(out, n, "%.2s", buf);
+    for (char *s = buf + 2; *s && k + 2 < n;) {
+        while (*s == '\\' || *s == '/') s++;
+        char *e = s;
+        while (*e && *e != '\\' && *e != '/') e++;
+        size_t w = (size_t)(e - s);
+        if (w == 0) break;
+        if (w == 1 && s[0] == '.') {
+        } else if (w == 2 && s[0] == '.' && s[1] == '.') {
+            while (k > 2 && out[k - 1] != '\\') k--;
+            if (k > 2) k--;
+        } else if (k + 1 + w < n) {
+            out[k++] = '\\';
+            memcpy(out + k, s, w);
+            k += w;
+        }
+        s = e;
+    }
+    if (k == 2 || (trailing && k + 1 < n)) out[k++] = '\\';
+    out[k] = 0;
+    return (u32)k;
+}
+
 void x2_host_path(const char *g, char *out, size_t n) {
+    char full[1024];
+    if (cur_dir_moved() && !(isalpha((unsigned char)g[0]) && g[1] == ':')) {
+        full_path(g, full, sizeof full); /* relative to where the game moved */
+        g = full;
+    }
     char tmp[1024];
     size_t k = 0;
     for (; *g && k + 1 < sizeof tmp; g++) tmp[k++] = *g == '\\' ? '/' : *g;
@@ -381,7 +431,11 @@ static void GetOverlappedResult(X2Cpu *c) {
     RET(RD32(ARG(1)) == 0);
 }
 static void CancelIo(X2Cpu *c) { RET(1); }
-static void SetCurrentDirectoryW(X2Cpu *c) { RET(1); }
+static bool set_cur_dir(const char *p);
+static void SetCurrentDirectoryW(X2Cpu *c) {
+    char n[1024];
+    RET(set_cur_dir(WARG(0, n)));
+}
 
 static void WriteFile(X2Cpu *c) {
     u32 h = ARG(0), buf = ARG(1), n = ARG(2), pw = ARG(3), ov = ARG(4);
@@ -555,26 +609,33 @@ static void GetDiskFreeSpaceA(X2Cpu *c) {
 }
 
 static void GetCurrentDirectoryA(X2Cpu *c) {
-    const char *cwd = "C:\\game";
-    u32 n = (u32)strlen(cwd);
-    if (ARG(0) > n) strcpy(GSTR(ARG(1)), cwd);
+    u32 n = (u32)strlen(cur_dir);
+    if (ARG(0) > n) strcpy(GSTR(ARG(1)), cur_dir);
     RET(ARG(0) > n ? n : n + 1);
 }
-/* the current directory stays C:\game (the game folder): log any move elsewhere */
-static void SetCurrentDirectoryA(X2Cpu *c) {
-    const char *p = GSTR(ARG(0));
-    if (strcasecmp(p, "C:\\game") && strcasecmp(p, "C:\\game\\") && strcmp(p, "."))
-        x2_log("SetCurrentDirectoryA(\"%s\"): ignored", p);
-    RET(1);
+/* Moves only into a folder that exists, as Windows does (KOF '98 UM asks for a missing "sv/" and
+ * carries on). Drive roots always exist: KOF 2002 UM moves to d:\ to look for its saved settings
+ * with FindFirstFile("Setting*.txt") and moves back (#22). */
+static bool set_cur_dir(const char *p) {
+    char abs[260];
+    full_path(p, abs, sizeof abs);
+    size_t k = strlen(abs);
+    if (k > 3 && abs[k - 1] == '\\') abs[--k] = 0;
+    if (k > 3) { /* not a drive root */
+        char hp[1024];
+        struct stat st;
+        x2_host_path(abs, hp, sizeof hp);
+        if (stat(hp, &st) || !S_ISDIR(st.st_mode)) {
+            x2_log("SetCurrentDirectory(\"%s\"): no such folder", p);
+            x2_set_last_error(3); /* ERROR_PATH_NOT_FOUND */
+            return false;
+        }
+    }
+    snprintf(cur_dir, sizeof cur_dir, "%s", abs);
+    X2_TRACE("current directory %s", cur_dir);
+    return true;
 }
-/* "C:\game\..." for a relative path; returns the length */
-static u32 full_path(const char *in, char *out, size_t n) {
-    if (isalpha((unsigned char)in[0]) && in[1] == ':') snprintf(out, n, "%s", in);
-    else snprintf(out, n, "C:\\game\\%s", in);
-    for (char *p = out; *p; p++)
-        if (*p == '/') *p = '\\';
-    return (u32)strlen(out);
-}
+static void SetCurrentDirectoryA(X2Cpu *c) { RET(set_cur_dir(GSTR(ARG(0)))); }
 static void GetFullPathNameA(X2Cpu *c) {
     char out[1024];
     u32 n = full_path(GSTR(ARG(0)), out, sizeof out);

@@ -19,6 +19,11 @@ games are recompiled on your computer from your own files.
   changed it, pick DEFAULT there again
   ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22), thanks to
   [ojenarjayson1126](https://github.com/ojenarjayson1126)).
+- **Test menu settings stay saved in KOF 2002 UM, KOF '98 UM and KOF '98 UM FE:** the games
+  look for their saved settings after moving to drive D:, a move the player ignored, so each
+  start went back to the defaults (language, blood, buttons, ...). The current directory now
+  works as on Windows. When you save, pick YES in the confirmation that follows SAVE&EXIT: NO is
+  selected at first ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)).
 
 ## 0.10.2 - 2026-12-20
 

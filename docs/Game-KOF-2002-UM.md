@@ -43,6 +43,14 @@ test switch (F2, or hold Select). [Controls](Controls.md).
 - **Waits on handles that are no object fail at once** (`WAIT_FAILED`), as on
   Windows: the game tears down its client link, never opened, by waiting on its
   mutex.
+- **A current directory.** The test menu's settings go to `D:\Setting<date>.txt`
+  (`drive_d/` in the game folder); at start the game saves the current
+  directory, moves to `d:\`, looks for `Setting*.txt`, `Ranking*.txt` and
+  `CoinFile*.txt` by relative name and moves back. The player ignored the move,
+  so the search ran in the game folder, found nothing and every start used the
+  defaults ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)).
+  `SetCurrentDirectory` now moves, into folders that exist, as on Windows; KOF
+  '98 UM and '98 UM FE do the same.
 - **A blank glyph is 0 bytes, not an error.** The game sizes its text buffers
   with `GetGlyphOutlineA`; `GDI_ERROR` for a space became a 4 GB allocation and
   `std::bad_alloc`. `RaiseException` now names a thrown C++ type and the guest's
