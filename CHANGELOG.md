@@ -13,6 +13,12 @@ games are recompiled on your computer from your own files.
   builds kept in `data\` beside the app; no installer, nothing in the registry or in Add or
   remove programs ([#21](https://github.com/PabloVSouza/typex2-recomp/issues/21), thanks to
   [alex2005jp](https://github.com/alex2005jp)).
+- **KOF 2002 UM's buttons follow the game's own setting:** pads, keys and the touch pad sent
+  A B C D to the wrong cabinet buttons unless the test menu's INPUT SETTING was changed to
+  "A B C D"; they now match its factory setting, "A D B E", as in the other KOF games. If you
+  changed it, pick DEFAULT there again
+  ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22), thanks to
+  [ojenarjayson1126](https://github.com/ojenarjayson1126)).
 
 ## 0.10.2 - 2026-12-20
 

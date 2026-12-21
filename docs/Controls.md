@@ -70,7 +70,7 @@ screen (open it from the home screen) writes the presets below for you.
 
 | Value | Meaning |
 |---|---|
-| `a`-`f` | KOF's A-D, plus E F on the panel's two spare buttons (SHOT3 and SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
+| `a`-`f` | KOF's A-D, plus E F on the panel's two spare buttons (SHOT3 and SHOT6) |
 | `1`-`6` | cabinet SHOT1-6 |
 | `t` / `v` | test / service |
 | `k` / `s` | coin (held: test menu) / Start |
@@ -167,8 +167,7 @@ mic) and the paddles `p1`-`p4`.
 
 | Game | SHOT1 | SHOT2 | SHOT3 | SHOT4 | SHOT5 | SHOT6 |
 |---|---|---|---|---|---|---|
-| KOF XII / XIII / Climax / '98 UM / '98 UM FE | A | C | — | B | D | — |
-| KOF 2002 UM | A | B | C | D | — | — |
+| KOF XII / XIII / Climax / '98 UM / '98 UM FE / 2002 UM | A | C | — | B | D | — |
 | SSF4 AE | LP | MP | HP | LK | MK | HK |
 | BlazBlue CS / CT, Chaos Breaker, Persona 4 Arena | A | B | C | D | — | — |
 | Samurai Shodown EoD | A | B | C | R | — | — |

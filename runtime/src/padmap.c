@@ -36,15 +36,13 @@ static bool is_blazblue(void) {
 }
 /* Goketsuji Ichizoku: KOF's cabinet layout (SHOT1 SHOT2 over SHOT4 SHOT5) with punches above kicks */
 static bool is_goketsuji(void) { return !strcmp(game_id(), "goketsuji"); }
-/* KOF 2002 UM (NESiCAxLive) has A B C D on cabinet SHOT1-4 in a row, not KOF XII's 1 4 2 5 */
-static bool is_kof2002um(void) { return !strcmp(game_id(), "kof2002um"); }
-/* KOF's button A..F (0..5) as cabinet switch bits; E F are the panel's two spare buttons, SHOT3 and
-   SHOT6 (KOF 2002 UM: SHOT5, SHOT6), for players who map them */
+/* KOF's button A..F (0..5) as cabinet switch bits, SHOT1 SHOT4 SHOT2 SHOT5 in every KOF (KOF 2002 UM
+   too: its test menu's factory setting, "A D B E", names SHOT1-6 A-F); E F are the panel's two spare
+   buttons, SHOT3 and SHOT6, for players who map them */
 uint16_t x2_kof_button(int i) {
     static const uint16_t xii[6] = {X2_BTN_A, X2_BTN_B, X2_BTN_C, X2_BTN_D, JVS_B3, JVS_B6};
-    static const uint16_t row[6] = {JVS_B1, JVS_B2, JVS_B3, JVS_B4, JVS_B5, JVS_B6};
     if (i < 0 || i >= 6) return 0;
-    return is_kof2002um() ? row[i] : xii[i];
+    return xii[i];
 }
 static uint16_t kof_button(int i) { return x2_kof_button(i); }
 
@@ -55,8 +53,6 @@ static const char *const *shot_names(void) {
     static const char *const bb[6] = {"A", "B", "C", "D", "5", "6"};
     static const char *const sse[6] = {"A", "B", "C", "R", "5", "6"};
     static const char *const gok[6] = {"LP", "HP", "3", "LK", "HK", "6"};
-    static const char *const k2002[6] = {"A", "B", "C", "D", "E", "F"};
-    if (is_kof2002um()) return k2002;
     if (is_goketsuji()) return gok;
     if (!strcmp(game_id(), "ssf4ae")) return sf4;
     if (is_sse()) return sse;

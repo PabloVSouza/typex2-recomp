@@ -12,9 +12,12 @@
 
 ## Controls
 
-A B C D are on cabinet SHOT1-4 in a row (the INPUT TEST shows A-F on SHOT1-6),
-not on SHOT1 SHOT4 SHOT2 SHOT5 like KOF XII: pads get the KOF layout with that
-mapping, and `X2_PAD`'s letters a-d follow it. The test menu opens with the
+A B C D are on cabinet SHOT1 SHOT4 SHOT2 SHOT5, as in KOF XII: the test menu
+names SHOT1-6 A-F, and INPUT SETTING's factory setting "A D B E" puts light
+punch, light kick, strong punch and strong kick there. Pads get the KOF layout,
+and `X2_PAD`'s letters a-d follow it. (Before 0.10.3 the player sent A B C D to
+SHOT1-4: players who changed INPUT SETTING to "A B C D" to make up for it can
+pick DEFAULT there again.) The test menu opens with the
 test switch (F2, or hold Select). [Controls](Controls.md).
 
 ## What it needed
