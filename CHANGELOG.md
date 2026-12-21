@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.10.3 - 2026-12-21
 
 - **A portable Windows download** (`x64-portable.zip`): unzip and run, with the settings and
   builds kept in `data\` beside the app; no installer, nothing in the registry or in Add or
