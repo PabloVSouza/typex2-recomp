@@ -94,6 +94,7 @@ static bool cur_dir_moved(void) { return strcasecmp(cur_dir, "C:\\game") != 0; }
  * directory; a trailing backslash stays. Returns the length. */
 static u32 full_path(const char *in, char *out, size_t n) {
     char buf[1024];
+    if (!strncmp(in, "\\\\?\\", 4)) in += 4; /* "\\?\C:\game\" (KOF XIII): the long-path form */
     bool drive = isalpha((unsigned char)in[0]) && in[1] == ':';
     if (drive && (in[2] == '\\' || in[2] == '/'))
         snprintf(buf, sizeof buf, "%s", in);
