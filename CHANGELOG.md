@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Crash reports on Windows name the game's code:** a crash in a recompiled game now says which
+  of the game's functions it happened in and whether it read through a null pointer, with the
+  game's registers and stack, so it can be traced whatever compiler built the game; the list of
+  calls no longer stops after its first line
+  ([#23](https://github.com/PabloVSouza/typex2-recomp/issues/23)).
+
 ## 0.10.4 - 2026-12-22
 
 - **Clearer crash reports on Windows:** when the player crashes outside the game's own code (in a
