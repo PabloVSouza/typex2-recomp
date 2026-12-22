@@ -1684,17 +1684,42 @@ EXPORT void retro_run(void) {
 #ifdef X2_VULKAN
 audio:;
 #endif
-    /* audio: exactly one frame's worth at 48 kHz / 60 Hz */
-    enum { FRAMES = 800 };
-    static float f[FRAMES * 2];
-    static int16_t s[FRAMES * 2];
-    x2_dsound_mix(f, FRAMES, 48000);
-    for (int i = 0; i < FRAMES * 2; i++) {
+    /* audio: 48 kHz samples for the time elapsed since the previous call, not a fixed 800
+     * per video frame. During a hitstop the game presents at 30 Hz or less, so fixed calls
+     * would feed only half the samples the frontend plays: the buffer underruns and sound
+     * stutters on hits and KOs (the sound buffers also advance in slow motion). Follow real
+     * time with a fractional accumulator; a long stall (loading, a frontend menu) starts
+     * fresh instead of queuing seconds of audio. Always send at least one frame's worth:
+     * frontends with audio synchronization use the callback as their frame limiter, and a
+     * core that calls retro_run early must still be held to 60 Hz. Measure from when the
+     * previous callback returned: its wait for the frontend's buffer is audio already
+     * counted, not new time to fill, or the wait would feed itself. */
+    enum { MIN_AUDIO_FRAMES = 800, MAX_AUDIO_FRAMES = 4800 }; /* 16.7 ms to 100 ms */
+    static float f[MAX_AUDIO_FRAMES * 2];
+    static int16_t s[MAX_AUDIO_FRAMES * 2];
+    static u64 audio_last, audio_rem;
+    u64 audio_now = x2_time_ns();
+    u64 audio_dt = audio_last ? audio_now - audio_last : 16666667ull;
+    if (audio_dt > 150000000ull) {
+        audio_dt = 16666667ull;
+        audio_rem = 0;
+    }
+    u64 audio_num = audio_dt * 48000ull + audio_rem;
+    u32 a_frames = (u32)(audio_num / 1000000000ull);
+    audio_rem = audio_num % 1000000000ull;
+    if (a_frames < MIN_AUDIO_FRAMES) a_frames = MIN_AUDIO_FRAMES;
+    if (a_frames > MAX_AUDIO_FRAMES) {
+        a_frames = MAX_AUDIO_FRAMES;
+        audio_rem = 0;
+    }
+    x2_dsound_mix(f, a_frames, 48000);
+    for (u32 i = 0; i < a_frames * 2; i++) {
         float v = f[i] * 32767.f;
         s[i] = (int16_t)(v > 32767.f ? 32767.f : v < -32768.f ? -32768.f : v);
     }
-    for (size_t done = 0, n; done < FRAMES; done += n)
-        if (!(n = audio_batch_cb(s + done * 2, FRAMES - done))) break;
+    for (size_t done = 0, n; done < a_frames; done += n)
+        if (!(n = audio_batch_cb(s + done * 2, a_frames - done))) break;
+    audio_last = x2_time_ns();
 
     if (shutdown_requested) {
         shutdown_requested = false;
