@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## 0.10.4 - 2026-12-22
+
+- **Clearer crash reports on Windows:** when the player crashes outside the game's own code (in a
+  graphics driver, for example), the log now names the DLL and the offset inside it, with the
+  chain of calls that led there, instead of a bare address. This helps track down crashes such as
+  [#23](https://github.com/PabloVSouza/typex2-recomp/issues/23) (thanks to
+  [alex2005jp](https://github.com/alex2005jp)).
+
 ## 0.10.3 - 2026-12-21
 
 - **A portable Windows download** (`x64-portable.zip`): unzip and run, with the settings and

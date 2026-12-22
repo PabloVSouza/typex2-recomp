@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(typex2_recomp VERSION 0.10.3 LANGUAGES C)
+project(typex2_recomp VERSION 0.10.4 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
