@@ -1692,11 +1692,16 @@ audio:;
      * fresh instead of queuing seconds of audio. Always send at least one frame's worth:
      * frontends with audio synchronization use the callback as their frame limiter, and a
      * core that calls retro_run early must still be held to 60 Hz. Carry the excess sent by
-     * that minimum as a credit in the balance and subtract it from the next frames, so normal
-     * jitter does not slightly over-produce audio on average. Measure from when the previous
+     * that minimum as a credit in the balance and subtract it from the next near-60 Hz frames,
+     * so normal jitter does not slightly over-produce audio on average; slow frames keep their
+     * full elapsed count instead of paying it back. Measure from when the previous
      * callback returned: its wait for the frontend's buffer is audio already counted, not
      * new time to fill, or the wait would feed itself. */
-    enum { MIN_AUDIO_FRAMES = 800, MAX_AUDIO_FRAMES = 4800 }; /* 16.7 ms to 100 ms */
+    enum {
+        MIN_AUDIO_FRAMES = 800,      /* 16.7 ms */
+        CREDIT_PAYBACK_FRAMES = 900, /* 18.75 ms: near-60 Hz frames repay credit */
+        MAX_AUDIO_FRAMES = 4800      /* 100 ms */
+    };
     static float f[MAX_AUDIO_FRAMES * 2];
     static int16_t s[MAX_AUDIO_FRAMES * 2];
     static u64 audio_last;
@@ -1709,7 +1714,13 @@ audio:;
     }
     const s64 audio_unit = 1000000000ll;           /* 1e-9 sample */
     s64 audio_target = (s64)(audio_dt * 48000ull); /* in 1e-9 samples */
-    s64 audio_want = audio_target - audio_balance;
+    /* Pay positive credit back only in near-60 Hz frames. A hitstop or slow-motion frame
+     * (30 Hz or less) needs its whole elapsed target: taking a large credit there leaves
+     * only the 800-frame floor for a 33 ms frame and starves the frontend, which is heard
+     * as stuttering on hits and KOs. The credit stays for the next normal-rate frame. */
+    s64 audio_want = (audio_balance > 0 && audio_target >= (s64)CREDIT_PAYBACK_FRAMES * audio_unit)
+                         ? audio_target
+                         : audio_target - audio_balance;
     u32 a_frames = audio_want > 0 ? (u32)(audio_want / audio_unit) : 0;
     if (a_frames < MIN_AUDIO_FRAMES) a_frames = MIN_AUDIO_FRAMES;
     if (a_frames > MAX_AUDIO_FRAMES) {

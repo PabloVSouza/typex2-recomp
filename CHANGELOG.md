@@ -14,10 +14,11 @@ games are recompiled on your computer from your own files.
   slower) no longer starves the frontend's audio buffer or advances sound buffers in slow motion;
   at least one 800-frame block is still sent per call, so frontends that use audio
   synchronization as their frame limiter keep pacing the game at 60 Hz; any samples that
-  minimum adds beyond elapsed time are carried as a credit and subtracted from later calls,
-  so ordinary 60 Hz jitter keeps the average audio rate at 48 kHz. Elapsed time is measured
-  from the previous callback's return, so its wait for buffer space is not counted again as
-  time to fill.
+  minimum adds beyond elapsed time are carried as a credit and subtracted from later near-60 Hz
+  calls, so ordinary 60 Hz jitter keeps the average audio rate at 48 kHz. Slow frames (18.75 ms
+  or longer) always receive their full elapsed sample count instead of paying credit back, so
+  hitstop and KO slow-motion never starve the frontend. Elapsed time is measured from the
+  previous callback's return, so its wait for buffer space is not counted again as time to fill.
 - **Crash reports on Windows name the game's code:** a crash in a recompiled game now says which
   of the game's functions it happened in and whether it read through a null pointer, with the
   game's registers and stack, so it can be traced whatever compiler built the game; the list of
