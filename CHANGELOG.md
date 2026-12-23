@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.10.5 - 2026-12-23
 
 - **Crash reports on Windows name the game's code:** a crash in a recompiled game now says which
   of the game's functions it happened in and whether it read through a null pointer, with the
