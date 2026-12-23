@@ -8,6 +8,7 @@
 | `games/` id | `kof98um` |
 | Status | **Playable** on macOS and in RetroArch on Android: attract mode, coin / start, team select and fights with full stages and sound; 60 fps on the test tablet (worst pause about 120 ms over a 5-minute run). The Android app runs a scripted fight at 60 fps. |
 | Executable | `launcher.exe`. The runtime looks for `game.exe`, then `launcher.exe`. |
+| Tested SHA-256 | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` (`launcher.exe`); see [tested executables](Game-Status.md#tested-executables) |
 | Resolutions | 640×480 |
 
 ## Controls

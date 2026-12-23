@@ -8,6 +8,7 @@
 | `games/` id | `kof12` |
 | Status | **Playable** on macOS, the Android app and RetroArch on Android |
 | Executable | `game.exe` (data in `gamediskimg.arc`, `media/`) |
+| Tested SHA-256 | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` (`game.exe`); see [tested executables](Game-Status.md#tested-executables) |
 | Resolutions | 1280×720 (HD); 640×480 (SD: the 16:9 picture between bars) |
 
 ## Controls

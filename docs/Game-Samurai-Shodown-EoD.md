@@ -3,7 +3,9 @@
 ![Samurai Shodown: Edge of Destiny, running in typex2-recomp](images/sse.jpg)
 
 Samurai Shodown: Edge of Destiny (サムライスピリッツ閃, *Samurai Spirits
-Sen*), SNK Playmore, 2008, Taito Type X2. `games/sse`.
+Sen*), SNK Playmore, 2008, Taito Type X2. `games/sse`. Tested with `game.exe` of SHA-256
+`8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab` (see
+[tested executables](Game-Status.md#tested-executables)).
 
 **Status: fights run** (macOS and Android, scripted input). Attract mode with
 its movies, coin and start, character select, the story screens and fights

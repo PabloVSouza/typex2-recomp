@@ -8,6 +8,7 @@
 | `games/` id | `kof2002um` |
 | Status | **Playable** on macOS and in the Android app: attract mode with sound, coin / start, How to Play, team and order select, fights, the test menu. Fights run at 60 fps in the app and in the RetroArch core (a scripted fight there; about 1.3-1.9 ms of game work a frame on the test tablet). |
 | Executable | `game.exe` (TeknoParrot-format dumps work: the extra DLLs in the folder are ignored) |
+| Tested SHA-256 | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`); see [tested executables](Game-Status.md#tested-executables) |
 | Resolutions | 640×480 |
 
 ## Controls

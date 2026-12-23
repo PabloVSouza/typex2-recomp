@@ -8,6 +8,7 @@
 | `games/` id | `kofmira` |
 | Status | **Playable** on macOS and in the Android app: opening movie, attract demo, test menu, character select and fights. In RetroArch, fights (scripted: three characters, colours and order) at 60 fps. |
 | Executable | `game.exe` (PE32, 28 MB image; RenderWare engine; data in `data/`, `diskimg/`) |
+| Tested SHA-256 | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` (`game.exe`); see [tested executables](Game-Status.md#tested-executables) |
 | Resolutions | 640×480 |
 
 ## Controls

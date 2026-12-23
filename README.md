@@ -54,7 +54,9 @@ TeknoParrot-format dumps work here.
 
 **Bring your own games.** Nothing from the games is in this project or its
 releases: you point the launcher at your own copy, and the recompiling
-happens on your computer.
+happens on your computer. The executables each game was tested with are listed by SHA-256 in
+[tested executables](https://x2recomp.pablosouza.dev/Game-Status#tested-executables): if a game
+crashes, check that yours matches.
 
 ## Screenshots
 

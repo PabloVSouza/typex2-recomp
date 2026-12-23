@@ -8,6 +8,7 @@
 | `games/` id | `kof13` |
 | Status | **Playable** on macOS, the Android app and RetroArch on Android |
 | Executable | `game.exe` (unpacked data folders: `bg/`, `fighter/`, `ui/`, ...) |
+| Tested SHA-256 | `48bd1c15976c65cdf059d0fe409af616ac5b443c855e8bf8c84382638ffe6007` (`game.exe`); see [tested executables](Game-Status.md#tested-executables) |
 | Resolutions | 1280×768 |
 
 ## Controls
