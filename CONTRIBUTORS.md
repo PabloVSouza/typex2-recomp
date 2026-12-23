@@ -32,7 +32,7 @@ Players whose bug reports and tests found problems that are now fixed.
 
 | Who | What |
 |---|---|
-| [alex2005jp](https://github.com/alex2005jp) | 4:3 full-screen resolutions ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)), Samurai Shodown's missing blood ([#16](https://github.com/PabloVSouza/typex2-recomp/issues/16)), KOF XII's difficulty ([#17](https://github.com/PabloVSouza/typex2-recomp/issues/17)), full screen on a CRT ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)), the portable Windows download ([#21](https://github.com/PabloVSouza/typex2-recomp/issues/21)) |
+| [alex2005jp](https://github.com/alex2005jp) | 4:3 full-screen resolutions ([#15](https://github.com/PabloVSouza/typex2-recomp/issues/15)), Samurai Shodown's missing blood ([#16](https://github.com/PabloVSouza/typex2-recomp/issues/16)), KOF XII's difficulty ([#17](https://github.com/PabloVSouza/typex2-recomp/issues/17)), full screen on a CRT ([#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)), the portable Windows download ([#21](https://github.com/PabloVSouza/typex2-recomp/issues/21)), Gouketsuji's crash on Windows ([#23](https://github.com/PabloVSouza/typex2-recomp/issues/23)) |
 | [superm3dic15-ctrl](https://github.com/superm3dic15-ctrl) | Controller input reaching the launcher behind the game ([#18](https://github.com/PabloVSouza/typex2-recomp/issues/18)) |
 | [ojenarjayson1126](https://github.com/ojenarjayson1126) | KOF 2002 UM's button layout ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)) |
 | [gorgiGas1978-max](https://github.com/gorgiGas1978-max) | Gouketsuji's sound ([#13](https://github.com/PabloVSouza/typex2-recomp/issues/13)) |

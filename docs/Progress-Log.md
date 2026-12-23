@@ -2,6 +2,11 @@
 
 Milestones, newest first. `git log` has the details.
 
+## 2026-12-23: Guest setjmp / longjmp on 64-bit Windows
+
+- Gouketsuji crashed on Windows at the first fight, reading guest address 4 in its task loop (0x46ABE0), which leaves tasks with MSVC's `_setjmp3` / `longjmp`. Each recompiled setjmp site saves a host jump buffer and the dispatcher longjmps there. On Windows that was clang's `__builtin_setjmp` / `__builtin_longjmp`, and on x86-64 Windows the builtin longjmp sets rbp to the frame address it saved (`rbp - 0x80` there), not to rbp itself. The resumed block reads its locals relative to rbp, so it got a wrong `X2Cpu *` and corrupted registers. The crash reports added in 0.10.4 and 0.10.5 pointed to the function, and disassembling the game DLL the launcher builds (llvm-mingw, `-O1`) showed the mismatch.
+- Windows now uses the C runtime's `_setjmp(buf, NULL)` (MinGW's non-SEH form, `__intrinsic_setjmp` in UCRT) and `longjmp`, which restore the registers without unwinding, like libc's `_longjmp`. ARM64 Windows uses `__mingw_setjmp` / `__mingw_longjmp`.
+
 ## 2026-12-19: Discord Rich Presence
 
 - The desktop player shows the game and the time played on the player's Discord profile, through the Discord app's local IPC (a Unix socket, a named pipe on Windows), written in C on its own thread (`runtime/src/discord.c`) rather than with Discord's proprietary SDK. Each game's descriptor now carries its title (`X2GameTables.title`, from the label chain in `runtime/CMakeLists.txt`). Off with `X2_DISCORD=0` or the launcher's Settings → General.

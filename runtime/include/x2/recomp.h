@@ -106,10 +106,17 @@ void x2_dispatch_call_ic(X2Cpu *c, u32 target, u64 *ic);
  * guest longjmp jumps back to that address the dispatcher longjmps the host there, with the
  * guest registers already restored. Only jumps up the same stack (a task system's exit). The
  * C library's _setjmp is declared here, not taken from <setjmp.h>: generated code also builds
- * without an OS SDK. x86-64 Windows has no _setjmp but supports clang's builtin. */
+ * without an OS SDK. On Windows it is the C runtime's _setjmp with no frame, whose longjmp
+ * restores the registers without unwinding (as libc's _longjmp); clang's __builtin_setjmp is
+ * wrong on x86-64 Windows: its longjmp sets rbp to the frame address, which differs from rbp
+ * there, so the resumed function read its locals at the wrong place (Gouketsuji, #23). */
 void *x2_sj_slot(X2Cpu *c, u32 ret, u32 esp);
-#if defined(_WIN32)
-#define X2_SETJMP(buf) __builtin_setjmp((void **)(buf))
+#if defined(_WIN32) && defined(__aarch64__) /* MinGW's own, as its <setjmp.h> uses there */
+int x2_c_setjmp(void *) __asm__("__mingw_setjmp") __attribute__((returns_twice));
+#define X2_SETJMP(buf) x2_c_setjmp(buf)
+#elif defined(_WIN32) /* <setjmp.h> without SEH unwinding: _setjmp((BUF), NULL) */
+int x2_c_setjmp(void *, void *) __asm__("_setjmp") __attribute__((returns_twice));
+#define X2_SETJMP(buf) x2_c_setjmp(buf, (void *)0)
 #else /* libc's _setjmp under our own name (a <setjmp.h> included elsewhere declares it differently) */
 #if defined(__APPLE__)
 #define X2_LIBC_SYM(name) "_" name

@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Gouketsuji no longer crashes on Windows at the first fight:** the game leaves its tasks with
+  setjmp / longjmp, and on 64-bit Windows the compiler's own version of these restored the wrong
+  frame, so the game went on with corrupted registers and crashed. Windows builds now use the C
+  runtime's setjmp / longjmp ([#23](https://github.com/PabloVSouza/typex2-recomp/issues/23), thanks
+  to [alex2005jp](https://github.com/alex2005jp) for the crash logs).
+
 ## 0.10.5 - 2026-12-23
 
 - **Crash reports on Windows name the game's code:** a crash in a recompiled game now says which

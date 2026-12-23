@@ -153,7 +153,7 @@ const char *x2_thunk_name(u32 addr) {
  * site's frame, with the guest esp the guest longjmp restores */
 typedef struct {
     u32 ret, esp;
-    long buf[64]; /* larger than any libc's jmp_buf; Windows' builtin uses 5 pointers */
+    _Alignas(16) unsigned char buf[512]; /* larger than any libc's jmp_buf (x86-64 Windows: 256 bytes, 16-aligned) */
 } SjSlot;
 static _Thread_local SjSlot sj_slots[16];
 static _Thread_local unsigned sj_next;
@@ -167,19 +167,19 @@ void *x2_sj_slot(X2Cpu *c, u32 ret, u32 esp) {
     s->esp = esp + 4; /* after the guest longjmp's return to `ret` */
     return s->buf;
 }
-#if !defined(_WIN32)
-void x2_c_longjmp(void *, int) __asm__(X2_LIBC_SYM("_longjmp")) __attribute__((noreturn)); /* as x2_c_setjmp */
+/* the C library's longjmp for its _setjmp (x2_c_setjmp): _longjmp in libc; on Windows longjmp,
+ * which restores without unwinding a buffer _setjmp filled with no frame */
+#if defined(_WIN32) && defined(__aarch64__)
+void x2_c_longjmp(void *, int) __asm__("__mingw_longjmp") __attribute__((noreturn));
+#elif defined(_WIN32)
+void x2_c_longjmp(void *, int) __asm__("longjmp") __attribute__((noreturn));
+#else
+void x2_c_longjmp(void *, int) __asm__(X2_LIBC_SYM("_longjmp")) __attribute__((noreturn));
 #endif
 /* a guest longjmp landing on a setjmp site of this thread with the same stack: resume there */
 static void sj_resume(X2Cpu *c, u32 target) {
     for (unsigned i = 0; i < 16; i++)
-        if (sj_slots[i].ret == target && sj_slots[i].esp == c->esp) {
-#if defined(_WIN32)
-            __builtin_longjmp((void **)sj_slots[i].buf, 1);
-#else
-            x2_c_longjmp(sj_slots[i].buf, 1);
-#endif
-        }
+        if (sj_slots[i].ret == target && sj_slots[i].esp == c->esp) x2_c_longjmp(sj_slots[i].buf, 1);
 }
 
 /* Runs `target` as if just called: the return address is already on the
