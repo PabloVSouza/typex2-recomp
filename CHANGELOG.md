@@ -7,7 +7,7 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
-## Unreleased
+## 0.10.6 - 2026-12-23
 
 - **Gouketsuji no longer crashes on Windows at the first fight:** the game leaves its tasks with
   setjmp / longjmp, and on 64-bit Windows the compiler's own version of these restored the wrong
