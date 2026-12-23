@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XIII-Climax.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-XIII-Climax.md at 733af81 -->
 
 # The King of Fighters XIII Climax
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-XIII-Climax.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-XIII-Climax.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 The King of Fighters XIII Climax](../images/kof13cl.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `kof13cl` |
 | 상태 | macOS, Android 앱, Android의 RetroArch에서 **플레이 가능** |
 | 실행 파일 | `game.exe` (데이터는 `media.kof`, 키는 `TypeXmulti/`) |
+| 테스트한 SHA-256 | `410566560f6cd9ceb1c8cb6e6e5d57a0e26c785694c6884e69ca9be51e98fbb5` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 640×480 (위아래 띠 사이의 16:9 화면) |
 
 ## 조작 {#controls}

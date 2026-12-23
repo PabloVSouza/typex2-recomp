@@ -1,13 +1,13 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 733af81 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **Übersetzung vom Stand 2026-12-18.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Samurai-Shodown-EoD.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-23.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Samurai-Shodown-EoD.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![Samurai Shodown: Edge of Destiny, in typex2-recomp](../images/sse.jpg)
 
 Samurai Shodown: Edge of Destiny (サムライスピリッツ閃, *Samurai Spirits
-Sen*), SNK Playmore, 2008, Taito Type X2. `games/sse`.
+Sen*), SNK Playmore, 2008, Taito Type X2. `games/sse`. Getestet mit der `game.exe` mit SHA-256 `8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab` (siehe [getestete Programmdateien](Game-Status.md#tested-executables)).
 
 **Status: Kämpfe laufen** (macOS und Android, geskriptete Eingaben). Der
 Attract-Modus mit seinen Filmen, Münze und Start, die Charakterauswahl, die

@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 924783b -->
+<!-- translated from docs/Controls.md at 452f78b -->
 
 # 操作
 
-> **2026-12-19 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Controls.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-21 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Controls.md)を参照してください。 <!-- i18n-notice -->
 
 ## キーボード (スタンドアロンアプリ) {#keyboard-standalone-app}
 
@@ -72,7 +72,7 @@ KOF では上段が A C (A+B) (A+C)、下段が B D (C+D) (B+D) になり、SSF4
 
 | 値 | 意味 |
 |---|---|
-| `a`-`f` | KOF の A-D と、パネルの予備ボタン 2 つにある E F (SHOT3 と SHOT6。KOF 2002 UM では SHOT5、SHOT6) |
+| `a`-`f` | KOF の A-D と、パネルの予備ボタン 2 つにある E F (SHOT3 と SHOT6) |
 | `1`-`6` | 筐体の SHOT1-6 |
 | `t` / `v` | テスト / サービス |
 | `k` / `s` | コイン (長押しでテストメニュー) / スタート |
@@ -158,8 +158,7 @@ RetroArch の core でも、Select と Start は同じように `back` と `star
 
 | ゲーム | SHOT1 | SHOT2 | SHOT3 | SHOT4 | SHOT5 | SHOT6 |
 |---|---|---|---|---|---|---|
-| KOF XII / XIII / Climax / '98 UM / '98 UM FE | A | C | — | B | D | — |
-| KOF 2002 UM | A | B | C | D | — | — |
+| KOF XII / XIII / Climax / '98 UM / '98 UM FE / 2002 UM | A | C | — | B | D | — |
 | SSF4 AE | LP | MP | HP | LK | MK | HK |
 | BlazBlue CS / CT、Chaos Breaker、Persona 4 Arena | A | B | C | D | — | — |
 | Samurai Shodown EoD | A | B | C | R | — | — |

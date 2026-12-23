@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Persona-4-Arena.md at 94cebc6 -->
+<!-- translated from docs/Game-Persona-4-Arena.md at 733af81 -->
 
 # Persona 4 The Ultimate in Mayonaka Arena
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Persona-4-Arena.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Persona-4-Arena.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する Persona 4 The Ultimate in Mayonaka Arena](../images/p4u.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `p4u` |
 | 状況 | macOS と Android アプリで **プレイ可能**: ムービー付きのアトラクトモード、タイトル、コイン / スタート、キャラクター選択、カラー選択、サウンド付きの対戦、テストメニュー。テスト用タブレットで対戦が 60 fps で動きます (1 フレームあたり約 8.5 ms のゲーム処理)。RetroArch はまだ未テストです。 |
 | 実行ファイル | `game.exe` (TeknoParrot 形式のダンプも使えます) |
+| テスト済みの SHA-256 | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 1280×768 (HD)。640×480 (SD: 上下に帯の入った 5:3 の映像) |
 | 必要なもの | 復号キー: ランチャーが `TypeXmulti/txac/` に取得します ([ランチャー](Launcher.md#decryption-keys)) |
 

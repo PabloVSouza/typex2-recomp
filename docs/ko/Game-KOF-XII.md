@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XII.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-XII.md at 733af81 -->
 
 # The King of Fighters XII
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-XII.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-XII.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 The King of Fighters XII](../images/kof12.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `kof12` |
 | 상태 | macOS, Android 앱, Android의 RetroArch에서 **플레이 가능** |
 | 실행 파일 | `game.exe` (데이터는 `gamediskimg.arc`, `media/`) |
+| 테스트한 SHA-256 | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 1280×720 (HD); 640×480 (SD: 위아래 띠 사이의 16:9 화면) |
 
 ## 조작 {#controls}

@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-98-UM.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-98-UM.md at 733af81 -->
 
 # The King of Fighters '98 Ultimate Match
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-98-UM.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-98-UM.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters '98 Ultimate Match](../images/kof98um.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof98um` |
 | 状況 | macOS と Android の RetroArch で **プレイ可能**: アトラクトモード、コイン / スタート、チーム選択、ステージとサウンドが揃った対戦。テスト用タブレットで 60 fps (5 分間の実行で最悪の停止は約 120 ms)。Android アプリではスクリプトによる対戦が 60 fps で動きます。 |
 | 実行ファイル | `launcher.exe`。ランタイムは `game.exe` を探し、次に `launcher.exe` を探します。 |
+| テスト済みの SHA-256 | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` (`launcher.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 640×480 |
 
 ## 操作 {#controls}

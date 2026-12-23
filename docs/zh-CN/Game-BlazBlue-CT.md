@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CT.md at 94cebc6 -->
+<!-- translated from docs/Game-BlazBlue-CT.md at 733af81 -->
 
 # BlazBlue: Calamity Trigger
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-BlazBlue-CT.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-BlazBlue-CT.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 BlazBlue: Calamity Trigger](../images/bbct.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `bbct` |
 | 状态 | 在 macOS 上 **可玩**，在 Windows 上也可玩（一位玩家用 0.6.5 的报告：Windows 10，NVIDIA RTX 4060 Ti，[#6](https://github.com/PabloVSouza/typex2-recomp/issues/6)）。在 Android 上的 RetroArch 中 **可玩，有问题**：演示模式和对战中 60 fps，角色选择和对战开始时有 0.3-0.7 s 的停顿。Android 应用未经测试。 |
 | 可执行文件 | `game.exe`：即街机版的 `launcher.exe`，只改了存档路径（`d:\` → `sv\`）；代码完全相同 |
+| 测试过的 SHA-256 | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 1280×768（HD）；640×480（SD，4:3 画面） |
 
 ## 操作 {#controls}

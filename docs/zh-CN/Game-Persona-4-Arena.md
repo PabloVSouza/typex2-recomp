@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Persona-4-Arena.md at f4d7c1a -->
+<!-- translated from docs/Game-Persona-4-Arena.md at 733af81 -->
 
 # Persona 4 The Ultimate in Mayonaka Arena
 
-> **本译文对应 2026-12-07 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Persona-4-Arena.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Persona-4-Arena.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 Persona 4 The Ultimate in Mayonaka Arena](../images/p4u.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `p4u` |
 | 状态 | 在 macOS 和 Android 应用中 **可玩**：带动画的演示模式、标题、投币 / 开始、角色选择、颜色选择、有声音的对战、测试菜单。在测试平板上对战以 60 fps 运行（每帧游戏工作约 8.5 ms）；RetroArch 尚未测试。 |
 | 可执行文件 | `game.exe`（TeknoParrot 格式的 dump 可以使用） |
+| 测试过的 SHA-256 | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 1280×768（HD）；640×480（SD：上下带黑边的 5:3 画面） |
 | 需要 | 它的解密密钥：启动器会将其下载到 `TypeXmulti/txac/`（[启动器](Launcher.md#decryption-keys)） |
 

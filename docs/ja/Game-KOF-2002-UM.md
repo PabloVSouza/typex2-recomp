@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-2002-UM.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-2002-UM.md at 733af81 -->
 
 # The King of Fighters 2002 Unlimited Match
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-2002-UM.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-2002-UM.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters 2002 Unlimited Match](../images/kof2002um.jpg)
 
@@ -12,14 +12,17 @@
 | `games/` id | `kof2002um` |
 | 状況 | macOS と Android アプリで **プレイ可能**: サウンド付きのアトラクトモード、コイン / スタート、How to Play、チームとオーダーの選択、対戦、テストメニュー。アプリでも RetroArch のコアでも (そちらはスクリプトによる対戦) 対戦が 60 fps で動きます (テスト用タブレットで 1 フレームあたり約 1.3-1.9 ms のゲーム処理)。 |
 | 実行ファイル | `game.exe` (TeknoParrot 形式のダンプも使えます: フォルダ内の追加の DLL は無視されます) |
+| テスト済みの SHA-256 | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 640×480 |
 
 ## 操作 {#controls}
 
-A B C D は、KOF XII のような SHOT1 SHOT4 SHOT2 SHOT5 ではなく、筐体の SHOT1-4 に順に並んで
-います (INPUT TEST では SHOT1-6 に A-F が表示されます): パッドにはこの対応で KOF の配置が
-割り当てられ、`X2_PAD` の文字 a-d もそれに従います。テストメニューはテストスイッチ (F2、
-または Select の長押し) で開きます。[操作](Controls.md)。
+A B C D は KOF XII と同じく筐体の SHOT1 SHOT4 SHOT2 SHOT5 にあります。テストメニューは
+SHOT1-6 を A-F と呼び、INPUT SETTING の工場出荷設定「A D B E」がそこに弱パンチ、弱キック、
+強パンチ、強キックを割り当てます。パッドには KOF の配置が割り当てられ、`X2_PAD` の文字 a-d
+もそれに従います。(0.10.3 より前のプレイヤーは A B C D を SHOT1-4 に送っていました。その
+埋め合わせに INPUT SETTING を「A B C D」にした人は、そこで DEFAULT を選び直してください。)
+テストメニューはテストスイッチ (F2、または Select の長押し) で開きます。[操作](Controls.md)。
 
 ## 必要だったもの {#what-it-needed}
 
@@ -42,6 +45,13 @@ A B C D は、KOF XII のような SHOT1 SHOT4 SHOT2 SHOT5 ではなく、筐体
   スタックがずれていました (Gouketsuji は運よく問題になりませんでした)。
 - **オブジェクトでないハンドルへの待機は即座に失敗します** (`WAIT_FAILED`)。Windows と同じ
   です: ゲームは一度も開いていないクライアント接続を、そのミューテックスを待つことで解体します。
+- **カレントディレクトリ。** テストメニューの設定は `D:\Setting<日付>.txt`（ゲームフォルダの
+  `drive_d/`）に保存されます。起動時にゲームはカレントディレクトリを保存して `d:\` に移り、
+  `Setting*.txt`、`Ranking*.txt`、`CoinFile*.txt` を相対名で探してから戻ります。プレイヤーが
+  この移動を無視していたため、検索はゲームフォルダで行われて何も見つからず、毎回の起動が既定値
+  になっていました（[#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)）。
+  `SetCurrentDirectory` は Windows と同じく、存在するフォルダへ移るようになりました。
+  KOF '98 UM と '98 UM FE も同じことをします。
 - **空白のグリフは 0 バイトで、エラーではありません。** ゲームは `GetGlyphOutlineA` で
   テキストバッファのサイズを決めます。スペースに対する `GDI_ERROR` が 4 GB の確保と
   `std::bad_alloc` になっていました。現在 `RaiseException` は、停止する前に投げられた C++ の型と

@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
+<!-- translated from docs/Game-SSF4-AE.md at 733af81 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **Traduction à la date du 2026-12-18.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-SSF4-AE.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-23.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-SSF4-AE.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![Super Street Fighter IV Arcade Edition, en fonctionnement dans typex2-recomp](../images/ssf4ae.jpg)
 
@@ -12,6 +12,7 @@
 | id `games/` | `ssf4ae` |
 | État | **Jouable** sur macOS. **Jouable** dans RetroArch sur Android : 60 fps avec Vulkan (GPU à environ 12 ms par frame en combat sur la Galaxy Tab A11). L'app Android n'est pas testée. |
 | Exécutable | `game.exe` |
+| SHA-256 testé | `23b91933652b62d35ce86c268bea4d57f7497d786dd267e266416d8df4203f3e` (`game.exe`) ; voir [exécutables testés](Game-Status.md#tested-executables) |
 | Résolutions | 1280×720 (HD) ; 640×480 (SD, une image 4:3) |
 
 ## Commandes {#controls}

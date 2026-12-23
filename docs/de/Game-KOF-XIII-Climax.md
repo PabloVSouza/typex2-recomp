@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XIII-Climax.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-XIII-Climax.md at 733af81 -->
 
 # The King of Fighters XIII Climax
 
-> **Übersetzung vom Stand 2026-12-07.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-XIII-Climax.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-23.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-XIII-Climax.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![The King of Fighters XIII Climax, in typex2-recomp](../images/kof13cl.jpg)
 
@@ -12,6 +12,7 @@
 | `games/`-ID | `kof13cl` |
 | Status | **Spielbar** auf macOS, in der Android-App und in RetroArch auf Android |
 | Programmdatei | `game.exe` (Daten in `media.kof`, Schlüssel in `TypeXmulti/`) |
+| Getestetes SHA-256 | `410566560f6cd9ceb1c8cb6e6e5d57a0e26c785694c6884e69ca9be51e98fbb5` (`game.exe`); siehe [getestete Programmdateien](Game-Status.md#tested-executables) |
 | Auflösungen | 640×480 (das 16:9-Bild zwischen Balken) |
 
 ## Steuerung {#controls}

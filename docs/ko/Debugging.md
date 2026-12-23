@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at e2053f0 -->
+<!-- translated from docs/Debugging.md at bcb3efa -->
 
 # 디버깅
 
-> **2026-12-19 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Debugging.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-20 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Debugging.md)를 참고하세요. <!-- i18n-notice -->
 
 `X2_*` 스위치는 [이 페이지의 끝](#switches)에 있습니다. 그 앞에는 실제 버그를
 찾아낸 방법들을 정리했습니다.
@@ -130,6 +130,8 @@ RetroArch core는 `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`, `X2
 | `X2_HD=0` / `=1` | Type X2 게임을 SD 모드(640×480) 또는 HD(1280×720 / 1280×768)로. 기본값 HD, 단 Android의 Samurai Shodown: Edge of Destiny는 SD. 게임은 I/O 보드 기능 목록의 첫 번째 기능에서 HD를 판단하므로, SD에서는 에뮬레이션된 보드가 코인 입력을 먼저 나열. SSF4 AE, BlazBlue CT, Samurai Shodown EoD는 SD에서 4:3 화면을 배치하고, KOF XII(16:9), BlazBlue CS, Persona 4 Arena(5:3)는 와이드 화면을 레터박스 사이에 그리며, 프런트엔드는 그 띠만 보여 줌(`x2_picture_height`). KOF XIII는 1280×768만, 다른 게임은 640×480만 지원 |
 | `X2_ASPECT=stretch` / `4:3` / `16:9` | 창 안에서 화면의 형태: 늘려서 채우기 또는 고정 형태. 기본값은 화면 자체의 형태(세 렌더러 모두, `gfx_present_fit`. RetroArch core는 제외: RetroArch 자체의 화면비 설정이 적용됨) |
 | `X2_DISPLAY_MODE=640x480[@60]` | 전체 화면에서 디스플레이를 가장 가까운 모드로 전환(게임 해상도의 CRT). 기본값은 데스크톱의 모드 |
+| `X2_EXCLUSIVE=0` | Windows, OpenGL: 디스플레이 모드를 고르지 않은 전체 화면을, 화면을 덮는 테두리 없는 창으로 (기본값: 데스크톱 모드의 독점 전체 화면. 오래된 AMD 드라이버는 테두리 없는 창에서 깜박입니다, [#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)) |
+| `X2_DISCORD=0` | Discord Rich Presence 끔 (데스크톱 플레이어: 기본적으로 Discord 데스크톱 앱을 실행 중인 플레이어의 프로필에, 그 로컬 소켓 / 파이프를 통해 게임과 플레이 시간이 표시됩니다. `discord.c`). 런처의 설정 → 일반에서 씁니다. `X2_NOPRESENT`로도 꺼짐 |
 | `X2_FULLSCREEN=1` | `--game-lib` 없이 시작한 x2-player([런처](Launcher.md#playing-without-the-launcher) 참고): `-f`처럼 전체 화면으로 시작. 런처가 그 경우를 위해 보관하는 설정에 기록함 |
 | `X2_DATA=<folder>` | 런처의 데이터 폴더. 런처와 `--game-lib` 없이 시작한 x2-player에 적용(플레이어는 `--data <folder>`도 받음). 기본값: 포터블, 선택한 폴더 또는 OS의 앱 데이터 폴더([데이터 폴더](Launcher.md#the-data-folder)) |
 | `X2_SCENE_SCALE=<0.5-1>` | 선택 사항: GPU 작업을 줄이기 위해 게임 자체의 렌더 타깃과 depth buffer(3D 장면과 그 효과)를 원래 크기의 해당 비율로 렌더링. backbuffer 크기인 것(HUD, 전체 화면 pass)과 작은 것은 원래 크기를 유지. 테스트 태블릿에서 HD의 Samurai Shodown EoD: `0.75`이면 60 fps 유지(GPU 12.7 ms, 기존 16.5) |

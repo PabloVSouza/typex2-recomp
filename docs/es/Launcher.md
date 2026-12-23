@@ -1,8 +1,8 @@
-<!-- translated from docs/Launcher.md at 94cebc6 -->
+<!-- translated from docs/Launcher.md at 79c41eb -->
 
 # Launcher
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Launcher.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-21.** Puede que esta página no esté al día: la [página en inglés](../Launcher.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 ![La biblioteca del launcher en un Mac](../images/launcher-library.jpg)
 
@@ -78,6 +78,8 @@ versión; el launcher no descarga ni instala nada. Una compilación release
 candidate (con su etiqueta incorporada como `X2_RELEASE_TAG` por
 `release.yml`) también se entera de candidatas más recientes. `updates.rs`.
 
+**Discord.** Mientras un juego corre en el escritorio, el perfil de Discord del jugador muestra "Jugando a Type X2 Recomp" con el título del juego y el tiempo de juego, si la app de escritorio de Discord está abierta (Rich Presence por su IPC local, `runtime/src/discord.c`; nada va a ningún otro sitio). Ajustes → General → Mostrar el juego en Discord lo desactiva (`X2_DISCORD=0` en los ajustes de cada juego).
+
 ## Cómo se compila un juego {#how-a-game-is-built}
 
 1. **Generar:** `x2recomp` convierte el ejecutable en C en la carpeta de datos
@@ -127,7 +129,7 @@ El player encuentra la carpeta de datos igual que el launcher (abajo); `--data <
 El launcher guarda sus ajustes (`config.json`), las compilaciones de los juegos (`work/`), las exportaciones, las herramientas descargadas y las carátulas en una sola carpeta. El launcher y `x2-player` la buscan en este orden (`datadir.rs`, `data_dir()` en `runtime/src/main.c`):
 
 1. **`X2_DATA`**, si está definida.
-2. **Portable:** un archivo `portable.txt` junto a la app guarda todo en `data/` a su lado. En Windows es la carpeta del launcher (junto a `Type X Recomp.exe`, instalado en algún lugar con permiso de escritura); en Linux, la carpeta del archivo AppImage. El player, en el `kit\bin` de la app, mira dos carpetas más arriba.
+2. **Portable:** un archivo `portable.txt` junto a la app guarda todo en `data/` a su lado. En Windows es la carpeta del launcher (junto a `Type X Recomp.exe`, instalado en algún lugar con permiso de escritura; el `x64-portable.zip` de cada versión viene así, sin instalador y sin nada en el registro ni en Agregar o quitar programas); en Linux, la carpeta del archivo AppImage. El player, en el `kit\bin` de la app, mira dos carpetas más arriba.
 3. **Una carpeta elegida en el launcher:** Ajustes → General → Carpeta de datos → **Cambiar…** mueve allí los elementos propios del launcher (en otra unidad: se copian y luego se eliminan), borra `work/build` (las carpetas de compilación de CMake registran su ruta; las exportaciones la reconstruyen), escribe la ruta de la carpeta en `data-folder.txt` en la carpeta predeterminada y reinicia el launcher. El destino debe estar vacío, o contener ya los datos de un launcher (`config.json`): entonces no se mueve nada y el launcher pasa a usarla, que es como un sistema operativo reinstalado lo recupera todo. **Usar predeterminada** lo devuelve todo a su sitio. Si falta la carpeta elegida (una unidad no conectada), se usa la predeterminada hasta que vuelva.
 4. **La predeterminada:** `~/Library/Application Support/io.github.typex2-recomp.launcher` en macOS, `%APPDATA%\io.github.typex2-recomp.launcher` en Windows y `~/.local/share/io.github.typex2-recomp.launcher` en Linux (`$XDG_DATA_HOME` si está definida).
 

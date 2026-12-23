@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CT.md at f4d7c1a -->
+<!-- translated from docs/Game-BlazBlue-CT.md at 733af81 -->
 
 # BlazBlue: Calamity Trigger
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-BlazBlue-CT.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-BlazBlue-CT.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 BlazBlue: Calamity Trigger](../images/bbct.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `bbct` |
 | 상태 | macOS와 Windows에서 **플레이 가능** (0.6.5에서의 플레이어 보고: Windows 10, NVIDIA RTX 4060 Ti, [#6](https://github.com/PabloVSouza/typex2-recomp/issues/6)). Android의 RetroArch에서 **플레이 가능, 문제 있음**: 어트랙트 모드와 대전은 60 fps, 캐릭터 선택과 대전 시작 때 0.3-0.7초 멈춤. Android 앱은 테스트하지 않았습니다. |
 | 실행 파일 | `game.exe`: 저장 경로만 바꾼 아케이드용 `launcher.exe` (`d:\` → `sv\`); 코드는 동일합니다 |
+| 테스트한 SHA-256 | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 1280×768 (HD); 640×480 (SD, 4:3 화면) |
 
 ## 조작 {#controls}

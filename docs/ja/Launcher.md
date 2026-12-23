@@ -1,8 +1,8 @@
-<!-- translated from docs/Launcher.md at b77cfd3 -->
+<!-- translated from docs/Launcher.md at 79c41eb -->
 
 # ランチャー
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Launcher.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-21 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Launcher.md)を参照してください。 <!-- i18n-notice -->
 
 ![Mac でのランチャーのライブラリ](../images/launcher-library.jpg)
 
@@ -63,6 +63,8 @@ Android では `/storage/emulated/0/ES-DE/downloaded_media`、または ES-DE �
 インストールもしません。リリース候補のビルド（`release.yml` が `X2_RELEASE_TAG` としてタグを埋め込みます）は、
 より新しい候補も知らせます。`updates.rs`。
 
+**Discord。** デスクトップでゲームが動いている間、Discord のデスクトップアプリが起動していれば、プレイヤーの Discord プロフィールに「Type X2 Recomp をプレイ中」とゲームのタイトル、プレイ時間が表示されます（ローカル IPC による Rich Presence、`runtime/src/discord.c`。ほかにはどこにも送りません）。設定 → 一般 → Discordにゲームを表示 でオフにできます（各ゲームの設定に `X2_DISCORD=0`）。
+
 ## ゲームのビルドの流れ {#how-a-game-is-built}
 
 1. **生成:** `x2recomp` が実行ファイルを C に変換し、ランチャーのデータフォルダ（`work/games/<id>/gen`）に
@@ -121,7 +123,7 @@ x2-player "<game folder>"
 
 1. **`X2_DATA`**（設定されていれば）。
 2. **ポータブル:** アプリの隣に `portable.txt` というファイルがあると、すべてをその隣の `data/` に置きます。
-   Windows ではランチャーのフォルダ（`Type X Recomp.exe` の隣、書き込める場所にインストールしたもの）、
+   Windows ではランチャーのフォルダ（`Type X Recomp.exe` の隣、書き込める場所にインストールしたもの。各リリースの `x64-portable.zip` はこの形で、インストーラーがなく、レジストリにも「プログラムの追加と削除」にも何も残しません）、
    Linux では AppImage ファイルのフォルダです。アプリの `kit\bin` にあるプレイヤーは 2 つ上のフォルダを
    調べます。
 3. **ランチャーで選んだフォルダ:** 設定 → 一般 → データフォルダ → **変更…** は、ランチャー自身の項目を

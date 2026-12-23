@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-2002-UM.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-2002-UM.md at 733af81 -->
 
 # The King of Fighters 2002 Unlimited Match
 
-> **Übersetzung vom Stand 2026-12-07.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-2002-UM.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-23.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-2002-UM.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![The King of Fighters 2002 Unlimited Match, in typex2-recomp](../images/kof2002um.jpg)
 
@@ -12,14 +12,18 @@
 | `games/`-ID | `kof2002um` |
 | Status | **Spielbar** auf macOS und in der Android-App: Attract-Modus mit Ton, Münze / Start, How to Play, Team- und Reihenfolgeauswahl, Kämpfe, das Testmenü. Kämpfe laufen mit 60 fps in der App und im RetroArch-Core (dort ein geskripteter Kampf; etwa 1,3-1,9 ms Spielarbeit pro Frame auf dem Test-Tablet). |
 | Programmdatei | `game.exe` (Dumps im TeknoParrot-Format funktionieren: die zusätzlichen DLLs im Ordner werden ignoriert) |
+| Getestetes SHA-256 | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`); siehe [getestete Programmdateien](Game-Status.md#tested-executables) |
 | Auflösungen | 640×480 |
 
 ## Steuerung {#controls}
 
-A B C D liegen auf den Automatentasten SHOT1-4 in einer Reihe (der INPUT TEST
-zeigt A-F auf SHOT1-6), nicht auf SHOT1 SHOT4 SHOT2 SHOT5 wie bei KOF XII: Pads
-bekommen die KOF-Belegung mit dieser Zuordnung, und die Buchstaben a-d von
-`X2_PAD` folgen ihr. Das Testmenü öffnet sich mit dem Testschalter (F2, oder
+A B C D liegen auf den Automatentasten SHOT1 SHOT4 SHOT2 SHOT5, wie bei KOF
+XII: Das Testmenü nennt SHOT1-6 A-F, und die Werkseinstellung von INPUT SETTING,
+„A D B E“, legt dorthin leichten Schlag, leichten Tritt, starken Schlag und
+starken Tritt. Pads bekommen die KOF-Belegung, und die Buchstaben a-d von
+`X2_PAD` folgen ihr. (Vor 0.10.3 schickte der Player A B C D auf SHOT1-4: Wer
+INPUT SETTING zum Ausgleich auf „A B C D“ gestellt hat, kann dort wieder
+DEFAULT wählen.) Das Testmenü öffnet sich mit dem Testschalter (F2, oder
 Select gedrückt halten). [Steuerung](Controls.md).
 
 ## Was nötig war {#what-it-needed}
@@ -48,6 +52,15 @@ Select gedrückt halten). [Steuerung](Controls.md).
 - **Warten auf Handles, die kein Objekt sind, schlägt sofort fehl**
   (`WAIT_FAILED`), wie unter Windows: Das Spiel baut seine nie geöffnete
   Client-Verbindung ab, indem es auf deren Mutex wartet.
+- **Ein aktuelles Verzeichnis.** Die Einstellungen des Testmenüs landen in
+  `D:\Setting<Datum>.txt` (`drive_d/` im Spielordner); beim Start merkt sich das
+  Spiel das aktuelle Verzeichnis, wechselt nach `d:\`, sucht `Setting*.txt`,
+  `Ranking*.txt` und `CoinFile*.txt` über relative Namen und wechselt zurück.
+  Der Player ignorierte den Wechsel, also lief die Suche im Spielordner, fand
+  nichts, und jeder Start nahm die Standardwerte
+  ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)).
+  `SetCurrentDirectory` wechselt jetzt, in vorhandene Ordner, wie unter
+  Windows; KOF '98 UM und '98 UM FE machen es genauso.
 - **Eine leere Glyphe hat 0 Bytes und ist kein Fehler.** Das Spiel bemisst seine
   Textpuffer mit `GetGlyphOutlineA`; `GDI_ERROR` für ein Leerzeichen wurde zu
   einer 4-GB-Allokation und `std::bad_alloc`. `RaiseException` nennt jetzt einen

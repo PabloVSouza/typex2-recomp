@@ -1,8 +1,8 @@
-<!-- translated from docs/Launcher.md at 94cebc6 -->
+<!-- translated from docs/Launcher.md at 79c41eb -->
 
 # Launcher
 
-> **Übersetzung vom Stand 2026-12-17.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Launcher.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-21.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Launcher.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![Die Bibliothek des Launchers auf einem Mac](../images/launcher-library.jpg)
 
@@ -36,6 +36,8 @@ Es ist eine Tauri-App (Backend in Rust, Frontend in React) in `launcher/`.
 **Controller.** Der Launcher lässt sich mit einem Controller (oder den Pfeiltasten) bedienen: Steuerkreuz oder linker Stick springen zum nächsten Bedienelement in dieser Richtung, A betätigt es, B schließt ein Menü oder geht zurück zur Bibliothek (die Zurück-Taste von Android tut dasselbe und verlässt die App nur aus der Bibliothek). Eine Spielkarte ist ein einziger Halt: A spielt das Spiel (bzw. öffnet seine Seite, wenn es hier nicht starten kann), X öffnet seine Seite. Sobald eine Controller-Taste (oder eine Pfeiltaste) gedrückt wird, wird jedes Bedienelement auf dieselbe Weise hervorgehoben, ohne Fokusrahmen: Das fokussierte bleibt in voller Stärke und wird etwas größer, die anderen auf der Seite oder in der Seitenleiste verblassen, bis zur nächsten Berührung oder zum nächsten Klick. Das fokussierte Element wird beim Scrollen in der Mitte der Seite gehalten; nach oben oder unten ohne weiteres Element in dieser Richtung scrollt die Seite; ein Controller schaltet den Launcher in den Vollbildmodus (einmal pro Sitzung); das Menü erscheint dann kurz über der Seite: Nach links vom äußersten linken Element der Seite oder Y öffnet es und wechselt hinein, und zurück zur Seite (rechts, B, Y oder eine Seite wählen) blendet es wieder aus. Die Menü-Schaltfläche neben dem Logo, mit dem Steuerkreuz erreichbar, hält es offen. Während ein Spiel läuft oder der Launcher nicht das fokussierte Fenster ist, ignoriert er Controller: Die Gamepad API meldet Tastendrücke auch an ein Fenster im Hintergrund ([#18](https://github.com/PabloVSouza/typex2-recomp/issues/18)). `useControllerNav.ts`, `spatialNav.ts`. Unter Android fordert der Launcher die schnellste Bildwiederholrate des Displays an (90 Hz auf dem Test-Tablet), die Spiele behalten 60.
 
 **Updates.** Der Launcher fragt GitHub beim Start und alle sechs Stunden nach dem neuesten Release (Einstellungen → Allgemein → Updates schaltet das ab; Jetzt prüfen funktioniert in beiden Fällen). Ein neueres zeigt ein Banner mit seinen Notizen (Markdown ohne HTML oder Bilder) und einer Schaltfläche zu seiner Release-Seite; der Launcher lädt und installiert nichts. Ein Release-Candidate-Build (sein Tag als `X2_RELEASE_TAG` von `release.yml` eingebaut) erfährt auch von neueren Kandidaten. `updates.rs`.
+
+**Discord.** Während ein Spiel auf dem Desktop läuft, zeigt das Discord-Profil „Spielt Type X2 Recomp“ mit dem Titel des Spiels und der Spielzeit, wenn die Discord-Desktop-App läuft (Rich Presence über ihre lokale IPC, `runtime/src/discord.c`; nichts geht anderswohin). Einstellungen → Allgemein → Spiel auf Discord anzeigen schaltet es ab (`X2_DISCORD=0` in den Einstellungen jedes Spiels).
 
 ## Wie ein Spiel gebaut wird {#how-a-game-is-built}
 
@@ -85,7 +87,7 @@ Der Player findet den Datenordner auf dieselbe Weise wie der Launcher (unten); `
 Der Launcher bewahrt seine Einstellungen (`config.json`), Spiel-Builds (`work/`), Exporte, heruntergeladene Werkzeuge und Coverbilder in einem Ordner auf. Der Launcher und `x2-player` suchen ihn in dieser Reihenfolge (`datadir.rs`, `data_dir()` in `runtime/src/main.c`):
 
 1. **`X2_DATA`**, falls gesetzt.
-2. **Portabel:** Eine Datei `portable.txt` neben der App hält alles in `data/` daneben. Unter Windows ist das der Ordner des Launchers (neben `Type X Recomp.exe`, an einem beschreibbaren Ort installiert); unter Linux der Ordner der AppImage-Datei. Der Player in `kit\bin` der App prüft zwei Ordner höher.
+2. **Portabel:** Eine Datei `portable.txt` neben der App hält alles in `data/` daneben. Unter Windows ist das der Ordner des Launchers (neben `Type X Recomp.exe`, an einem beschreibbaren Ort installiert; das `x64-portable.zip` jedes Releases kommt so, ohne Installer und ohne Einträge in der Registry oder unter Programme hinzufügen oder entfernen); unter Linux der Ordner der AppImage-Datei. Der Player in `kit\bin` der App prüft zwei Ordner höher.
 3. **Ein im Launcher gewählter Ordner:** Einstellungen → Allgemein → Datenordner → **Ändern…** verschiebt die eigenen Elemente des Launchers dorthin (auf ein anderes Laufwerk: kopiert, dann entfernt), löscht `work/build` (CMake-Build-Ordner speichern ihren Pfad; Exporte bauen ihn neu), schreibt den Pfad des Ordners in `data-folder.txt` im Standardordner und startet den Launcher neu. Das Ziel muss leer sein oder bereits Daten eines Launchers enthalten (`config.json`): Dann wird nichts verschoben und der Launcher wechselt dorthin, so bekommt ein neu installiertes Betriebssystem alles zurück. **Standard verwenden** verschiebt alles zurück. Fehlt der gewählte Ordner (ein nicht angeschlossenes Laufwerk), wird der Standardordner verwendet, bis er wieder da ist.
 4. **Der Standard:** `~/Library/Application Support/io.github.typex2-recomp.launcher` unter macOS, `%APPDATA%\io.github.typex2-recomp.launcher` unter Windows und `~/.local/share/io.github.typex2-recomp.launcher` unter Linux (`$XDG_DATA_HOME`, falls gesetzt).
 

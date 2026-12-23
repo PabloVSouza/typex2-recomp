@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CS.md at 94cebc6 -->
+<!-- translated from docs/Game-BlazBlue-CS.md at 733af81 -->
 
 # BlazBlue: Continuum Shift
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-BlazBlue-CS.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-23.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-BlazBlue-CS.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![BlazBlue: Continuum Shift, en fonctionnement dans typex2-recomp](../images/bbcs.jpg)
 
@@ -12,6 +12,7 @@
 | id `games/` | `bbcs` |
 | État | **Jouable** sur macOS et dans RetroArch sur Android : vidéo d'introduction, arcade et versus à 60 fps. L'app Android n'est pas testée. |
 | Exécutable | `game.exe` (`d3dx9_31.dll`) |
+| SHA-256 testé | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` (`game.exe`) ; voir [exécutables testés](Game-Status.md#tested-executables) |
 | Résolutions | 1280×768 (HD) ; 640×480 (SD : l'image 5:3 entre des bandes) |
 
 ## Commandes {#controls}

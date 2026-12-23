@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Status.md at 94cebc6 -->
+<!-- translated from docs/Game-Status.md at 733af81 -->
 
 # 게임 현황
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Status.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Status.md)를 참고하세요. <!-- i18n-notice -->
 
 NESiCAxLive 타이틀을 포함해 Taito Type X, Type X+, Type X2 보드에서 보존된 모든
 게임의 진행 상황입니다. 각 게임에는 플레이 가능, 계획됨, 아직 시작 안 함 중 하나의
@@ -55,6 +55,33 @@ Mali-G57 MC2).
 
 지원하는 모든 게임은 같은 RetroArch core와 같은 Android 앱에 들어 있습니다. 둘 다
 실행 파일(`game.exe`, KOF '98 UM은 `launcher.exe`)로 게임을 식별합니다.
+
+## 테스트한 실행 파일 {#tested-executables}
+
+게임을 테스트할 때 쓴 실행 파일의 SHA-256입니다. 런처는 실행 파일의 크기와 진입점으로 게임을 알아보므로, 해시가 다른 사본도 목록에 나올 수 있습니다. 그런 사본은 다른 리비전이거나 패치된 빌드일 수 있고, 테스트한 것에서는 나지 않는 크래시가 날 수 있습니다(패치된 KOF '98 UM `launcher.exe`는 리컴파일러가 본 적 없는 코드로 점프합니다). 게임이 크래시하면 먼저 해시를 비교하세요:
+
+- Windows(PowerShell, 게임 폴더에서): `Get-FileHash game.exe`
+- macOS: `shasum -a 256 game.exe`
+- Linux와 Android(Termux): `sha256sum game.exe`
+
+| 게임 | 파일 | SHA-256 |
+|---|---|---|
+| The King of Fighters XII | `game.exe` | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` |
+| The King of Fighters XIII | `game.exe` | `48bd1c15976c65cdf059d0fe409af616ac5b443c855e8bf8c84382638ffe6007` |
+| The King of Fighters XIII Climax | `game.exe` | `410566560f6cd9ceb1c8cb6e6e5d57a0e26c785694c6884e69ca9be51e98fbb5` |
+| Super Street Fighter IV Arcade Edition | `game.exe` | `23b91933652b62d35ce86c268bea4d57f7497d786dd267e266416d8df4203f3e` |
+| BlazBlue: Continuum Shift | `game.exe` | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` |
+| BlazBlue: Calamity Trigger | `game.exe` | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` |
+| The King of Fighters '98 Ultimate Match | `launcher.exe` | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` |
+| The King of Fighters: Maximum Impact Regulation A | `game.exe` | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` |
+| Samurai Shodown: Edge of Destiny | `game.exe` | `8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab` |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | `Game.exe` | `49efbf1cc34ce912eec5385224fdd0ea5be9736cd25cf2fb83e59fc5e3bb509d` |
+| The King of Fighters 2002 Unlimited Match | `game.exe` | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` |
+| The King of Fighters '98 Ultimate Match Final Edition | `game.exe` | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` |
+| Chaos Breaker | `game.exe` | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` |
+| Persona 4 The Ultimate in Mayonaka Arena | `game.exe` | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` |
+
+한 폴더에 `game.exe`와 `launcher.exe`가 모두 있으면(BlazBlue: Calamity Trigger, Samurai Shodown: Edge of Destiny, Super Street Fighter IV Arcade Edition), 플레이어는 `game.exe`를 실행합니다.
 
 ## Type X2 라이브러리 {#type-x2-library}
 

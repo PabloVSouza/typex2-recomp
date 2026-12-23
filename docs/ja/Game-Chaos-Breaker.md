@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Chaos-Breaker.md at 94cebc6 -->
+<!-- translated from docs/Game-Chaos-Breaker.md at 733af81 -->
 
 # Chaos Breaker
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Chaos-Breaker.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-Chaos-Breaker.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する Chaos Breaker](../images/chaosbreaker.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `chaosbreaker` |
 | 状況 | macOS と Android アプリで **プレイ可能**: アトラクトモード、コイン / スタート、How to Play、キャラクターとオーダーの選択、対戦、テストメニュー。テスト用タブレットで対戦が 60 fps で動きます (1 フレームあたり約 2.5 ms のゲーム処理)。RetroArch はまだ未テストです。 |
 | 実行ファイル | `game.exe` (一部のダンプに含まれる `dinput8.dll` と `Detoured.dll` は無視されます) |
+| テスト済みの SHA-256 | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 640×480 |
 
 ## 操作 {#controls}

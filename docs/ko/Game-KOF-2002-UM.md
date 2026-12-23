@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-2002-UM.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-2002-UM.md at 733af81 -->
 
 # The King of Fighters 2002 Unlimited Match
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-2002-UM.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-KOF-2002-UM.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 The King of Fighters 2002 Unlimited Match](../images/kof2002um.jpg)
 
@@ -12,14 +12,17 @@
 | `games/` ID | `kof2002um` |
 | 상태 | macOS와 Android 앱에서 **플레이 가능**: 소리가 나는 어트랙트 모드, 코인 / 시작, How to Play, 팀과 순서 선택, 대전, 테스트 메뉴. 앱과 RetroArch 코어(스크립트로 진행한 대전; 테스트 태블릿에서 프레임당 게임 작업 약 1.3-1.9 ms)에서 대전은 60 fps. |
 | 실행 파일 | `game.exe` (TeknoParrot 형식 덤프도 동작합니다: 폴더의 추가 DLL은 무시합니다) |
+| 테스트한 SHA-256 | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 640×480 |
 
 ## 조작 {#controls}
 
-A B C D는 기체의 SHOT1-4에 한 줄로 있으며(INPUT TEST는 SHOT1-6에 A-F를 표시),
-KOF XII처럼 SHOT1 SHOT4 SHOT2 SHOT5가 아닙니다: 패드는 이 대응의 KOF 배치를
-쓰고, `X2_PAD`의 글자 a-d도 이를 따릅니다. 테스트 메뉴는 테스트 스위치(F2, 또는
-Select 길게 누르기)로 엽니다. [조작](Controls.md).
+A B C D는 KOF XII처럼 기체의 SHOT1 SHOT4 SHOT2 SHOT5에 있습니다: 테스트 메뉴는
+SHOT1-6을 A-F라고 부르고, INPUT SETTING의 공장 설정 "A D B E"가 그곳에 약펀치,
+약킥, 강펀치, 강킥을 둡니다. 패드는 KOF 배치를 쓰고, `X2_PAD`의 글자 a-d도 이를
+따릅니다. (0.10.3 이전에는 플레이어가 A B C D를 SHOT1-4로 보냈습니다: 이를 맞추려고
+INPUT SETTING을 "A B C D"로 바꾼 경우 그곳에서 다시 DEFAULT를 고르세요.) 테스트
+메뉴는 테스트 스위치(F2, 또는 Select 길게 누르기)로 엽니다. [조작](Controls.md).
 
 ## 필요했던 작업 {#what-it-needed}
 
@@ -42,6 +45,14 @@ Select 길게 누르기)로 엽니다. [조작](Controls.md).
   어긋났습니다(Gouketsuji는 운 좋게 버텼습니다).
 - **객체가 아닌 핸들 대기는 즉시 실패**(`WAIT_FAILED`)합니다. Windows와 같습니다:
   게임은 한 번도 열지 않은 클라이언트 연결을 뮤텍스를 기다려 정리합니다.
+- **현재 디렉터리.** 테스트 메뉴의 설정은 `D:\Setting<날짜>.txt`(게임 폴더의
+  `drive_d/`)에 저장됩니다. 시작할 때 게임은 현재 디렉터리를 기억하고 `d:\`로
+  옮겨 가서 `Setting*.txt`, `Ranking*.txt`, `CoinFile*.txt`를 상대 이름으로 찾은
+  뒤 돌아옵니다. 플레이어가 이 이동을 무시했기 때문에 검색이 게임 폴더에서
+  이뤄져 아무것도 찾지 못했고, 시작할 때마다 기본값을 썼습니다
+  ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)).
+  이제 `SetCurrentDirectory`는 Windows처럼 존재하는 폴더로 이동합니다. KOF '98
+  UM과 '98 UM FE도 같습니다.
 - **빈 글리프는 오류가 아니라 0바이트.** 게임은 `GetGlyphOutlineA`로 텍스트
   버퍼의 크기를 정합니다. 공백에 대한 `GDI_ERROR`가 4 GB 할당과 `std::bad_alloc`이
   되었습니다. 이제 `RaiseException`은 멈추기 전에 던져진 C++ 타입과 게스트의 호출

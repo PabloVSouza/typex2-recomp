@@ -1,13 +1,13 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 733af81 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Samurai-Shodown-EoD.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Samurai-Shodown-EoD.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Samurai Shodown: Edge of Destiny](../images/sse.jpg)
 
 Samurai Shodown: Edge of Destiny(サムライスピリッツ閃, *사무라이 스피리츠
-섬*), SNK Playmore, 2008, Taito Type X2. `games/sse`.
+섬*), SNK Playmore, 2008, Taito Type X2. `games/sse`. SHA-256이 `8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab`인 `game.exe`로 테스트했습니다([테스트한 실행 파일](Game-Status.md#tested-executables) 참고).
 
 **상태: 대전 동작**(macOS와 Android, 스크립트 입력). 무비가 있는 어트랙트 모드,
 코인과 시작, 캐릭터 선택, 스토리 화면, 대전이 모두 동작하며, 스테이지와 툰

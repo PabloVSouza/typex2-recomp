@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 924783b -->
+<!-- translated from docs/Controls.md at 452f78b -->
 
 # 操作
 
-> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Controls.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-21 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Controls.md)。 <!-- i18n-notice -->
 
 ## 键盘（独立应用） {#keyboard-standalone-app}
 
@@ -71,7 +71,7 @@ Xbox 360 上一样。
 
 | 值 | 含义 |
 |---|---|
-| `a`-`f` | KOF 的 A-D，外加面板上两个备用按钮 E F（SHOT3 和 SHOT6；KOF 2002 UM：SHOT5、SHOT6） |
+| `a`-`f` | KOF 的 A-D，外加面板上两个备用按钮 E F（SHOT3 和 SHOT6） |
 | `1`-`6` | 机台的 SHOT1-6 |
 | `t` / `v` | 测试 / 服务 |
 | `k` / `s` | 投币（长按：测试菜单）/ 开始 |
@@ -151,8 +151,7 @@ X2_PAD=b0=a,b1=c,b4=b,b5=d,b8=k,b9=s
 
 | 游戏 | SHOT1 | SHOT2 | SHOT3 | SHOT4 | SHOT5 | SHOT6 |
 |---|---|---|---|---|---|---|
-| KOF XII / XIII / Climax / '98 UM / '98 UM FE | A | C | — | B | D | — |
-| KOF 2002 UM | A | B | C | D | — | — |
+| KOF XII / XIII / Climax / '98 UM / '98 UM FE / 2002 UM | A | C | — | B | D | — |
 | SSF4 AE | LP | MP | HP | LK | MK | HK |
 | BlazBlue CS / CT, Chaos Breaker, Persona 4 Arena | A | B | C | D | — | — |
 | Samurai Shodown EoD | A | B | C | R | — | — |

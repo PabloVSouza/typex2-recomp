@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XIII-Climax.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-XIII-Climax.md at 733af81 -->
 
 # The King of Fighters XIII Climax
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-XIII-Climax.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-XIII-Climax.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters XIII Climax](../images/kof13cl.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof13cl` |
 | 状況 | macOS、Android アプリ、Android の RetroArch で **プレイ可能** |
 | 実行ファイル | `game.exe` (データは `media.kof`、キーは `TypeXmulti/`) |
+| テスト済みの SHA-256 | `410566560f6cd9ceb1c8cb6e6e5d57a0e26c785694c6884e69ca9be51e98fbb5` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 640×480 (上下に帯の入った 16:9 の映像) |
 
 ## 操作 {#controls}

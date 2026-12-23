@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CS.md at 06ee979 -->
+<!-- translated from docs/Game-BlazBlue-CS.md at 733af81 -->
 
 # BlazBlue: Continuum Shift
 
-> **2026-12-17 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-BlazBlue-CS.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-BlazBlue-CS.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 BlazBlue: Continuum Shift](../images/bbcs.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `bbcs` |
 | 상태 | macOS와 Android의 RetroArch에서 **플레이 가능**: 오프닝 무비, 아케이드, 대전이 60 fps. Android 앱은 테스트하지 않았습니다. |
 | 실행 파일 | `game.exe` (`d3dx9_31.dll`) |
+| 테스트한 SHA-256 | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 1280×768 (HD); 640×480 (SD: 위아래 띠 사이의 5:3 화면) |
 
 ## 조작 {#controls}

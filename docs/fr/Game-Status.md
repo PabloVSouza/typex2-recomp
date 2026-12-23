@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Status.md at 94cebc6 -->
+<!-- translated from docs/Game-Status.md at 733af81 -->
 
 # État des jeux
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-Status.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-23.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-Status.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 L'avancement de chaque jeu préservé sur les cartes Taito Type X, Type X+ et
 Type X2, titres NESiCAxLive compris. Chaque jeu a un état : jouable, prévu,
@@ -56,6 +56,33 @@ un Mac avec une Apple M3 Pro pour macOS, et une Samsung Galaxy Tab A11
 Tous les jeux pris en charge sont livrés dans le même core RetroArch et la
 même app Android. Les deux identifient le jeu à son exécutable (`game.exe`,
 ou `launcher.exe` pour KOF '98 UM).
+
+## Exécutables testés {#tested-executables}
+
+Les exécutables avec lesquels les jeux ont été testés, par SHA-256. Le launcher reconnaît un jeu à la taille et au point d'entrée de son exécutable : une copie d'un autre hash peut donc aussi être proposée. Il peut alors s'agir d'une autre révision ou d'une version patchée, qui peut planter là où celle testée ne plante pas (un `launcher.exe` patché de KOF '98 UM saute dans du code que le recompilateur n'a jamais vu). Si un jeu plante, comparez d'abord son hash :
+
+- Windows (PowerShell, dans le dossier du jeu) : `Get-FileHash game.exe`
+- macOS : `shasum -a 256 game.exe`
+- Linux et Android (Termux) : `sha256sum game.exe`
+
+| Jeu | Fichier | SHA-256 |
+|---|---|---|
+| The King of Fighters XII | `game.exe` | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` |
+| The King of Fighters XIII | `game.exe` | `48bd1c15976c65cdf059d0fe409af616ac5b443c855e8bf8c84382638ffe6007` |
+| The King of Fighters XIII Climax | `game.exe` | `410566560f6cd9ceb1c8cb6e6e5d57a0e26c785694c6884e69ca9be51e98fbb5` |
+| Super Street Fighter IV Arcade Edition | `game.exe` | `23b91933652b62d35ce86c268bea4d57f7497d786dd267e266416d8df4203f3e` |
+| BlazBlue: Continuum Shift | `game.exe` | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` |
+| BlazBlue: Calamity Trigger | `game.exe` | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` |
+| The King of Fighters '98 Ultimate Match | `launcher.exe` | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` |
+| The King of Fighters: Maximum Impact Regulation A | `game.exe` | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` |
+| Samurai Shodown: Edge of Destiny | `game.exe` | `8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab` |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | `Game.exe` | `49efbf1cc34ce912eec5385224fdd0ea5be9736cd25cf2fb83e59fc5e3bb509d` |
+| The King of Fighters 2002 Unlimited Match | `game.exe` | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` |
+| The King of Fighters '98 Ultimate Match Final Edition | `game.exe` | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` |
+| Chaos Breaker | `game.exe` | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` |
+| Persona 4 The Ultimate in Mayonaka Arena | `game.exe` | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` |
+
+Quand un dossier contient à la fois `game.exe` et `launcher.exe` (BlazBlue: Calamity Trigger, Samurai Shodown: Edge of Destiny, Super Street Fighter IV Arcade Edition), le player lance `game.exe`.
 
 ## Ludothèque Type X2 {#type-x2-library}
 

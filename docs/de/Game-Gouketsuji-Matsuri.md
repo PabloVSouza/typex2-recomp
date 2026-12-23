@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Gouketsuji-Matsuri.md at f4d7c1a -->
+<!-- translated from docs/Game-Gouketsuji-Matsuri.md at 733af81 -->
 
 # Gouketsuji Ichizoku Matsuri Senzo Kuyou
 
-> **Übersetzung vom Stand 2026-12-07.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Gouketsuji-Matsuri.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-23.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-Gouketsuji-Matsuri.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![Gouketsuji Ichizoku Matsuri Senzo Kuyou, in typex2-recomp](../images/goketsuji.jpg)
 
@@ -12,6 +12,7 @@
 | `games/`-ID | `goketsuji` |
 | Status | **Spielbar** auf macOS und in der Android-App: Attract-Modus mit Introfilm, Münze / Start, Charakterauswahl, Kämpfe mit Ton und das Testmenü. Kämpfe laufen auf dem Test-Tablet mit 60 fps, in der App und im RetroArch-Core (dort ein geskripteter Kampf). |
 | Programmdatei | `Game.exe` (Runtime und Launcher finden sie unabhängig von Groß- und Kleinschreibung). |
+| Getestetes SHA-256 | `49efbf1cc34ce912eec5385224fdd0ea5be9736cd25cf2fb83e59fc5e3bb509d` (`Game.exe`); siehe [getestete Programmdateien](Game-Status.md#tested-executables) |
 | Auflösungen | 640×480 |
 
 ## Steuerung {#controls}

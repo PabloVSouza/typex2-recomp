@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XII.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-XII.md at 733af81 -->
 
 # The King of Fighters XII
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-XII.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-23.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-XII.md) é a referência mais precisa e atual. <!-- i18n-notice -->
 
 ![The King of Fighters XII, rodando no typex2-recomp](../images/kof12.jpg)
 
@@ -12,6 +12,7 @@
 | id em `games/` | `kof12` |
 | Status | **Jogável** no macOS, no app Android e no RetroArch no Android |
 | Executável | `game.exe` (dados em `gamediskimg.arc`, `media/`) |
+| SHA-256 testado | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` (`game.exe`); veja [executáveis testados](Game-Status.md#tested-executables) |
 | Resoluções | 1280×720 (HD); 640×480 (SD: a imagem 16:9 entre faixas) |
 
 ## Controles {#controls}

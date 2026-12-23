@@ -1,10 +1,14 @@
-<!-- translated from docs/Progress-Log.md at e2053f0 -->
+<!-- translated from docs/Progress-Log.md at 0066c46 -->
 
 # 進捗ログ
 
 > **2026-12-19 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Progress-Log.md)を参照してください。 <!-- i18n-notice -->
 
 マイルストーンを新しい順に並べています。詳細は `git log` にあります。
+
+## 2026-12-19: Discord の Rich Presence {#2026-12-19-discord-rich-presence}
+
+- デスクトップのプレイヤーが、Discord アプリのローカル IPC（Unix ソケット、Windows では名前付きパイプ）を通じて、プレイヤーの Discord プロフィールにゲームとプレイ時間を表示します。Discord の独自 SDK ではなく、専用スレッドで動く C で書いています（`runtime/src/discord.c`）。各ゲームのディスクリプターはタイトルを持つようになりました（`X2GameTables.title`、`runtime/CMakeLists.txt` のラベルの連なりから）。`X2_DISCORD=0` かランチャーの 設定 → 一般 でオフ。
 
 ## 2026-12-19: フォークなしで筐体とアーケード用エンコーダーに対応 {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
 

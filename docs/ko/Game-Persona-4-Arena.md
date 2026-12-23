@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Persona-4-Arena.md at f4d7c1a -->
+<!-- translated from docs/Game-Persona-4-Arena.md at 733af81 -->
 
 # Persona 4 The Ultimate in Mayonaka Arena
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Persona-4-Arena.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Persona-4-Arena.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Persona 4 The Ultimate in Mayonaka Arena](../images/p4u.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `p4u` |
 | 상태 | macOS와 Android 앱에서 **플레이 가능**: 무비가 있는 어트랙트 모드, 타이틀, 코인 / 시작, 캐릭터 선택, 색 선택, 소리가 나는 대전, 테스트 메뉴. 테스트 태블릿에서 대전은 60 fps(프레임당 게임 작업 약 8.5 ms); RetroArch는 아직 테스트하지 않았습니다. |
 | 실행 파일 | `game.exe` (TeknoParrot 형식 덤프도 동작합니다) |
+| 테스트한 SHA-256 | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 1280×768 (HD); 640×480 (SD: 위아래 띠 사이의 5:3 화면) |
 | 필요 | 복호화 키: 런처가 `TypeXmulti/txac/`로 받아 옵니다([런처](Launcher.md#decryption-keys)) |
 

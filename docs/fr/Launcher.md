@@ -1,8 +1,8 @@
-<!-- translated from docs/Launcher.md at 94cebc6 -->
+<!-- translated from docs/Launcher.md at 79c41eb -->
 
 # Launcher
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Launcher.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-21.** Cette page n'est peut-être pas à jour : la [page en anglais](../Launcher.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![La bibliothèque du launcher sur un Mac](../images/launcher-library.jpg)
 
@@ -84,6 +84,8 @@ ni n'installe rien. Une version release candidate (son tag intégré en
 `X2_RELEASE_TAG` par `release.yml`) est aussi informée des candidates plus
 récentes. `updates.rs`.
 
+**Discord.** Pendant qu'un jeu tourne sur le bureau, le profil Discord du joueur affiche « Joue à Type X2 Recomp » avec le titre du jeu et le temps de jeu, si l'app Discord de bureau est ouverte (Rich Presence par son IPC local, `runtime/src/discord.c` ; rien ne part ailleurs). Réglages → Général → Afficher le jeu sur Discord le désactive (`X2_DISCORD=0` dans les réglages de chaque jeu).
+
 ## Comment un jeu est compilé {#how-a-game-is-built}
 
 1. **Génération :** `x2recomp` transforme l'exécutable en C dans le dossier
@@ -146,7 +148,7 @@ seul dossier. Le launcher et `x2-player` le cherchent dans cet ordre
 (`datadir.rs`, `data_dir()` dans `runtime/src/main.c`) :
 
 1. **`X2_DATA`**, s'il est défini.
-2. **Portable :** un fichier `portable.txt` à côté de l'app garde tout dans `data/` à côté d'elle. Sous Windows, c'est le dossier du launcher (à côté de `Type X Recomp.exe`, installé dans un endroit accessible en écriture) ; sous Linux, le dossier du fichier AppImage. Le player, dans le `kit\bin` de l'app, regarde deux dossiers plus haut.
+2. **Portable :** un fichier `portable.txt` à côté de l'app garde tout dans `data/` à côté d'elle. Sous Windows, c'est le dossier du launcher (à côté de `Type X Recomp.exe`, installé dans un endroit accessible en écriture ; le `x64-portable.zip` de chaque version est livré ainsi, sans installateur et sans rien dans le registre ni dans Ajout/suppression de programmes) ; sous Linux, le dossier du fichier AppImage. Le player, dans le `kit\bin` de l'app, regarde deux dossiers plus haut.
 3. **Un dossier choisi dans le launcher :** Réglages → Général → Dossier des données → **Changer…** y déplace les éléments propres au launcher (sur un autre disque : copiés, puis supprimés), supprime `work/build` (les dossiers de compilation CMake enregistrent leur chemin ; les exports le recompilent), écrit le chemin du dossier dans `data-folder.txt` dans le dossier par défaut et redémarre le launcher. La cible doit être vide, ou contenir déjà les données d'un launcher (`config.json`) : alors rien n'est déplacé et le launcher bascule dessus, ce qui permet de tout récupérer après une réinstallation du système. **Par défaut** ramène tout. Si le dossier choisi manque (un disque non branché), le dossier par défaut est utilisé jusqu'à son retour.
 4. **Par défaut :** `~/Library/Application Support/io.github.typex2-recomp.launcher` sur macOS, `%APPDATA%\io.github.typex2-recomp.launcher` sous Windows et `~/.local/share/io.github.typex2-recomp.launcher` sous Linux (`$XDG_DATA_HOME` s'il est défini).
 

@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 733af81 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **2026-12-18 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-MI-Regulation-A.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-MI-Regulation-A.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters: Maximum Impact Regulation A](../images/kofmira.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kofmira` |
 | 状況 | macOS と Android アプリで **プレイ可能**: オープニングムービー、アトラクトデモ、テストメニュー、キャラクター選択、対戦。RetroArch では対戦 (スクリプト実行: 3 キャラクター、カラー、オーダー) が 60 fps。 |
 | 実行ファイル | `game.exe` (PE32、28 MB のイメージ。RenderWare エンジン。データは `data/`、`diskimg/`) |
+| テスト済みの SHA-256 | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 640×480 |
 
 ## 操作 {#controls}

@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
+<!-- translated from docs/Game-SSF4-AE.md at 733af81 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-SSF4-AE.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-SSF4-AE.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 Super Street Fighter IV Arcade Edition](../images/ssf4ae.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `ssf4ae` |
 | 状态 | 在 macOS 上 **可玩**。在 Android 上的 RetroArch 中 **可玩**：使用 Vulkan 时 60 fps（在 Galaxy Tab A11 上对战中每帧 GPU 约 12 ms）。Android 应用未经测试。 |
 | 可执行文件 | `game.exe` |
+| 测试过的 SHA-256 | `23b91933652b62d35ce86c268bea4d57f7497d786dd267e266416d8df4203f3e` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 1280×720（HD）；640×480（SD，4:3 画面） |
 
 ## 操作 {#controls}

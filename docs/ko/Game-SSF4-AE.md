@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-SSF4-AE.md at 4f5b983 -->
+<!-- translated from docs/Game-SSF4-AE.md at 733af81 -->
 
 # Super Street Fighter IV Arcade Edition
 
-> **2026-12-18 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-SSF4-AE.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-SSF4-AE.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Super Street Fighter IV Arcade Edition](../images/ssf4ae.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `ssf4ae` |
 | 상태 | macOS에서 **플레이 가능**. Android의 RetroArch에서 **플레이 가능**: Vulkan으로 60 fps(Galaxy Tab A11의 대전에서 GPU 프레임당 약 12 ms). Android 앱은 테스트하지 않았습니다. |
 | 실행 파일 | `game.exe` |
+| 테스트한 SHA-256 | `23b91933652b62d35ce86c268bea4d57f7497d786dd267e266416d8df4203f3e` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 1280×720 (HD); 640×480 (SD, 4:3 화면) |
 
 ## 조작 {#controls}

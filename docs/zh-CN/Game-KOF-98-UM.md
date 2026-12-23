@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-98-UM.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-98-UM.md at 733af81 -->
 
 # The King of Fighters '98 Ultimate Match
 
-> **本译文对应 2026-12-07 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-98-UM.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-98-UM.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters '98 Ultimate Match](../images/kof98um.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof98um` |
 | 状态 | 在 macOS 和 Android 上的 RetroArch 中 **可玩**：演示模式、投币 / 开始、队伍选择，以及带完整舞台和声音的对战；在测试平板上 60 fps（5 分钟运行中最长停顿约 120 ms）。Android 应用以 60 fps 运行脚本驱动的对战。 |
 | 可执行文件 | `launcher.exe`。运行时先找 `game.exe`，再找 `launcher.exe`。 |
+| 测试过的 SHA-256 | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` (`launcher.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 640×480 |
 
 ## 操作 {#controls}

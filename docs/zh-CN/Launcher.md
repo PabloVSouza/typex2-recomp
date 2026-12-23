@@ -1,8 +1,8 @@
-<!-- translated from docs/Launcher.md at 94cebc6 -->
+<!-- translated from docs/Launcher.md at 79c41eb -->
 
 # 启动器
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Launcher.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-21 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Launcher.md)。 <!-- i18n-notice -->
 
 ![Mac 上启动器的游戏库](../images/launcher-library.jpg)
 
@@ -35,6 +35,8 @@
 **控制器。** 启动器可以用手柄（或方向键）操作：十字键或左摇杆移动到该方向上最近的控件，A 按下它，B 关闭菜单或返回游戏库（Android 的返回键作用相同，并且只有在游戏库中才会退出应用）。一张游戏卡片是一个停靠点：A 开始游戏（无法在此启动时打开其页面），X 打开其页面。按下手柄按键（或方向键）后，所有控件都以相同方式突出显示，而不显示焦点轮廓：获得焦点的控件保持完全不透明并略微放大，页面或侧边栏中的其他控件变淡，直到下一次触摸或点击。获得焦点的控件在页面滚动时保持在页面中间；向上或向下而该方向已没有控件时，页面会滚动；手柄会让启动器进入全屏模式（每次会话一次）；此后菜单会在页面上短暂显示：从页面最左侧的控件向左或按 Y 打开菜单并移入其中，回到页面（向右、B、Y 或选择一个页面）会再次隐藏它。标志旁的菜单按钮（可以用十字键到达）可让它保持打开。在游戏运行时，或启动器不是当前焦点窗口时，它会忽略手柄：Gamepad API 也会把按键报告给后台窗口（[#18](https://github.com/PabloVSouza/typex2-recomp/issues/18)）。`useControllerNav.ts`、`spatialNav.ts`。在 Android 上，启动器会请求显示屏的最高刷新率（测试平板上为 90 Hz），游戏仍保持 60。
 
 **更新。** 启动器在启动时以及每六小时向 GitHub 查询最新发布（设置 → 常规 → 更新 可以关闭此功能；立即检查 在任何情况下都可用）。有更新版本时会显示一个横幅，附带其更新说明（不含 HTML 和图片的 Markdown）以及一个指向其发布页面的按钮；启动器不会下载或安装任何东西。候选发布版本（其标签由 `release.yml` 以 `X2_RELEASE_TAG` 写入）也会得知更新的候选版本。`updates.rs`。
+
+**Discord。** 游戏在桌面上运行时，如果 Discord 桌面应用正在运行，玩家的 Discord 个人资料会显示“正在玩 Type X2 Recomp”以及游戏标题和游玩时间（通过其本地 IPC 的 Rich Presence，`runtime/src/discord.c`；不会发送到任何其他地方）。设置 → 常规 → 在 Discord 上显示游戏 可以关闭它（每个游戏设置中的 `X2_DISCORD=0`）。
 
 ## 游戏是如何构建的 {#how-a-game-is-built}
 
@@ -81,7 +83,7 @@ x2-player "<game folder>"
 启动器把它的设置（`config.json`）、游戏构建（`work/`）、导出、下载的工具和封面图片保存在一个文件夹中。启动器和 `x2-player` 按以下顺序查找它（`datadir.rs`、`runtime/src/main.c` 中的 `data_dir()`）：
 
 1. **`X2_DATA`**，如果已设置。
-2. **便携模式：** 应用旁边的 `portable.txt` 文件会让所有内容保存在其旁边的 `data/` 中。在 Windows 上就是启动器所在的文件夹（`Type X Recomp.exe` 旁边，安装在可写的位置）；在 Linux 上是 AppImage 文件所在的文件夹。位于应用 `kit\bin` 中的播放器会向上检查两级文件夹。
+2. **便携模式：** 应用旁边的 `portable.txt` 文件会让所有内容保存在其旁边的 `data/` 中。在 Windows 上就是启动器所在的文件夹（`Type X Recomp.exe` 旁边，安装在可写的位置；每个版本的 `x64-portable.zip` 就是这样，无需安装程序，也不会在注册表或“添加或删除程序”中留下任何内容）；在 Linux 上是 AppImage 文件所在的文件夹。位于应用 `kit\bin` 中的播放器会向上检查两级文件夹。
 3. **在启动器中选择的文件夹：** 设置 → 常规 → 数据文件夹 → **更改…** 会把启动器自己的内容移到那里（在另一个驱动器上：先复制再删除），删除 `work/build`（CMake 构建文件夹记录了自己的路径；导出时会重建），把该文件夹的路径写入默认文件夹中的 `data-folder.txt`，然后重启启动器。目标文件夹必须为空，或者已经存有启动器的数据（`config.json`）：此时不会移动任何东西，启动器直接切换到该文件夹，重装操作系统后就是这样找回所有内容的。**使用默认** 会把一切移回去。如果所选文件夹不存在（驱动器未插入），则在它回来之前使用默认文件夹。
 4. **默认位置：** macOS 上为 `~/Library/Application Support/io.github.typex2-recomp.launcher`，Windows 上为 `%APPDATA%\io.github.typex2-recomp.launcher`，Linux 上为 `~/.local/share/io.github.typex2-recomp.launcher`（如果设置了 `$XDG_DATA_HOME` 则用它）。
 

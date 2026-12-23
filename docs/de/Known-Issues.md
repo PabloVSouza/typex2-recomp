@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 6de485e -->
+<!-- translated from docs/Known-Issues.md at 79c41eb -->
 
 # Bekannte Probleme
 
-> **Übersetzung vom Stand 2026-12-19.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Known-Issues.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-21.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Known-Issues.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 Was in der aktuellen Version noch nicht oder nur mit Einschränkungen funktioniert. Die Seite
 jedes Spiels hat die Details; behobene Probleme verschwinden von dieser Liste. Sie haben etwas gefunden,

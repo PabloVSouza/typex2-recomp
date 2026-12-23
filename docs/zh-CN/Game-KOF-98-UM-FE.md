@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-98-UM-FE.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-98-UM-FE.md at 733af81 -->
 
 # The King of Fighters '98 Ultimate Match Final Edition
 
-> **本译文对应 2026-12-07 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-98-UM-FE.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-98-UM-FE.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters '98 Ultimate Match Final Edition](../images/kof98umfe.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof98umfe` |
 | 状态 | 在 macOS 和 Android 应用中 **可玩**：演示模式、投币 / 开始、NESiCA 提示、How to Play、模式、成员与出场顺序选择、对战、测试菜单。在测试平板上对战以 60 fps 运行（每帧游戏工作约 3 ms）；RetroArch 尚未测试。 |
 | 可执行文件 | `game.exe`（TeknoParrot 格式的 dump 可以使用：文件夹中多余的文件会被忽略） |
+| 测试过的 SHA-256 | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 640×480 |
 
 ## 操作 {#controls}

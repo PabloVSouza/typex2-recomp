@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-2002-UM.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-2002-UM.md at 733af81 -->
 
 # The King of Fighters 2002 Unlimited Match
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-2002-UM.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-23.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-2002-UM.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![The King of Fighters 2002 Unlimited Match, en fonctionnement dans typex2-recomp](../images/kof2002um.jpg)
 
@@ -12,15 +12,19 @@
 | id `games/` | `kof2002um` |
 | État | **Jouable** sur macOS et dans l'app Android : mode attract avec le son, pièce / start, How to Play, sélection de l'équipe et de l'ordre, combats, menu de test. Les combats tournent à 60 fps dans l'app et dans le core RetroArch (un combat scripté là-bas ; environ 1,3-1,9 ms de travail du jeu par frame sur la tablette de test). |
 | Exécutable | `game.exe` (les dumps au format TeknoParrot fonctionnent : les DLL supplémentaires du dossier sont ignorées) |
+| SHA-256 testé | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`) ; voir [exécutables testés](Game-Status.md#tested-executables) |
 | Résolutions | 640×480 |
 
 ## Commandes {#controls}
 
-A B C D sont sur SHOT1-4 de la borne, en ligne (l'INPUT TEST montre A-F sur
-SHOT1-6), et non sur SHOT1 SHOT4 SHOT2 SHOT5 comme KOF XII : les manettes
-reçoivent la disposition KOF avec cette correspondance, et les lettres a-d
-de `X2_PAD` la suivent. Le menu de test s'ouvre avec le switch test (F2, ou
-maintenir Select). [Commandes](Controls.md).
+A B C D sont sur SHOT1 SHOT4 SHOT2 SHOT5 de la borne, comme dans KOF XII : le
+menu de test nomme SHOT1-6 A-F, et le réglage d'usine d'INPUT SETTING,
+« A D B E », y place le poing faible, le pied faible, le poing fort et le pied
+fort. Les manettes reçoivent la disposition KOF, et les lettres a-d de
+`X2_PAD` la suivent. (Avant la 0.10.3, le player envoyait A B C D sur SHOT1-4 :
+ceux qui avaient réglé INPUT SETTING sur « A B C D » pour compenser peuvent y
+choisir de nouveau DEFAULT.) Le menu de test s'ouvre avec le switch test (F2,
+ou maintenir Select). [Commandes](Controls.md).
 
 ## Ce qu'il a fallu {#what-it-needed}
 
@@ -51,6 +55,15 @@ maintenir Select). [Commandes](Controls.md).
 - **Les attentes sur des handles qui ne sont pas des objets échouent tout
   de suite** (`WAIT_FAILED`), comme sous Windows : le jeu démonte sa liaison
   client, jamais ouverte, en attendant sur son mutex.
+- **Un répertoire courant.** Les réglages du menu de test vont dans
+  `D:\Setting<date>.txt` (`drive_d/` dans le dossier du jeu) ; au démarrage, le
+  jeu note le répertoire courant, passe à `d:\`, cherche `Setting*.txt`,
+  `Ranking*.txt` et `CoinFile*.txt` par nom relatif, puis revient. Le player
+  ignorait ce changement : la recherche se faisait dans le dossier du jeu, ne
+  trouvait rien, et chaque démarrage reprenait les valeurs par défaut
+  ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)).
+  `SetCurrentDirectory` change désormais de dossier, vers des dossiers qui
+  existent, comme sous Windows ; KOF '98 UM et '98 UM FE font de même.
 - **Un glyphe vide fait 0 octet, ce n'est pas une erreur.** Le jeu
   dimensionne ses buffers de texte avec `GetGlyphOutlineA` ; un
   `GDI_ERROR` pour une espace devenait une allocation de 4 GB et un

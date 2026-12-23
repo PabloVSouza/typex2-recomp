@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 924783b -->
+<!-- translated from docs/Controls.md at 452f78b -->
 
 # Controles
 
-> **Traducción a fecha de 2026-12-19.** Puede que esta página no esté al día: la [página en inglés](../Controls.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-21.** Puede que esta página no esté al día: la [página en inglés](../Controls.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 ## Teclado (app independiente) {#keyboard-standalone-app}
 
@@ -75,7 +75,7 @@ preajustes de abajo.
 
 | Valor | Significado |
 |---|---|
-| `a`-`f` | A-D de KOF, más E F en los dos botones libres del panel (SHOT3 y SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
+| `a`-`f` | A-D de KOF, más E F en los dos botones libres del panel (SHOT3 y SHOT6) |
 | `1`-`6` | SHOT1-6 de la recreativa |
 | `t` / `v` | test / servicio |
 | `k` / `s` | moneda (mantenido: menú de test) / Start |
@@ -174,8 +174,7 @@ Los botones extra de un mando también tienen nombre: `back`, `start`, `misc`
 
 | Juego | SHOT1 | SHOT2 | SHOT3 | SHOT4 | SHOT5 | SHOT6 |
 |---|---|---|---|---|---|---|
-| KOF XII / XIII / Climax / '98 UM / '98 UM FE | A | C | — | B | D | — |
-| KOF 2002 UM | A | B | C | D | — | — |
+| KOF XII / XIII / Climax / '98 UM / '98 UM FE / 2002 UM | A | C | — | B | D | — |
 | SSF4 AE | LP | MP | HP | LK | MK | HK |
 | BlazBlue CS / CT, Chaos Breaker, Persona 4 Arena | A | B | C | D | — | — |
 | Samurai Shodown EoD | A | B | C | R | — | — |

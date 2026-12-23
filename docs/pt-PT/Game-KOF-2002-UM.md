@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-2002-UM.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-2002-UM.md at 733af81 -->
 
 # The King of Fighters 2002 Unlimited Match
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-2002-UM.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-23.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-2002-UM.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 ![The King of Fighters 2002 Unlimited Match, a correr no typex2-recomp](../images/kof2002um.jpg)
 
@@ -12,15 +12,19 @@
 | id em `games/` | `kof2002um` |
 | Estado | **Jogável** no macOS e na app Android: modo attract com som, moeda / start, How to Play, seleção de equipa e de ordem, combates, o menu de teste. Os combates correm a 60 fps na app e no core do RetroArch (aí, um combate com script; cerca de 1.3-1.9 ms de trabalho do jogo por frame no tablet de testes). |
 | Executável | `game.exe` (dumps no formato do TeknoParrot funcionam: as DLLs extra na pasta são ignoradas) |
+| SHA-256 testado | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`); ver [executáveis testados](Game-Status.md#tested-executables) |
 | Resoluções | 640×480 |
 
 ## Controlos {#controls}
 
-A B C D estão em SHOT1-4 da máquina em linha (o INPUT TEST mostra A-F em
-SHOT1-6), e não em SHOT1 SHOT4 SHOT2 SHOT5 como no KOF XII: os comandos
-recebem o esquema do KOF com esse mapeamento, e as letras a-d do `X2_PAD`
-seguem-no. O menu de teste abre com o interruptor de teste (F2, ou mantenha
-Select premido). [Controlos](Controls.md).
+A B C D estão em SHOT1 SHOT4 SHOT2 SHOT5 da máquina, como no KOF XII: o menu
+de teste chama A-F a SHOT1-6, e a predefinição de fábrica de INPUT SETTING,
+"A D B E", põe aí o soco fraco, o pontapé fraco, o soco forte e o pontapé
+forte. Os comandos recebem o esquema do KOF, e as letras a-d do `X2_PAD`
+seguem-no. (Antes da 0.10.3 o player enviava A B C D para SHOT1-4: quem mudou
+INPUT SETTING para "A B C D" para compensar pode voltar a escolher DEFAULT.) O
+menu de teste abre com o interruptor de teste (F2, ou mantenha Select premido).
+[Controlos](Controls.md).
 
 ## O que foi preciso {#what-it-needed}
 
@@ -49,6 +53,15 @@ Select premido). [Controlos](Controls.md).
 - **As esperas em handles que não são objetos falham de imediato**
   (`WAIT_FAILED`), como no Windows: o jogo desmonta a ligação ao cliente,
   nunca aberta, esperando no seu mutex.
+- **Um diretório atual.** As definições do menu de teste vão para
+  `D:\Setting<data>.txt` (`drive_d/` na pasta do jogo); no arranque, o jogo
+  guarda o diretório atual, muda para `d:\`, procura `Setting*.txt`,
+  `Ranking*.txt` e `CoinFile*.txt` por nome relativo e volta. O player
+  ignorava essa mudança, por isso a procura era feita na pasta do jogo, não
+  encontrava nada e cada arranque usava os valores predefinidos
+  ([#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)).
+  `SetCurrentDirectory` agora muda de pasta, para pastas que existem, como no
+  Windows; o KOF '98 UM e o '98 UM FE fazem o mesmo.
 - **Um glifo em branco tem 0 bytes, não é um erro.** O jogo dimensiona os seus
   buffers de texto com `GetGlyphOutlineA`; um `GDI_ERROR` para um espaço
   tornava-se uma alocação de 4 GB e um `std::bad_alloc`. O `RaiseException`

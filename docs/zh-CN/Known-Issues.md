@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 6de485e -->
+<!-- translated from docs/Known-Issues.md at 79c41eb -->
 
 # 已知问题
 
-> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Known-Issues.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-21 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Known-Issues.md)。 <!-- i18n-notice -->
 
 当前版本中尚不能工作、或能工作但有附加条件的内容。每款游戏的页面上有详细说明；
 已修复的问题会从这个列表中移除。发现了这里没有列出的问题？请在

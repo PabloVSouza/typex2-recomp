@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 733af81 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-MI-Regulation-A.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-MI-Regulation-A.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters: Maximum Impact Regulation A](../images/kofmira.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kofmira` |
 | 状态 | 在 macOS 和 Android 应用中 **可玩**：开场动画、演示、测试菜单、角色选择和对战。在 RetroArch 中，对战（脚本驱动：三名角色、颜色和出场顺序）以 60 fps 运行。 |
 | 可执行文件 | `game.exe`（PE32，28 MB 映像；RenderWare 引擎；数据在 `data/`、`diskimg/` 中） |
+| 测试过的 SHA-256 | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 640×480 |
 
 ## 操作 {#controls}

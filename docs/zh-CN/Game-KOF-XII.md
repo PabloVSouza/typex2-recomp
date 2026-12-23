@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XII.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-XII.md at 733af81 -->
 
 # The King of Fighters XII
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-XII.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-XII.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters XII](../images/kof12.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof12` |
 | 状态 | 在 macOS、Android 应用以及 Android 上的 RetroArch 中 **可玩** |
 | 可执行文件 | `game.exe`（数据在 `gamediskimg.arc`、`media/` 中） |
+| 测试过的 SHA-256 | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 1280×720（HD）；640×480（SD：上下带黑边的 16:9 画面） |
 
 ## 操作 {#controls}

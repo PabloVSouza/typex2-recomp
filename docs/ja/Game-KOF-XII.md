@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XII.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-XII.md at 733af81 -->
 
 # The King of Fighters XII
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-XII.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-XII.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters XII](../images/kof12.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof12` |
 | 状況 | macOS、Android アプリ、Android の RetroArch で **プレイ可能** |
 | 実行ファイル | `game.exe` (データは `gamediskimg.arc`、`media/`) |
+| テスト済みの SHA-256 | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 1280×720 (HD)。640×480 (SD: 上下に帯の入った 16:9 の映像) |
 
 ## 操作 {#controls}

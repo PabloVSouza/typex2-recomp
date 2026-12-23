@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CT.md at 94cebc6 -->
+<!-- translated from docs/Game-BlazBlue-CT.md at 733af81 -->
 
 # BlazBlue: Calamity Trigger
 
-> **Traducción a fecha de 2026-12-17.** Puede que esta página no esté al día: la [página en inglés](../Game-BlazBlue-CT.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-23.** Puede que esta página no esté al día: la [página en inglés](../Game-BlazBlue-CT.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 ![BlazBlue: Calamity Trigger, ejecutándose en typex2-recomp](../images/bbct.jpg)
 
@@ -12,6 +12,7 @@
 | id en `games/` | `bbct` |
 | Estado | **Jugable** en macOS, y en Windows (informe de un jugador con 0.6.5: Windows 10, NVIDIA RTX 4060 Ti, [#6](https://github.com/PabloVSouza/typex2-recomp/issues/6)). **Jugable, con problemas** en RetroArch en Android: 60 fps en el modo attract y en los combates, pausas de 0.3-0.7 s en la selección de personaje y al empezar el combate. La app de Android no se ha probado. |
 | Ejecutable | `game.exe`: el `launcher.exe` del arcade con las rutas de guardado cambiadas (`d:\` → `sv\`); el código es idéntico |
+| SHA-256 probado | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` (`game.exe`); ver [ejecutables probados](Game-Status.md#tested-executables) |
 | Resoluciones | 1280×768 (HD); 640×480 (SD, una imagen 4:3) |
 
 ## Controles {#controls}

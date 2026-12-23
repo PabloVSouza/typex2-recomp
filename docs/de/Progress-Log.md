@@ -1,10 +1,14 @@
-<!-- translated from docs/Progress-Log.md at e2053f0 -->
+<!-- translated from docs/Progress-Log.md at 0066c46 -->
 
 # Fortschrittsprotokoll
 
 > **Übersetzung vom Stand 2026-12-19.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Progress-Log.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 Meilensteine, die neuesten zuerst. `git log` enthält die Details.
+
+## 2026-12-19: Discord Rich Presence {#2026-12-19-discord-rich-presence}
+
+- Der Desktop-Player zeigt Spiel und Spielzeit im Discord-Profil, über die lokale IPC der Discord-App (ein Unix-Socket, unter Windows eine Named Pipe), in C in einem eigenen Thread geschrieben (`runtime/src/discord.c`) statt mit Discords proprietärem SDK. Der Deskriptor jedes Spiels trägt jetzt seinen Titel (`X2GameTables.title`, aus der Label-Kette in `runtime/CMakeLists.txt`). Aus mit `X2_DISCORD=0` oder in Einstellungen → Allgemein im Launcher.
 
 ## 2026-12-19: Automaten und Arcade-Encoder ohne Fork {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
 

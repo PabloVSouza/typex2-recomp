@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-2002-UM.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-2002-UM.md at 733af81 -->
 
 # The King of Fighters 2002 Unlimited Match
 
-> **本译文对应 2026-12-07 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-2002-UM.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-2002-UM.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters 2002 Unlimited Match](../images/kof2002um.jpg)
 
@@ -12,14 +12,16 @@
 | `games/` id | `kof2002um` |
 | 状态 | 在 macOS 和 Android 应用中 **可玩**：有声音的演示模式、投币 / 开始、How to Play、队伍与出场顺序选择、对战、测试菜单。在应用和 RetroArch 核心（脚本驱动的对战；测试平板上每帧游戏工作约 1.3-1.9 ms）中对战以 60 fps 运行。 |
 | 可执行文件 | `game.exe`（TeknoParrot 格式的 dump 可以使用：文件夹中多余的 DLL 会被忽略） |
+| 测试过的 SHA-256 | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 640×480 |
 
 ## 操作 {#controls}
 
-A B C D 在机台的 SHOT1-4 上排成一行（INPUT TEST 在 SHOT1-6 上显示 A-F），而不是像
-KOF XII 那样在 SHOT1 SHOT4 SHOT2 SHOT5：手柄使用对应这一映射的 KOF 布局，`X2_PAD`
-的字母 a-d 也遵循它。测试菜单用测试开关打开（F2，或长按 Select）。
-[操作](Controls.md)。
+A B C D 与 KOF XII 一样位于机台的 SHOT1 SHOT4 SHOT2 SHOT5：测试菜单把 SHOT1-6 称为
+A-F，INPUT SETTING 的出厂设置“A D B E”把轻拳、轻脚、重拳和重脚放在那里。手柄使用 KOF
+布局，`X2_PAD` 的字母 a-d 也遵循它。（0.10.3 之前播放器把 A B C D 发到 SHOT1-4：为此把
+INPUT SETTING 改成“A B C D”的玩家可以在那里重新选择 DEFAULT。）测试菜单用测试开关打开
+（F2，或长按 Select）。[操作](Controls.md)。
 
 ## 需要做的工作 {#what-it-needed}
 
@@ -39,6 +41,13 @@ KOF XII 那样在 SHOT1 SHOT4 SHOT2 SHOT5：手柄使用对应这一映射的 KO
   （Gouketsuji 侥幸没出问题）。
 - **等待不是对象的句柄会立即失败**（`WAIT_FAILED`），与 Windows 相同：游戏通过等待
   其互斥量来拆除从未打开的客户端连接。
+- **当前目录。** 测试菜单的设置保存在 `D:\Setting<日期>.txt`（游戏文件夹中的
+  `drive_d/`）；启动时游戏记下当前目录，切换到 `d:\`，按相对名称查找 `Setting*.txt`、
+  `Ranking*.txt` 和 `CoinFile*.txt`，然后切回来。播放器忽略了这次切换，所以查找发生在
+  游戏文件夹里，什么也找不到，每次启动都用默认值
+  （[#22](https://github.com/PabloVSouza/typex2-recomp/issues/22)）。现在
+  `SetCurrentDirectory` 会像 Windows 一样切换到存在的文件夹；KOF '98 UM 和 '98 UM FE
+  也是如此。
 - **空白字形是 0 字节，而不是错误。** 游戏用 `GetGlyphOutlineA` 确定文本缓冲区大小；
   空格返回 `GDI_ERROR` 变成了 4 GB 的分配和 `std::bad_alloc`。`RaiseException` 现在
   会在停止前给出抛出的 C++ 类型和客体的调用链。

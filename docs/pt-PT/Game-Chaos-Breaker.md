@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Chaos-Breaker.md at 94cebc6 -->
+<!-- translated from docs/Game-Chaos-Breaker.md at 733af81 -->
 
 # Chaos Breaker
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-Chaos-Breaker.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-23.** Esta página pode estar desatualizada: a [página em inglês](../Game-Chaos-Breaker.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 ![Chaos Breaker, a correr no typex2-recomp](../images/chaosbreaker.jpg)
 
@@ -12,6 +12,7 @@
 | id em `games/` | `chaosbreaker` |
 | Estado | **Jogável** no macOS e na app Android: modo attract, moeda / start, How to Play, seleção de personagem e de ordem, combates, o menu de teste. Os combates correm a 60 fps no tablet de testes (cerca de 2.5 ms de trabalho do jogo por frame); RetroArch ainda não testado. |
 | Executável | `game.exe` (os `dinput8.dll` e `Detoured.dll` que alguns dumps trazem são ignorados) |
+| SHA-256 testado | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` (`game.exe`); ver [executáveis testados](Game-Status.md#tested-executables) |
 | Resoluções | 640×480 |
 
 ## Controlos {#controls}

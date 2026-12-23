@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CT.md at 94cebc6 -->
+<!-- translated from docs/Game-BlazBlue-CT.md at 733af81 -->
 
 # BlazBlue: Calamity Trigger
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-BlazBlue-CT.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-BlazBlue-CT.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する BlazBlue: Calamity Trigger](../images/bbct.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `bbct` |
 | 状況 | macOS と Windows で **プレイ可能** (0.6.5 でのプレイヤーの報告: Windows 10、NVIDIA RTX 4060 Ti、[#6](https://github.com/PabloVSouza/typex2-recomp/issues/6))。Android の RetroArch では **プレイ可能、問題あり**: アトラクトモードと対戦は 60 fps、キャラクター選択と対戦開始時に 0.3-0.7 s の停止があります。Android アプリは未テストです。 |
 | 実行ファイル | `game.exe`: セーブ先のパスを変更 (`d:\` → `sv\`) したアーケード版の `launcher.exe`。コードは同一です |
+| テスト済みの SHA-256 | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 1280×768 (HD)。640×480 (SD、4:3 の映像) |
 
 ## 操作 {#controls}

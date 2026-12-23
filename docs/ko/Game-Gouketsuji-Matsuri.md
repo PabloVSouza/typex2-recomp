@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Gouketsuji-Matsuri.md at f4d7c1a -->
+<!-- translated from docs/Game-Gouketsuji-Matsuri.md at 733af81 -->
 
 # Gouketsuji Ichizoku Matsuri Senzo Kuyou
 
-> **2026-12-07 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Gouketsuji-Matsuri.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Gouketsuji-Matsuri.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Gouketsuji Ichizoku Matsuri Senzo Kuyou](../images/goketsuji.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `goketsuji` |
 | 상태 | macOS와 Android 앱에서 **플레이 가능**: 오프닝 무비가 있는 어트랙트 모드, 코인 / 시작, 캐릭터 선택, 소리가 나는 대전, 테스트 메뉴. 테스트 태블릿에서 앱과 RetroArch 코어(스크립트로 진행한 대전) 모두 대전이 60 fps. |
 | 실행 파일 | `Game.exe` (런타임과 런처는 대소문자와 상관없이 찾습니다). |
+| 테스트한 SHA-256 | `49efbf1cc34ce912eec5385224fdd0ea5be9736cd25cf2fb83e59fc5e3bb509d` (`Game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 640×480 |
 
 ## 조작 {#controls}

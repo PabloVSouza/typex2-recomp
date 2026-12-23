@@ -1,8 +1,8 @@
-<!-- translated from docs/Known-Issues.md at 6de485e -->
+<!-- translated from docs/Known-Issues.md at 79c41eb -->
 
 # Problemas conhecidos
 
-> **Tradução de 2026-12-19.** Esta página pode estar desatualizada: a [página em inglês](../Known-Issues.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-21.** Esta página pode estar desatualizada: a [página em inglês](../Known-Issues.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 O que ainda não funciona, ou funciona com uma ressalva, na versão atual. A
 página de cada jogo tem os pormenores; os problemas corrigidos saem desta

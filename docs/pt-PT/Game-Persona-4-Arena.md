@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Persona-4-Arena.md at 94cebc6 -->
+<!-- translated from docs/Game-Persona-4-Arena.md at 733af81 -->
 
 # Persona 4 The Ultimate in Mayonaka Arena
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-Persona-4-Arena.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-23.** Esta página pode estar desatualizada: a [página em inglês](../Game-Persona-4-Arena.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 ![Persona 4 The Ultimate in Mayonaka Arena, a correr no typex2-recomp](../images/p4u.jpg)
 
@@ -12,6 +12,7 @@
 | id em `games/` | `p4u` |
 | Estado | **Jogável** no macOS e na app Android: modo attract com os seus vídeos, título, moeda / start, seleção de personagens, seleção de cor, combates com som, o menu de teste. Os combates correm a 60 fps no tablet de testes (cerca de 8.5 ms de trabalho do jogo por frame); RetroArch ainda não testado. |
 | Executável | `game.exe` (dumps no formato do TeknoParrot funcionam) |
+| SHA-256 testado | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` (`game.exe`); ver [executáveis testados](Game-Status.md#tested-executables) |
 | Resoluções | 1280×768 (HD); 640×480 (SD: a imagem 5:3 entre barras) |
 | Requer | a sua chave de desencriptação: o launcher obtém-na para `TypeXmulti/txac/` ([Launcher](Launcher.md#decryption-keys)) |
 

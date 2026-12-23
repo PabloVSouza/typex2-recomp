@@ -1,13 +1,13 @@
-<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 4f5b983 -->
+<!-- translated from docs/Game-Samurai-Shodown-EoD.md at 733af81 -->
 
 # Samurai Shodown: Edge of Destiny
 
-> **本译文对应 2026-12-18 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Samurai-Shodown-EoD.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Samurai-Shodown-EoD.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 Samurai Shodown: Edge of Destiny](../images/sse.jpg)
 
 Samurai Shodown: Edge of Destiny（サムライスピリッツ閃，*侍魂 闪*），SNK Playmore，
-2008，Taito Type X2。`games/sse`。
+2008，Taito Type X2。`games/sse`。测试使用的 `game.exe` 的 SHA-256 为 `8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab`（参见[测试过的可执行文件](Game-Status.md#tested-executables)）。
 
 **状态：对战可运行**（macOS 和 Android，脚本输入）。带动画的演示模式、投币和开始、
 角色选择、剧情画面和对战都能运行，舞台、卡通着色的角色及其阴影都能渲染：在 macOS 上

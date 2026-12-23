@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Chaos-Breaker.md at bae105c -->
+<!-- translated from docs/Game-Chaos-Breaker.md at 733af81 -->
 
 # Chaos Breaker
 
-> **本译文对应 2026-12-14 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Chaos-Breaker.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Chaos-Breaker.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 Chaos Breaker](../images/chaosbreaker.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `chaosbreaker` |
 | 状态 | 在 macOS 和 Android 应用中 **可玩**：演示模式、投币 / 开始、How to Play、角色与出场顺序选择、对战、测试菜单。在测试平板上对战以 60 fps 运行（每帧游戏工作约 2.5 ms）；RetroArch 尚未测试。 |
 | 可执行文件 | `game.exe`（部分 dump 附带的 `dinput8.dll` 和 `Detoured.dll` 会被忽略） |
+| 测试过的 SHA-256 | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 640×480 |
 
 ## 操作 {#controls}

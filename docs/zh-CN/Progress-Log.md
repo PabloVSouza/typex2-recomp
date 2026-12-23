@@ -1,10 +1,14 @@
-<!-- translated from docs/Progress-Log.md at e2053f0 -->
+<!-- translated from docs/Progress-Log.md at 0066c46 -->
 
 # 进度日志
 
 > **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Progress-Log.md)。 <!-- i18n-notice -->
 
 里程碑，按从新到旧排列。详细内容见 `git log`。
+
+## 2026-12-19：Discord Rich Presence {#2026-12-19-discord-rich-presence}
+
+- 桌面播放器通过 Discord 应用的本地 IPC（Unix 套接字，Windows 上为命名管道）在玩家的 Discord 个人资料中显示游戏和游玩时间，用 C 在独立线程中实现（`runtime/src/discord.c`），而不是使用 Discord 的专有 SDK。每个游戏的描述符现在带有标题（`X2GameTables.title`，来自 `runtime/CMakeLists.txt` 中的标签链）。用 `X2_DISCORD=0` 或启动器的 设置 → 常规 关闭。
 
 ## 2026-12-19：无需 fork 即支持机台与街机编码器 {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
 

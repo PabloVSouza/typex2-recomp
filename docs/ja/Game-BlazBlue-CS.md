@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CS.md at 94cebc6 -->
+<!-- translated from docs/Game-BlazBlue-CS.md at 733af81 -->
 
 # BlazBlue: Continuum Shift
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-BlazBlue-CS.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-BlazBlue-CS.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する BlazBlue: Continuum Shift](../images/bbcs.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `bbcs` |
 | 状況 | macOS と Android の RetroArch で **プレイ可能**: オープニングムービー、アーケード、対戦が 60 fps。Android アプリは未テストです。 |
 | 実行ファイル | `game.exe` (`d3dx9_31.dll`) |
+| テスト済みの SHA-256 | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 1280×768 (HD)。640×480 (SD: 上下に帯の入った 5:3 の映像) |
 
 ## 操作 {#controls}

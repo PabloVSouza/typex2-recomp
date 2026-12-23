@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-98-UM-FE.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-98-UM-FE.md at 733af81 -->
 
 # The King of Fighters '98 Ultimate Match Final Edition
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-98-UM-FE.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-23.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-98-UM-FE.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 ![The King of Fighters '98 Ultimate Match Final Edition, a correr no typex2-recomp](../images/kof98umfe.jpg)
 
@@ -12,6 +12,7 @@
 | id em `games/` | `kof98umfe` |
 | Estado | **Jogável** no macOS e na app Android: modo attract, moeda / start, o aviso NESiCA, How to Play, seleção de modo, membros e ordem, combates, o menu de teste. Os combates correm a 60 fps no tablet de testes (cerca de 3 ms de trabalho do jogo por frame); RetroArch ainda não testado. |
 | Executável | `game.exe` (dumps no formato do TeknoParrot funcionam: os ficheiros extra na pasta são ignorados) |
+| SHA-256 testado | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` (`game.exe`); ver [executáveis testados](Game-Status.md#tested-executables) |
 | Resoluções | 640×480 |
 
 ## Controlos {#controls}

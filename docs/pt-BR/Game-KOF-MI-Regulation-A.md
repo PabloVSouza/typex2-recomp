@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 4f5b983 -->
+<!-- translated from docs/Game-KOF-MI-Regulation-A.md at 733af81 -->
 
 # The King of Fighters: Maximum Impact Regulation A
 
-> **Tradução de 2026-12-18.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-MI-Regulation-A.md) é a referência mais precisa e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-23.** Esta página pode estar desatualizada: a [página em inglês](../Game-KOF-MI-Regulation-A.md) é a referência mais precisa e atual. <!-- i18n-notice -->
 
 ![The King of Fighters: Maximum Impact Regulation A, rodando no typex2-recomp](../images/kofmira.jpg)
 
@@ -12,6 +12,7 @@
 | id em `games/` | `kofmira` |
 | Status | **Jogável** no macOS e no app Android: vídeo de abertura, demo do modo attract, menu de teste, seleção de personagens e lutas. No RetroArch, lutas (automatizadas: três personagens, cores e ordem) a 60 fps. |
 | Executável | `game.exe` (PE32, imagem de 28 MB; engine RenderWare; dados em `data/`, `diskimg/`) |
+| SHA-256 testado | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` (`game.exe`); veja [executáveis testados](Game-Status.md#tested-executables) |
 | Resoluções | 640×480 |
 
 ## Controles {#controls}

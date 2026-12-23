@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XIII.md at f4d7c1a -->
+<!-- translated from docs/Game-KOF-XIII.md at 733af81 -->
 
 # The King of Fighters XIII
 
-> **Übersetzung vom Stand 2026-12-07.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-XIII.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
+> **Übersetzung vom Stand 2026-12-23.** Diese Seite ist möglicherweise nicht aktuell: Die [englische Seite](../Game-KOF-XIII.md) ist die genaueste und aktuellste Quelle. <!-- i18n-notice -->
 
 ![The King of Fighters XIII, in typex2-recomp](../images/kof13.jpg)
 
@@ -12,6 +12,7 @@
 | `games/`-ID | `kof13` |
 | Status | **Spielbar** auf macOS, in der Android-App und in RetroArch auf Android |
 | Programmdatei | `game.exe` (entpackte Datenordner: `bg/`, `fighter/`, `ui/`, ...) |
+| Getestetes SHA-256 | `48bd1c15976c65cdf059d0fe409af616ac5b443c855e8bf8c84382638ffe6007` (`game.exe`); siehe [getestete Programmdateien](Game-Status.md#tested-executables) |
 | Auflösungen | 1280×768 |
 
 ## Steuerung {#controls}

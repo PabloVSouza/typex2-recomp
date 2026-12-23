@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-XIII.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-XIII.md at 733af81 -->
 
 # The King of Fighters XIII
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-XIII.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-KOF-XIII.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 The King of Fighters XIII](../images/kof13.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof13` |
 | 状态 | 在 macOS、Android 应用以及 Android 上的 RetroArch 中 **可玩** |
 | 可执行文件 | `game.exe`（解包后的数据文件夹：`bg/`、`fighter/`、`ui/`……） |
+| 测试过的 SHA-256 | `48bd1c15976c65cdf059d0fe409af616ac5b443c855e8bf8c84382638ffe6007` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 1280×768 |
 
 ## 操作 {#controls}

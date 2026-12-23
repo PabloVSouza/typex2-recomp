@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-98-UM.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-98-UM.md at 733af81 -->
 
 # The King of Fighters '98 Ultimate Match
 
-> **Traduction à la date du 2026-12-17.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-98-UM.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
+> **Traduction à la date du 2026-12-23.** Cette page n'est peut-être pas à jour : la [page en anglais](../Game-KOF-98-UM.md) est la référence la plus exacte et la plus récente. <!-- i18n-notice -->
 
 ![The King of Fighters '98 Ultimate Match, en fonctionnement dans typex2-recomp](../images/kof98um.jpg)
 
@@ -12,6 +12,7 @@
 | id `games/` | `kof98um` |
 | État | **Jouable** sur macOS et dans RetroArch sur Android : mode attract, pièce / start, sélection d'équipe et combats avec les niveaux complets et le son ; 60 fps sur la tablette de test (pire pause d'environ 120 ms sur une session de 5 minutes). L'app Android fait tourner un combat scripté à 60 fps. |
 | Exécutable | `launcher.exe`. Le runtime cherche `game.exe`, puis `launcher.exe`. |
+| SHA-256 testé | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` (`launcher.exe`) ; voir [exécutables testés](Game-Status.md#tested-executables) |
 | Résolutions | 640×480 |
 
 ## Commandes {#controls}

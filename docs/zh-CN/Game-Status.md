@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Status.md at 94cebc6 -->
+<!-- translated from docs/Game-Status.md at 733af81 -->
 
 # 游戏状态
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Status.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-Status.md)。 <!-- i18n-notice -->
 
 Taito Type X、Type X+ 和 Type X2 主板上每款保存下来的游戏的进展，包括
 NESiCAxLive 作品。每款游戏都有一个状态：可玩、已计划或尚未开始。
@@ -52,6 +52,33 @@ NESiCAxLive 作品。每款游戏都有一个状态：可玩、已计划或尚�
 
 所有已支持的游戏都包含在同一个 RetroArch core 和同一个 Android 应用中。两者都根据
 游戏的可执行文件（`game.exe`，KOF '98 UM 则是 `launcher.exe`）识别游戏。
+
+## 测试过的可执行文件 {#tested-executables}
+
+各游戏测试时所用可执行文件的 SHA-256。启动器按可执行文件的大小和入口点识别游戏，所以哈希不同的副本也可能被列出。那可能是另一个修订版或打过补丁的版本，可能在测试版本不会崩溃的地方崩溃（打过补丁的 KOF '98 UM `launcher.exe` 会跳进重编译器从未见过的代码）。如果游戏崩溃，请先比对它的哈希：
+
+- Windows（PowerShell，在游戏文件夹中）：`Get-FileHash game.exe`
+- macOS：`shasum -a 256 game.exe`
+- Linux 和 Android（Termux）：`sha256sum game.exe`
+
+| 游戏 | 文件 | SHA-256 |
+|---|---|---|
+| The King of Fighters XII | `game.exe` | `507e057466fd517da90dd19e0fd741d6b630656a352e62570603127f1c8ef395` |
+| The King of Fighters XIII | `game.exe` | `48bd1c15976c65cdf059d0fe409af616ac5b443c855e8bf8c84382638ffe6007` |
+| The King of Fighters XIII Climax | `game.exe` | `410566560f6cd9ceb1c8cb6e6e5d57a0e26c785694c6884e69ca9be51e98fbb5` |
+| Super Street Fighter IV Arcade Edition | `game.exe` | `23b91933652b62d35ce86c268bea4d57f7497d786dd267e266416d8df4203f3e` |
+| BlazBlue: Continuum Shift | `game.exe` | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` |
+| BlazBlue: Calamity Trigger | `game.exe` | `c4d35beddbdc2d86a2ff2b791c911bca9f31100fb7fa70dc05c9118c1c015c47` |
+| The King of Fighters '98 Ultimate Match | `launcher.exe` | `34df7228c337bfc37bce881bef384a5bc15136b28c2fd7651c3f99fa03d507fa` |
+| The King of Fighters: Maximum Impact Regulation A | `game.exe` | `cc40c926e19f17dd373c87a3d83120cb6c22c2f3ca9b492e28a6178813f6256f` |
+| Samurai Shodown: Edge of Destiny | `game.exe` | `8a004756dc9ee6807738275e0fe247d14339265cb72b98008dc4bfc71555e3ab` |
+| Gouketsuji Ichizoku Matsuri Senzo Kuyou | `Game.exe` | `49efbf1cc34ce912eec5385224fdd0ea5be9736cd25cf2fb83e59fc5e3bb509d` |
+| The King of Fighters 2002 Unlimited Match | `game.exe` | `c13d0bc6cca568d5880ee9c6e9e14f5324c21e52e8798e84bcf1e9928a2ea28d` |
+| The King of Fighters '98 Ultimate Match Final Edition | `game.exe` | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` |
+| Chaos Breaker | `game.exe` | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` |
+| Persona 4 The Ultimate in Mayonaka Arena | `game.exe` | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` |
+
+当一个文件夹里同时有 `game.exe` 和 `launcher.exe` 时（BlazBlue: Calamity Trigger、Samurai Shodown: Edge of Destiny、Super Street Fighter IV Arcade Edition），播放器运行 `game.exe`。
 
 ## Type X2 游戏库 {#type-x2-library}
 

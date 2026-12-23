@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at e2053f0 -->
+<!-- translated from docs/Debugging.md at bcb3efa -->
 
 # Depuración
 
-> **Traducción a fecha de 2026-12-19.** Puede que esta página no esté al día: la [página en inglés](../Debugging.md) es la referencia más precisa y actual. <!-- i18n-notice -->
+> **Traducción a fecha de 2026-12-20.** Puede que esta página no esté al día: la [página en inglés](../Debugging.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 Los switches `X2_*` están al [final de esta página](#switches); antes, los
 métodos que han encontrado errores reales.
@@ -134,6 +134,8 @@ core de RetroArch toma `X2_RENDERER`, `X2_BB_SCALE`, `X2_HD`, `X2_FPS`, `X2_PAD`
 | `X2_HD=0` / `=1` | juegos de Type X2 en su modo SD (640×480) o HD (1280×720 / 1280×768); por defecto HD, salvo Samurai Shodown: Edge of Destiny en Android (SD). Los juegos toman el HD de la primera función de la lista de características de la placa de E/S, así que para SD la placa emulada enumera primero sus entradas de monedas. SSF4 AE, BlazBlue CT y Samurai Shodown EoD componen una imagen 4:3 en SD; KOF XII (16:9), BlazBlue CS y Persona 4 Arena (5:3) dibujan su imagen panorámica entre barras, y los front ends muestran solo esa franja (`x2_picture_height`). KOF XIII solo tiene 1280×768; los demás juegos, solo 640×480 |
 | `X2_ASPECT=stretch` / `4:3` / `16:9` | la forma de la imagen en la ventana: estirada para llenarla, o una forma fija; por defecto la de la propia imagen (los tres renderizadores, `gfx_present_fit`; no el core de RetroArch, donde se aplica el ajuste de aspecto del propio RetroArch) |
 | `X2_DISPLAY_MODE=640x480[@60]` | la pantalla completa cambia la pantalla al modo más cercano que tenga (un CRT a la resolución del juego); por defecto, el modo del escritorio |
+| `X2_EXCLUSIVE=0` | Windows, OpenGL: la pantalla completa sin un modo de pantalla elegido, como ventana sin bordes que cubre la pantalla (por defecto: pantalla completa exclusiva en el modo del escritorio; los drivers AMD antiguos parpadean con la ventana sin bordes, [#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)) |
+| `X2_DISCORD=0` | sin Rich Presence de Discord (player de escritorio: por defecto el juego y el tiempo de juego aparecen en el perfil de quien tenga abierta la app de escritorio de Discord, por su socket / pipe local; `discord.c`); el launcher lo escribe desde Ajustes → General. También desactivado con `X2_NOPRESENT` |
 | `X2_FULLSCREEN=1` | x2-player arrancado sin `--game-lib` (consulta [Launcher](Launcher.md#playing-without-the-launcher)): arranca en pantalla completa, como hace `-f`; el launcher lo escribe en los ajustes que guarda para ese caso |
 | `X2_DATA=<folder>` | La carpeta de datos del launcher, para el launcher y para x2-player arrancado sin `--game-lib` (el reproductor también acepta `--data <folder>`); por defecto: la portátil, la elegida o la carpeta de datos de aplicaciones del sistema ([La carpeta de datos](Launcher.md#the-data-folder)) |
 | `X2_SCENE_SCALE=<0.5-1>` | opcional: renderiza los propios render targets y depth buffers del juego (la escena 3D y sus efectos) a esa fracción de su tamaño, para reducir el trabajo de la GPU; los del tamaño del backbuffer (HUD, pasadas a pantalla completa) y los pequeños mantienen el suyo. Samurai Shodown EoD en HD en la tablet de prueba: `0.75` mantiene 60 fps (GPU 12.7 ms frente a 16.5) |

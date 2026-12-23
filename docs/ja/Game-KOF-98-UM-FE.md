@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-KOF-98-UM-FE.md at 94cebc6 -->
+<!-- translated from docs/Game-KOF-98-UM-FE.md at 733af81 -->
 
 # The King of Fighters '98 Ultimate Match Final Edition
 
-> **2026-12-17 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-98-UM-FE.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-23 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Game-KOF-98-UM-FE.md)を参照してください。 <!-- i18n-notice -->
 
 ![typex2-recomp で動作する The King of Fighters '98 Ultimate Match Final Edition](../images/kof98umfe.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `kof98umfe` |
 | 状況 | macOS と Android アプリで **プレイ可能**: アトラクトモード、コイン / スタート、NESiCA の案内、How to Play、モード・メンバー・オーダーの選択、対戦、テストメニュー。テスト用タブレットで対戦が 60 fps で動きます (1 フレームあたり約 3 ms のゲーム処理)。RetroArch はまだ未テストです。 |
 | 実行ファイル | `game.exe` (TeknoParrot 形式のダンプも使えます: フォルダ内の追加のファイルは無視されます) |
+| テスト済みの SHA-256 | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` (`game.exe`)。[テスト済みの実行ファイル](Game-Status.md#tested-executables)を参照 |
 | 解像度 | 640×480 |
 
 ## 操作 {#controls}

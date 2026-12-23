@@ -1,8 +1,8 @@
-<!-- translated from docs/Launcher.md at 94cebc6 -->
+<!-- translated from docs/Launcher.md at 79c41eb -->
 
 # Launcher
 
-> **Tradução de 2026-12-17.** Esta página pode estar desatualizada: a [página em inglês](../Launcher.md) é a referência mais exata e atual. <!-- i18n-notice -->
+> **Tradução de 2026-12-21.** Esta página pode estar desatualizada: a [página em inglês](../Launcher.md) é a referência mais exata e atual. <!-- i18n-notice -->
 
 ![A biblioteca do launcher num Mac](../images/launcher-library.jpg)
 
@@ -36,6 +36,8 @@ cada jogo do seu pacote ([Android e RetroArch](Android-and-RetroArch.md#the-app)
 **Comandos.** O launcher pode ser usado com um comando (ou com as setas): o d-pad ou o stick esquerdo move-se para o controlo mais próximo nessa direção, A prime-o, B fecha um menu ou volta à biblioteca (o Voltar do Android faz o mesmo, e só sai da app a partir da biblioteca). Um cartão de jogo é uma só paragem: A joga o jogo (a sua página quando não pode arrancar aqui), X abre a sua página. Assim que se prime um botão do comando (ou uma seta), todos os controlos são realçados da mesma forma, sem contorno de foco: o que tem o foco fica com intensidade total e cresce ligeiramente, os outros na página ou na barra lateral desvanecem-se, até ao toque ou clique seguinte. O controlo com o foco é mantido no meio da página enquanto esta se desloca; cima ou baixo sem mais nenhum controlo nessa direção desloca a página; um comando põe o launcher em modo de ecrã inteiro (uma vez por sessão); o menu aparece então sobre a página durante um instante: esquerda a partir do controlo mais à esquerda da página, ou Y, abre-o e entra nele, e voltar à página (direita, B, Y ou escolher uma página) esconde-o de novo. O botão de menu junto ao logótipo, acessível com o d-pad, mantém-no aberto. Enquanto um jogo corre, ou enquanto o launcher não é a janela com o foco, ignora os comandos: a Gamepad API também comunica toques a uma janela em segundo plano ([#18](https://github.com/PabloVSouza/typex2-recomp/issues/18)). `useControllerNav.ts`, `spatialNav.ts`. No Android o launcher pede a taxa de atualização mais rápida do ecrã (90 Hz no tablet de testes); os jogos mantêm os 60.
 
 **Atualizações.** O launcher pergunta ao GitHub pela versão mais recente no arranque e a cada seis horas (Definições → Geral → Atualizações desliga isso; Verificar agora funciona de qualquer forma). Uma versão mais recente mostra uma faixa com as suas notas (Markdown sem HTML nem imagens) e um botão para a sua página de versão; o launcher não transfere nem instala nada. Uma build release candidate (com a sua tag incorporada como `X2_RELEASE_TAG` pelo `release.yml`) também fica a saber de candidatas mais recentes. `updates.rs`.
+
+**Discord.** Enquanto um jogo corre no computador, o perfil do Discord do jogador mostra "A jogar Type X2 Recomp" com o título do jogo e o tempo de jogo, se a app de computador do Discord estiver aberta (Rich Presence pelo seu IPC local, `runtime/src/discord.c`; nada vai para mais lado nenhum). Definições → Geral → Mostrar o jogo no Discord desliga-o (`X2_DISCORD=0` nas definições de cada jogo).
 
 ## Como um jogo é compilado {#how-a-game-is-built}
 
@@ -86,7 +88,7 @@ O player encontra a pasta de dados da mesma forma que o launcher (abaixo); `--da
 O launcher guarda as suas definições (`config.json`), as builds dos jogos (`work/`), as exportações, as ferramentas transferidas e a arte das capas numa única pasta. O launcher e o `x2-player` procuram-na por esta ordem (`datadir.rs`, `data_dir()` em `runtime/src/main.c`):
 
 1. **`X2_DATA`**, se estiver definida.
-2. **Portátil:** um ficheiro `portable.txt` junto da app guarda tudo em `data/` ao lado dela. No Windows é a pasta do launcher (junto de `Type X Recomp.exe`, instalado num sítio onde se possa escrever); no Linux, a pasta do ficheiro AppImage. O player, em `kit\bin` da app, verifica duas pastas acima.
+2. **Portátil:** um ficheiro `portable.txt` junto da app guarda tudo em `data/` ao lado dela. No Windows é a pasta do launcher (junto de `Type X Recomp.exe`, instalado num sítio onde se possa escrever; o `x64-portable.zip` de cada versão já vem assim, sem instalador e sem nada no registo nem em Adicionar ou remover programas); no Linux, a pasta do ficheiro AppImage. O player, em `kit\bin` da app, verifica duas pastas acima.
 3. **Uma pasta escolhida no launcher:** Definições → Geral → Pasta de dados → **Alterar…** move para lá os itens do próprio launcher (noutra unidade: copiados e depois removidos), elimina `work/build` (as pastas de build do CMake registam o seu caminho; as exportações reconstroem-no), escreve o caminho da pasta em `data-folder.txt` na pasta predefinida e reinicia o launcher. O destino tem de estar vazio, ou conter já os dados de um launcher (`config.json`): nesse caso nada é movido e o launcher passa a usá-la, que é como um sistema operativo reinstalado recupera tudo. **Usar predefinida** move tudo de volta. Se a pasta escolhida estiver em falta (uma unidade não ligada), é usada a predefinida até ela voltar.
 4. **A predefinida:** `~/Library/Application Support/io.github.typex2-recomp.launcher` no macOS, `%APPDATA%\io.github.typex2-recomp.launcher` no Windows e `~/.local/share/io.github.typex2-recomp.launcher` no Linux (`$XDG_DATA_HOME` se estiver definida).
 

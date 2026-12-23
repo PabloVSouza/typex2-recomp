@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at e2053f0 -->
+<!-- translated from docs/Debugging.md at bcb3efa -->
 
 # 调试
 
-> **本译文对应 2026-12-19 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Debugging.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-20 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Debugging.md)。 <!-- i18n-notice -->
 
 `X2_*` 开关在[本页末尾](#switches)；在那之前是曾经找出真实 bug 的方法。
 
@@ -108,6 +108,8 @@
 | `X2_HD=0` / `=1` | Type X2 游戏使用 SD 模式（640×480）或 HD（1280×720 / 1280×768）；默认 HD，但 Android 上的 Samurai Shodown: Edge of Destiny 除外（SD）。游戏根据 I/O 板功能列表中的第一项来决定是否使用 HD，所以要使用 SD 时，模拟的 I/O 板会把投币输入排在最前面。SSF4 AE、BlazBlue CT 和 Samurai Shodown EoD 在 SD 下排出 4:3 的画面；KOF XII（16:9）、BlazBlue CS 和 Persona 4 Arena（5:3）在黑边之间绘制宽屏画面，前端只显示这一条带（`x2_picture_height`）。KOF XIII 只有 1280×768，其他游戏只有 640×480 |
 | `X2_ASPECT=stretch` / `4:3` / `16:9` | 画面在窗口中的形状：拉伸填满，或固定形状；默认为画面本身的比例（三个渲染器都支持，`gfx_present_fit`；RetroArch core 不适用，那里使用 RetroArch 自己的宽高比设置） |
 | `X2_DISPLAY_MODE=640x480[@60]` | 全屏时把显示器切换到它所支持的最接近的模式（例如以游戏分辨率运行的 CRT）；默认为桌面的模式 |
+| `X2_EXCLUSIVE=0` | Windows、OpenGL：未选择显示模式时的全屏改为覆盖屏幕的无边框窗口（默认：以桌面模式独占全屏；旧版 AMD 驱动在无边框窗口下会闪烁，[#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)） |
+| `X2_DISCORD=0` | 关闭 Discord Rich Presence（桌面播放器：默认情况下，运行着 Discord 桌面应用的玩家的个人资料会通过其本地套接字 / 管道显示游戏和游玩时间；`discord.c`）；由启动器的 设置 → 常规 写入。`X2_NOPRESENT` 时也关闭 |
 | `X2_FULLSCREEN=1` | 不带 `--game-lib` 启动的 x2-player（参见[启动器](Launcher.md#playing-without-the-launcher)）：以全屏启动，与 `-f` 相同；启动器会把它写进为这种情况保存的设置中 |
 | `X2_DATA=<folder>` | 启动器的数据文件夹，供启动器和不带 `--game-lib` 启动的 x2-player 使用（播放器也接受 `--data <folder>`）；默认：便携模式的、用户选择的或操作系统的应用数据文件夹（[数据文件夹](Launcher.md#the-data-folder)） |
 | `X2_SCENE_SCALE=<0.5-1>` | 可选：以该比例渲染游戏自己的渲染目标和深度缓冲区（3D 场景及其特效），以减少 GPU 工作；与后台缓冲区同尺寸的（HUD、全屏 pass）以及较小的保持原尺寸。测试平板上 HD 模式的 Samurai Shodown EoD：`0.75` 可保持 60 fps（GPU 12.7 ms，对比 16.5） |

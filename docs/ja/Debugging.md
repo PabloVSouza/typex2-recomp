@@ -1,8 +1,8 @@
-<!-- translated from docs/Debugging.md at e2053f0 -->
+<!-- translated from docs/Debugging.md at bcb3efa -->
 
 # デバッグ
 
-> **2026-12-19 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Debugging.md)を参照してください。 <!-- i18n-notice -->
+> **2026-12-20 時点の翻訳です。** このページは最新ではない可能性があります。最も正確で最新の情報は[英語版のページ](../Debugging.md)を参照してください。 <!-- i18n-notice -->
 
 `X2_*` スイッチは [このページの最後](#switches) にあります。その前に、実際のバグを見つけた方法を紹介します。
 
@@ -123,6 +123,8 @@ Core Options から受け取ります。
 | `X2_HD=0` / `=1` | Type X2 のゲームを SD モード（640×480）または HD（1280×720 / 1280×768）で動かします。デフォルトは HD で、Android の Samurai Shodown: Edge of Destiny のみ SD です。ゲームは I/O ボードの機能一覧の最初の機能から HD を判断するので、SD ではエミュレートしたボードがコイン入力を先に並べます。SSF4 AE、BlazBlue CT、Samurai Shodown EoD は SD で 4:3 の画面を組みます。KOF XII（16:9）、BlazBlue CS、Persona 4 Arena（5:3）はワイドスクリーンの画面を帯の間に描画し、フロントエンドはその帯だけを表示します（`x2_picture_height`）。KOF XIII は 1280×768 のみ、その他のゲームは 640×480 のみです |
 | `X2_ASPECT=stretch` / `4:3` / `16:9` | ウィンドウ内での画面の形: ウィンドウいっぱいに引き伸ばすか、固定の形。デフォルトは画面本来の形です（3 つのレンダラーすべて、`gfx_present_fit`。RetroArch の core では RetroArch 自身のアスペクト設定が適用されるため対象外） |
 | `X2_DISPLAY_MODE=640x480[@60]` | フルスクリーン時に、ディスプレイを持っているモードのうち最も近いものに切り替えます（ゲームの解像度の CRT など）。デフォルトはデスクトップのモード |
+| `X2_EXCLUSIVE=0` | Windows、OpenGL: 表示モードを選んでいないフルスクリーンを、画面を覆う枠なしウィンドウにします（既定: デスクトップのモードでの排他フルスクリーン。古い AMD ドライバーは枠なしウィンドウでちらつきます、[#19](https://github.com/PabloVSouza/typex2-recomp/issues/19)） |
+| `X2_DISCORD=0` | Discord の Rich Presence を使わない（デスクトップのプレイヤー: 既定では、Discord のデスクトップアプリを起動しているプレイヤーのプロフィールに、そのローカルのソケット / パイプ経由でゲームとプレイ時間が表示されます。`discord.c`）。ランチャーの 設定 → 一般 が書き込みます。`X2_NOPRESENT` でもオフ |
 | `X2_FULLSCREEN=1` | `--game-lib` なしで起動した x2-player（[ランチャー](Launcher.md#playing-without-the-launcher) を参照）: `-f` と同様にフルスクリーンで起動します。ランチャーはこの場合用に保存する設定にこれを書き込みます |
 | `X2_DATA=<folder>` | ランチャーのデータフォルダ。ランチャーと、`--game-lib` なしで起動した x2-player が使います（プレイヤーは `--data <folder>` も受け付けます）。デフォルト: ポータブル、選択したもの、または OS のアプリデータフォルダ（[データフォルダ](Launcher.md#the-data-folder)） |
 | `X2_SCENE_SCALE=<0.5-1>` | オプトイン: ゲーム自身のレンダーターゲットと深度バッファ（3D シーンとそのエフェクト）をそのサイズの指定割合で描画し、GPU の負荷を減らします。バックバッファと同じサイズのもの（HUD、全画面のパス）と小さいものは元のサイズのままです。テスト用タブレットで HD の Samurai Shodown EoD: `0.75` で 60 fps を保ちます（GPU 12.7 ms、元は 16.5 ms） |

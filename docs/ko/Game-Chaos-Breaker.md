@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-Chaos-Breaker.md at bae105c -->
+<!-- translated from docs/Game-Chaos-Breaker.md at 733af81 -->
 
 # Chaos Breaker
 
-> **2026-12-14 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Chaos-Breaker.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-23 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Game-Chaos-Breaker.md)를 참고하세요. <!-- i18n-notice -->
 
 ![typex2-recomp에서 실행 중인 Chaos Breaker](../images/chaosbreaker.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` ID | `chaosbreaker` |
 | 상태 | macOS와 Android 앱에서 **플레이 가능**: 어트랙트 모드, 코인 / 시작, How to Play, 캐릭터와 순서 선택, 대전, 테스트 메뉴. 테스트 태블릿에서 대전은 60 fps(프레임당 게임 작업 약 2.5 ms); RetroArch는 아직 테스트하지 않았습니다. |
 | 실행 파일 | `game.exe` (일부 덤프에 들어 있는 `dinput8.dll`과 `Detoured.dll`은 무시합니다) |
+| 테스트한 SHA-256 | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` (`game.exe`). [테스트한 실행 파일](Game-Status.md#tested-executables) 참고 |
 | 해상도 | 640×480 |
 
 ## 조작 {#controls}

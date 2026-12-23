@@ -1,8 +1,8 @@
-<!-- translated from docs/Controls.md at 924783b -->
+<!-- translated from docs/Controls.md at 452f78b -->
 
 # 조작
 
-> **2026-12-19 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Controls.md)를 참고하세요. <!-- i18n-notice -->
+> **2026-12-21 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Controls.md)를 참고하세요. <!-- i18n-notice -->
 
 ## 키보드(독립 실행형 앱) {#keyboard-standalone-app}
 
@@ -71,7 +71,7 @@ LP MP HP, 아래에 LK MK HK가 옵니다. 런처의 게임 페이지에서 키�
 
 | 값 | 의미 |
 |---|---|
-| `a`-`f` | KOF의 A-D, 그리고 패널의 예비 버튼 두 개에 있는 E F(SHOT3과 SHOT6; KOF 2002 UM: SHOT5, SHOT6) |
+| `a`-`f` | KOF의 A-D, 그리고 패널의 예비 버튼 두 개에 있는 E F(SHOT3과 SHOT6) |
 | `1`-`6` | 기판 SHOT1-6 |
 | `t` / `v` | 테스트 / 서비스 |
 | `k` / `s` | 코인(길게 누르면 테스트 메뉴) / 스타트 |
@@ -156,8 +156,7 @@ RetroArch core에서도 Select와 Start는 같은 방식으로 `back`과 `start`
 
 | 게임 | SHOT1 | SHOT2 | SHOT3 | SHOT4 | SHOT5 | SHOT6 |
 |---|---|---|---|---|---|---|
-| KOF XII / XIII / Climax / '98 UM / '98 UM FE | A | C | — | B | D | — |
-| KOF 2002 UM | A | B | C | D | — | — |
+| KOF XII / XIII / Climax / '98 UM / '98 UM FE / 2002 UM | A | C | — | B | D | — |
 | SSF4 AE | LP | MP | HP | LK | MK | HK |
 | BlazBlue CS / CT, Chaos Breaker, Persona 4 Arena | A | B | C | D | — | — |
 | Samurai Shodown EoD | A | B | C | R | — | — |

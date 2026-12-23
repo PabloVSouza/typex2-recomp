@@ -1,10 +1,14 @@
-<!-- translated from docs/Progress-Log.md at e2053f0 -->
+<!-- translated from docs/Progress-Log.md at 0066c46 -->
 
 # Registro de progreso
 
 > **Traducción a fecha de 2026-12-19.** Puede que esta página no esté al día: la [página en inglés](../Progress-Log.md) es la referencia más precisa y actual. <!-- i18n-notice -->
 
 Hitos, del más reciente al más antiguo. `git log` tiene los detalles.
+
+## 2026-12-19: Rich Presence de Discord {#2026-12-19-discord-rich-presence}
+
+- El player de escritorio muestra el juego y el tiempo de juego en el perfil de Discord del jugador, por el IPC local de la app de Discord (un socket Unix, una named pipe en Windows), escrito en C en su propio hilo (`runtime/src/discord.c`) en lugar de con el SDK propietario de Discord. El descriptor de cada juego lleva ahora su título (`X2GameTables.title`, de la cadena de etiquetas de `runtime/CMakeLists.txt`). Se desactiva con `X2_DISCORD=0` o en Ajustes → General del launcher.
 
 ## 2026-12-19: recreativas y encoders arcade sin fork {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
 

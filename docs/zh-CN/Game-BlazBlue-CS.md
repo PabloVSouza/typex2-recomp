@@ -1,8 +1,8 @@
-<!-- translated from docs/Game-BlazBlue-CS.md at 94cebc6 -->
+<!-- translated from docs/Game-BlazBlue-CS.md at 733af81 -->
 
 # BlazBlue: Continuum Shift
 
-> **本译文对应 2026-12-17 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-BlazBlue-CS.md)。 <!-- i18n-notice -->
+> **本译文对应 2026-12-23 的英文版。** 本页可能不是最新版本，最准确、最新的信息请参阅[英文页面](../Game-BlazBlue-CS.md)。 <!-- i18n-notice -->
 
 ![在 typex2-recomp 中运行的 BlazBlue: Continuum Shift](../images/bbcs.jpg)
 
@@ -12,6 +12,7 @@
 | `games/` id | `bbcs` |
 | 状态 | 在 macOS 和 Android 上的 RetroArch 中 **可玩**：开场影片、街机模式和对战模式均为 60 fps。Android 应用未经测试。 |
 | 可执行文件 | `game.exe`（`d3dx9_31.dll`） |
+| 测试过的 SHA-256 | `52f22a979460431213ba26c1fa6e59f877cb8b21a5cf466a109a2f1ac5a6c74a` (`game.exe`)；参见[测试过的可执行文件](Game-Status.md#tested-executables) |
 | 分辨率 | 1280×768（HD）；640×480（SD：上下带黑边的 5:3 画面） |
 
 ## 操作 {#controls}

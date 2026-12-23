@@ -1,10 +1,14 @@
-<!-- translated from docs/Progress-Log.md at e2053f0 -->
+<!-- translated from docs/Progress-Log.md at 0066c46 -->
 
 # 진행 기록
 
 > **2026-12-19 기준 번역입니다.** 이 페이지는 최신이 아닐 수 있습니다. 가장 정확한 최신 정보는 [영어 페이지](../Progress-Log.md)를 참고하세요. <!-- i18n-notice -->
 
 마일스톤을 최신순으로 정리했습니다. 자세한 내용은 `git log`에 있습니다.
+
+## 2026-12-19: Discord Rich Presence {#2026-12-19-discord-rich-presence}
+
+- 데스크톱 플레이어가 Discord 앱의 로컬 IPC(Unix 소켓, Windows에서는 명명된 파이프)를 통해 플레이어의 Discord 프로필에 게임과 플레이 시간을 표시합니다. Discord의 독점 SDK 대신 자체 스레드에서 도는 C로 작성했습니다(`runtime/src/discord.c`). 각 게임의 디스크립터가 이제 제목을 가집니다(`X2GameTables.title`, `runtime/CMakeLists.txt`의 레이블 체인에서). `X2_DISCORD=0`이나 런처의 설정 → 일반에서 끕니다.
 
 ## 2026-12-19: 포크 없이 기판과 아케이드 인코더 지원 {#2026-12-19-cabinets-and-arcade-encoders-without-a-fork}
 
