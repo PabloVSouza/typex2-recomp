@@ -1691,26 +1691,34 @@ audio:;
      * time with a fractional accumulator; a long stall (loading, a frontend menu) starts
      * fresh instead of queuing seconds of audio. Always send at least one frame's worth:
      * frontends with audio synchronization use the callback as their frame limiter, and a
-     * core that calls retro_run early must still be held to 60 Hz. Measure from when the
-     * previous callback returned: its wait for the frontend's buffer is audio already
-     * counted, not new time to fill, or the wait would feed itself. */
+     * core that calls retro_run early must still be held to 60 Hz. Carry the excess sent by
+     * that minimum as a credit in the balance and subtract it from the next frames, so normal
+     * jitter does not slightly over-produce audio on average. Measure from when the previous
+     * callback returned: its wait for the frontend's buffer is audio already counted, not
+     * new time to fill, or the wait would feed itself. */
     enum { MIN_AUDIO_FRAMES = 800, MAX_AUDIO_FRAMES = 4800 }; /* 16.7 ms to 100 ms */
     static float f[MAX_AUDIO_FRAMES * 2];
     static int16_t s[MAX_AUDIO_FRAMES * 2];
-    static u64 audio_last, audio_rem;
+    static u64 audio_last;
+    static s64 audio_balance; /* produced - elapsed target, in 1e-9 samples */
     u64 audio_now = x2_time_ns();
     u64 audio_dt = audio_last ? audio_now - audio_last : 16666667ull;
     if (audio_dt > 150000000ull) {
         audio_dt = 16666667ull;
-        audio_rem = 0;
+        audio_balance = 0;
     }
-    u64 audio_num = audio_dt * 48000ull + audio_rem;
-    u32 a_frames = (u32)(audio_num / 1000000000ull);
-    audio_rem = audio_num % 1000000000ull;
+    const s64 audio_unit = 1000000000ll;           /* 1e-9 sample */
+    s64 audio_target = (s64)(audio_dt * 48000ull); /* in 1e-9 samples */
+    s64 audio_want = audio_target - audio_balance;
+    u32 a_frames = audio_want > 0 ? (u32)(audio_want / audio_unit) : 0;
     if (a_frames < MIN_AUDIO_FRAMES) a_frames = MIN_AUDIO_FRAMES;
     if (a_frames > MAX_AUDIO_FRAMES) {
         a_frames = MAX_AUDIO_FRAMES;
-        audio_rem = 0;
+        audio_balance = 0;
+    } else {
+        audio_balance += (s64)a_frames * audio_unit - audio_target;
+        if (audio_balance > (s64)MAX_AUDIO_FRAMES * audio_unit) /* sustained calls faster than audio */
+            audio_balance = (s64)MAX_AUDIO_FRAMES * audio_unit;
     }
     x2_dsound_mix(f, a_frames, 48000);
     for (u32 i = 0; i < a_frames * 2; i++) {

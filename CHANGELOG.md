@@ -13,9 +13,11 @@ games are recompiled on your computer from your own files.
   real time instead of a fixed 800 per video frame, so a game that presents hitstop at 30 fps (or
   slower) no longer starves the frontend's audio buffer or advances sound buffers in slow motion;
   at least one 800-frame block is still sent per call, so frontends that use audio
-  synchronization as their frame limiter keep pacing the game at 60 Hz. Elapsed time is
-  measured from the previous callback's return, so its wait for buffer space is not counted
-  again as time to fill.
+  synchronization as their frame limiter keep pacing the game at 60 Hz; any samples that
+  minimum adds beyond elapsed time are carried as a credit and subtracted from later calls,
+  so ordinary 60 Hz jitter keeps the average audio rate at 48 kHz. Elapsed time is measured
+  from the previous callback's return, so its wait for buffer space is not counted again as
+  time to fill.
 - **Crash reports on Windows name the game's code:** a crash in a recompiled game now says which
   of the game's functions it happened in and whether it read through a null pointer, with the
   game's registers and stack, so it can be traced whatever compiler built the game; the list of
