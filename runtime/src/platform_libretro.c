@@ -1684,17 +1684,61 @@ EXPORT void retro_run(void) {
 #ifdef X2_VULKAN
 audio:;
 #endif
-    /* audio: exactly one frame's worth at 48 kHz / 60 Hz */
-    enum { FRAMES = 800 };
-    static float f[FRAMES * 2];
-    static int16_t s[FRAMES * 2];
-    x2_dsound_mix(f, FRAMES, 48000);
-    for (int i = 0; i < FRAMES * 2; i++) {
+    /* audio: 48 kHz samples for the time elapsed since the previous call, not a fixed 800
+     * per video frame. During a hitstop the game presents at 30 Hz or less, so fixed calls
+     * would feed only half the samples the frontend plays: the buffer underruns and sound
+     * stutters on hits and KOs (the sound buffers also advance in slow motion). Follow real
+     * time with a fractional accumulator; a long stall (loading, a frontend menu) starts
+     * fresh instead of queuing seconds of audio. Always send at least one frame's worth:
+     * frontends with audio synchronization use the callback as their frame limiter, and a
+     * core that calls retro_run early must still be held to 60 Hz. Carry the excess sent by
+     * that minimum as a credit in the balance and subtract it from the next near-60 Hz frames,
+     * so normal jitter does not slightly over-produce audio on average; slow frames keep their
+     * full elapsed count instead of paying it back. Measure from when the previous
+     * callback returned: its wait for the frontend's buffer is audio already counted, not
+     * new time to fill, or the wait would feed itself. */
+    enum {
+        MIN_AUDIO_FRAMES = 800,      /* 16.7 ms */
+        CREDIT_PAYBACK_FRAMES = 900, /* 18.75 ms: near-60 Hz frames repay credit */
+        MAX_AUDIO_FRAMES = 4800      /* 100 ms */
+    };
+    static float f[MAX_AUDIO_FRAMES * 2];
+    static int16_t s[MAX_AUDIO_FRAMES * 2];
+    static u64 audio_last;
+    static s64 audio_balance; /* produced - elapsed target, in 1e-9 samples */
+    u64 audio_now = x2_time_ns();
+    u64 audio_dt = audio_last ? audio_now - audio_last : 16666667ull;
+    if (audio_dt > 150000000ull) {
+        audio_dt = 16666667ull;
+        audio_balance = 0;
+    }
+    const s64 audio_unit = 1000000000ll;           /* 1e-9 sample */
+    s64 audio_target = (s64)(audio_dt * 48000ull); /* in 1e-9 samples */
+    /* Pay positive credit back only in near-60 Hz frames. A hitstop or slow-motion frame
+     * (30 Hz or less) needs its whole elapsed target: taking a large credit there leaves
+     * only the 800-frame floor for a 33 ms frame and starves the frontend, which is heard
+     * as stuttering on hits and KOs. The credit stays for the next normal-rate frame. */
+    s64 audio_want = (audio_balance > 0 && audio_target >= (s64)CREDIT_PAYBACK_FRAMES * audio_unit)
+                         ? audio_target
+                         : audio_target - audio_balance;
+    u32 a_frames = audio_want > 0 ? (u32)(audio_want / audio_unit) : 0;
+    if (a_frames < MIN_AUDIO_FRAMES) a_frames = MIN_AUDIO_FRAMES;
+    if (a_frames > MAX_AUDIO_FRAMES) {
+        a_frames = MAX_AUDIO_FRAMES;
+        audio_balance = 0;
+    } else {
+        audio_balance += (s64)a_frames * audio_unit - audio_target;
+        if (audio_balance > (s64)MAX_AUDIO_FRAMES * audio_unit) /* sustained calls faster than audio */
+            audio_balance = (s64)MAX_AUDIO_FRAMES * audio_unit;
+    }
+    x2_dsound_mix(f, a_frames, 48000);
+    for (u32 i = 0; i < a_frames * 2; i++) {
         float v = f[i] * 32767.f;
         s[i] = (int16_t)(v > 32767.f ? 32767.f : v < -32768.f ? -32768.f : v);
     }
-    for (size_t done = 0, n; done < FRAMES; done += n)
-        if (!(n = audio_batch_cb(s + done * 2, FRAMES - done))) break;
+    for (size_t done = 0, n; done < a_frames; done += n)
+        if (!(n = audio_batch_cb(s + done * 2, a_frames - done))) break;
+    audio_last = x2_time_ns();
 
     if (shutdown_requested) {
         shutdown_requested = false;

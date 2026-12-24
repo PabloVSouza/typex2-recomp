@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
+  time that actually passed instead of a fixed amount per frame, so hit-stop, slow motion and
+  short stalls no longer leave RetroArch short of sound (thanks to
+  [yazinnnn](https://github.com/yazinnnn), [#24](https://github.com/PabloVSouza/typex2-recomp/pull/24)).
+
 ## 0.10.6 - 2026-12-23
 
 - **Gouketsuji no longer crashes on Windows at the first fight:** the game leaves its tasks with
