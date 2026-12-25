@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Optional libretro frame pacer** (`X2_PACE_HZ=<hz>`, off by default): the core can keep
+  `retro_run` at a fixed rate itself instead of relying on RetroArch's audio callback as the
+  only frame limiter, avoiding audio-sync stalls on slow handhelds when `audio_sync` is off.
+  A long frame resets the deadline instead of catching up.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the

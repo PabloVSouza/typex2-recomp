@@ -113,7 +113,11 @@ Settings and limits:
   `gl` and set the core option Renderer to OpenGL. Both renderers draw
   the same; OpenGL ES is usually slower on the same GPU.
 - **Clock.** RetroArch's frame loop clocks the game, so pause, fast-forward
-  and slow motion work.
+  and slow motion work. On a slow handheld, if audio sync makes the frame
+  pacing stutter, set `audio_sync = "false"` in the game's RetroArch `.cfg`
+  and `X2_PACE_HZ=60` in its `x2.env`: the core then keeps 60 Hz itself.
+  The standalone app ignores `X2_PACE_HZ`; the default `audio_sync = "true"`
+  is fine on a fast computer.
 - **Save states** work within a run of the game, on the screen they were
   saved on ([Save states](Save-States.md)). No rewind or run-ahead. Reset (Quick
   Menu → Restart) restarts the game, with Vulkan and with OpenGL.
