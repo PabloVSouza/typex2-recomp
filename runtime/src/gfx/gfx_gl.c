@@ -41,6 +41,23 @@ typedef struct {
 static Tex *texs[MAX_IDS];
 static Buf *bufs[MAX_IDS];
 static GLuint backbuffer_fbo, backbuffer_tex;
+/* framebuffer binding cache: bind_target() runs on every draw */
+static GLuint cached_fbo;
+static bool cached_fbo_valid;
+static void bind_fb(GLuint fbo) {
+    if (!cached_fbo_valid || cached_fbo != fbo) {
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        cached_fbo = fbo;
+        cached_fbo_valid = true;
+    }
+}
+/* gfx_gl_draw.c cache hooks */
+void gfx_gl_draw_frame_begin(void);
+void gfx_gl_draw_after_clear(void);
+void gfx_gl_draw_reset(void);
+void gfx_gl_draw_note_tex(GLenum target, GLuint tex);
+void gfx_gl_draw_tex_deleted(GLuint tex);
+void gfx_gl_draw_buffers_dirty(void);
 
 static void gl_format(u32 f, GLint *ifmt, GLenum *fmt, GLenum *type, bool *swizzle_bgra) {
     *swizzle_bgra = false;
@@ -158,6 +175,7 @@ static void do_tex_create(const TexCreate *k) {
     GLenum target = tex_target(t);
     glGenTextures(1, &t->tex);
     glBindTexture(target, t->tex);
+    gfx_gl_draw_note_tex(target, t->tex);
     /* Plain textures get storage on their first upload: a whole-level upload
      * then allocates once instead of twice (KOF XIII creates ~4000 sprite
      * sheets at once when a fight loads). Render targets need it now, and cube
@@ -181,12 +199,12 @@ static void do_tex_create(const TexCreate *k) {
     if (k->rt) {
         glGenFramebuffers(1, &t->fbo);
         t->fbo_nbuf = 1;
-        glBindFramebuffer(GL_FRAMEBUFFER, t->fbo);
+        bind_fb(t->fbo);
         glFramebufferTexture2D(GL_FRAMEBUFFER,
                                t->depth ? (k->fmt == GFX_FMT_D24S8 ? GL_DEPTH_STENCIL_ATTACHMENT : GL_DEPTH_ATTACHMENT)
                                         : GL_COLOR_ATTACHMENT0,
                                GL_TEXTURE_2D, t->tex, 0);
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        bind_fb(0);
     }
     texs[k->id] = t;
 }
@@ -217,6 +235,7 @@ static void do_tex_upload(const TexUpload *k) {
         if (ul) x2_log("upload tex %u fmt %u level %u %ux%u at %u,%u (%u bytes)", k->id, t->fmt, k->level, k->w, k->h, k->x, k->y, k->bytes);
     }
     glBindTexture(tex_target(t), t->tex);
+    gfx_gl_draw_note_tex(tex_target(t), t->tex);
     GLenum tg = t->cube ? GL_TEXTURE_CUBE_MAP_POSITIVE_X + face : GL_TEXTURE_2D;
     GLint ifmt; GLenum fmt, type; bool bgra, native;
     tex_gl_format(t, &ifmt, &fmt, &type, &bgra, &native);
@@ -370,7 +389,11 @@ static void do_tex_destroy(GfxId id) {
                 if (texs[i]->fbo_color[c] == t->tex) texs[i]->fbo_color[c] = (GLuint)-1;
         }
     glDeleteTextures(1, &t->tex);
-    if (t->fbo) glDeleteFramebuffers(1, &t->fbo);
+    gfx_gl_draw_tex_deleted(t->tex);
+    if (t->fbo) {
+        cached_fbo_valid = false; /* deleting a bound framebuffer resets the binding */
+        glDeleteFramebuffers(1, &t->fbo);
+    }
     free(t);
     texs[id] = NULL;
 }
@@ -385,6 +408,7 @@ static void do_buf_create(const BufCreate *k) {
     GLenum tgt = k->index ? GL_ELEMENT_ARRAY_BUFFER : GL_ARRAY_BUFFER;
     glBindBuffer(tgt, b->buf);
     glBufferData(tgt, k->size, NULL, GL_DYNAMIC_DRAW);
+    gfx_gl_draw_buffers_dirty();
     bufs[k->id] = b;
 }
 static void do_buf_upload(const BufUpload *k) {
@@ -400,11 +424,13 @@ static void do_buf_upload(const BufUpload *k) {
     GLenum tgt = GL_ARRAY_BUFFER; /* element buffers bind to the VAO; upload through ARRAY_BUFFER is fine */
     glBindBuffer(tgt, b->buf);
     glBufferSubData(tgt, k->offset, k->size, k + 1);
+    gfx_gl_draw_buffers_dirty();
 }
 static void do_buf_destroy(GfxId id) {
     Buf *b = id < MAX_IDS ? bufs[id] : NULL;
     if (!b) return;
     glDeleteBuffers(1, &b->buf);
+    gfx_gl_draw_buffers_dirty();
     free(b->shadow);
     free(b);
     bufs[id] = NULL;
@@ -428,6 +454,7 @@ static void do_blit(const Blit *k) {
     u32 ss = s && s->scale ? s->scale : GFX_SCALE_ONE, ds = d && d->scale ? d->scale : GFX_SCALE_ONE;
     GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
     glDisable(GL_SCISSOR_TEST);
+    cached_fbo_valid = false;
     glBindFramebuffer(GL_READ_FRAMEBUFFER, sf);
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, df);
     glBlitFramebuffer((GLint)gfx_scale_px(k->s[0], ss), (GLint)gfx_scale_px(k->s[1], ss),
@@ -435,14 +462,14 @@ static void do_blit(const Blit *k) {
                       (GLint)gfx_scale_px(k->d[0], ds), (GLint)gfx_scale_px(k->d[1], ds),
                       (GLint)gfx_scale_px(k->d[2], ds), (GLint)gfx_scale_px(k->d[3], ds), GL_COLOR_BUFFER_BIT,
                       k->linear ? GL_LINEAR : GL_NEAREST);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    bind_fb(0);
     if (scissor) glEnable(GL_SCISSOR_TEST);
 }
 
 static void bind_target(const GfxState *st) {
     Tex *t = st->rt[0] < MAX_IDS ? texs[st->rt[0]] : NULL;
     GLuint fbo = t && t->fbo ? t->fbo : backbuffer_fbo;
-    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    bind_fb(fbo);
     Tex *d = st->ds < MAX_IDS ? texs[st->ds] : NULL;
     /* re-attach only on change: on tiled GPUs (Mali) every attachment change
      * forces the render target to be flushed and reloaded */
@@ -502,6 +529,7 @@ static void do_clear(const Clear *k) {
     }
     glClear(m);
     glDisable(GL_SCISSOR_TEST);
+    gfx_gl_draw_after_clear();
 }
 
 /* draws are implemented in gfx_gl_draw.c */
@@ -670,6 +698,27 @@ static void gputime_end(void) {
     }
 }
 
+/* Consecutive DrawPrimitiveUP draws with identical state: KOF draws hundreds of
+ * single-quad strips per fight frame, each a separate call into the driver.
+ * Merge them into one GL draw. Triangle strips are connected with degenerate
+ * vertices (plus one when needed to keep the next strip's windings aligned) and
+ * triangle lists concatenate. Same state/target/textures/constants guarantee
+ * the original triangle order and pixels are unchanged. */
+static u8 *drawup_buf;
+static size_t drawup_buf_cap;
+static bool drawup_batch_on = true; /* X2_DRAWUP_BATCH=0 turns the merge off (A/B, driver workarounds) */
+static bool drawup_batchable(const DrawUp *k) {
+    if (!drawup_batch_on || k->ibytes || k->stride == 0 || k->vbytes == 0 || (k->prim != 4 && k->prim != 5))
+        return false;
+    u64 nv = (u64)k->vbytes / k->stride;
+    if (nv * k->stride != k->vbytes) return false;
+    if (k->prim == 4) return (u64)k->count * 3 == nv;
+    return (u64)k->count + 2 == nv;
+}
+static bool drawup_same(const DrawUp *a, const DrawUp *b) {
+    return a->prim == b->prim && a->stride == b->stride && !memcmp(&a->st, &b->st, sizeof a->st);
+}
+
 static void run_frame(Frame *f) {
     frame_up_ns = 0;
     gputime_begin();
@@ -729,6 +778,64 @@ static void run_frame(Frame *f) {
                 const u8 *v = (const u8 *)(k + 1);
                 gpu_pass(k->st.rt[0]);
                 st_draws++;
+                if (drawup_batchable(k)) {
+                    size_t off2 = off + size, batch_end = off2;
+                    u32 ncmd = 1, first_nv = k->vbytes / k->stride;
+                    u64 total_verts = first_nv;
+                    size_t total_bytes = k->vbytes;
+                    while (ncmd < 1024 && off2 + 8 <= f->len) {
+                        const u32 *h = (const u32 *)(f->data + off2);
+                        if (h[0] != C_DRAW_UP || h[1] < 8 + sizeof(DrawUp) || off2 + h[1] > f->len) break;
+                        const DrawUp *kn = (const DrawUp *)(f->data + off2 + 8);
+                        if (!drawup_batchable(kn) || !drawup_same(k, kn)) break;
+                        u64 nvn = (u64)kn->vbytes / kn->stride;
+                        u64 conn = k->prim == 5 ? ((total_verts & 1) ? 3 : 2) : 0;
+                        u64 bytes = total_bytes + (conn + nvn) * k->stride;
+                        if (bytes > (16u << 20)) break;
+                        total_bytes = (size_t)bytes;
+                        total_verts += conn + nvn;
+                        ncmd++;
+                        off2 += h[1];
+                        batch_end = off2;
+                    }
+                    if (ncmd > 1) {
+                        if (total_bytes > drawup_buf_cap) {
+                            drawup_buf_cap = total_bytes;
+                            drawup_buf = realloc(drawup_buf, drawup_buf_cap);
+                        }
+                        u8 *dst = drawup_buf;
+                        memcpy(dst, v, k->vbytes);
+                        dst += k->vbytes;
+                        u64 cur_verts = first_nv;
+                        const u8 *prev_last = v + (first_nv - 1) * k->stride;
+                        size_t scan = off + size;
+                        for (u32 i = 1; i < ncmd; i++) {
+                            const u32 *h = (const u32 *)(f->data + scan);
+                            const DrawUp *kn = (const DrawUp *)(f->data + scan + 8);
+                            const u8 *nv = (const u8 *)(kn + 1);
+                            u32 nnv = kn->vbytes / kn->stride;
+                            if (k->prim == 5) {
+                                u32 conn = (cur_verts & 1) ? 3 : 2;
+                                memcpy(dst, prev_last, k->stride);
+                                dst += k->stride;
+                                for (u32 j = 1; j < conn; j++) {
+                                    memcpy(dst, nv, k->stride);
+                                    dst += k->stride;
+                                }
+                                cur_verts += conn;
+                            }
+                            memcpy(dst, nv, kn->vbytes);
+                            dst += kn->vbytes;
+                            cur_verts += nnv;
+                            prev_last = nv + (nnv - 1) * k->stride;
+                            scan += h[1];
+                        }
+                        u32 cnt_out = k->prim == 5 ? (u32)(cur_verts - 2) : (u32)(cur_verts / 3);
+                        gfx_gl_draw(&k->st, k->prim, 0, cnt_out, false, 0, drawup_buf, k->stride, NULL, 0);
+                        size = (u32)(batch_end - off);
+                        break;
+                    }
+                }
                 gfx_gl_draw(&k->st, k->prim, 0, k->count, k->ibytes != 0, 0, v, k->stride, k->ibytes ? v + k->vbytes : NULL,
                             k->isz);
                 break;
@@ -800,6 +907,7 @@ void gfx_gl_init(u32 w, u32 h) {
     }
 #endif
     if (getenv("X2_NO_S3TC")) have_s3tc = false; /* test the CPU decoder on desktop */
+    if (getenv("X2_DRAWUP_BATCH") && !atoi(getenv("X2_DRAWUP_BATCH"))) drawup_batch_on = false;
     up_budget_ns = (u64)((getenv("X2_UPLOAD_BUDGET_MS") ? atof(getenv("X2_UPLOAD_BUDGET_MS")) : 3.0) * 1e6);
     drawlog_frame = getenv("X2_DRAWLOG") ? (u32)atoi(getenv("X2_DRAWLOG")) : 0;
     drawlog_last = drawlog_frame;
@@ -809,10 +917,12 @@ void gfx_gl_init(u32 w, u32 h) {
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei)w, (GLsizei)h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    cached_fbo_valid = false;
     glGenFramebuffers(1, &backbuffer_fbo);
-    glBindFramebuffer(GL_FRAMEBUFFER, backbuffer_fbo);
+    bind_fb(backbuffer_fbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, backbuffer_tex, 0);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    bind_fb(0);
+    gfx_gl_draw_reset();
 }
 
 void gfx_gl_texture_info(GfxId id, u32 *fmt, u32 *w, u32 *h, u32 *levels) {
@@ -875,6 +985,10 @@ bool gfx_gl_run_frames(u32 timeout_ms, GLuint *out_tex, u32 *out_w, u32 *out_h) 
     Frame *list = gfx_take_frames(timeout_ms);
     bool any = list != NULL;
     u64 replay_t0 = x2_time_ns();
+    if (list) {
+        gfx_gl_draw_frame_begin();
+        cached_fbo_valid = false; /* the frontend's blit leaves its own framebuffer bound */
+    }
     while (list) {
         Frame *n = list->next;
         cur_frame = list;
@@ -916,6 +1030,7 @@ void gfx_gl_draw_release(void);
 void gfx_gl_release(void) {
     glFinish();
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    cached_fbo_valid = false;
     for (u32 i = 0; i < MAX_IDS; i++) {
         Tex *t = texs[i];
         if (t) {
