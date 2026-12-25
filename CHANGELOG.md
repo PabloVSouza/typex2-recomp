@@ -14,6 +14,11 @@ games are recompiled on your computer from your own files.
   browser fetch this system's file (the macOS `.dmg`, the Windows installer or portable zip,
   the Linux AppImage or `.deb`, the Android APK), instead of only opening the release page.
 
+- **GL / GLES state caching and DrawPrimitiveUP batching:** the OpenGL and OpenGL ES
+  renderers cache unchanged render/texture/VAO state and merge consecutive same-state
+  `DrawPrimitiveUP` draws, cutting driver overhead on draw-heavy games such as KOF '98 UM FE.
+  Output is unchanged; `X2_DRAWUP_BATCH=0` turns the merge off.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
