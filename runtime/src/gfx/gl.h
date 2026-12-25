@@ -10,9 +10,11 @@
 #define GL_SILENCE_DEPRECATION 1
 #include <OpenGL/gl3.h>
 #endif
-#elif defined(__ANDROID__)
+#elif defined(__ANDROID__) || defined(X2_GLES)
 #include <GLES3/gl32.h> /* 3.2: glDrawElementsBaseVertex for streamed draws */
+#ifndef X2_GLES
 #define X2_GLES 1
+#endif
 #else
 #define GL_GLEXT_PROTOTYPES 1
 #include <GL/gl.h>

@@ -14,6 +14,10 @@ games are recompiled on your computer from your own files.
   browser fetch this system's file (the macOS `.dmg`, the Windows installer or portable zip,
   the Linux AppImage or `.deb`, the Android APK), instead of only opening the release page.
 
+- **Linux ARM GLES builds** (`-DX2_GLES=ON`): the libretro core can be built
+  against GLES 3 headers without desktop OpenGL, with the GL entry points left
+  for RetroArch's GLES library (for handhelds such as the RG35XX-H / H700).
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
