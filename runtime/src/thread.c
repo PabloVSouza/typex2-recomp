@@ -234,37 +234,95 @@ void x2_trace_dump(X2Thread *t, int n);
  * macOS: interactive QoS. Linux/Android: big.LITTLE parts (e.g. 6x A55 + 2x A76)
  * schedule a thread that sleeps every frame onto little cores, where a frame can
  * take 3x longer; `critical` threads (guest main, renderer) are pinned to the
- * cores with the highest max clock and given a higher priority. */
+ * fast cores and given a higher priority. By default those are the cores with
+ * the highest max clock. X2_BIG_CORES=cluster widens them to the whole performance
+ * cluster, which matters when one core is faster than the other big ones (a
+ * prime core plus several performance cores: pinning everything there makes the
+ * guest and renderer share a single core). */
 #ifdef __linux__
-/* cores with the highest max clock (the big cluster); nbig 0 if all cores are alike */
+/* fast cores; nbig 0 if all cores are alike */
 static cpu_set_t big_cores, little_cores;
 static int nbig = -1;
+static long sys_long(int cpu, const char *attr) {
+    char path[96];
+    long v = 0;
+    snprintf(path, sizeof path, "/sys/devices/system/cpu/cpu%d/%s", cpu, attr);
+    FILE *f = fopen(path, "r");
+    if (f) {
+        if (fscanf(f, "%ld", &v) != 1) v = 0;
+        fclose(f);
+    }
+    return v;
+}
 static void find_big_cores(void) {
     static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
     pthread_mutex_lock(&lock);
     if (nbig < 0) {
-        long maxf[CPU_SETSIZE] = {0}, top = 0;
+        const char *mode = getenv("X2_BIG_CORES");
+        bool cluster = mode && !strcmp(mode, "cluster");
+        long maxf[CPU_SETSIZE] = {0}, cap[CPU_SETSIZE] = {0}, top = 0, topcap = 0, lowcap = 0;
         int ncpu = (int)sysconf(_SC_NPROCESSORS_CONF);
         for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++) {
-            char path[96];
-            snprintf(path, sizeof path, "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", i);
-            FILE *f = fopen(path, "r");
-            if (f) {
-                if (fscanf(f, "%ld", &maxf[i]) != 1) maxf[i] = 0;
-                fclose(f);
-            }
+            maxf[i] = sys_long(i, "cpufreq/cpuinfo_max_freq");
             if (maxf[i] > top) top = maxf[i];
+            if (cluster) {
+                cap[i] = sys_long(i, "cpu_capacity");
+                if (cap[i] > 0) {
+                    if (cap[i] > topcap) topcap = cap[i];
+                    if (!lowcap || cap[i] < lowcap) lowcap = cap[i];
+                }
+            }
         }
         CPU_ZERO(&big_cores);
-        CPU_ZERO(&little_cores);
         int n = 0;
-        for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++) {
-            if (top && maxf[i] == top) { CPU_SET(i, &big_cores); n++; }
-            else CPU_SET(i, &little_cores);
+        for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++)
+            if (top && maxf[i] == top) {
+                CPU_SET(i, &big_cores);
+                n++;
+            }
+        bool used_cluster = false;
+        if (cluster && topcap > lowcap) {
+            /* Add the cores within 2/3 of the highest capacity (the whole
+             * performance cluster). Keep the fastest-clock cores even if the
+             * kernel's capacities disagree; fall back to them if every core
+             * would be selected (no useful split). */
+            cpu_set_t fast;
+            int nfast = 0;
+            CPU_ZERO(&fast);
+            for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++)
+                if (cap[i] > 0 && cap[i] * 3 >= topcap * 2) {
+                    CPU_SET(i, &fast);
+                    nfast++;
+                }
+            if (nfast > 0 && nfast < ncpu) {
+                cpu_set_t combined;
+                CPU_ZERO(&combined);
+                int ncombined = 0;
+                for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++)
+                    if (CPU_ISSET(i, &big_cores) || CPU_ISSET(i, &fast)) {
+                        CPU_SET(i, &combined);
+                        ncombined++;
+                    }
+                if (ncombined > n && ncombined < ncpu) {
+                    big_cores = combined;
+                    n = ncombined;
+                    used_cluster = true;
+                }
+            }
+        } else if (cluster) {
+            x2_log("cpu: X2_BIG_CORES=cluster: no usable cpu_capacity, keeping the fastest-clock cores");
         }
+        CPU_ZERO(&little_cores);
+        for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++)
+            if (!CPU_ISSET(i, &big_cores)) CPU_SET(i, &little_cores);
         if (n == ncpu) n = 0; /* uniform cores: leave scheduling alone */
-        if (n) x2_log("cpu: %d fast core(s) at %ld MHz for the guest and renderer threads, %d for workers", n, top / 1000,
-                      ncpu - n);
+        if (n && used_cluster)
+            x2_log("cpu: %d fast core(s) for the guest and renderer threads (capacity cluster, top %ld MHz), %d for "
+                   "workers",
+                   n, top / 1000, ncpu - n);
+        else if (n)
+            x2_log("cpu: %d fast core(s) at %ld MHz for the guest and renderer threads, %d for workers", n, top / 1000,
+                   ncpu - n);
         nbig = n;
     }
     pthread_mutex_unlock(&lock);
