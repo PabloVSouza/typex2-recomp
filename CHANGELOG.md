@@ -25,6 +25,12 @@ games are recompiled on your computer from your own files.
   only frame limiter, avoiding audio-sync stalls on slow handhelds when `audio_sync` is off.
   A long frame resets the deadline instead of catching up.
 
+- **Read-only asset cache in RAM** (`X2_FILECACHE_MB=<mb>`, off by default; 0 disables): small resource
+  files read in full — in one read or a sequential run of reads — are served from memory on
+  later opens, so repeated stage and character loads do not read the card again. Read-only files
+  also get `POSIX_FADV_WILLNEED` readahead when opened on Linux and Android; a writable open,
+  delete or move drops the cached copy, and hits check the file's size and mtime.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
