@@ -31,6 +31,10 @@ games are recompiled on your computer from your own files.
   also get `POSIX_FADV_WILLNEED` readahead when opened on Linux and Android; a writable open,
   delete or move drops the cached copy, and hits check the file's size and mtime.
 
+- **Linux ARM GLES builds** (`-DX2_GLES=ON`): the libretro core can be built
+  against GLES 3 headers without desktop OpenGL, with the GL entry points left
+  for RetroArch's GLES library (for handhelds such as the RG35XX-H / H700).
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
