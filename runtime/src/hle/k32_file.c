@@ -188,13 +188,190 @@ static void mkdirs_for(const char *path) {
 }
 
 /* ---- file objects -------------------------------------------------------- */
+typedef struct FileCacheEntry FileCacheEntry;
 typedef struct {
     int fd;
     char path[1024];
+    bool writable, cache_checked;
+    u64 seq_next, seq_total; /* contiguous read span from offset 0, for chunked first passes */
+    bool seq_broken;
+    FileCacheEntry *cached;
 } File;
+
+/* Read-only whole-file cache for guest resource loads (stage backgrounds, character/effect
+ * packages). The game reopens some of these several times; a repeat served from RAM avoids
+ * another SD read. A file is cached once a read (or a sequential run of reads) covers it, so
+ * small header probes never pull a large file in. Bounded by X2_FILECACHE_MB (default 64 MB). */
+struct FileCacheEntry {
+    char *path;
+    u8 *data;
+    size_t size;
+    unsigned refs;
+    bool stale;
+    FileCacheEntry *prev, *next;
+};
+static pthread_mutex_t fc_lock = PTHREAD_MUTEX_INITIALIZER;
+static FileCacheEntry *fc_head, *fc_tail;
+static size_t fc_used;
+static size_t fc_cap = (size_t)-1;
+
+static size_t file_cache_cap(void) {
+    if (fc_cap == (size_t)-1) {
+        size_t mb = 64;
+        const char *e = getenv("X2_FILECACHE_MB");
+        if (e) mb = (size_t)strtoul(e, NULL, 10);
+        fc_cap = mb * 1024u * 1024u;
+    }
+    return fc_cap;
+}
+static void file_cache_unlink(FileCacheEntry *e) {
+    if (e->prev)
+        e->prev->next = e->next;
+    else
+        fc_head = e->next;
+    if (e->next)
+        e->next->prev = e->prev;
+    else
+        fc_tail = e->prev;
+    e->prev = e->next = NULL;
+}
+static void file_cache_touch(FileCacheEntry *e) {
+    if (fc_tail == e) return;
+    file_cache_unlink(e);
+    e->prev = fc_tail;
+    if (fc_tail)
+        fc_tail->next = e;
+    else
+        fc_head = e;
+    fc_tail = e;
+}
+static void file_cache_release(FileCacheEntry *e) {
+    if (!e) return;
+    pthread_mutex_lock(&fc_lock);
+    if (e->refs) e->refs--;
+    if (!e->refs && e->stale) {
+        free(e->data);
+        free(e->path);
+        free(e);
+    }
+    pthread_mutex_unlock(&fc_lock);
+}
+/* A writable open may change the file: remove any cached copy. Readers that already hold
+ * the old entry keep using it until they close; later opens read the new contents. */
+static void file_cache_drop(const char *path) {
+    pthread_mutex_lock(&fc_lock);
+    for (FileCacheEntry *e = fc_head; e; e = e->next)
+        if (!strcmp(e->path, path)) {
+            file_cache_unlink(e);
+            fc_used -= e->size;
+            e->stale = true;
+            if (!e->refs) {
+                free(e->data);
+                free(e->path);
+                free(e);
+            }
+            break;
+        }
+    pthread_mutex_unlock(&fc_lock);
+}
+static void file_cache_evict_one(void) {
+    for (FileCacheEntry *e = fc_head; e; e = e->next) {
+        if (e->refs) continue;
+        file_cache_unlink(e);
+        fc_used -= e->size;
+        free(e->data);
+        free(e->path);
+        free(e);
+        return;
+    }
+}
+/* Returns a referenced entry, or NULL when the file is not cached and this read is not a
+ * whole-file read. `size` is taken from fstat by the caller. `force` is set once a
+ * sequential pass over the whole file has been seen (even if split into small reads). */
+static FileCacheEntry *file_cache_get(File *f, int fd, off_t at, u32 n, u64 size, bool force) {
+    size_t cap = file_cache_cap();
+    if (!cap || f->writable) return NULL;
+    if (f->cache_checked && !f->cached) return NULL;
+    pthread_mutex_lock(&fc_lock);
+    for (FileCacheEntry *e = fc_head; e; e = e->next)
+        if (!strcmp(e->path, f->path)) {
+            e->refs++;
+            file_cache_touch(e);
+            pthread_mutex_unlock(&fc_lock);
+            return e;
+        }
+    pthread_mutex_unlock(&fc_lock);
+    /* Seed on a whole-file read, or when sequential reads have covered the whole file:
+     * no speculative extra I/O for header-only probes. */
+    if (size < 8192 || size > 16u * 1024u * 1024u || size > cap) {
+        f->cache_checked = true;
+        return NULL;
+    }
+    bool whole = at == 0 && (u64)n + 0x1000u >= size;
+    if (!whole && !force) return NULL;
+    FileCacheEntry *ne = calloc(1, sizeof *ne);
+    if (!ne) {
+        f->cache_checked = true;
+        return NULL;
+    }
+    ne->path = strdup(f->path);
+    ne->size = (size_t)size;
+    ne->data = malloc(ne->size);
+    if (!ne->path || !ne->data) {
+        free(ne->path);
+        free(ne->data);
+        free(ne);
+        f->cache_checked = true;
+        return NULL;
+    }
+    size_t got = 0;
+    while (got < ne->size) {
+        ssize_t r = pread(fd, ne->data + got, ne->size - got, (off_t)got);
+        if (r < 0 && errno == EINTR) continue;
+        if (r <= 0) break;
+        got += (size_t)r;
+    }
+    if (got != ne->size) {
+        free(ne->path);
+        free(ne->data);
+        free(ne);
+        f->cache_checked = true;
+        return NULL;
+    }
+    pthread_mutex_lock(&fc_lock);
+    for (FileCacheEntry *e = fc_head; e; e = e->next)
+        if (!strcmp(e->path, f->path)) {
+            e->refs++;
+            file_cache_touch(e);
+            pthread_mutex_unlock(&fc_lock);
+            free(ne->data);
+            free(ne->path);
+            free(ne);
+            return e;
+        }
+    ne->prev = fc_tail;
+    if (fc_tail)
+        fc_tail->next = ne;
+    else
+        fc_head = ne;
+    fc_tail = ne;
+    fc_used += ne->size;
+    while (fc_used > cap) {
+        size_t before = fc_used;
+        file_cache_evict_one();
+        if (fc_used == before) break; /* every live entry is in use */
+    }
+    ne->refs++;
+    pthread_mutex_unlock(&fc_lock);
+    if (x2_log_level >= 2)
+        x2_log("filecache: +%zu KB %s (used %zu KB, cap %zu KB)", ne->size / 1024, f->path, fc_used / 1024,
+               cap / 1024);
+    return ne;
+}
 
 static void close_file(X2Handle *h) {
     File *f = h->obj;
+    file_cache_release(f->cached);
     if (f->fd >= 0) close(f->fd);
     free(f);
 }
@@ -214,9 +391,12 @@ void x2_file_ss_info(X2Handle *h, X2SsFile *out) {
 bool x2_file_ss_open(X2Handle *h, const X2SsFile *s) {
     int fd = open(s->path, s->flags & (O_RDONLY | O_WRONLY | O_RDWR | O_APPEND));
     if (fd < 0) return false;
+    bool writable = (s->flags & O_ACCMODE) != O_RDONLY;
+    if (writable) file_cache_drop(s->path);
     lseek(fd, (off_t)s->offset, SEEK_SET);
     File *f = calloc(1, sizeof *f);
     f->fd = fd;
+    f->writable = writable;
     snprintf(f->path, sizeof f->path, "%s", s->path);
     *h = (X2Handle){H_FILE, f, close_file};
     return true;
@@ -290,12 +470,20 @@ static u32 create_file(const char *name, u32 acc, u32 disp) {
         if (x2_log_level >= 1 && errno == ENOENT) X2_TRACE("  not found");
         return INVALID_HANDLE;
     }
+    if (wr) file_cache_drop(hp);
     struct stat st;
     if (fstat(fd, &st) == 0 && S_ISDIR(st.st_mode) && !(acc & 0x40000000u)) {
         /* directory handles (FILE_FLAG_BACKUP_SEMANTICS) */
     }
+#ifdef POSIX_FADV_WILLNEED
+    /* Start pulling a small read-only asset into the page cache now, overlapping the
+     * game's setup work before it reads the bytes. Large archives are left alone. */
+    if (!wr && fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_size >= 32768 && st.st_size <= 16 * 1024 * 1024)
+        posix_fadvise(fd, 0, 0, POSIX_FADV_WILLNEED);
+#endif
     File *f = calloc(1, sizeof *f);
     f->fd = fd;
+    f->writable = wr;
     snprintf(f->path, sizeof f->path, "%s", hp);
     x2_set_last_error((disp == 2 || disp == 4) && existed ? ERROR_ALREADY_EXISTS : 0);
     return x2_handle_new(H_FILE, f, close_file);
@@ -382,6 +570,38 @@ static void ReadFile(X2Cpu *c) {
     int fd = fd_of(h);
     if (fd < 0) { x2_set_last_error(ERROR_INVALID_HANDLE); RET(0); return; }
     off_t at = ov ? (off_t)(((u64)RD32(ov + 12) << 32) | RD32(ov + 8)) : lseek(fd, 0, SEEK_CUR);
+    X2Handle *fh = x2_handle_get(h, H_FILE);
+    File *fo = fh ? fh->obj : NULL;
+    if (fo) {
+        struct stat cst;
+        if (!fo->cached && !fo->writable && !fo->cache_checked && fstat(fd, &cst) == 0 && S_ISREG(cst.st_mode)) {
+            if (at == 0) {
+                fo->seq_next = 0;
+                fo->seq_total = 0;
+                fo->seq_broken = false;
+            }
+            if (!ov && !fo->seq_broken && (u64)at == fo->seq_next) {
+                fo->seq_total += n;
+                fo->seq_next = (u64)at + n;
+            } else {
+                fo->seq_broken = true;
+            }
+            bool covered = !fo->seq_broken && fo->seq_total + 0x1000u >= (u64)cst.st_size;
+            fo->cached = file_cache_get(fo, fd, at, n, (u64)cst.st_size, covered);
+        }
+        if (fo->cached) {
+            FileCacheEntry *ce = fo->cached;
+            size_t off = at > 0 ? (size_t)at : 0;
+            size_t avail = off < ce->size ? ce->size - off : 0;
+            u32 take = n < avail ? n : (u32)avail;
+            if (take) memcpy(X2P(buf), ce->data + off, take);
+            if (!ov) lseek(fd, at + (off_t)take, SEEK_SET);
+            if (pread_) WR32(pread_, take);
+            if (ov) complete_overlapped(ov, take);
+            RET(1);
+            return;
+        }
+    }
     static int trace_reads = -1;
     if (trace_reads < 0) trace_reads = getenv("X2_TRACE_READS") != NULL;
     if (trace_reads) x2_log("read fd %d @%llx len %x%s (thread %u)", fd, (unsigned long long)at, n, ov ? " overlapped" : "", x2_self->id);
