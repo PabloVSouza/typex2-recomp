@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Read-only asset cache in RAM** (`X2_FILECACHE_MB`, default 64 MB; 0 disables): small resource
+  files read in full — in one read or a sequential run of reads — are served from memory on
+  later opens, so repeated stage and character loads do not read the card again. Read-only files
+  also get `POSIX_FADV_WILLNEED` readahead when opened on Linux and Android; a writable open
+  drops the cached copy.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
