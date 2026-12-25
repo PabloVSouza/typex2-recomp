@@ -7,6 +7,14 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Optional wider CPU affinity on big.LITTLE Linux/Android handhelds** (`X2_BIG_CORES=cluster`,
+  off by default): guest, renderer and replay threads may use every core in the performance
+  cluster instead of only the highest-clocked cores, so a prime core plus several performance
+  cores no longer forces them all onto the prime core. Falls back to the previous selection when
+  `cpu_capacity` is missing or uniform.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
