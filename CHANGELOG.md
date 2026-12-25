@@ -14,6 +14,11 @@ games are recompiled on your computer from your own files.
   browser fetch this system's file (the macOS `.dmg`, the Windows installer or portable zip,
   the Linux AppImage or `.deb`, the Android APK), instead of only opening the release page.
 
+- **Optional libretro frame pacer** (`X2_PACE_HZ=<hz>`, off by default): the core can keep
+  `retro_run` at a fixed rate itself instead of relying on RetroArch's audio callback as the
+  only frame limiter, avoiding audio-sync stalls on slow handhelds when `audio_sync` is off.
+  A long frame resets the deadline instead of catching up.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
