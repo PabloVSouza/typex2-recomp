@@ -27,6 +27,10 @@ bool gfx_gl_texture_is_depth(GfxId id);
 GLuint gfx_gl_buffer(GfxId id);
 const u8 *gfx_gl_buffer_shadow(GfxId id, u32 *size);
 
+/* GL state cache: the state the last draw left in the context (reset per frame) */
+static GLuint cur_prog;
+static bool cur_prog_valid;
+
 /* ---- shaders -------------------------------------------------------------------- */
 typedef struct {
     GLuint sh;
@@ -149,6 +153,9 @@ typedef struct Prog {
     GLint vs_c, ps_c, vs_i, ps_i, vs_b, ps_b, vp_fix, bgra, alpha_func, alpha_ref;
     GLsizei vs_count, ps_count; /* float constants the shaders read (uploaded per draw) */
     u32 const_version;
+    u32 uni_set; /* cached dynamic uniforms: 1 vp_fix, 2 alpha_func, 4 alpha_ref, 8 bgra */
+    float vp_fx, vp_fy, alpha_ref_v;
+    GLint alpha_func_v, bgra_v;
     struct Prog *next;
 } Prog;
 #define PROG_BUCKETS 1024
@@ -301,6 +308,8 @@ static Prog *get_program(Shader *vs, Shader *ps, u32 var) {
         GLint l = glGetUniformLocation(pr, n);
         if (l >= 0) glUniform1i(l, i);
     }
+    cur_prog = pr;
+    cur_prog_valid = true;
     return p;
 }
 
@@ -443,6 +452,8 @@ typedef struct {
 } SamplerEntry;
 static SamplerEntry samplers[512];
 static u32 nsamplers;
+/* direct-mapped front for the linear list: a draw samples up to 4 units, 900 draws a frame */
+static SamplerEntry samp_cache[256];
 
 /* cmp: a shadow map's compare sampler (D3D9 on NVIDIA: the reference passes when <= the
  * stored depth, filtered as the hardware's PCF), as on Metal and Vulkan */
@@ -451,8 +462,13 @@ static GLuint get_sampler(const u32 *ss, bool cmp) {
     u32 key = (ss[1] & 7) | (ss[2] & 7) << 3 | (ss[3] & 7) << 6 | (mag & 3) << 9 | (min & 3) << 11 | (mip & 3) << 13 |
               (u32)cmp << 15;
     u32 border = ss[4]; /* D3DCOLOR ARGB */
+    u32 h = ((key * 2654435761u) ^ (border * 2246822519u)) >> 24;
+    if (samp_cache[h].s && samp_cache[h].key == key && samp_cache[h].border == border) return samp_cache[h].s;
     for (u32 i = 0; i < nsamplers; i++)
-        if (samplers[i].key == key && samplers[i].border == border) return samplers[i].s;
+        if (samplers[i].key == key && samplers[i].border == border) {
+            samp_cache[h] = samplers[i];
+            return samplers[i].s;
+        }
     GLuint s;
     glGenSamplers(1, &s);
     glSamplerParameteri(s, GL_TEXTURE_WRAP_S, (GLint)address(ss[1]));
@@ -478,10 +494,58 @@ static GLuint get_sampler(const u32 *ss, bool cmp) {
     else mf = min >= 2 ? GL_LINEAR_MIPMAP_LINEAR : GL_NEAREST_MIPMAP_LINEAR;
     glSamplerParameteri(s, GL_TEXTURE_MIN_FILTER, mf);
     if (nsamplers < 512) samplers[nsamplers++] = (SamplerEntry){key, border, s};
+    samp_cache[h] = (SamplerEntry){key, border, s};
     return s;
 }
 
 static GLuint vao, scratch_vbo, scratch_ibo, black_tex;
+/* ---- GL state cache -------------------------------------------------------------
+ * A draw commands ~25 GL functions whose state often already matches, and each call
+ * costs a few microseconds of CPU in Mali's GL driver (KOF '98 UM FE's fight draws
+ * ~900 times a frame). The cache remembers what the context holds; state changed
+ * outside the draw path either invalidates the affected parts or is noted as it
+ * happens. Reset per frame in gfx_gl_draw_frame_begin(). */
+static int cur_active;       /* texture unit the context has active; 0 outside draws */
+static bool tex_units_clean; /* units 0-15 unbound 2D (gfx_gl_unbind_textures ran) */
+static GLuint cur_array_buf;
+static bool cur_array_buf_valid;
+static GLuint cur_ebo; /* element binding of our VAO */
+static bool cur_ebo_valid;
+static bool cur_vao_ours;
+static u32 attrib_enabled;   /* locations enabled in our VAO */
+static u32 attrib_generic;   /* locations given the default generic value */
+static u32 attrib_ptr_valid; /* locations whose AttrCache matches the VAO */
+typedef struct {
+    GLuint buf;
+    GLint size;
+    GLenum type;
+    GLboolean norm;
+    GLint stride;
+    uintptr_t off;
+} AttrCache;
+static AttrCache attrib_cache[16];
+
+static void bind_array_buffer(GLuint b) {
+    if (!cur_array_buf_valid || cur_array_buf != b) {
+        glBindBuffer(GL_ARRAY_BUFFER, b);
+        cur_array_buf = b;
+        cur_array_buf_valid = true;
+    }
+}
+static void bind_element_buffer(GLuint b) {
+    if (!cur_ebo_valid || cur_ebo != b) {
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, b);
+        cur_ebo = b;
+        cur_ebo_valid = true;
+    }
+}
+static void use_unit(int i) {
+    if (cur_active != i) {
+        glActiveTexture(GL_TEXTURE0 + (GLenum)i);
+        cur_active = i;
+    }
+}
+
 /* ---- streaming ring for dynamic buffers ------------------------------------
  * Draws that read a dynamic buffer (gfx_gl.c: rewritten more than once) copy
  * the vertex/index range they use from the buffer's shadow into a ring that is
@@ -493,11 +557,15 @@ static u32 ring_put(int r, const void *data, u32 len, u32 align) {
     GLenum tgt = r ? GL_ELEMENT_ARRAY_BUFFER : GL_ARRAY_BUFFER;
     if (!ring_buf[r]) {
         glGenBuffers(1, &ring_buf[r]);
-        glBindBuffer(tgt, ring_buf[r]);
+        if (r)
+            bind_element_buffer(ring_buf[r]);
+        else
+            bind_array_buffer(ring_buf[r]);
         glBufferData(tgt, RING_SIZE, NULL, GL_STREAM_DRAW);
-    } else {
-        glBindBuffer(tgt, ring_buf[r]);
-    }
+    } else if (r)
+        bind_element_buffer(ring_buf[r]);
+    else
+        bind_array_buffer(ring_buf[r]);
     if (!len || len > RING_SIZE) return ~0u;
     u32 pos = (ring_pos[r] + align - 1) / align * align;
     if (pos + len > RING_SIZE) { /* orphan: fresh storage, no wait for queued draws */
@@ -513,15 +581,23 @@ static u32 ring_put(int r, const void *data, u32 len, u32 align) {
 }
 
 /* texture bound on each unit by draws (other code resets it via gfx_gl_unbind_textures) */
-static GLuint unit_tex[16];
+static GLuint unit_tex[16];  /* GL_TEXTURE_2D binding */
+static GLuint unit_cube[16]; /* GL_TEXTURE_CUBE_MAP binding */
+static u8 unit_cube_valid[16];
+static GLuint unit_samp[16]; /* sampler object bound to the unit */
+static u8 unit_samp_valid[16];
 /* unbind every unit: call after code outside the draw path binds textures */
 void gfx_gl_unbind_textures(void) {
     for (int i = 0; i < 16; i++) {
         glActiveTexture(GL_TEXTURE0 + (GLenum)i);
         glBindTexture(GL_TEXTURE_2D, 0);
         unit_tex[i] = 0;
+        unit_cube_valid[i] = 0;
+        unit_samp_valid[i] = 0;
     }
     glActiveTexture(GL_TEXTURE0);
+    cur_active = 0;
+    tex_units_clean = true;
 }
 static bool draw_inited;
 
@@ -534,7 +610,79 @@ static void draw_init(void) {
     glBindTexture(GL_TEXTURE_2D, black_tex);
     u32 px = 0; /* transparent black: BlazBlue CT uses an empty sampler's alpha 0 to skip a stage overlay */
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, &px);
+    /* fresh VAO: nothing enabled, no cached buffer bindings; the bind above touched unit 0 */
+    attrib_enabled = 0;
+    attrib_generic = 0;
+    attrib_ptr_valid = 0;
+    cur_vao_ours = false;
+    cur_ebo_valid = false;
+    unit_tex[0] = black_tex;
 }
+
+/* state changes made by gfx_gl.c's replay commands (they run between draws) */
+void gfx_gl_draw_note_tex(GLenum target, GLuint tex) {
+    if (target == GL_TEXTURE_2D)
+        unit_tex[cur_active] = tex;
+    else if (target == GL_TEXTURE_CUBE_MAP) {
+        unit_cube[cur_active] = tex;
+        unit_cube_valid[cur_active] = 1;
+    }
+}
+void gfx_gl_draw_tex_deleted(GLuint tex) {
+    for (int i = 0; i < 16; i++) {
+        if (tex && unit_tex[i] == tex) unit_tex[i] = 0;
+        if (tex && unit_cube_valid[i] && unit_cube[i] == tex) {
+            unit_cube[i] = 0;
+            unit_cube_valid[i] = 1;
+        }
+    }
+}
+void gfx_gl_draw_buffers_dirty(void) {
+    cur_array_buf_valid = false;
+    cur_ebo_valid = false;
+    attrib_ptr_valid = 0; /* a deleted buffer resets attrib bindings in the VAO */
+}
+
+/* cached pieces of the render state apply_state() programs into GL */
+enum {
+    RS_VIEWPORT = 1u << 0,
+    RS_DEPTHRANGE = 1u << 1,
+    RS_SCISSOR = 1u << 2,
+    RS_DEPTHTEST = 1u << 3,
+    RS_DEPTHFUNC = 1u << 4,
+    RS_DEPTHMASK = 1u << 5,
+    RS_CULL = 1u << 6,
+    RS_BLEND = 1u << 7,
+    RS_BLEND_FUNC = 1u << 8,
+    RS_BLEND_FUNC_SEP = 1u << 9,
+    RS_BLEND_EQ = 1u << 10,
+    RS_BLEND_EQ_SEP = 1u << 11,
+    RS_BLEND_COLOR = 1u << 12,
+    RS_COLMASK = 1u << 13,
+    RS_STENCIL = 1u << 14,
+    RS_STENCIL_FUNC = 1u << 15,
+    RS_STENCIL_OP = 1u << 16,
+    RS_STENCIL_MASK = 1u << 17,
+};
+static u32 rs_have;
+static GLint c_vx, c_vy;
+static GLsizei c_vw, c_vh;
+static float c_zmin, c_zmax;
+static GLboolean c_sc_on;
+static GLint c_sx, c_sy;
+static GLsizei c_sw, c_sh;
+static GLboolean c_zt, c_zm;
+static GLenum c_zf;
+static GLboolean c_cull;
+static GLenum c_cull_face;
+static GLboolean c_bl;
+static GLenum c_bs, c_bd, c_bas, c_bad, c_be, c_bae;
+static float c_bc[4];
+static GLboolean c_cm[4];
+static GLboolean c_st;
+static GLenum c_sf, c_so1, c_so2, c_so3;
+static GLint c_sr;
+static GLuint c_sm, c_swmask;
 
 static void apply_state(const GfxState *st) {
     const u32 *rs = st->rs;
@@ -542,54 +690,230 @@ static void apply_state(const GfxState *st) {
      * X2_SCENE_SCALE): scale in 1/256 */
     const u32 tsc = gfx_gl_target_scale(st);
     const float s = (float)tsc / GFX_SCALE_ONE;
-    glViewport((GLint)(st->vp.x * s), (GLint)(st->vp.y * s), (GLsizei)(st->vp.w * s), (GLsizei)(st->vp.h * s));
-    glDepthRangef(st->vp.minz, st->vp.maxz);
-    if (rs[174]) {
-        glEnable(GL_SCISSOR_TEST);
-        GLint x0 = (GLint)gfx_scale_px(st->scissor[0], tsc), y0 = (GLint)gfx_scale_px(st->scissor[1], tsc);
-        glScissor(x0, y0, (GLint)gfx_scale_px(st->scissor[2], tsc) - x0, (GLint)gfx_scale_px(st->scissor[3], tsc) - y0);
-    } else {
-        glDisable(GL_SCISSOR_TEST);
+    GLint vx = (GLint)(st->vp.x * s), vy = (GLint)(st->vp.y * s);
+    GLsizei vw = (GLsizei)(st->vp.w * s), vh = (GLsizei)(st->vp.h * s);
+    if (!(rs_have & RS_VIEWPORT) || vx != c_vx || vy != c_vy || vw != c_vw || vh != c_vh) {
+        glViewport(vx, vy, vw, vh);
+        c_vx = vx;
+        c_vy = vy;
+        c_vw = vw;
+        c_vh = vh;
+        rs_have |= RS_VIEWPORT;
+    }
+    if (!(rs_have & RS_DEPTHRANGE) || st->vp.minz != c_zmin || st->vp.maxz != c_zmax) {
+        glDepthRangef(st->vp.minz, st->vp.maxz);
+        c_zmin = st->vp.minz;
+        c_zmax = st->vp.maxz;
+        rs_have |= RS_DEPTHRANGE;
+    }
+    {
+        GLboolean on = rs[174] != 0;
+        GLint sx = 0, sy = 0;
+        GLsizei sw = 0, sh = 0;
+        if (on) {
+            GLint x0 = (GLint)gfx_scale_px(st->scissor[0], tsc), y0 = (GLint)gfx_scale_px(st->scissor[1], tsc);
+            GLint x1 = (GLint)gfx_scale_px(st->scissor[2], tsc), y1 = (GLint)gfx_scale_px(st->scissor[3], tsc);
+            sx = x0;
+            sy = y0;
+            sw = x1 - x0;
+            sh = y1 - y0;
+        }
+        if (!(rs_have & RS_SCISSOR) || on != c_sc_on ||
+            (on && (sx != c_sx || sy != c_sy || sw != c_sw || sh != c_sh))) {
+            if (on) {
+                glEnable(GL_SCISSOR_TEST);
+                glScissor(sx, sy, sw, sh);
+            } else
+                glDisable(GL_SCISSOR_TEST);
+            c_sc_on = on;
+            c_sx = sx;
+            c_sy = sy;
+            c_sw = sw;
+            c_sh = sh;
+            rs_have |= RS_SCISSOR;
+        }
     }
     /* depth */
-    bool ztest = rs[7] != 0 && st->ds;
-    if (ztest) glEnable(GL_DEPTH_TEST);
-    else glDisable(GL_DEPTH_TEST);
-    glDepthFunc(cmp_func(rs[23]));
-    glDepthMask(rs[14] && st->ds ? GL_TRUE : GL_FALSE);
+    GLboolean zt = rs[7] != 0 && st->ds ? GL_TRUE : GL_FALSE;
+    if (!(rs_have & RS_DEPTHTEST) || zt != c_zt) {
+        if (zt)
+            glEnable(GL_DEPTH_TEST);
+        else
+            glDisable(GL_DEPTH_TEST);
+        c_zt = zt;
+        rs_have |= RS_DEPTHTEST;
+    }
+    GLenum zf = cmp_func(rs[23]);
+    if (!(rs_have & RS_DEPTHFUNC) || zf != c_zf) {
+        glDepthFunc(zf);
+        c_zf = zf;
+        rs_have |= RS_DEPTHFUNC;
+    }
+    GLboolean zm = rs[14] && st->ds ? GL_TRUE : GL_FALSE;
+    if (!(rs_have & RS_DEPTHMASK) || zm != c_zm) {
+        glDepthMask(zm);
+        c_zm = zm;
+        rs_have |= RS_DEPTHMASK;
+    }
     /* cull: D3D's CW/CCW, mirrored by our Y flip */
-    if (rs[22] == 1) glDisable(GL_CULL_FACE);
-    else {
-        glEnable(GL_CULL_FACE);
-        glFrontFace(GL_CCW);
-        glCullFace(rs[22] == 3 ? GL_BACK : GL_FRONT);
+    GLboolean cull = rs[22] != 1 ? GL_TRUE : GL_FALSE;
+    if (!(rs_have & RS_CULL) || cull != c_cull) {
+        if (cull) {
+            glEnable(GL_CULL_FACE);
+            glFrontFace(GL_CCW);
+            c_cull_face = rs[22] == 3 ? GL_BACK : GL_FRONT;
+            glCullFace(c_cull_face);
+        } else
+            glDisable(GL_CULL_FACE);
+        c_cull = cull;
+        rs_have |= RS_CULL;
+    } else if (cull) {
+        GLenum cf = rs[22] == 3 ? GL_BACK : GL_FRONT;
+        if (cf != c_cull_face) {
+            glCullFace(cf);
+            c_cull_face = cf;
+        }
     }
     /* blend */
-    if (rs[27]) {
-        glEnable(GL_BLEND);
-        if (rs[206]) {
-            glBlendFuncSeparate(blend_factor(rs[19]), blend_factor(rs[20]), blend_factor(rs[207]), blend_factor(rs[208]));
-            glBlendEquationSeparate(blend_op(rs[171]), blend_op(rs[209]));
+    GLboolean bl = rs[27] != 0 ? GL_TRUE : GL_FALSE;
+    if (!(rs_have & RS_BLEND) || bl != c_bl) {
+        if (bl)
+            glEnable(GL_BLEND);
+        else
+            glDisable(GL_BLEND);
+        c_bl = bl;
+        rs_have |= RS_BLEND;
+    }
+    if (bl) {
+        bool sep = rs[206] != 0;
+        GLenum fs = blend_factor(rs[19]), fd = blend_factor(rs[20]);
+        if (sep) {
+            GLenum bs = blend_factor(rs[207]), bd = blend_factor(rs[208]);
+            if (!(rs_have & RS_BLEND_FUNC_SEP) || fs != c_bs || fd != c_bd || bs != c_bas || bd != c_bad) {
+                glBlendFuncSeparate(fs, fd, bs, bd);
+                c_bs = fs;
+                c_bd = fd;
+                c_bas = bs;
+                c_bad = bd;
+                rs_have |= RS_BLEND_FUNC_SEP;
+                rs_have &= ~RS_BLEND_FUNC;
+            }
+            GLenum e1 = blend_op(rs[171]), e2 = blend_op(rs[209]);
+            if (!(rs_have & RS_BLEND_EQ_SEP) || e1 != c_be || e2 != c_bae) {
+                glBlendEquationSeparate(e1, e2);
+                c_be = e1;
+                c_bae = e2;
+                rs_have |= RS_BLEND_EQ_SEP;
+                rs_have &= ~RS_BLEND_EQ;
+            }
         } else {
-            glBlendFunc(blend_factor(rs[19]), blend_factor(rs[20]));
-            glBlendEquation(blend_op(rs[171]));
+            if (!(rs_have & RS_BLEND_FUNC) || fs != c_bs || fd != c_bd) {
+                glBlendFunc(fs, fd);
+                c_bs = fs;
+                c_bd = fd;
+                rs_have |= RS_BLEND_FUNC;
+                rs_have &= ~RS_BLEND_FUNC_SEP;
+            }
+            GLenum e1 = blend_op(rs[171]);
+            if (!(rs_have & RS_BLEND_EQ) || e1 != c_be) {
+                glBlendEquation(e1);
+                c_be = e1;
+                rs_have |= RS_BLEND_EQ;
+                rs_have &= ~RS_BLEND_EQ_SEP;
+            }
         }
         u32 bf = rs[193];
-        glBlendColor((bf >> 16 & 0xFF) / 255.f, (bf >> 8 & 0xFF) / 255.f, (bf & 0xFF) / 255.f, (bf >> 24) / 255.f);
-    } else {
-        glDisable(GL_BLEND);
+        float bc0 = (bf >> 16 & 0xFF) / 255.f, bc1 = (bf >> 8 & 0xFF) / 255.f, bc2 = (bf & 0xFF) / 255.f,
+              bc3 = (bf >> 24) / 255.f;
+        if (!(rs_have & RS_BLEND_COLOR) || bc0 != c_bc[0] || bc1 != c_bc[1] || bc2 != c_bc[2] || bc3 != c_bc[3]) {
+            glBlendColor(bc0, bc1, bc2, bc3);
+            c_bc[0] = bc0;
+            c_bc[1] = bc1;
+            c_bc[2] = bc2;
+            c_bc[3] = bc3;
+            rs_have |= RS_BLEND_COLOR;
+        }
     }
     u32 cw = rs[168];
-    glColorMask(cw & 1, (cw >> 1) & 1, (cw >> 2) & 1, (cw >> 3) & 1);
-    /* stencil */
-    if (rs[52]) {
-        glEnable(GL_STENCIL_TEST);
-        glStencilFunc(cmp_func(rs[56]), (GLint)rs[57], rs[58]);
-        glStencilOp(stencil_op(rs[53]), stencil_op(rs[54]), stencil_op(rs[55]));
-        glStencilMask(rs[59]);
-    } else {
-        glDisable(GL_STENCIL_TEST);
+    GLboolean cm0 = cw & 1 ? GL_TRUE : GL_FALSE, cm1 = cw >> 1 & 1 ? GL_TRUE : GL_FALSE,
+              cm2 = cw >> 2 & 1 ? GL_TRUE : GL_FALSE, cm3 = cw >> 3 & 1 ? GL_TRUE : GL_FALSE;
+    if (!(rs_have & RS_COLMASK) || cm0 != c_cm[0] || cm1 != c_cm[1] || cm2 != c_cm[2] || cm3 != c_cm[3]) {
+        glColorMask(cm0, cm1, cm2, cm3);
+        c_cm[0] = cm0;
+        c_cm[1] = cm1;
+        c_cm[2] = cm2;
+        c_cm[3] = cm3;
+        rs_have |= RS_COLMASK;
     }
+    /* stencil */
+    GLboolean stn = rs[52] != 0 ? GL_TRUE : GL_FALSE;
+    if (!(rs_have & RS_STENCIL) || stn != c_st) {
+        if (stn)
+            glEnable(GL_STENCIL_TEST);
+        else
+            glDisable(GL_STENCIL_TEST);
+        c_st = stn;
+        rs_have |= RS_STENCIL;
+    }
+    if (stn) {
+        GLenum sf = cmp_func(rs[56]);
+        GLint sr = (GLint)rs[57];
+        GLuint sm = rs[58];
+        if (!(rs_have & RS_STENCIL_FUNC) || sf != c_sf || sr != c_sr || sm != c_sm) {
+            glStencilFunc(sf, sr, sm);
+            c_sf = sf;
+            c_sr = sr;
+            c_sm = sm;
+            rs_have |= RS_STENCIL_FUNC;
+        }
+        GLenum so1 = stencil_op(rs[53]), so2 = stencil_op(rs[54]), so3 = stencil_op(rs[55]);
+        if (!(rs_have & RS_STENCIL_OP) || so1 != c_so1 || so2 != c_so2 || so3 != c_so3) {
+            glStencilOp(so1, so2, so3);
+            c_so1 = so1;
+            c_so2 = so2;
+            c_so3 = so3;
+            rs_have |= RS_STENCIL_OP;
+        }
+        GLuint sw = rs[59];
+        if (!(rs_have & RS_STENCIL_MASK) || sw != c_swmask) {
+            glStencilMask(sw);
+            c_swmask = sw;
+            rs_have |= RS_STENCIL_MASK;
+        }
+    }
+}
+
+/* called at the start of a replay batch: the frontend or platform blit may have changed any state */
+void gfx_gl_draw_frame_begin(void) {
+    if (!tex_units_clean) gfx_gl_unbind_textures();
+    tex_units_clean = false;
+    cur_prog_valid = false;
+    cur_vao_ours = false;
+    cur_array_buf_valid = false;
+    rs_have = 0;
+}
+
+/* do_clear() changed these directly (masks forced to 1/0xFF, scissor off) */
+void gfx_gl_draw_after_clear(void) { rs_have &= ~(RS_SCISSOR | RS_COLMASK | RS_DEPTHMASK | RS_STENCIL_MASK); }
+
+/* a fresh GL context (reset/release): everything cached is gone */
+void gfx_gl_draw_reset(void) {
+    cur_prog_valid = false;
+    cur_vao_ours = false;
+    cur_array_buf_valid = false;
+    cur_ebo_valid = false;
+    attrib_enabled = 0;
+    attrib_generic = 0;
+    attrib_ptr_valid = 0;
+    memset(unit_tex, 0, sizeof unit_tex);
+    memset(unit_cube, 0, sizeof unit_cube);
+    memset(unit_cube_valid, 0, sizeof unit_cube_valid);
+    memset(unit_samp, 0, sizeof unit_samp);
+    memset(unit_samp_valid, 0, sizeof unit_samp_valid);
+    memset(samp_cache, 0, sizeof samp_cache);
+    rs_have = 0;
+    tex_units_clean = false;
+    cur_active = 0;
 }
 
 static u32 prim_count_to_verts(u32 prim, u32 n) {
@@ -663,7 +987,11 @@ void gfx_gl_draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
     if (!dc) return;
     gfx_gl_bind_target(st);
     apply_state(st);
-    glUseProgram(pg->prog);
+    if (!cur_prog_valid || cur_prog != pg->prog) {
+        glUseProgram(pg->prog);
+        cur_prog = pg->prog;
+        cur_prog_valid = true;
+    }
     if (pg->const_version != const_version) {
         if (pg->vs_c >= 0 && pg->vs_count) glUniform4fv(pg->vs_c, pg->vs_count, &vsc[0][0]); /* only what the shader reads */
         if (pg->ps_c >= 0 && pg->ps_count) glUniform4fv(pg->ps_c, pg->ps_count, &psc[0][0]);
@@ -673,9 +1001,31 @@ void gfx_gl_draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
         if (pg->ps_b >= 0) glUniform1iv(pg->ps_b, 16, psb);
         pg->const_version = const_version;
     }
-    if (pg->vp_fix >= 0) glUniform4f(pg->vp_fix, 1.0f / st->vp.w, -1.0f / st->vp.h, 0, 0); /* D3D9 pixel centers: +0.5 px */ /* D3D9 pixel centers: +0.5 px */
-    if (pg->alpha_func >= 0) glUniform1i(pg->alpha_func, st->rs[15] ? (GLint)st->rs[25] : 0);
-    if (pg->alpha_ref >= 0) glUniform1f(pg->alpha_ref, (float)(st->rs[24] & 0xFF));
+    if (pg->vp_fix >= 0) { /* uniform values live in the program object: cache per program */
+        float fx = 1.0f / st->vp.w, fy = -1.0f / st->vp.h;
+        if (!(pg->uni_set & 1) || pg->vp_fx != fx || pg->vp_fy != fy) {
+            glUniform4f(pg->vp_fix, fx, fy, 0, 0); /* D3D9 pixel centers: +0.5 px */
+            pg->vp_fx = fx;
+            pg->vp_fy = fy;
+            pg->uni_set |= 1;
+        }
+    }
+    if (pg->alpha_func >= 0) {
+        GLint af = st->rs[15] ? (GLint)st->rs[25] : 0;
+        if (!(pg->uni_set & 2) || pg->alpha_func_v != af) {
+            glUniform1i(pg->alpha_func, af);
+            pg->alpha_func_v = af;
+            pg->uni_set |= 2;
+        }
+    }
+    if (pg->alpha_ref >= 0) {
+        float ar = (float)(st->rs[24] & 0xFF);
+        if (!(pg->uni_set & 4) || pg->alpha_ref_v != ar) {
+            glUniform1f(pg->alpha_ref, ar);
+            pg->alpha_ref_v = ar;
+            pg->uni_set |= 4;
+        }
+    }
 
     if (gfx_gl_drawlog) {
         extern void gfx_gl_texture_info(GfxId id, u32 *fmt, u32 *w, u32 *h, u32 *levels);
@@ -711,52 +1061,69 @@ void gfx_gl_draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
      * it with copies on every draw (KOF XII ran at 3 fps). */
     GLuint rt_tex[4];
     for (int i = 0; i < 4; i++) rt_tex[i] = st->rt[i] ? gfx_gl_texture(st->rt[i]) : 0;
-    {
-        /* uploads and texture creation bind on unit 0 outside this function */
-        GLint cur = 0;
-        glActiveTexture(GL_TEXTURE0);
-        glGetIntegerv(GL_TEXTURE_BINDING_2D, &cur);
-        unit_tex[0] = (GLuint)cur;
-    }
     for (int i = 0; i < 16; i++) {
         if (!(ps->info.samplers_used & (1u << i))) {
             GLuint u = unit_tex[i];
             if (u && (u == rt_tex[0] || u == rt_tex[1] || u == rt_tex[2] || u == rt_tex[3])) {
-                glActiveTexture(GL_TEXTURE0 + (GLenum)i);
+                use_unit(i);
                 glBindTexture(GL_TEXTURE_2D, 0);
                 unit_tex[i] = 0;
             }
             continue;
         }
-        glActiveTexture(GL_TEXTURE0 + (GLenum)i);
+        use_unit(i); /* also where a deferred upload lands */
         GLuint t = gfx_gl_texture(st->tex[i]);
         GLenum target = t ? gfx_gl_texture_target(st->tex[i]) : GL_TEXTURE_2D;
-        glBindTexture(target, t ? t : black_tex); /* a cube map binds to its own target */
-        unit_tex[i] = t ? t : black_tex;
-        glBindSampler((GLuint)i, get_sampler(st->samp[i], (var & (u32)VAR_SHADOW0 << i) != 0));
+        GLuint use = t ? t : black_tex;
+        if (target == GL_TEXTURE_CUBE_MAP) {
+            if (!unit_cube_valid[i] || unit_cube[i] != use) {
+                glBindTexture(target, use);
+                unit_cube[i] = use;
+                unit_cube_valid[i] = 1;
+            }
+        } else if (target == GL_TEXTURE_2D) {
+            if (unit_tex[i] != use) {
+                glBindTexture(GL_TEXTURE_2D, use);
+                unit_tex[i] = use;
+            }
+        } else {
+            glBindTexture(target, use);
+        }
+        GLuint s = get_sampler(st->samp[i], (var & (u32)VAR_SHADOW0 << i) != 0);
+        if (!unit_samp_valid[i] || unit_samp[i] != s) {
+            glBindSampler((GLuint)i, s);
+            unit_samp[i] = s;
+            unit_samp_valid[i] = 1;
+        }
     }
-    glActiveTexture(GL_TEXTURE0);
+    use_unit(0);
 
     /* vertex inputs: match VS input semantics to declaration elements */
-    glBindVertexArray(vao);
-    if (up_verts) {
-        u32 nv = indexed ? 0 : prim_count_to_verts(prim, count);
-        if (indexed) { /* bytes recorded = max referenced vertex range; size from caller */
-            nv = 0;
-        }
-        (void)nv;
+    if (!cur_vao_ours) {
+        glBindVertexArray(vao);
+        cur_vao_ours = true;
     }
-    /* streaming: if any vertex stream or the index buffer is dynamic, the draw
-     * reads all its data from the ring. vlo..vhi = vertices the draw touches. */
-    bool stream = false;
-    u32 n_verts = prim_count_to_verts(prim, count);
+    u32 n = prim_count_to_verts(prim, count);
     u32 isz = st->ib_index_size ? st->ib_index_size : 2;
     s64 vlo = 0, vhi = 0;
-    if (!up_verts) {
+    bool stream = false;
+    if (up_verts) {
+        /* recorded inline: respecify the whole scratch buffer so the driver hands out fresh
+         * storage instead of waiting for queued draws; the attribute pointers stay cached */
+        u32 vbytes = up_idx ? (u32)(up_idx - up_verts) : n * up_stride;
+        bind_array_buffer(scratch_vbo);
+        glBufferData(GL_ARRAY_BUFFER, vbytes, up_verts, GL_STREAM_DRAW);
+        if (indexed) {
+            bind_element_buffer(scratch_ibo);
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)((size_t)n * up_isz), up_idx, GL_STREAM_DRAW);
+        }
+    } else {
         extern bool gfx_gl_buffer_dynamic(GfxId id);
         for (u32 k = 0; k < dc->n && !stream; k++) stream = gfx_gl_buffer_dynamic(st->vb[dc->e[k].stream]);
         if (indexed && gfx_gl_buffer_dynamic(st->ib)) stream = true;
     }
+    /* streaming: if any vertex stream or the index buffer is dynamic, the draw
+     * reads all its data from the ring. vlo..vhi = vertices the draw touches. */
     s32 base_vertex = 0;
     u32 ring_ioff = 0;
     s64 stream_off[GFX_MAX_STREAMS];
@@ -764,89 +1131,141 @@ void gfx_gl_draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
         if (indexed) {
             u32 isize;
             const u8 *ish = gfx_gl_buffer_shadow(st->ib, &isize);
-            if (!ish || (u64)(start + n_verts) * isz > isize) return;
+            if (!ish || (u64)(start + n) * isz > isize) return;
             u32 mn = ~0u, mx = 0;
-            for (u32 i = 0; i < n_verts; i++) {
+            for (u32 i = 0; i < n; i++) {
                 u32 v = isz == 4 ? ((const u32 *)ish)[start + i] : ((const u16 *)ish)[start + i];
                 if (v < mn) mn = v;
                 if (v > mx) mx = v;
             }
-            if (!n_verts) return;
+            if (!n) return;
             vlo = (s64)base + mn;
             vhi = (s64)base + mx + 1;
             base_vertex = (s32)(base - vlo); /* index i reads ring vertex (base + i - vlo) */
-            ring_ioff = ring_put(1, ish + (size_t)start * isz, n_verts * isz, isz);
+            ring_ioff = ring_put(1, ish + (size_t)start * isz, n * isz, isz);
             if (ring_ioff == ~0u) return;
         } else {
             vlo = start;
-            vhi = (s64)start + n_verts;
+            vhi = (s64)start + n;
         }
         for (int s = 0; s < GFX_MAX_STREAMS; s++) stream_off[s] = -1;
     }
     u32 bgra_mask = 0;
     for (int loc = 0; loc < 16; loc++) {
-        if (!(vs->info.vs_in_mask & (1u << loc))) { glDisableVertexAttribArray((GLuint)loc); continue; }
+        u32 bit = 1u << loc;
+        if (!(vs->info.vs_in_mask & bit)) {
+            if (attrib_enabled & bit) {
+                glDisableVertexAttribArray((GLuint)loc);
+                attrib_enabled &= ~bit;
+            }
+            continue;
+        }
         int usage = vs->info.vs_in_usage[loc], index = vs->info.vs_in_index[loc];
         const Elem *e = NULL;
         for (u32 k = 0; k < dc->n; k++)
             if (dc->e[k].usage == usage && dc->e[k].index == index) { e = &dc->e[k]; break; }
         GLint size; GLenum type; GLboolean norm; bool bgra;
         if (!e || !attrib_format(e->type, &size, &type, &norm, &bgra)) {
-            glDisableVertexAttribArray((GLuint)loc);
-            glVertexAttrib4f((GLuint)loc, 0, 0, 0, usage == 10 ? 1.0f : 1.0f);
+            if (attrib_enabled & bit) {
+                glDisableVertexAttribArray((GLuint)loc);
+                attrib_enabled &= ~bit;
+            }
+            if (!(attrib_generic & bit)) {
+                glVertexAttrib4f((GLuint)loc, 0, 0, 0, 1.0f);
+                attrib_generic |= bit;
+            }
             continue;
         }
-        if (bgra) bgra_mask |= 1u << loc;
+        if (bgra) bgra_mask |= bit;
         u32 stride;
         uintptr_t off;
+        GLuint abuf;
         if (up_verts) {
-            glBindBuffer(GL_ARRAY_BUFFER, scratch_vbo);
+            abuf = scratch_vbo;
             stride = up_stride;
             off = e->offset;
         } else if (stream) {
             u32 s = e->stream, vsize;
             stride = st->vb_stride[s];
             const u8 *vsh = gfx_gl_buffer_shadow(st->vb[s], &vsize);
-            if (!vsh || vlo < 0) { glDisableVertexAttribArray((GLuint)loc); continue; }
+            if (!vsh || vlo < 0) {
+                if (attrib_enabled & bit) {
+                    glDisableVertexAttribArray((GLuint)loc);
+                    attrib_enabled &= ~bit;
+                }
+                continue;
+            }
             if (stream_off[s] < 0) { /* copy this stream's vertices once per draw */
                 u64 from = st->vb_offset[s] + (u64)vlo * stride, len = (u64)(vhi - vlo) * stride;
-                if (from >= vsize) { glDisableVertexAttribArray((GLuint)loc); continue; }
+                if (from >= vsize) {
+                    if (attrib_enabled & bit) {
+                        glDisableVertexAttribArray((GLuint)loc);
+                        attrib_enabled &= ~bit;
+                    }
+                    continue;
+                }
                 if (from + len > vsize) len = vsize - from;
                 u32 pos = ring_put(0, vsh + from, (u32)len, 16);
-                if (pos == ~0u) { glDisableVertexAttribArray((GLuint)loc); continue; }
+                if (pos == ~0u) {
+                    if (attrib_enabled & bit) {
+                        glDisableVertexAttribArray((GLuint)loc);
+                        attrib_enabled &= ~bit;
+                    }
+                    continue;
+                }
                 stream_off[s] = pos;
             }
-            glBindBuffer(GL_ARRAY_BUFFER, ring_buf[0]);
+            abuf = ring_buf[0];
             off = (uintptr_t)stream_off[s] + e->offset;
         } else {
             GLuint b = gfx_gl_buffer(st->vb[e->stream]);
-            if (!b) { glDisableVertexAttribArray((GLuint)loc); continue; }
-            glBindBuffer(GL_ARRAY_BUFFER, b);
+            if (!b) {
+                if (attrib_enabled & bit) {
+                    glDisableVertexAttribArray((GLuint)loc);
+                    attrib_enabled &= ~bit;
+                }
+                continue;
+            }
+            abuf = b;
             stride = st->vb_stride[e->stream];
             off = st->vb_offset[e->stream] + e->offset + (indexed ? (uintptr_t)((s64)base * stride) : 0);
         }
-        glEnableVertexAttribArray((GLuint)loc);
-        glVertexAttribPointer((GLuint)loc, size, type, norm, (GLsizei)stride, (const void *)off);
+        if (!(attrib_enabled & bit)) {
+            glEnableVertexAttribArray((GLuint)loc);
+            attrib_enabled |= bit;
+        }
+        AttrCache *ac = &attrib_cache[loc];
+        if (!(attrib_ptr_valid & bit) || ac->buf != abuf || ac->size != size || ac->type != type || ac->norm != norm ||
+            ac->stride != (GLint)stride || ac->off != off) {
+            bind_array_buffer(abuf);
+            glVertexAttribPointer((GLuint)loc, size, type, norm, (GLsizei)stride, (const void *)off);
+            ac->buf = abuf;
+            ac->size = size;
+            ac->type = type;
+            ac->norm = norm;
+            ac->stride = (GLint)stride;
+            ac->off = off;
+            attrib_ptr_valid |= bit;
+        }
     }
-    if (pg->bgra >= 0) glUniform1i(pg->bgra, (GLint)bgra_mask);
+    if (pg->bgra >= 0) {
+        GLint bv = (GLint)bgra_mask;
+        if (!(pg->uni_set & 8) || pg->bgra_v != bv) {
+            glUniform1i(pg->bgra, bv);
+            pg->bgra_v = bv;
+            pg->uni_set |= 8;
+        }
+    }
 
     GLenum mode = gl_prim(prim);
-    u32 n = prim_count_to_verts(prim, count);
     if (up_verts) {
-        /* recorded inline: vertex bytes are everything before the index block */
-        glBindBuffer(GL_ARRAY_BUFFER, scratch_vbo);
-        u32 vbytes = up_idx ? (u32)(up_idx - up_verts) : n * up_stride;
-        glBufferData(GL_ARRAY_BUFFER, vbytes, up_verts, GL_STREAM_DRAW);
-        if (up_idx) {
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, scratch_ibo);
-            glBufferData(GL_ELEMENT_ARRAY_BUFFER, n * up_isz, up_idx, GL_STREAM_DRAW);
+        if (indexed)
             glDrawElements(mode, (GLsizei)n, up_isz == 4 ? GL_UNSIGNED_INT : GL_UNSIGNED_SHORT, 0);
-        } else {
+        else
             glDrawArrays(mode, 0, (GLsizei)n);
-        }
     } else if (stream) {
         if (indexed) {
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ring_buf[1]);
+            bind_element_buffer(ring_buf[1]);
             glDrawElementsBaseVertex(mode, (GLsizei)n, isz == 4 ? GL_UNSIGNED_INT : GL_UNSIGNED_SHORT,
                                      (const void *)(uintptr_t)ring_ioff, base_vertex);
         } else {
@@ -855,8 +1274,7 @@ void gfx_gl_draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
     } else if (indexed) {
         GLuint ib = gfx_gl_buffer(st->ib);
         if (!ib) return;
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ib);
-        u32 isz = st->ib_index_size ? st->ib_index_size : 2;
+        bind_element_buffer(ib);
         glDrawElements(mode, (GLsizei)n, isz == 4 ? GL_UNSIGNED_INT : GL_UNSIGNED_SHORT, (const void *)(uintptr_t)(start * isz));
     } else {
         glDrawArrays(mode, (GLint)start, (GLsizei)n);
@@ -976,5 +1394,6 @@ void gfx_gl_draw_release(void) {
     if (scratch_vbo) glDeleteBuffers(1, &scratch_vbo), scratch_vbo = 0;
     if (scratch_ibo) glDeleteBuffers(1, &scratch_ibo), scratch_ibo = 0;
     if (black_tex) glDeleteTextures(1, &black_tex), black_tex = 0;
-    memset(unit_tex, 0, sizeof unit_tex);
+    draw_inited = false;
+    gfx_gl_draw_reset();
 }

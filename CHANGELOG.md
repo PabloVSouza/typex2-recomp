@@ -35,6 +35,11 @@ games are recompiled on your computer from your own files.
   against GLES 3 headers without desktop OpenGL, with the GL entry points left
   for RetroArch's GLES library (for handhelds such as the RG35XX-H / H700).
 
+- **GL / GLES state caching and DrawPrimitiveUP batching:** the OpenGL and OpenGL ES
+  renderers cache unchanged render/texture/VAO state and merge consecutive same-state
+  `DrawPrimitiveUP` draws, cutting driver overhead on draw-heavy games such as KOF '98 UM FE.
+  Output is unchanged; `X2_DRAWUP_BATCH=0` turns the merge off.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
