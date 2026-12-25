@@ -1780,6 +1780,26 @@ audio:;
             min_dt = ~0ull;
         }
     }
+
+    /* X2_PACE_HZ=<hz>: pace retro_run ourselves. For a frontend with audio_sync=false the
+     * audio callback no longer blocks, so without this the game runs as fast as the CPU
+     * allows. Sleep to a fixed deadline; after a long frame reset it instead of catching up. */
+    static int pace_hz = -1;
+    static u64 pace_next;
+    if (pace_hz < 0) {
+        const char *e = getenv("X2_PACE_HZ");
+        pace_hz = e ? atoi(e) : 0;
+    }
+    if (pace_hz > 0) {
+        u64 frame_ns = 1000000000ull / (u64)pace_hz;
+        u64 now = x2_time_ns();
+        if (pace_next && now < pace_next) usleep((useconds_t)((pace_next - now) / 1000));
+        now = x2_time_ns();
+        if (!pace_next || now > pace_next + frame_ns)
+            pace_next = now + frame_ns;
+        else
+            pace_next += frame_ns;
+    }
 }
 
 /* Save states (savestate.c), taken and restored in memory on RetroArch's thread. They load
