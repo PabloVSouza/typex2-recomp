@@ -57,6 +57,13 @@ Vulkan when RetroArch's video driver is `vulkan` (Android, Linux, Windows; it ta
 Vulkan functions from RetroArch and links no Vulkan library, `-DX2_CORE_VULKAN=OFF` leaves
 it out), else with OpenGL; on macOS with OpenGL only.
 
+On a Linux ARM handheld without desktop OpenGL, build the libretro core against
+GLES 3 headers with `-DX2_GLES=ON` and
+`-DX2_GLES_INCLUDE_DIR=<folder containing GLES3/gl32.h and KHR/khrplatform.h>`.
+The core leaves the GL calls for RetroArch's GLES library (the frontend provides
+them); `-DX2_STANDALONE=OFF` and `-DX2_CORE_VULKAN=OFF` skip the SDL and Vulkan
+requirements.
+
 ## Running
 
 ```sh

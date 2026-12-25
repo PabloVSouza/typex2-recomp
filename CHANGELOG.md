@@ -7,6 +7,12 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Linux ARM GLES builds** (`-DX2_GLES=ON`): the libretro core can be built
+  against GLES 3 headers without desktop OpenGL, with the GL entry points left
+  for RetroArch's GLES library (for handhelds such as the RG35XX-H / H700).
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the
