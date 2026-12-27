@@ -33,7 +33,8 @@ export interface JobEvent {
   game?: string; tool?: string; done?: number; total?: number; message?: string; result?: unknown;
 }
 /** A launcher release on GitHub (updates.rs). */
-export interface ReleaseInfo { version: string; tag: string; newer: boolean; notes: string }
+/** download: the release has this system's file (else Download opens the release page). */
+export interface ReleaseInfo { version: string; tag: string; newer: boolean; notes: string; download: boolean }
 /** An Android device adb sees (device.rs); state "device" when usable. */
 export interface Device { serial: string; model: string; state: string }
 export interface DeviceList { adb: boolean; devices: Device[] }

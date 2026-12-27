@@ -398,12 +398,15 @@
     "current": "Du bist auf dem neuesten Stand.",
     "available": "Version {{version}} ist erschienen.",
     "downloadHint": "Lies die Neuerungen und lade sie dann von der Release-Seite herunter.",
+    "downloadReady": "Lade sie jetzt herunter oder lies zuerst die Neuerungen.",
+    "download": "Herunterladen",
     "notes": "Neuerungen",
     "dismiss": "Ausblenden",
     "close": "Schließen",
     "viewRelease": "Release-Seite",
     "noNotes": "Diese Version hat keine Notizen.",
-    "openFailed": "Die Release-Seite konnte nicht geöffnet werden."
+    "openFailed": "Die Release-Seite konnte nicht geöffnet werden.",
+    "downloadFailed": "Der Download konnte nicht gestartet werden."
   },
   "controlsPage": {
     "description": "Richte deinen Controller einmal ein: jedes Spiel folgt diesen Einstellungen, außer du passt es auf seiner Seite an.",

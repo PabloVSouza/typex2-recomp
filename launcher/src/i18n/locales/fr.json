@@ -400,12 +400,15 @@
     "current": "Vous êtes à jour.",
     "available": "La version {{version}} est sortie.",
     "downloadHint": "Lisez les nouveautés, puis téléchargez-la depuis la page de la version.",
+    "downloadReady": "Téléchargez-la maintenant, ou lisez d'abord les nouveautés.",
+    "download": "Télécharger",
     "notes": "Nouveautés",
     "dismiss": "Ignorer",
     "close": "Fermer",
     "viewRelease": "Page de la version",
     "noNotes": "Cette version n'a pas de notes.",
-    "openFailed": "Impossible d'ouvrir la page de la version."
+    "openFailed": "Impossible d'ouvrir la page de la version.",
+    "downloadFailed": "Impossible de lancer le téléchargement."
   },
   "controlsPage": {
     "description": "Réglez votre manette une fois : chaque jeu suit ces réglages, sauf si vous le personnalisez sur sa page.",

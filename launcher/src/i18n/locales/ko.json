@@ -396,12 +396,15 @@
     "current": "최신 버전입니다.",
     "available": "버전 {{version}}이(가) 출시되었습니다.",
     "downloadHint": "새로운 내용을 읽은 뒤 릴리스 페이지에서 다운로드하세요.",
+    "downloadReady": "지금 다운로드하거나 새로운 내용을 먼저 읽어 보세요.",
+    "download": "다운로드",
     "notes": "새로운 내용",
     "dismiss": "숨기기",
     "close": "닫기",
     "viewRelease": "릴리스 페이지",
     "noNotes": "이 릴리스에는 노트가 없습니다.",
-    "openFailed": "릴리스 페이지를 열 수 없습니다."
+    "openFailed": "릴리스 페이지를 열 수 없습니다.",
+    "downloadFailed": "다운로드를 시작할 수 없습니다."
   },
   "controlsPage": {
     "description": "컨트롤러를 한 번 설정하세요. 게임 페이지에서 따로 설정하지 않는 한 모든 게임이 이 설정을 따릅니다.",

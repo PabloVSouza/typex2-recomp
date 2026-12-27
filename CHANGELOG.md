@@ -7,6 +7,13 @@ Versions follow [semantic versioning](https://semver.org); before 1.0 a minor
 version may change how things work. Releases carry this project's code only:
 games are recompiled on your computer from your own files.
 
+## Unreleased
+
+- **Update notices download the new version directly:** when a new release is out, the
+  launcher's banner and its "What's new" window have a **Download** button that has the
+  browser fetch this system's file (the macOS `.dmg`, the Windows installer or portable zip,
+  the Linux AppImage or `.deb`, the Android APK), instead of only opening the release page.
+
 ## 0.10.7 - 2026-12-24
 
 - **Sound no longer stutters in RetroArch when frames come late:** the core sends sound for the

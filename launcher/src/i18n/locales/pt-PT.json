@@ -400,12 +400,15 @@
     "current": "Tem a versão mais recente.",
     "available": "A versão {{version}} saiu.",
     "downloadHint": "Leia as novidades e transfira-a a partir da página da versão.",
+    "downloadReady": "Transfira-a agora ou leia primeiro as novidades.",
+    "download": "Transferir",
     "notes": "Novidades",
     "dismiss": "Ignorar",
     "close": "Fechar",
     "viewRelease": "Página da versão",
     "noNotes": "Esta versão não tem notas.",
-    "openFailed": "Não foi possível abrir a página da versão."
+    "openFailed": "Não foi possível abrir a página da versão.",
+    "downloadFailed": "Não foi possível iniciar a transferência."
   },
   "controlsPage": {
     "description": "Configure o seu comando uma vez: todos os jogos seguem estas definições, exceto se personalizar um na página dele.",

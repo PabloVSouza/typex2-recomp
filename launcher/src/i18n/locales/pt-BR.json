@@ -400,12 +400,15 @@
     "current": "Você está na versão mais recente.",
     "available": "A versão {{version}} saiu.",
     "downloadHint": "Leia as novidades e baixe pela página da versão.",
+    "downloadReady": "Baixe agora ou leia as novidades antes.",
+    "download": "Baixar",
     "notes": "Novidades",
     "dismiss": "Dispensar",
     "close": "Fechar",
     "viewRelease": "Página da versão",
     "noNotes": "Esta versão não tem notas.",
-    "openFailed": "Não foi possível abrir a página da versão."
+    "openFailed": "Não foi possível abrir a página da versão.",
+    "downloadFailed": "Não foi possível iniciar o download."
   },
   "controlsPage": {
     "description": "Configure seu controle uma vez: todo jogo segue estas configurações, a menos que você personalize na página dele.",

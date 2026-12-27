@@ -82,8 +82,8 @@ export async function mockInvoke(cmd: string, args?: Record<string, unknown>): P
   // ?update in the preview: a newer release, with notes that must not render HTML or images
   if (cmd === "check_release")
     return new URLSearchParams(window.location.search).has("update")
-      ? { version: "0.2.0", tag: "v0.2.0", newer: true, notes: "## What's new\n\n- Switch games in RetroArch without restarting it.\n- **Linux** reports welcome.\n\n<script>window.untrusted = true</script>\n![remote](https://example.com/x.png)" }
-      : { version: "0.1.0", tag: "v0.1.0", newer: false, notes: "" };
+      ? { version: "0.2.0", tag: "v0.2.0", newer: true, download: true, notes: "## What's new\n\n- Switch games in RetroArch without restarting it.\n- **Linux** reports welcome.\n\n<script>window.untrusted = true</script>\n![remote](https://example.com/x.png)" }
+      : { version: "0.1.0", tag: "v0.1.0", newer: false, download: false, notes: "" };
   if (cmd === "save_game_settings") {
     const g = state.games.find((x) => x.id === args?.id);
     if (g) g.settings = args?.settings as GameSettings;

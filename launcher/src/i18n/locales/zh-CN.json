@@ -396,12 +396,15 @@
     "current": "已是最新版本。",
     "available": "版本 {{version}} 已发布。",
     "downloadHint": "先阅读更新内容，再从发布页面下载。",
+    "downloadReady": "立即下载，或先阅读更新内容。",
+    "download": "下载",
     "notes": "更新内容",
     "dismiss": "忽略",
     "close": "关闭",
     "viewRelease": "发布页面",
     "noNotes": "此版本没有说明。",
-    "openFailed": "无法打开发布页面。"
+    "openFailed": "无法打开发布页面。",
+    "downloadFailed": "无法开始下载。"
   },
   "controlsPage": {
     "description": "只需设置一次控制器：除非在游戏页面单独设置，所有游戏都跟随这些设置。",

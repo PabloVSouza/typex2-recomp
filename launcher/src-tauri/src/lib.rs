@@ -660,6 +660,7 @@ pub fn run() {
             send_export,
             updates::check_release,
             updates::open_release,
+            updates::download_release,
             allow_all_files
         ])
         .on_window_event(|window, event| {

@@ -28,6 +28,11 @@ fn app_home() -> Option<PathBuf> {
     std::env::current_exe().ok()?.parent().map(Path::to_path_buf)
 }
 
+/// Whether this copy is portable (a `portable.txt` beside the app): updates offer the portable zip.
+pub fn is_portable() -> bool {
+    app_home().is_some_and(|h| h.join(PORTABLE).is_file())
+}
+
 fn pointed(default: &Path) -> Option<PathBuf> {
     let text = fs::read_to_string(default.join(POINTER)).ok()?;
     let dir = PathBuf::from(text.trim());

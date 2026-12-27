@@ -398,12 +398,15 @@
     "current": "You're up to date.",
     "available": "Version {{version}} is out.",
     "downloadHint": "Read what's new, then download it from the release page.",
+    "downloadReady": "Download it now, or read what's new first.",
+    "download": "Download",
     "notes": "What's new",
     "dismiss": "Dismiss",
     "close": "Close",
     "viewRelease": "Release page",
     "noNotes": "This release has no notes.",
-    "openFailed": "Couldn't open the release page."
+    "openFailed": "Couldn't open the release page.",
+    "downloadFailed": "Couldn't start the download."
   },
   "controlsPage": {
     "description": "Set up your controller once: every game follows these settings unless you customize it on its own page.",

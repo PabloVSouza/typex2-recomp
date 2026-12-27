@@ -400,12 +400,15 @@
     "current": "Tienes la última versión.",
     "available": "Ya salió la versión {{version}}.",
     "downloadHint": "Lee las novedades y descárgala desde la página de la versión.",
+    "downloadReady": "Descárgala ahora o lee antes las novedades.",
+    "download": "Descargar",
     "notes": "Novedades",
     "dismiss": "Descartar",
     "close": "Cerrar",
     "viewRelease": "Página de la versión",
     "noNotes": "Esta versión no tiene notas.",
-    "openFailed": "No se pudo abrir la página de la versión."
+    "openFailed": "No se pudo abrir la página de la versión.",
+    "downloadFailed": "No se pudo iniciar la descarga."
   },
   "controlsPage": {
     "description": "Configura tu mando una vez: todos los juegos siguen estos ajustes salvo que personalices uno en su página.",

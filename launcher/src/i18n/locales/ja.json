@@ -396,12 +396,15 @@
     "current": "最新バージョンです。",
     "available": "バージョン {{version}} が公開されました。",
     "downloadHint": "新機能を確認してから、リリースページからダウンロードしてください。",
+    "downloadReady": "今すぐダウンロードするか、先に新機能を確認してください。",
+    "download": "ダウンロード",
     "notes": "新機能",
     "dismiss": "閉じる",
     "close": "閉じる",
     "viewRelease": "リリースページ",
     "noNotes": "このリリースにはノートがありません。",
-    "openFailed": "リリースページを開けませんでした。"
+    "openFailed": "リリースページを開けませんでした。",
+    "downloadFailed": "ダウンロードを開始できませんでした。"
   },
   "controlsPage": {
     "description": "コントローラーを一度設定すれば、ゲームのページでカスタマイズしない限りすべてのゲームに適用されます。",
