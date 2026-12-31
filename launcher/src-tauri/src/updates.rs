@@ -36,7 +36,11 @@ type FileName = fn(&Version) -> Option<String>;
 
 fn this_file(version: &Version) -> Option<String> {
     let appimage = std::env::var_os("APPIMAGE").is_some() || !std::path::Path::new("/usr/bin/dpkg").exists();
-    file_name(std::env::consts::OS, std::env::consts::ARCH, crate::datadir::is_portable(), appimage, version)
+    #[cfg(not(target_os = "android"))]
+    let portable = crate::datadir::is_portable();
+    #[cfg(target_os = "android")]
+    let portable = false; // no data folder choice on Android (datadir.rs is desktop only)
+    file_name(std::env::consts::OS, std::env::consts::ARCH, portable, appimage, version)
 }
 
 #[derive(Deserialize)]
