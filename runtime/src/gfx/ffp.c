@@ -199,9 +199,12 @@ int ffp_vertex_shader(uint32_t fvf, const uint32_t texcoord_index[8], uint32_t *
         dst(&e, RT_RASTOUT, 0, M_XY, false);
         src(&e, R(0));
         src(&e, S(RT_TEMP, 1, SWZ_XXXX));
+        /* D3D9 does not clip pre-transformed vertices against depth either: z goes to 0-1, or
+         * Arcana Heart 3's fighters (z 30000, depth test off) fall behind the far plane */
+        ins1(&e, OP_MOV, RT_TEMP, 1, M_Y, true, S(RT_INPUT, V_POS, SWZ_ZZZZ));
         put(&e, OP_MUL | 3u << 24);
         dst(&e, RT_RASTOUT, 0, M_Z, false);
-        src(&e, S(RT_INPUT, V_POS, SWZ_ZZZZ));
+        src(&e, S(RT_TEMP, 1, SWZ_YYYY));
         src(&e, S(RT_TEMP, 1, SWZ_XXXX));
         ins1(&e, OP_MOV, RT_RASTOUT, 0, M_W, false, S(RT_TEMP, 1, SWZ_XXXX));
     } else {

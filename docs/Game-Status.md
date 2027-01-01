@@ -48,6 +48,7 @@ Mali-G57 MC2) for Android.
 | The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Playable | Playable | not tested | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
 | Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | Playable | not tested | [Chaos Breaker](Game-Chaos-Breaker.md) |
 | Persona 4 The Ultimate in Mayonaka Arena | Type X2 (NESiCAxLive) | 2012 | `p4u` | Playable | Playable | not tested | [Persona 4 Arena](Game-Persona-4-Arena.md) |
+| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | Type X2 (NESiCAxLive) | 2014 | `ah3` | Fights run | Fights run, 60 fps | not tested | [Arcana Heart 3](Game-Arcana-Heart-3.md) |
 
 Every supported game ships in the same RetroArch core and the same Android
 app. Both identify the game from its executable (`game.exe`, or `launcher.exe`
@@ -81,6 +82,7 @@ crashes, compare its hash first:
 | The King of Fighters '98 Ultimate Match Final Edition | `game.exe` | `61948abaaabb1b4dba9fa443936978e053fef15b741d917f287fea0cb38190ca` |
 | Chaos Breaker | `game.exe` | `2bd0d01ebb77d3145e42df401dc10952ac5ffc389f9a97574d3a7301471f3b8f` |
 | Persona 4 The Ultimate in Mayonaka Arena | `game.exe` | `c05040a80dc4573dc5b6aee436175f7afffdfacf688cb10659f33c7f803d0326` |
+| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | `game.exe` | `3e532387ceee5cd46c7bd98886db6de5326fb64f28ce7b54c64c7a87bbfdcaee` |
 
 Where a folder holds both `game.exe` and `launcher.exe` (BlazBlue: Calamity Trigger, Samurai
 Shodown: Edge of Destiny, Super Street Fighter IV Arcade Edition), the player runs `game.exe`.
@@ -126,7 +128,7 @@ These builds may need a different loader than the disc / HDD releases above.
 | Akai Katana Shin | 2012 | Not started |
 | Aquapazza: Aquaplus Dream Match | 2011 | Not started |
 | Arcana Heart 2 | 2012 | Not started |
-| Arcana Heart 3 Love Max Six Stars!!!!!! | 2014 | Not started |
+| Arcana Heart 3 Love Max Six Stars!!!!!! | 2014 | Fights run (macOS, Android app): [page](Game-Arcana-Heart-3.md) |
 | BlazBlue: Central Fiction | 2015 | Not started |
 | BlazBlue: Chrono Phantasma | 2012 | Not started |
 | BlazBlue: Continuum Shift II | 2010 | Not started |

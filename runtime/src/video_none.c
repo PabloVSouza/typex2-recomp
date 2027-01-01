@@ -13,3 +13,14 @@ bool x2_video_frame_yv12(X2Video *v, uint8_t *d, size_t n) { (void)v; (void)d; (
 void x2_video_set_volume(X2Video *v, float g) { (void)v; (void)g; }
 void x2_video_mix(float *out, uint32_t frames, uint32_t rate) { (void)out; (void)frames; (void)rate; }
 bool x2_video_playing(void) { return false; }
+int16_t *x2_xwma_decode(const uint8_t *d, uint32_t len, int ch, int rate, uint32_t align, uint32_t bps,
+                        uint32_t *frames) {
+    (void)d;
+    (void)len;
+    (void)ch;
+    (void)rate;
+    (void)align;
+    (void)bps;
+    *frames = 0;
+    return 0;
+}

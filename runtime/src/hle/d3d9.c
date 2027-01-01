@@ -1009,6 +1009,17 @@ static void D_BeginScene(X2Cpu *c) { DEV; d->in_scene = true; RET(D3D_OK); }
 static void D_EndScene(X2Cpu *c) { DEV; d->in_scene = false; RET(D3D_OK); }
 static void D_Clear(X2Cpu *c) {
     DEV;
+    /* depth or stencil flags with no depth surface bound: the call fails and clears nothing, not
+     * even the target. Arcana Heart 3's test menu relies on it: its text, drawn into the back buffer
+     * between frames, survives the next frame's Clear(target | z | stencil) that way. */
+    if ((ARG(3) & 6) && !d->st.ds) {
+        static bool warned;
+        if (!warned)
+            warned = true, x2_log("d3d9: Clear(%#x) with no depth surface: fails, as in D3D9 (frame %llu)", ARG(3),
+                                  (unsigned long long)gfx_frame_count());
+        RET(D3DERR_INVALIDCALL);
+        return;
+    }
     gfx_clear(ARG(3), ARG(4), ARGF(5), ARG(6), &d->st);
     RET(D3D_OK);
 }
@@ -1169,8 +1180,39 @@ static GfxId ffp_vs(Device *d) {
     ffp_vss[ffp_nvss++] = (FfpEntry){key, id};
     return id;
 }
+/* An operation reading D3DTA_TEXTURE on a stage with no texture bound acts as SELECTARG1(CURRENT),
+ * as Wine's is_invalid_op has it (Arcana Heart 3's test menu: untextured black backgrounds and
+ * white frames drawn with the font's MODULATE(TEXTURE, DIFFUSE) stage). */
+static bool ffp_invalid_op(u32 op, u32 a1, u32 a2, u32 a0) {
+    enum {
+        TOP_DISABLE = 1,
+        TOP_SELECTARG1 = 2,
+        TOP_SELECTARG2 = 3,
+        TOP_MULTIPLYADD = 25,
+        TOP_LERP = 26,
+        TA_TEXTURE = 2
+    };
+    if (op == TOP_DISABLE) return false;
+    return ((a1 & 0xF) == TA_TEXTURE && op != TOP_SELECTARG2) || ((a2 & 0xF) == TA_TEXTURE && op != TOP_SELECTARG1) ||
+           ((a0 & 0xF) == TA_TEXTURE && (op == TOP_MULTIPLYADD || op == TOP_LERP));
+}
+static void ffp_unbound_stages(const Device *d, u32 tss[8][33]) {
+    memcpy(tss, d->tss, sizeof(u32) * 8 * 33);
+    for (int s = 0; s < 8; s++) {
+        if (d->st.tex[s]) continue;
+        u32 *t = tss[s];
+        static bool warned;
+        if (!warned && (ffp_invalid_op(t[1], t[2], t[3], t[26]) || ffp_invalid_op(t[4], t[5], t[6], t[27])))
+            warned = true,
+            x2_log("d3d9: fixed-function stage %d reads a texture with none bound: SELECTARG1(CURRENT)", s);
+        if (ffp_invalid_op(t[1], t[2], t[3], t[26])) t[1] = 2, t[2] = 1, t[3] = 1, t[26] = 1; /* COLOROP etc */
+        if (ffp_invalid_op(t[4], t[5], t[6], t[27])) t[4] = 2, t[5] = 1, t[6] = 1, t[27] = 1; /* ALPHAOP etc */
+    }
+}
 static GfxId ffp_ps(Device *d) {
-    u64 key = ffp_pixel_key((const uint32_t (*)[33])d->tss);
+    u32 tss[8][33];
+    ffp_unbound_stages(d, tss);
+    u64 key = ffp_pixel_key((const uint32_t (*)[33])tss);
     GfxId id = ffp_find(ffp_pss, ffp_npss, key);
     if (id) return id;
     if (ffp_npss >= 512) {
@@ -1180,7 +1222,7 @@ static GfxId ffp_ps(Device *d) {
         return 0;
     }
     u32 tok[2048];
-    int n = ffp_pixel_shader((const uint32_t (*)[33])d->tss, tok, 2048);
+    int n = ffp_pixel_shader((const uint32_t (*)[33])tss, tok, 2048);
     if (n <= 0 || n > 2048) return 0;
     id = new_id();
     gfx_shader_create(id, true, tok, (u32)n);

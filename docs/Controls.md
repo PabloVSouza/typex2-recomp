@@ -38,7 +38,7 @@ key, press the new one), saved as `X2_KEYS` (see
 - **Touch.** On touch screens without a pad, an on-screen pad appears with
   the game's buttons, punches over kicks: KOF A C over B D (light and heavy
   punch over light and heavy kick), SSF4 LP MP HP over LK MK HK,
-  BlazBlue A B C over D, Samurai Shodown EoD A B C over R. Sideways it lies
+  BlazBlue A B C over D (Arcana Heart 3 too: E is in the custom layouts), Samurai Shodown EoD A B C over R. Sideways it lies
   over the picture; held upright, the picture moves to the top and the
   stick and buttons sit below it.
   The Neo Geo layout puts A B C D in a row; a custom one sets each of eight
@@ -58,6 +58,7 @@ it plays as it does on PS3 or Xbox 360.
 | BlazBlue CS / CT, Chaos Breaker | BlazBlue CS's PS3 pad: A on Square / X, B on Triangle / Y, C on Circle / B, D on Cross / A. R1 = B+C (throw), R2 = A+B (barrier), L1 = A+B+C, L2 = A+B+C+D. |
 | Persona 4 Arena | Its PS3 / Xbox 360 pad: A (light attack) on Square / X, B (heavy attack) on Cross / A, C (light Persona) on Triangle / Y, D (heavy Persona) on Circle / B. Shoulders as BlazBlue. |
 | Samurai Shodown EoD | As BlazBlue, with R in place of D: A B C on Square Triangle Circle, R on Cross. R1 = B+C, R2 = A+B, L1 = A+B+C, L2 = A+B+C+R. |
+| Arcana Heart 3 LMSS | As BlazBlue, with E on R1: A B C on Square Triangle Circle, D on Cross. R1 = E, R2 = A+B, L1 = A+B+C, L2 = A+B+C+D. |
 | Gouketsuji Ichizoku Matsuri | As KOF, with LP LK HP HK for A B C D: LP on Square / X, HP on Triangle / Y, LK on Cross / A, HK on Circle / B. L1 = LP+HP, L2 = LK+HK, R1 = LP+LK, R2 = HP+HK. |
 
 ### `X2_PAD`
@@ -96,6 +97,8 @@ X2_PAD=l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234
 X2_PAD=l1=a,west=c,north=cd,r1=bcd,l2=b,south=d,east=ab,r2=abc
 # Gouketsuji Ichizoku Matsuri (punches over kicks; north HP+HK, east LP+LK, R1 LK+HP+HK, R2 LP+LK+HP)
 X2_PAD=l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124
+# Arcana Heart 3 LMSS (A B C over D, E under C, as the cabinet; south A+B, R1 A+B+C, R2 A+B+C+D)
+X2_PAD=l1=1,west=2,north=3,r1=123,l2=4,south=12,east=6,r2=1234
 ```
 
 `X2_PAD2` gives player 2 (the second controller, and the keyboard's player 2
@@ -171,6 +174,7 @@ mic) and the paddles `p1`-`p4`.
 | SSF4 AE | LP | MP | HP | LK | MK | HK |
 | BlazBlue CS / CT, Chaos Breaker, Persona 4 Arena | A | B | C | D | — | — |
 | Samurai Shodown EoD | A | B | C | R | — | — |
+| Arcana Heart 3 LMSS | A | B | C | D | — | E |
 | Gouketsuji Ichizoku Matsuri | LP | HP | — | LK | HK | — |
 
 ## Scripted input (`X2_INPUT`)

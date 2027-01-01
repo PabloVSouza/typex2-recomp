@@ -583,7 +583,8 @@ static void CoCreateInstance(X2Cpu *c) {
         RET(0);
         return;
     }
-    if (RD32(g) == 0x94c1affau) { /* CLSID_XACTEngine (XACT 3.3) */
+    /* CLSID_XACTEngine: XACT 3.3 (Persona 4 Arena), 3.5 {074b110f-...} (Arcana Heart 3) */
+    if (RD32(g) == 0x94c1affau || RD32(g) == 0x074b110fu) {
         extern u32 x2_xact_create(void);
         WR32(ARG(4), x2_xact_create());
         RET(0);

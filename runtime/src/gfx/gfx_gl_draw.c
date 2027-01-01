@@ -684,6 +684,67 @@ static GLenum c_sf, c_so1, c_so2, c_so3;
 static GLint c_sr;
 static GLuint c_sm, c_swmask;
 
+/* StretchRect from a plain texture into the bound render target (gfx_gl.c do_blit), drawn as a
+ * sampled triangle as on Metal: a framebuffer blit would copy the stored texels, without the
+ * swizzles sampling applies (BGRA kept in the game's byte order; X8R8G8B8's alpha, which D3D
+ * reads as 1: Samurai Shodown's movie frames carry 0x80 there and its draw alpha-tests them).
+ * uv: the source rectangle, 0-1. The caller sets the viewport; draws set every state again. */
+void gfx_gl_draw_reset(void); /* below */
+static GLuint copy_prog, copy_vao, copy_samp[2];
+static GLint copy_uv = -1;
+void gfx_gl_copy_texture(GLuint tex, bool linear, const float uv[4]) {
+    if (!copy_prog) {
+        const char *hdr = GLES_FLAG ? "#version 300 es\nprecision highp float;\n" : "#version 330 core\n";
+        char vs[512], fs[256], log[512];
+        snprintf(vs, sizeof vs,
+                 "%suniform vec4 u_uv;\nout vec2 v_uv;\nvoid main() {\n"
+                 "  vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);\n"
+                 "  v_uv = mix(u_uv.xy, u_uv.zw, p * 0.5 + 0.5);\n  gl_Position = vec4(p, 0.0, 1.0);\n}\n",
+                 hdr);
+        snprintf(fs, sizeof fs,
+                 "%suniform sampler2D u_tex;\nin vec2 v_uv;\nout vec4 o;\nvoid main() { o = texture(u_tex, v_uv); }\n",
+                 hdr);
+        GLuint v = compile(GL_VERTEX_SHADER, vs, log, sizeof log),
+               f = v ? compile(GL_FRAGMENT_SHADER, fs, log, sizeof log) : 0;
+        if (!v || !f) {
+            x2_log("gfx: texture copy shader: %s", log);
+            if (v) glDeleteShader(v);
+            return;
+        }
+        copy_prog = glCreateProgram();
+        glAttachShader(copy_prog, v);
+        glAttachShader(copy_prog, f);
+        glLinkProgram(copy_prog);
+        glDeleteShader(v);
+        glDeleteShader(f);
+        glUseProgram(copy_prog);
+        glUniform1i(glGetUniformLocation(copy_prog, "u_tex"), 0);
+        copy_uv = glGetUniformLocation(copy_prog, "u_uv");
+        glGenVertexArrays(1, &copy_vao); /* no attributes: positions come from gl_VertexID */
+        glGenSamplers(2, copy_samp);
+        for (int i = 0; i < 2; i++) {
+            glSamplerParameteri(copy_samp[i], GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glSamplerParameteri(copy_samp[i], GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            glSamplerParameteri(copy_samp[i], GL_TEXTURE_MIN_FILTER, i ? GL_LINEAR : GL_NEAREST);
+            glSamplerParameteri(copy_samp[i], GL_TEXTURE_MAG_FILTER, i ? GL_LINEAR : GL_NEAREST);
+        }
+    }
+    glDisable(GL_BLEND);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_STENCIL_TEST);
+    glDisable(GL_CULL_FACE);
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glUseProgram(copy_prog);
+    glUniform4fv(copy_uv, 1, uv);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glBindSampler(0, copy_samp[linear]);
+    glBindVertexArray(copy_vao);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glBindVertexArray(0);
+    gfx_gl_draw_reset(); /* program, VAO, texture, sampler and render state changed behind the caches */
+}
+
 static void apply_state(const GfxState *st) {
     const u32 *rs = st->rs;
     /* the target may be rendered at another size than the game sees (backbuffer upscaling,
@@ -1319,17 +1380,23 @@ void gfx_gl_draw(const GfxState *st, u32 prim, u32 start, u32 count, bool indexe
                vsc[2][2], vsc[2][3], vsc[3][0], vsc[3][1], vsc[3][2], vsc[3][3], vsc[4][0], vsc[4][1], vsc[4][2], vsc[4][3],
                vsc[5][0], vsc[5][1], vsc[5][2], vsc[5][3], vsc[6][0], vsc[6][1], vsc[6][2], vsc[6][3], vsc[7][0], vsc[7][1],
                vsc[7][2], vsc[7][3]);
-        if (st->vb[0]) {
-            u32 sz;
-            const u8 *sh = gfx_gl_buffer_shadow(st->vb[0], &sz);
+        if (st->vb[0] || up_verts) {
+            u32 sz = 0;
+            const u8 *sh = up_verts; /* DrawPrimitiveUP: the game's own vertices, from the first */
+            if (up_verts)
+                sz = n * up_stride;
+            else
+                sh = gfx_gl_buffer_shadow(st->vb[0], &sz);
             if (sh && sz >= 64) {
                 const float *f = (const float *)sh;
-                x2_log("  vb0: %g %g %g %g | %g %g %g %g | %g %g %g %g | %g %g %g %g", f[0], f[1], f[2], f[3], f[4], f[5],
-                       f[6], f[7], f[8], f[9], f[10], f[11], f[12], f[13], f[14], f[15]);
+                if (!up_verts)
+                    x2_log("  vb0: %g %g %g %g | %g %g %g %g | %g %g %g %g | %g %g %g %g", f[0], f[1], f[2], f[3], f[4],
+                           f[5], f[6], f[7], f[8], f[9], f[10], f[11], f[12], f[13], f[14], f[15]);
                 /* X2_DRAWLOG_VERTS=<n>: the first n vertices, each 32-bit word as float and hex */
                 static int nv = -1;
                 if (nv < 0) nv = getenv("X2_DRAWLOG_VERTS") ? atoi(getenv("X2_DRAWLOG_VERTS")) : 0;
-                u32 stride = st->vb_stride[0], words = stride / 4 < 8 ? stride / 4 : 8;
+                u32 stride = up_verts ? up_stride : st->vb_stride[0], words = stride / 4 < 8 ? stride / 4 : 8;
+                if (up_verts) start = 0;
                 for (u32 v = 0; stride && v < (u32)nv && (size_t)(start + v + 1) * stride <= sz; v++) {
                     char line[400];
                     int o = snprintf(line, sizeof line, "  v%u:", v);
@@ -1396,4 +1463,7 @@ void gfx_gl_draw_release(void) {
     if (black_tex) glDeleteTextures(1, &black_tex), black_tex = 0;
     draw_inited = false;
     gfx_gl_draw_reset();
+    if (copy_prog) glDeleteProgram(copy_prog), copy_prog = 0;
+    if (copy_vao) glDeleteVertexArrays(1, &copy_vao), copy_vao = 0;
+    if (copy_samp[0]) glDeleteSamplers(2, copy_samp), copy_samp[0] = copy_samp[1] = 0;
 }

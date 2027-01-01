@@ -109,6 +109,12 @@ this `game.exe` does not run.
 
 ## Known issues
 
+- **Stops at startup with OpenGL** now and then (about 1 run in 4 on macOS,
+  Metal not seen): "guest trap at 00485f30: divide by zero", on the main
+  thread before the logos. The divisor is a setting at `0x18aa9d4`, still 0
+  when the main thread first uses it: the game fills it from another task,
+  so it is a race between the game's threads that the GL renderer's timing
+  exposes. 0.10.7 has it too. Start the game again.
 - **Movies blinked** on Android: single black frames, a few a minute in
   some runs and none in others. They showed the overlays over a black
   picture, as the Vulkan present's clear without its blit would; the

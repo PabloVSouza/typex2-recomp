@@ -422,6 +422,8 @@ static int fd_of(u32 h) {
     return e ? ((File *)e->obj)->fd : -1;
 }
 
+int x2_file_fd(u32 h) { return fd_of(h); } /* XACT's streaming wave banks */
+
 /* COM ports: the JVS I/O board lives behind these. For now they accept
  * writes and never produce data; the JVS emulator will hook in here. */
 typedef struct {
@@ -1284,10 +1286,10 @@ typedef struct {
     char name[128];
 } Mapping;
 static Mapping *mappings[32];
-static void CreateFileMappingW(X2Cpu *c) {
+static void file_mapping(X2Cpu *c, const char *named) {
     u32 file = ARG(0), size = ARG(4);
     char name[128] = "";
-    if (ARG(5)) WARG(5, name);
+    snprintf(name, sizeof name, "%s", named);
     for (int i = 0; i < 32; i++)
         if (mappings[i] && name[0] && !strcmp(mappings[i]->name, name)) {
             x2_set_last_error(ERROR_ALREADY_EXISTS);
@@ -1300,7 +1302,7 @@ static void CreateFileMappingW(X2Cpu *c) {
     int slot = 0;
     while (slot < 32 && mappings[slot]) slot++;
     if (!size || slot == 32) {
-        x2_log("CreateFileMappingW(\"%s\", size %u): not supported", name, size);
+        x2_log("CreateFileMapping(\"%s\", size %u): not supported", name, size);
         RET(0);
         return;
     }
@@ -1309,11 +1311,18 @@ static void CreateFileMappingW(X2Cpu *c) {
     m->mem = x2_heap_alloc(0, size, true);
     snprintf(m->name, sizeof m->name, "%s", name);
     if (fd >= 0 && (lseek(fd, 0, SEEK_SET) < 0 || read(fd, X2P(m->mem), size) < 0))
-        x2_log("CreateFileMappingW: cannot read the file");
+        x2_log("CreateFileMapping: cannot read the file");
     mappings[slot] = m;
     x2_set_last_error(0);
     RET(x2_handle_new(H_MISC, m, NULL));
 }
+static void CreateFileMappingW(X2Cpu *c) {
+    char name[128] = "";
+    if (ARG(5)) WARG(5, name);
+    file_mapping(c, name);
+}
+static void CreateFileMappingA(X2Cpu *c) { file_mapping(c, ARG(5) ? GSTR(ARG(5)) : ""); }
+
 /* (mapping, access, offset high, offset low, size) */
 static void MapViewOfFile(X2Cpu *c) {
     X2Handle *h = x2_handle_get(ARG(0), H_MISC);
@@ -1354,6 +1363,7 @@ const X2Hle x2_hle_k32_file[] = {
     {"GetPrivateProfileIntW", GetPrivateProfileIntW, 4},
     {"WritePrivateProfileStringW", WritePrivateProfileStringW, 4},
     {"CreateFileMappingW", CreateFileMappingW, 6},
+    {"CreateFileMappingA", CreateFileMappingA, 6},
     {"MapViewOfFile", MapViewOfFile, 5},
     {"UnmapViewOfFile", UnmapViewOfFile, 1},
     {"GetDriveTypeA", GetDriveTypeA, 1},

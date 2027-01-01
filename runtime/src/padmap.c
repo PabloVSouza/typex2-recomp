@@ -28,11 +28,14 @@ static const struct {
 
 static const char *game_id(void) { return x2_game && x2_game->id ? x2_game->id : ""; }
 static bool is_sse(void) { return !strcmp(game_id(), "sse"); }
+/* Arcana Heart 3 LOVE MAX SIX STARS: the BlazBlue panel plus E on SHOT6 (its INPUT CHECK draws A B C over
+   D - E; SHOT5 is not read) */
+static bool is_ah3(void) { return !strcmp(game_id(), "ah3"); }
 /* BlazBlue CT and CS share the panel: buttons A B C D on cabinet SHOT1-4 (Chaos Breaker, Persona 4 Arena too);
  * Samurai Shodown EoD has the same four, called A B C R */
 static bool is_blazblue(void) {
     return !strcmp(game_id(), "bbcs") || !strcmp(game_id(), "bbct") || !strcmp(game_id(), "chaosbreaker") ||
-           !strcmp(game_id(), "p4u") || is_sse();
+           !strcmp(game_id(), "p4u") || is_sse() || is_ah3();
 }
 /* Goketsuji Ichizoku: KOF's cabinet layout (SHOT1 SHOT2 over SHOT4 SHOT5) with punches above kicks */
 static bool is_goketsuji(void) { return !strcmp(game_id(), "goketsuji"); }
@@ -52,10 +55,12 @@ static const char *const *shot_names(void) {
     static const char *const sf4[6] = {"LP", "MP", "HP", "LK", "MK", "HK"};
     static const char *const bb[6] = {"A", "B", "C", "D", "5", "6"};
     static const char *const sse[6] = {"A", "B", "C", "R", "5", "6"};
+    static const char *const ah3[6] = {"A", "B", "C", "D", "5", "E"};
     static const char *const gok[6] = {"LP", "HP", "3", "LK", "HK", "6"};
     if (is_goketsuji()) return gok;
     if (!strcmp(game_id(), "ssf4ae")) return sf4;
     if (is_sse()) return sse;
+    if (is_ah3()) return ah3;
     if (is_blazblue()) return bb;
     return kof;
 }
@@ -126,6 +131,7 @@ const uint16_t *x2_padmap_player(int player) {
             map[X2P_R2] = JVS_B1 | JVS_B2;
             map[X2P_L1] = JVS_B1 | JVS_B2 | JVS_B3;
             map[X2P_L2] = JVS_B1 | JVS_B2 | JVS_B3 | JVS_B4;
+            if (is_ah3()) map[X2P_R1] = JVS_B6; /* E */
         } else {
             map[X2P_WEST] = kof_button(0);  /* RetroPad Y */
             map[X2P_SOUTH] = kof_button(1); /* RetroPad B */

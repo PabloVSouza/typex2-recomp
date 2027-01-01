@@ -23,6 +23,7 @@
 - [KOF '98 UM FE](Game-KOF-98-UM-FE.md)
 - [Chaos Breaker](Game-Chaos-Breaker.md)
 - [Persona 4 Arena](Game-Persona-4-Arena.md)
+- [Arcana Heart 3](Game-Arcana-Heart-3.md)
 
 **Guides**
 - [Launcher](Launcher.md)

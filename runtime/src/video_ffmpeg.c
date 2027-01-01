@@ -7,6 +7,7 @@
 #include <libavutil/imgutils.h>
 #include <libswresample/swresample.h>
 #include <libswscale/swscale.h>
+#include <math.h>
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
@@ -386,4 +387,75 @@ bool x2_video_playing(void) {
     }
     pthread_mutex_unlock(&videos_lock);
     return any;
+}
+
+/* xWMA as FAudio decodes it: WMA v2 with the stream's block size and bit rate, and extradata
+ * flags 31 (exponent VLC, bit reservoir, variable block lengths: what xWMA encoders use). */
+int16_t *x2_xwma_decode(const uint8_t *data, uint32_t len, int channels, int rate, uint32_t block_align,
+                        uint32_t bytes_per_sec, uint32_t *frames) {
+    *frames = 0;
+    const AVCodec *codec = avcodec_find_decoder(AV_CODEC_ID_WMAV2);
+    AVCodecContext *ctx = codec ? avcodec_alloc_context3(codec) : NULL;
+    if (!ctx || !block_align) {
+        avcodec_free_context(&ctx);
+        return NULL;
+    }
+    av_channel_layout_default(&ctx->ch_layout, channels);
+    ctx->sample_rate = rate;
+    ctx->bit_rate = (int64_t)bytes_per_sec * 8;
+    ctx->block_align = (int)block_align;
+    ctx->extradata = av_mallocz(6 + AV_INPUT_BUFFER_PADDING_SIZE);
+    ctx->extradata_size = 6;
+    if (ctx->extradata) ctx->extradata[4] = 31;
+    AVPacket *pkt = av_packet_alloc();
+    AVFrame *fr = av_frame_alloc();
+    int16_t *out = NULL;
+    size_t cap = 0, n = 0; /* in frames */
+    bool ok = ctx->extradata && pkt && fr && avcodec_open2(ctx, codec, NULL) >= 0;
+    for (uint32_t at = 0; ok && at <= len; at += block_align) {
+        bool flush = at + block_align > len; /* the last whole packet was sent: drain */
+        if (flush) {
+            avcodec_send_packet(ctx, NULL);
+        } else {
+            ok = av_new_packet(pkt, (int)block_align) >= 0;
+            if (ok) {
+                memcpy(pkt->data, data + at, block_align);
+                avcodec_send_packet(ctx, pkt); /* a packet it rejects is skipped */
+                av_packet_unref(pkt);
+            }
+        }
+        while (ok && avcodec_receive_frame(ctx, fr) >= 0) {
+            int ch = fr->ch_layout.nb_channels < channels ? fr->ch_layout.nb_channels : channels;
+            if (n + (size_t)fr->nb_samples > cap) {
+                cap = (n + (size_t)fr->nb_samples) * 2;
+                int16_t *grown = realloc(out, cap * (size_t)channels * sizeof *out);
+                if (!grown) {
+                    ok = false;
+                    break;
+                }
+                out = grown;
+            }
+            for (int i = 0; i < fr->nb_samples; i++)
+                for (int c = 0; c < channels; c++) {
+                    int src = c < ch ? c : ch - 1;
+                    float v = fr->format == AV_SAMPLE_FMT_FLTP  ? ((const float *)fr->extended_data[src])[i]
+                              : fr->format == AV_SAMPLE_FMT_FLT ? ((const float *)fr->extended_data[0])[i * ch + src]
+                                                                : 0.f;
+                    v = v < -1.f ? -1.f : v > 1.f ? 1.f : v;
+                    out[(n + (size_t)i) * (size_t)channels + (size_t)c] = (int16_t)lrintf(v * 32767.f);
+                }
+            n += (size_t)fr->nb_samples;
+            av_frame_unref(fr);
+        }
+        if (flush) break;
+    }
+    av_frame_free(&fr);
+    av_packet_free(&pkt);
+    avcodec_free_context(&ctx);
+    if (!ok && !n) {
+        free(out);
+        return NULL;
+    }
+    *frames = (uint32_t)n;
+    return out;
 }

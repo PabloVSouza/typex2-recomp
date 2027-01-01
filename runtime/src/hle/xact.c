@@ -15,8 +15,10 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "../com.h"
+#include "../video.h"
 #include "xact.h"
 
 #define S_OK 0u
@@ -117,8 +119,11 @@ static void parse_settings(const u8 *s, u32 n) {
 
 /* ---- wave banks ------------------------------------------------------------------- */
 typedef struct {
-    u32 data, len;           /* guest address and size of the encoded wave */
-    u8 tag, ch, bits16;      /* 0 PCM, 1 XMA, 2 ADPCM, 3 xWMA */
+    const u8 *src;           /* in-memory bank: the encoded wave (guest memory) */
+    u32 off, len;            /* streaming bank: its offset in the file; the encoded size */
+    int fd;                  /* streaming bank's file, or -1 */
+    u8 tag, ch, bits16;      /* 0 PCM, 1 XMA, 2 ADPCM, 3 xWMA (bits16: WMA Pro) */
+    u8 align;                /* the format's block align byte (xWMA: indexes into two tables) */
     u32 rate, block;         /* ADPCM block bytes */
     u32 loop_start, loop_len; /* in samples */
     s16 *pcm;                /* decoded, interleaved */
@@ -131,6 +136,7 @@ typedef struct WaveBank {
     char name[65];
     u32 n;
     Wave *w;
+    int fd; /* a streaming bank's own copy of the game's file handle, or -1 */
     struct WaveBank *next;
 } WaveBank;
 static WaveBank *wavebanks;
@@ -140,8 +146,7 @@ static const int adpcm_adapt[16] = {230, 230, 230, 230, 307, 409, 512, 614, 768,
 static s16 clamp16(int v) { return (s16)(v < -32768 ? -32768 : v > 32767 ? 32767 : v); }
 
 /* MS ADPCM: per block and channel a predictor, a delta and two seed samples, then nibbles */
-static void decode_adpcm(Wave *w) {
-    const u8 *p = X2P(w->data);
+static void decode_adpcm(Wave *w, const u8 *p) {
     u32 ch = w->ch, block = w->block, per_block = (block / ch - 7) * 2 + 2, nblocks = w->len / block;
     w->pcm = malloc((size_t)nblocks * per_block * ch * sizeof(s16) + 4);
     s16 *out = w->pcm;
@@ -172,13 +177,40 @@ static void decode_adpcm(Wave *w) {
 static bool wave_ready(Wave *w) {
     if (w->decoded) return w->pcm != NULL;
     w->decoded = true;
+    const u8 *p = w->src;
+    u8 *read_in = NULL;
+    if (w->fd >= 0) { /* a streaming bank's wave: read the first time it plays, kept decoded */
+        read_in = malloc(w->len ? w->len : 1);
+        if (!read_in || pread(w->fd, read_in, w->len, w->off) != (ssize_t)w->len) {
+            x2_log("xact: cannot read a wave of a streaming wave bank");
+            free(read_in);
+            return false;
+        }
+        p = read_in;
+    }
     if (w->tag == 2 && w->ch >= 1 && w->ch <= 2 && w->block > 7 * w->ch) {
-        decode_adpcm(w);
+        decode_adpcm(w, p);
+    } else if (w->tag == 3 && !w->bits16 && w->ch >= 1 && w->ch <= 2) {
+        /* xWMA: the align byte picks the packet size (low 5 bits) and the byte rate (high 3),
+         * from XAudio2's tables (Arcana Heart 3's music and voices) */
+        static const u32 wma_align[17] = {929,  1487, 1280, 2230, 8917, 8192, 4459, 5945, 2304,
+                                          1536, 1485, 1008, 2731, 4096, 6827, 5462, 1280};
+        static const u32 wma_bps[7] = {12000, 24000, 4000, 6000, 8000, 20000, 2500};
+        u32 a = w->align & 0x1F, r = w->align >> 5;
+        u64 t0 = x2_time_ns();
+        if (a < 17 && r < 7)
+            w->pcm = x2_xwma_decode(p, w->len, w->ch, (int)w->rate, wma_align[a], wma_bps[r], &w->frames);
+        X2_TRACE("xact: xWMA wave, %u bytes -> %u frames in %.1f ms", w->len, w->frames,
+                 (double)(x2_time_ns() - t0) / 1e6);
+        if (!w->pcm) {
+            static bool once;
+            if (!once) x2_log("xact: cannot decode xWMA (align byte %u; needs FFmpeg)", w->align);
+            once = true;
+        }
     } else if (w->tag == 0 && w->ch >= 1 && w->ch <= 2) {
         u32 bytes = w->bits16 ? 2 : 1;
         w->frames = w->len / (bytes * w->ch);
         w->pcm = malloc((size_t)w->frames * w->ch * sizeof(s16) + 4);
-        const u8 *p = X2P(w->data);
         for (u32 i = 0; i < w->frames * w->ch; i++)
             w->pcm[i] = w->bits16 ? (s16)rd16(p + 2 * i) : (s16)((p[i] - 128) << 8);
     } else {
@@ -186,6 +218,7 @@ static bool wave_ready(Wave *w) {
         if (!once) x2_log("xact: wave format %u (%u channels) not supported", w->tag, w->ch);
         once = true;
     }
+    free(read_in);
     return w->pcm != NULL;
 }
 
@@ -193,6 +226,7 @@ static void wavebank_destroy(X2ComObj *o) {
     WaveBank *wb = (WaveBank *)o;
     for (u32 i = 0; i < wb->n; i++) free(wb->w[i].pcm);
     free(wb->w);
+    if (wb->fd >= 0) close(wb->fd);
     free(wb);
 }
 
@@ -208,7 +242,7 @@ typedef struct SoundBank {
     u32 base, size;
     u16 nsimple, ncues, version;
     u8 nwb;
-    char wbname[16][65];
+    char (*wbname)[65]; /* nwb names: Arcana Heart 3's main bank lists 55 */
     u32 simple_off, complex_off, name_idx_off;
     s32 name_off;
     u16 *order; /* ordered variation position per cue */
@@ -697,6 +731,7 @@ static void soundbank_destroy(X2ComObj *o) {
         }
     pthread_mutex_unlock(&xa_lock);
     free(sb->order);
+    free(sb->wbname);
     free(sb);
 }
 static void SB_Destroy(X2Cpu *c) {
@@ -796,13 +831,15 @@ static void E_CreateSoundBank(X2Cpu *c) {
     sb->version = rd16(b + 4);
     sb->nsimple = rd16(b + 19);
     sb->ncues = (u16)(sb->nsimple + rd16(b + 21));
-    sb->nwb = b[27] < 16 ? b[27] : 16;
+    sb->nwb = b[27];
     sb->simple_off = rd32(b + 34);
     sb->complex_off = rd32(b + 38);
     sb->name_off = (s32)rd32(b + 42);
     sb->name_idx_off = rd32(b + 66);
     u32 wbnames = rd32(b + 58);
-    for (u8 i = 0; i < sb->nwb; i++) snprintf(sb->wbname[i], 65, "%.64s", (const char *)b + wbnames + i * 64u);
+    if (wbnames > size || sb->nwb > (size - wbnames) / 64u) sb->nwb = 0;
+    sb->wbname = calloc(sb->nwb ? sb->nwb : 1, sizeof *sb->wbname);
+    for (u32 i = 0; i < sb->nwb; i++) snprintf(sb->wbname[i], 65, "%.64s", (const char *)b + wbnames + i * 64u);
     sb->order = calloc(sb->ncues ? sb->ncues : 1, sizeof *sb->order);
     sb->com.destroy = soundbank_destroy;
     x2_com_wrap(&sb->com, vt_sb, "IXACT3SoundBank");
@@ -810,26 +847,28 @@ static void E_CreateSoundBank(X2Cpu *c) {
     sb->next = soundbanks;
     soundbanks = sb;
     pthread_mutex_unlock(&xa_lock);
-    X2_TRACE("xact: sound bank %.64s: %u cues, wave banks %s", (const char *)b + 74, sb->ncues, sb->wbname[0]);
+    X2_TRACE("xact: sound bank %.64s: %u cues, %u wave banks (%s, ...)", (const char *)b + 74, sb->ncues, sb->nwb,
+             sb->wbname[0]);
     WR32(ARG(5), sb->com.guest);
     RET(S_OK);
 }
-/* (buffer, size, flags, alloc attributes, &bank) */
-static void E_CreateInMemoryWaveBank(X2Cpu *c) {
-    u32 buf = ARG(1), size = ARG(2);
-    const u8 *b = X2P(buf);
-    if (size < 52 || memcmp(b, "WBND", 4) || !ARG(5)) { RET(XACTENGINE_E_INVALIDARG); return; }
-    u32 info = rd32(b + 12), data = rd32(b + 44);
+/* A wave bank from its header (b, n bytes: up to its wave data at least). In memory, `mem` is
+ * the whole bank in guest memory; streaming, `fd` is the file and `base` the bank's offset in it. */
+static u32 wavebank_new(const u8 *b, u32 n_bytes, const u8 *mem, int fd, u32 base, u32 out) {
+    if (n_bytes < 52 || memcmp(b, "WBND", 4) || !out) return XACTENGINE_E_INVALIDARG;
+    u32 info = rd32(b + 12), data = rd32(b + 44), meta = rd32(b + 20);
+    if (info > n_bytes - 76) return XACTENGINE_E_INVALIDARG;
     const u8 *d = b + info;
-    u32 flags = rd32(d), n = rd32(d + 4), elem = rd32(d + 72), meta = rd32(b + 20);
+    u32 flags = rd32(d), n = rd32(d + 4), elem = rd32(d + 72);
     if (flags & 0x00020000u) { /* compact entries */
         x2_log("xact: compact wave bank %.64s not supported", (const char *)d + 8);
-        RET(E_NOTIMPL);
-        return;
+        return E_NOTIMPL;
     }
+    if (elem < 16 || meta > n_bytes || n > (n_bytes - meta) / elem) return XACTENGINE_E_INVALIDARG;
     WaveBank *wb = calloc(1, sizeof *wb);
     snprintf(wb->name, sizeof wb->name, "%.64s", (const char *)d + 8);
     wb->n = n;
+    wb->fd = fd;
     wb->w = calloc(n ? n : 1, sizeof *wb->w);
     for (u32 i = 0; i < n; i++) {
         const u8 *e = b + meta + i * elem;
@@ -839,10 +878,15 @@ static void E_CreateInMemoryWaveBank(X2Cpu *c) {
         w->ch = (fmt >> 2) & 7;
         w->rate = (fmt >> 5) & 0x3FFFF;
         w->bits16 = (fmt >> 31) & 1;
-        w->block = ((fmt >> 23) & 0xFF) + 22;
+        w->align = (u8)(fmt >> 23);
+        w->block = w->align + 22u;
         w->block *= w->ch ? w->ch : 1;
-        w->data = buf + data + rd32(e + 8);
         w->len = rd32(e + 12);
+        w->fd = fd;
+        if (mem)
+            w->src = mem + data + rd32(e + 8);
+        else
+            w->off = base + data + rd32(e + 8);
         if (elem >= 24) {
             w->loop_start = rd32(e + 16);
             w->loop_len = rd32(e + 20);
@@ -854,13 +898,39 @@ static void E_CreateInMemoryWaveBank(X2Cpu *c) {
     wb->next = wavebanks;
     wavebanks = wb;
     pthread_mutex_unlock(&xa_lock);
-    X2_TRACE("xact: wave bank %s: %u waves", wb->name, n);
-    WR32(ARG(5), wb->com.guest);
-    RET(S_OK);
+    X2_TRACE("xact: wave bank %s: %u waves%s", wb->name, n, fd >= 0 ? " (streaming)" : "");
+    WR32(out, wb->com.guest);
+    return S_OK;
 }
+/* (buffer, size, flags, alloc attributes, &bank) */
+static void E_CreateInMemoryWaveBank(X2Cpu *c) {
+    const u8 *b = X2P(ARG(1));
+    RET(wavebank_new(b, ARG(2), b, -1, 0, ARG(5)));
+}
+/* (XACT_WAVEBANK_STREAMING_PARAMETERS {file, offset, flags, packet size}, &bank): the header is
+ * read now, each wave from the file the first time it plays (Arcana Heart 3's music, 68 MB) */
 static void E_CreateStreamingWaveBank(X2Cpu *c) {
-    x2_log("xact: streaming wave banks not supported");
-    RET(E_NOTIMPL);
+    extern int x2_file_fd(u32 handle);
+    u32 p = ARG(1);
+    int game_fd = p ? x2_file_fd(RD32(p)) : -1;
+    if (game_fd < 0 || !ARG(2)) {
+        RET(XACTENGINE_E_INVALIDARG);
+        return;
+    }
+    u32 base = RD32(p + 4);
+    u8 head[52];
+    if (pread(game_fd, head, sizeof head, base) != (ssize_t)sizeof head || memcmp(head, "WBND", 4)) {
+        RET(XACTENGINE_E_INVALIDARG);
+        return;
+    }
+    u32 len = rd32(head + 44); /* everything before the wave data */
+    u8 *b = len >= 52 && len <= (64u << 20) ? malloc(len) : NULL;
+    int fd = b ? dup(game_fd) : -1;
+    u32 hr = XACTENGINE_E_INVALIDARG;
+    if (fd >= 0 && pread(fd, b, len, base) == (ssize_t)len) hr = wavebank_new(b, len, NULL, fd, base, ARG(2));
+    if (hr != S_OK && fd >= 0) close(fd);
+    free(b);
+    RET(hr);
 }
 static void E_RegisterNotification(X2Cpu *c) {
     static bool once;

@@ -86,6 +86,9 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
   <tr>
     <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Chaos-Breaker"><img src="docs/images/chaosbreaker.jpg" width="280" alt="Chaos Breaker"></a><br><sub>Chaos Breaker</sub></td>
     <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Persona-4-Arena"><img src="docs/images/p4u.jpg" width="280" alt="Persona 4 The Ultimate in Mayonaka Arena"></a><br><sub>Persona 4 The Ultimate in Mayonaka Arena</sub></td>
+    <td align="center"><a href="https://x2recomp.pablosouza.dev/Game-Arcana-Heart-3"><img src="docs/images/ah3.jpg" width="280" alt="Arcana Heart 3 LOVE MAX SIX STARS!!!!!!"></a><br><sub>Arcana Heart 3 LOVE MAX SIX STARS!!!!!!</sub></td>
+  </tr>
+  <tr>
     <td align="center"><a href="https://x2recomp.pablosouza.dev/Launcher"><img src="docs/images/launcher-library.jpg" width="280" alt="The launcher's library"></a><br><sub>The launcher</sub></td>
   </tr>
 </table>
@@ -108,6 +111,7 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 | The King of Fighters '98 Ultimate Match Final Edition | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-98-UM-FE) |
 | Chaos Breaker | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Chaos-Breaker) |
 | Persona 4 The Ultimate in Mayonaka Arena | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Persona-4-Arena) |
+| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | fights run | fights run | [page](https://x2recomp.pablosouza.dev/Game-Arcana-Heart-3) |
 
 ✅ playable start to finish. Android is tested on a Samsung Galaxy Tab A11
 (Helio G99, Mali-G57), where these games run at 60 fps. The status of every

@@ -15,12 +15,12 @@ pub struct Layout {
 }
 
 /// The kind of game for controls, as the launcher's controls.ts family(): Street Fighter's six
-/// buttons, the BlazBlue panel (A B C D in a row; Chaos Breaker, Persona 4 Arena, Samurai Shodown
+/// buttons, the BlazBlue panel (A B C D in a row; Chaos Breaker, Persona 4 Arena, Arcana Heart 3, Samurai Shodown
 /// EoD too) or KOF's A B C D (and the rest).
 pub fn family(id: &str) -> &'static str {
     match id {
         "ssf4ae" => "sf4",
-        "bbcs" | "bbct" | "chaosbreaker" | "p4u" | "sse" => "bb",
+        "bbcs" | "bbct" | "chaosbreaker" | "p4u" | "sse" | "ah3" => "bb",
         _ => "kof",
     }
 }
@@ -61,6 +61,10 @@ const SSE: &[Layout] = &[
     DEFAULT,
     Layout { id: "stick-sse", label: "8-button stick: A B C over R", pad: "l1=1,west=2,north=3,r1=123,l2=4,south=23,east=12,r2=1234" },
 ];
+const AH3: &[Layout] = &[
+    DEFAULT,
+    Layout { id: "stick-ah3", label: "8-button stick: A B C over D, E under C", pad: "l1=1,west=2,north=3,r1=123,l2=4,south=12,east=6,r2=1234" },
+];
 const GOKETSUJI: &[Layout] = &[
     DEFAULT,
     Layout { id: "stick-gok", label: "8-button stick (L1 / L2 rows): punches over kicks", pad: "l1=1,west=2,north=25,r1=245,l2=4,south=5,east=14,r2=124" },
@@ -71,6 +75,7 @@ const GOKETSUJI: &[Layout] = &[
 const HD720: &[&str] = &["1280x720", "640x480"];
 const HD768: &[&str] = &["1280x768", "640x480"];
 const ONLY768: &[&str] = &["1280x768"];
+const ONLY720: &[&str] = &["1280x720"];
 const SD: &[&str] = &["640x480"];
 
 pub const GAMES: &[Game] = &[
@@ -88,6 +93,7 @@ pub const GAMES: &[Game] = &[
     Game { id: "kof98umfe", title: "The King of Fighters '98 Ultimate Match Final Edition", board: "NESiCAxLive", year: 2011, publisher: "SNK Playmore", size: 0x1a0c000, entry: 0x41f546, layouts: KOF, resolutions: SD },
     Game { id: "chaosbreaker", title: "Chaos Breaker", board: "Type X", year: 2004, publisher: "Taito", size: 0x1c9000, entry: 0x447091, layouts: BLAZBLUE, resolutions: SD },
     Game { id: "p4u", title: "Persona 4 The Ultimate in Mayonaka Arena", board: "NESiCAxLive", year: 2012, publisher: "Atlus", size: 0xdd3000, entry: 0x5c11ca, layouts: BLAZBLUE, resolutions: HD768 },
+    Game { id: "ah3", title: "Arcana Heart 3 LOVE MAX SIX STARS!!!!!!", board: "NESiCAxLive", year: 2014, publisher: "Examu", size: 0xb1e6000, entry: 0x6984ab, layouts: AH3, resolutions: ONLY720 },
 ];
 
 impl Game {

@@ -21,3 +21,7 @@ void x2_video_set_volume(X2Video *v, float gain);
 bool x2_video_playing(void);
 /* Mixed into the audio output by the DirectSound mixer. */
 void x2_video_mix(float *out, uint32_t frames, uint32_t rate);
+/* xWMA (XACT wave banks): WMA v2 packets of block_align bytes -> interleaved 16-bit samples at
+ * the wave's own rate (malloc'd, *frames set); NULL without FFmpeg or on a decoding error. */
+int16_t *x2_xwma_decode(const uint8_t *data, uint32_t len, int channels, int rate, uint32_t block_align,
+                        uint32_t bytes_per_sec, uint32_t *frames);

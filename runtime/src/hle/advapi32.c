@@ -416,6 +416,7 @@ const X2Hle x2_hle_advapi32[] = {
     {"RegQueryValueExA", RegQueryValueExA, 6},
     {"RegQueryValueExW", RegQueryValueExA, 6},
     {"RegCreateKeyExW", RegCreateKeyExW, 9},
+    {"RegCreateKeyExA", RegCreateKeyExW, 9},
     {"RegSetValueExW", RegSetValueExW, 6},
     {"RegSetValueExA", RegSetValueExW, 6},
     {"RegEnumKeyExA", RegEnumKeyExA, 8},

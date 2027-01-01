@@ -804,15 +804,20 @@ static void upload(VTex *t, u32 level, u32 face, u32 x, u32 y, u32 w, u32 h, con
         free(tmp);
         return;
     }
-    if (t->swap_rb && px == 4) { /* BGRA data, RGBA storage (KOF MI's movie overlay); the ring is
-                                    uncached: write it only, never read it back */
+    /* X8R8G8B8: store alpha 1 as D3D reads it. Sampling already gets 1 from the view's swizzle,
+     * but StretchRect (vkCmdBlitImage) copies the stored byte: Samurai Shodown's movie frames
+     * carry 0x80 there, and the draw that shows them alpha-tests. */
+    u32 force_a = t->fmt == GFX_FMT_BGRX8 && px == 4 && !t->dxt && !t->expand16 ? 0xff000000u : 0;
+    if ((t->swap_rb || force_a) && px == 4) { /* BGRA data, RGBA storage (KOF MI's movie overlay);
+                                                 the ring is uncached: write it only, never read it back */
         for (u32 r = 0; r < h; r++) {
             const u8 *s = data + (size_t)r * pitch; /* guest rows need not be 4-byte aligned */
             u32 *d = (u32 *)((u8 *)ring_ptr(off) + (size_t)r * row);
             for (u32 i = 0; i < w; i++) {
                 u32 v;
                 memcpy(&v, s + i * 4, 4);
-                d[i] = (v & 0xff00ff00u) | (v >> 16 & 0xffu) | (v & 0xffu) << 16;
+                if (t->swap_rb) v = (v & 0xff00ff00u) | (v >> 16 & 0xffu) | (v & 0xffu) << 16;
+                d[i] = v | force_a;
             }
         }
     } else {

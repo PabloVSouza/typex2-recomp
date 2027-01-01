@@ -442,10 +442,28 @@ u32 gfx_gl_target_scale(const GfxState *st) {
     return t && t->scale ? t->scale : GFX_SCALE_ONE; /* 1/256 */
 }
 /* StretchRect between render targets / the backbuffer (rects in the game's pixels) */
+void gfx_gl_copy_texture(GLuint tex, bool linear, const float uv[4]); /* gfx_gl_draw.c */
 static void do_blit(const Blit *k) {
     Tex *s = k->src < MAX_IDS ? texs[k->src] : NULL, *d = k->dst < MAX_IDS ? texs[k->dst] : NULL;
     GLuint sf = s && s->fbo ? s->fbo : (k->src == gfx_backbuffer ? backbuffer_fbo : 0);
     GLuint df = d && d->fbo ? d->fbo : (k->dst == gfx_backbuffer ? backbuffer_fbo : 0);
+    if (!sf && df && s && !s->depth && !s->cube && !s->vol) {
+        /* from a plain texture (a movie frame the game uploads): sample it, as Metal does */
+        if (s->pend) pend_flush(s);
+        if (!(s->alloc & 1)) return;
+        u32 ss = s->scale ? s->scale : GFX_SCALE_ONE, ds = d && d->scale ? d->scale : GFX_SCALE_ONE;
+        float uv[4] = {(float)gfx_scale_px(k->s[0], ss) / s->w, (float)gfx_scale_px(k->s[1], ss) / s->h,
+                       (float)gfx_scale_px(k->s[2], ss) / s->w, (float)gfx_scale_px(k->s[3], ss) / s->h};
+        GLint x0 = (GLint)gfx_scale_px(k->d[0], ds), y0 = (GLint)gfx_scale_px(k->d[1], ds);
+        GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
+        glDisable(GL_SCISSOR_TEST);
+        bind_fb(df);
+        glViewport(x0, y0, (GLsizei)gfx_scale_px(k->d[2], ds) - x0, (GLsizei)gfx_scale_px(k->d[3], ds) - y0);
+        gfx_gl_copy_texture(s->tex, k->linear, uv);
+        bind_fb(0);
+        if (scissor) glEnable(GL_SCISSOR_TEST);
+        return;
+    }
     if (!sf || !df) {
         static int warned;
         if (!warned++) x2_log("gfx: StretchRect from/to a texture that is not a render target: not supported");

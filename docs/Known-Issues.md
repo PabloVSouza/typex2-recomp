@@ -21,6 +21,10 @@ that isn't here? Report it in
 
 ## Games
 
+- **Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (in progress): scene loads
+  pause for up to about a second on macOS and 0.8-3.9 s in the Android app
+  (the versus screen, the start of a fight)
+  ([details](Game-Arcana-Heart-3.md#known-issues)).
 - **BlazBlue: Calamity Trigger:** on slower Android devices the fight start
   pauses for 0.3-0.6 s while the game loads it, mostly the game's own work
   ([details](Game-BlazBlue-CT.md#known-issues)).
@@ -41,7 +45,9 @@ that isn't here? Report it in
   before a renderer fix; not seen since. In arcade mode the dialogue sound of
   the cutscene after the second stage cuts out until the fight starts
   ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12), not
-  reproduced yet)
+  reproduced yet). With the OpenGL renderer it sometimes stops at startup,
+  before the logos, with "guest trap at 00485f30: divide by zero" (about 1
+  run in 4 on macOS; Metal not affected): start it again
   ([details](Game-Samurai-Shodown-EoD.md#known-issues)).
 - **Super Street Fighter IV Arcade Edition:** on slower Android devices some
   stages still lose frames in fights: 1-7 late per 120 on the test tablet.

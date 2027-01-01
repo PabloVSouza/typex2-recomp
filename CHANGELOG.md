@@ -9,6 +9,18 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **New game: Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (NESiCAxLive, version 1.51): on macOS
+  it runs from the attract mode and opening movie through character and arcana select to
+  fights with sound, and its test menu shows in Japanese; the Android app runs its fights at 60 fps. Sound
+  needed more of XACT: version 3.5, music and voices streamed from their files, and xWMA
+  audio. [Its page](https://x2recomp.pablosouza.dev/Game-Arcana-Heart-3).
+
+- **Samurai Shodown: Edge of Destiny's intro shows with OpenGL and Vulkan:** the logos, the
+  calligraphy and the opening movie were black (only "INSERT COIN" showed) because copying a
+  movie frame into the screen failed in OpenGL, and in Vulkan kept an alpha value the game's
+  draw then rejected ([#31](https://github.com/PabloVSouza/typex2-recomp/issues/31), thanks to
+  [alex2005jp](https://github.com/alex2005jp)).
+
 - **Update notices download the new version directly:** when a new release is out, the
   launcher's banner and its "What's new" window have a **Download** button that has the
   browser fetch this system's file (the macOS `.dmg`, the Windows installer or portable zip,

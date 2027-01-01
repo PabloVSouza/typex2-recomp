@@ -104,17 +104,22 @@ const DEFAULTS: Record<Family, string> = {
 };
 const GAME_DEFAULTS: Record<string, string> = {
   p4u: "west=1,south=2,north=3,east=4,r1=23,r2=12,l1=123,l2=1234,l3=-,r3=-",
+  ah3: "west=1,north=2,east=3,south=4,r1=6,r2=12,l1=123,l2=1234,l3=-,r3=-",
 };
 const defaultPad = (game: string) => GAME_DEFAULTS[game] ?? DEFAULTS[family(game)];
 
 export function family(game: string): Family {
   if (game === "ssf4ae") return "sf4";
-  // the BlazBlue panel, as padmap.c is_blazblue(): Chaos Breaker, Persona 4 Arena, Samurai Shodown EoD too
-  if (["bbcs", "bbct", "chaosbreaker", "p4u", "sse"].includes(game)) return "bb";
+  // the BlazBlue panel, as padmap.c is_blazblue(): Chaos Breaker, Persona 4 Arena, Samurai Shodown EoD, Arcana Heart 3 too
+  if (["bbcs", "bbct", "chaosbreaker", "p4u", "sse", "ah3"].includes(game)) return "bb";
   return "kof";
 }
 
-export const actionsFor = (game: string) => ACTIONS[family(game)];
+/** Arcana Heart 3 LOVE MAX SIX STARS: the BlazBlue panel plus E (cabinet button 6) */
+const GAME_ACTIONS: Record<string, Action[]> = {
+  ah3: [...ACTIONS.bb.slice(0, 4), { keys: "6", name: "E" }, ...ACTIONS.bb.slice(4)],
+};
+export const actionsFor = (game: string) => GAME_ACTIONS[game] ?? ACTIONS[family(game)];
 
 /** The same keys in one spelling: sorted, no duplicates; "" for none. */
 const norm = (keys: string) => [...new Set(keys.toLowerCase().replace(/[^a-f1-6tvks]/g, ""))].sort().join("");
