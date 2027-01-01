@@ -18,27 +18,33 @@ games are recompiled on your computer from your own files.
   off by default): guest, renderer and replay threads may use every core in the performance
   cluster instead of only the highest-clocked cores, so a prime core plus several performance
   cores no longer forces them all onto the prime core. Falls back to the previous selection when
-  `cpu_capacity` is missing or uniform.
+  `cpu_capacity` is missing or uniform (thanks to [yazinnnn](https://github.com/yazinnnn),
+  [#25](https://github.com/PabloVSouza/typex2-recomp/pull/25)).
 
 - **Optional libretro frame pacer** (`X2_PACE_HZ=<hz>`, off by default): the core can keep
   `retro_run` at a fixed rate itself instead of relying on RetroArch's audio callback as the
   only frame limiter, avoiding audio-sync stalls on slow handhelds when `audio_sync` is off.
-  A long frame resets the deadline instead of catching up.
+  A long frame resets the deadline instead of catching up, and RetroArch's fast-forward is not
+  capped (thanks to [yazinnnn](https://github.com/yazinnnn),
+  [#26](https://github.com/PabloVSouza/typex2-recomp/pull/26)).
 
 - **Read-only asset cache in RAM** (`X2_FILECACHE_MB=<mb>`, off by default; 0 disables): small resource
   files read in full — in one read or a sequential run of reads — are served from memory on
   later opens, so repeated stage and character loads do not read the card again. Read-only files
   also get `POSIX_FADV_WILLNEED` readahead when opened on Linux and Android; a writable open,
-  delete or move drops the cached copy, and hits check the file's size and mtime.
+  delete or move drops the cached copy, and hits check the file's size and mtime (thanks to
+  [yazinnnn](https://github.com/yazinnnn), [#27](https://github.com/PabloVSouza/typex2-recomp/pull/27)).
 
 - **Linux ARM GLES builds** (`-DX2_GLES=ON`): the libretro core can be built
   against GLES 3 headers without desktop OpenGL, with the GL entry points left
-  for RetroArch's GLES library (for handhelds such as the RG35XX-H / H700).
+  for RetroArch's GLES library (for handhelds such as the RG35XX-H / H700; thanks to
+  [yazinnnn](https://github.com/yazinnnn), [#28](https://github.com/PabloVSouza/typex2-recomp/pull/28)).
 
 - **GL / GLES state caching and DrawPrimitiveUP batching:** the OpenGL and OpenGL ES
   renderers cache unchanged render/texture/VAO state and merge consecutive same-state
   `DrawPrimitiveUP` draws, cutting driver overhead on draw-heavy games such as KOF '98 UM FE.
-  Output is unchanged; `X2_DRAWUP_BATCH=0` turns the merge off.
+  Output is unchanged; `X2_DRAWUP_BATCH=0` turns the merge off (thanks to
+  [yazinnnn](https://github.com/yazinnnn), [#29](https://github.com/PabloVSouza/typex2-recomp/pull/29)).
 
 ## 0.10.7 - 2026-12-24
 
