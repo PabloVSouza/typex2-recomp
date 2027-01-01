@@ -9,6 +9,12 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **Movie sound no longer stops partway through** ([#30](https://github.com/PabloVSouza/typex2-recomp/issues/30),
+  reported by alex2005jp): the music in BlazBlue Continuum Shift's intro stopped about halfway through
+  the movie, and so did the sound in Persona 4 Arena's movies. Their audio comes in large WMA frames,
+  and only part of each frame was played while the rest piled up. This also affected the movies in
+  BlazBlue Calamity Trigger and Arcana Heart 3, and many of Samurai Shodown: Edge of Destiny's.
+
 - **New game: Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (NESiCAxLive, version 1.51): on macOS
   it runs from the attract mode and opening movie through character and arcana select to
   fights with sound, and its test menu shows in Japanese; the Android app runs its fights at 60 fps. Sound

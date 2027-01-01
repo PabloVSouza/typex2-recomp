@@ -16,7 +16,7 @@
 #include "core.h"
 #include "video.h"
 
-#define RING (48000 * 2 * 2) /* 2 s of stereo float */
+#define RING (48000 * 2 * 4) /* 4 s of stereo float: the reader stops at 1.5 s, and one WMA frame can add 0.64 s */
 
 struct X2Video {
     AVFormatContext *fmt;
@@ -170,7 +170,7 @@ static void *decode_thread(void *arg) {
             if (v->quit || v->seek_to >= 0) break;
             u32 audio = v->ring_w - v->ring_r;
             bool audio_ok = v->astream < 0 || audio > 48000; /* 0.5 s of stereo */
-            bool full = audio > 3 * 48000 ||                   /* 1.5 s: keep the 2 s ring from overflowing */
+            bool full = audio > 3 * 48000 ||                 /* 1.5 s, far from the ring's 4 s */
                         (audio_ok && v->vq_len >= 8) || v->vq_len >= 4096;
             if (v->running && !v->eof && !full) break;
             pthread_cond_wait(&v->cond, &v->lock);
@@ -208,12 +208,16 @@ static void *decode_thread(void *arg) {
         }
         av_packet_unref(pkt);
         while (avcodec_receive_frame(v->adec, f) == 0) {
-            int out = swr_convert(v->swr, (uint8_t *[]){(uint8_t *)abuf}, 8192, (const uint8_t **)f->extended_data,
-                                  f->nb_samples);
-            if (out > 0) {
+            /* A frame can give more than abuf holds (the WMA frames in BlazBlue's, Persona 4 Arena's,
+             * Arcana Heart 3's and Samurai Shodown's movies reach 0.64 s: 30720 samples at 48 kHz):
+             * drain what the resampler keeps, or it piles up and the sound stops partway through. */
+            const uint8_t **in = (const uint8_t **)f->extended_data;
+            int n = f->nb_samples, out;
+            while ((out = swr_convert(v->swr, (uint8_t *[]){(uint8_t *)abuf}, 8192, in, n)) > 0) {
                 pthread_mutex_lock(&v->lock);
                 ring_push(v, abuf, (u32)out * 2);
                 pthread_mutex_unlock(&v->lock);
+                n = 0; /* then only what is buffered (NULL input would end the stream) */
             }
             av_frame_unref(f);
         }
