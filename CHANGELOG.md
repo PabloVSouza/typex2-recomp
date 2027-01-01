@@ -15,6 +15,12 @@ games are recompiled on your computer from your own files.
   and only part of each frame was played while the rest piled up. This also affected the movies in
   BlazBlue Calamity Trigger and Arcana Heart 3, and many of Samurai Shodown: Edge of Destiny's.
 
+- **Samurai Shodown: Edge of Destiny no longer stops at startup now and then** ("guest trap at
+  00485f30: divide by zero", about one start in four with OpenGL). A race between two of the
+  game's own threads could make it take a blank settings record when `sv\CONFIG.BIN` is missing,
+  with 0 coins per credit. The recompiler now fixes the order in which the game's file thread reads
+  its requests. Rebuild the game in the launcher when it asks.
+
 - **New game: Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (NESiCAxLive, version 1.51): on macOS
   it runs from the attract mode and opening movie through character and arcana select to
   fights with sound, and its test menu shows in Japanese; the Android app runs its fights at 60 fps. Sound

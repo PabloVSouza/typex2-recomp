@@ -87,6 +87,15 @@ the SD versions).
   in RetroArch, where `Present` returns when the frontend's frame starts,
   every core frame waited the whole 1/60 s for the game. The recompiler sets
   the limiter's rate to 0, which the game takes as no limit.
+- **The file worker's race.** A thread of the game polls a request's state
+  and step with `Sleep(0)` and stores its copy back on every pass. With
+  `sv\CONFIG.BIN` missing, the game tries to read its settings four times at
+  start-up, and the worker could pair a new request with the last job's
+  step: it reported the read done without reading, and an uninitialised
+  buffer of zeros passed the settings' checksum. Coins per credit became 0,
+  and the game stopped on "guest trap at 00485f30: divide by zero" (about 1
+  start in 4 with OpenGL). The recompiler makes the worker read the state
+  before the step, and its idle passes no longer store anything back.
 - **Direct3D enumeration.** The game's DXUT-style enumeration drops a device
   whose caps have `D3DPMISCCAPS_NULLREFERENCE`; the caps no longer set it,
   and only the HAL device exists.
@@ -109,12 +118,6 @@ this `game.exe` does not run.
 
 ## Known issues
 
-- **Stops at startup with OpenGL** now and then (about 1 run in 4 on macOS,
-  Metal not seen): "guest trap at 00485f30: divide by zero", on the main
-  thread before the logos. The divisor is a setting at `0x18aa9d4`, still 0
-  when the main thread first uses it: the game fills it from another task,
-  so it is a race between the game's threads that the GL renderer's timing
-  exposes. 0.10.7 has it too. Start the game again.
 - **Movies blinked** on Android: single black frames, a few a minute in
   some runs and none in others. They showed the overlays over a black
   picture, as the Vulkan present's clear without its blit would; the

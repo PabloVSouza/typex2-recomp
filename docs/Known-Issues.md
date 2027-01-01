@@ -45,10 +45,7 @@ that isn't here? Report it in
   before a renderer fix; not seen since. In arcade mode the dialogue sound of
   the cutscene after the second stage cuts out until the fight starts
   ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12), not
-  reproduced yet). With the OpenGL renderer it sometimes stops at startup,
-  before the logos, with "guest trap at 00485f30: divide by zero" (about 1
-  run in 4 on macOS; Metal not affected): start it again
-  ([details](Game-Samurai-Shodown-EoD.md#known-issues)).
+  reproduced yet).
 - **Super Street Fighter IV Arcade Edition:** on slower Android devices some
   stages still lose frames in fights: 1-7 late per 120 on the test tablet.
   These come from occasional 20-30 ms frames; the game thread averages

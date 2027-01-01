@@ -370,6 +370,31 @@ const PATCHES: &[BytePatch] = &[
         offset: 0xd,
         bytes: "33c0909090",
     },
+    // Samurai Shodown: Edge of Destiny file worker (0x4ab8e0, a thread polling with Sleep(0)):
+    // each pass copies the request's state (+4), step (+8) and substep (+0xc), runs one step,
+    // and stores them back, idle passes too. The main thread issues a request by storing step
+    // 0, substep 0, then state 2. Two windows let the worker pair the new state with the
+    // finished job's last step: it loaded the step before the state, and an idle pass stored
+    // the old step back after the state had already been taken. It then reported the read
+    // done without reading, and the settings loader checked the buffer as malloc left it:
+    // zeros pass the checksum, the coins-per-credit setting became 0 and the coin task divided
+    // by it (0x485f30). With sv\CONFIG.BIN missing the game tries it four times at start-up,
+    // so this hit about 1 start in 4 with OpenGL (the thread timing differs with Metal). The
+    // loads swap (state first, then the step stored before it), and an idle pass jumps to the
+    // Sleep(0) and quit check at the top of the loop (0x4ab8ea) instead of storing back the
+    // values it read.
+    BytePatch {
+        name: "Samurai Shodown EoD file worker load order",
+        pattern: "8b0db87767038b51088b41048915ec776703",
+        offset: 6,
+        bytes: "8b41048b5108",
+    },
+    BytePatch {
+        name: "Samurai Shodown EoD file worker idle pass",
+        pattern: "8b511c4883f8058915d87767037743",
+        offset: 13,
+        bytes: "77a0",
+    },
     // KOF XIII owner settings defaults (0x43faf0, run once before the saved settings are read
     // over them): the language (0x77503c, read by Lua's OwnerSettingLanguage; 0 Japanese,
     // 1 English(US)) defaults to English instead of Japanese. The two zero stores at 0x43fb01
