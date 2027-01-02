@@ -111,7 +111,7 @@ Recompiled games running on a Mac (Metal); the same games run on Android and in 
 | The King of Fighters '98 Ultimate Match Final Edition | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-KOF-98-UM-FE) |
 | Chaos Breaker | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Chaos-Breaker) |
 | Persona 4 The Ultimate in Mayonaka Arena | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Persona-4-Arena) |
-| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | fights run | fights run | [page](https://x2recomp.pablosouza.dev/Game-Arcana-Heart-3) |
+| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | ✅ | ✅ | [page](https://x2recomp.pablosouza.dev/Game-Arcana-Heart-3) |
 
 ✅ playable start to finish. Android is tested on a Samsung Galaxy Tab A11
 (Helio G99, Mali-G57), where these games run at 60 fps. The status of every

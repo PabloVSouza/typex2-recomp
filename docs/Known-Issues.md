@@ -21,7 +21,7 @@ that isn't here? Report it in
 
 ## Games
 
-- **Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (in progress): the start of a fight
+- **Arcana Heart 3 LOVE MAX SIX STARS!!!!!!:** the start of a fight
   pauses for about 0.7 s on macOS and 2.6 s in the Android app, other scene loads
   0.2-0.65 s
   ([details](Game-Arcana-Heart-3.md#known-issues)).

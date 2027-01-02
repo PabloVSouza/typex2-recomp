@@ -48,7 +48,7 @@ Mali-G57 MC2) for Android.
 | The King of Fighters '98 Ultimate Match Final Edition | Type X2 (NESiCAxLive) | 2011 | `kof98umfe` | Playable | Playable | not tested | [KOF '98 UM FE](Game-KOF-98-UM-FE.md) |
 | Chaos Breaker | Type X | 2004 | `chaosbreaker` | Playable | Playable | not tested | [Chaos Breaker](Game-Chaos-Breaker.md) |
 | Persona 4 The Ultimate in Mayonaka Arena | Type X2 (NESiCAxLive) | 2012 | `p4u` | Playable | Playable | not tested | [Persona 4 Arena](Game-Persona-4-Arena.md) |
-| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | Type X2 (NESiCAxLive) | 2014 | `ah3` | Fights run | Fights run, 60 fps | not tested | [Arcana Heart 3](Game-Arcana-Heart-3.md) |
+| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | Type X2 (NESiCAxLive) | 2014 | `ah3` | Playable | Playable | Fights at 60 fps (scripted) | [Arcana Heart 3](Game-Arcana-Heart-3.md) |
 
 Every supported game ships in the same RetroArch core and the same Android
 app. Both identify the game from its executable (`game.exe`, or `launcher.exe`
@@ -128,7 +128,7 @@ These builds may need a different loader than the disc / HDD releases above.
 | Akai Katana Shin | 2012 | Not started |
 | Aquapazza: Aquaplus Dream Match | 2011 | Not started |
 | Arcana Heart 2 | 2012 | Not started |
-| Arcana Heart 3 Love Max Six Stars!!!!!! | 2014 | Fights run (macOS, Android app): [page](Game-Arcana-Heart-3.md) |
+| Arcana Heart 3 Love Max Six Stars!!!!!! | 2014 | Playable (macOS, Android): [page](Game-Arcana-Heart-3.md) |
 | BlazBlue: Central Fiction | 2015 | Not started |
 | BlazBlue: Chrono Phantasma | 2012 | Not started |
 | BlazBlue: Continuum Shift II | 2010 | Not started |

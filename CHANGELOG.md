@@ -27,9 +27,9 @@ games are recompiled on your computer from your own files.
   with 0 coins per credit. The recompiler now fixes the order in which the game's file thread reads
   its requests. Rebuild the game in the launcher when it asks.
 
-- **New game: Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (NESiCAxLive, version 1.51): on macOS
-  it runs from the attract mode and opening movie through character and arcana select to
-  fights with sound, and its test menu shows in Japanese; the Android app runs its fights at 60 fps. Sound
+- **New game: Arcana Heart 3 LOVE MAX SIX STARS!!!!!!** (NESiCAxLive, version 1.51): playable on macOS
+  and in the Android app, from the attract mode and opening movie through character and arcana select to
+  fights with sound, and its test menu shows in Japanese; fights run at 60 fps on Android, in the app and in RetroArch. Sound
   needed more of XACT: version 3.5, music and voices streamed from their files, and xWMA
   audio. [Its page](https://x2recomp.pablosouza.dev/Game-Arcana-Heart-3).
 

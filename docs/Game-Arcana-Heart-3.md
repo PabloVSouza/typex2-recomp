@@ -6,7 +6,7 @@
 |---|---|
 | Board | Type X2, NESiCAxLive (Examu; this build: version 1.51, December 2014) |
 | `games/` id | `ah3` |
-| Status | **Fights run** on macOS: attract mode with its opening movie, coin / start, title, character and arcana select, story, fights with sound, the test menu (in Japanese). In the Android app (Vulkan) its fights run at 60 fps with about 6 ms of game work a frame on the test tablet. RetroArch not tested yet. |
+| Status | **Playable** on macOS and in the Android app: attract mode with its opening movie, coin / start, title, character and arcana select, story, whole matches with sound (rounds, a super move, GAME OVER), the test menu (in Japanese). Fights run at 60 fps on the test tablet, about 6 ms of game work a frame in the app (Vulkan), and in the RetroArch core (a scripted fight there, also in the macOS core). |
 | Executable | `game.exe` (74 MB; TeknoParrot-format dumps work) |
 | Tested SHA-256 | `3e532387ceee5cd46c7bd98886db6de5326fb64f28ce7b54c64c7a87bbfdcaee` (`game.exe`); see [tested executables](Game-Status.md#tested-executables) |
 | Resolution | 1280×720 |

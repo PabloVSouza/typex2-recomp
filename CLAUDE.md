@@ -32,9 +32,9 @@ game comes as a pack (`x2-<size>-<entry>.so`) built on a computer.
 | The King of Fighters '98 Ultimate Match Final Edition | `kof98umfe` | playable on macOS (NESiCAxLive like KOF 2002 UM: same I/O, nesys client and Shift-JIS; D3DX reads BMP logos); Android app: playable, 60 fps in fights (RetroArch not tested) |
 | Chaos Breaker | `chaosbreaker` | playable on macOS (Type X, 2004, Taito's own engine: D3D8 over D3D9 as KOF MI RA, JVS on COM2, BlazBlue's A-D panel; MIDI music through DirectMusic, `hle/dmusic.c`, with a SoundFont embedded in its build); Android app: playable, 60 fps in fights (RetroArch not tested) |
 | Persona 4 The Ultimate in Mayonaka Arena | `p4u` | playable on macOS (NESiCAxLive: XACT 3 sound in `hle/xact.c`, more nesys replies, TXAC data whose key the launcher fetches); Android app: playable, 60 fps in fights (about 8.5 ms of game work) |
-| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | `ah3` | fights run on macOS and in the Android app at 60 fps (NESiCAxLive with Gouketsuji's iDmac board; XACT 3.5: streaming wave banks, xWMA through FFmpeg; Shift-JIS; D3D9 rules: Clear without a depth surface, unbound FFP textures, XYZRHW z not clipped) |
+| Arcana Heart 3 LOVE MAX SIX STARS!!!!!! | `ah3` | playable on macOS and in the Android app, 60 fps in fights; RetroArch: scripted fights at 60 fps (NESiCAxLive with Gouketsuji's iDmac board; XACT 3.5: streaming wave banks, xWMA through FFmpeg; Shift-JIS; D3D9 rules: Clear without a depth surface, unbound FFP textures, XYZRHW z not clipped) |
 
-Every game in the maintainer's collection is playable except Samurai Shodown: Edge of Destiny and Arcana Heart 3, in progress.
+Every game in the maintainer's collection is playable except Samurai Shodown: Edge of Destiny, in progress.
 
 Documentation lives in `docs/` (published as the site https://x2recomp.pablosouza.dev/ by
 `.github/workflows/pages.yml` on each push of `docs/`: VitePress, `docs/.vitepress/config.mts`,
