@@ -9,11 +9,16 @@ games are recompiled on your computer from your own files.
 
 ## Unreleased
 
+- **The window shows the game's name** ("Arcana Heart 3 LOVE MAX SIX STARS!!!!!! - Type X2 recomp")
+  instead of only "Type X2 recomp": in its title bar, Mission Control and the task bar.
+
 - **Movie sound no longer stops partway through** ([#30](https://github.com/PabloVSouza/typex2-recomp/issues/30),
   reported by alex2005jp): the music in BlazBlue Continuum Shift's intro stopped about halfway through
   the movie, and so did the sound in Persona 4 Arena's movies. Their audio comes in large WMA frames,
   and only part of each frame was played while the rest piled up. This also affected the movies in
-  BlazBlue Calamity Trigger and Arcana Heart 3, and many of Samurai Shodown: Edge of Destiny's.
+  BlazBlue Calamity Trigger and Arcana Heart 3, and many of Samurai Shodown: Edge of Destiny's,
+  among them the arcade cutscene after the second stage, whose dialogue cut out
+  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12), reported by jnanam).
 
 - **Arcana Heart 3 loads faster:** the pause at the start of a fight went from about 3.6 s to
   2.6 s on the test tablet, and the other scene loads from 0.8-1.6 s to 0.2-0.65 s. The game's

@@ -775,7 +775,11 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
             win_w = win_h * 16 / 9;
         }
     }
-    win = SDL_CreateWindow("Type X2 recomp", win_w, win_h,
+    /* the game in the title bar and the task bar: "<game> - Type X2 recomp" */
+    char title[192] = "Type X2 recomp";
+    const char *game_name = x2_game && x2_game->title ? x2_game->title : x2_game ? x2_game->id : NULL;
+    if (game_name) snprintf(title, sizeof title, "%s - Type X2 recomp", game_name);
+    win = SDL_CreateWindow(title, win_w, win_h,
                            (use_metal ? SDL_WINDOW_METAL
                             : use_vk  ? SDL_WINDOW_VULKAN
                                       : SDL_WINDOW_OPENGL) |
@@ -791,7 +795,7 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
             if (view) SDL_Metal_DestroyView(view);
             SDL_WindowFlags fl = SDL_GetWindowFlags(win);
             SDL_DestroyWindow(win);
-            win = SDL_CreateWindow("Type X2 recomp", win_w, win_h, (fl & ~SDL_WINDOW_METAL) | SDL_WINDOW_OPENGL);
+            win = SDL_CreateWindow(title, win_w, win_h, (fl & ~SDL_WINDOW_METAL) | SDL_WINDOW_OPENGL);
             if (!win) x2_fatal("SDL_CreateWindow: %s", SDL_GetError());
         }
     }
@@ -802,7 +806,7 @@ int x2_platform_run(X2Thread *guest, bool start_fullscreen) {
         use_vk = false;
         SDL_WindowFlags fl = SDL_GetWindowFlags(win);
         SDL_DestroyWindow(win);
-        win = SDL_CreateWindow("Type X2 recomp", win_w, win_h, (fl & ~SDL_WINDOW_VULKAN) | SDL_WINDOW_OPENGL);
+        win = SDL_CreateWindow(title, win_w, win_h, (fl & ~SDL_WINDOW_VULKAN) | SDL_WINDOW_OPENGL);
         if (!win) x2_fatal("SDL_CreateWindow: %s", SDL_GetError());
     }
 #endif

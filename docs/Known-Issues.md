@@ -42,10 +42,7 @@ that isn't here? Report it in
   its SD mode (640×480) to hold 60 fps; in HD (`X2_HD=1`) fights dip
   during the large animations unless `X2_SCENE_SCALE=0.75` lowers the 3D
   resolution. Movies blinked on Android
-  before a renderer fix; not seen since. In arcade mode the dialogue sound of
-  the cutscene after the second stage cuts out until the fight starts
-  ([#12](https://github.com/PabloVSouza/typex2-recomp/issues/12), not
-  reproduced yet).
+  before a renderer fix; not seen since.
 - **Super Street Fighter IV Arcade Edition:** on slower Android devices some
   stages still lose frames in fights: 1-7 late per 120 on the test tablet.
   These come from occasional 20-30 ms frames; the game thread averages
