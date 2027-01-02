@@ -44,9 +44,15 @@ switch (F2, or hold Select). [Controls](Controls.md).
   menu's black backgrounds and white frames are drawn with the font's
   texture × colour stage and no texture).
 - **Windows bits:** `CreateFileMappingA`, `RegCreateKeyExA`.
+- **Faster loading.** The game unpacks its data with an LZ decompressor built without
+  optimisation (0x416c50), which took most of a scene load; it is now a native routine
+  (`x2n_ah3_lz`), about four times faster. Its `flashrom/bmp` folder holds 3,351 files, and
+  every file it opens in a different case meant listing that folder again (Android storage
+  lists slowly): the runtime now keeps each folder's listing, sorted, until the folder changes.
 
 ## Known issues
 
-- Pauses while a scene loads (the versus screen, the start of a fight): up to
-  about a second on macOS, 0.8-3.9 s in the Android app on the test tablet;
+- Pauses while a scene loads: about 0.2 s at character select and 0.7 s at the start of a
+  fight on macOS; in the Android app on the test tablet 0.2-0.65 s, and about 2.6 s at the
+  start of a fight, which reads 77 MB from the tablet's shared storage (about 20 MB/s);
   each music track is decoded when it starts.

@@ -15,6 +15,12 @@ games are recompiled on your computer from your own files.
   and only part of each frame was played while the rest piled up. This also affected the movies in
   BlazBlue Calamity Trigger and Arcana Heart 3, and many of Samurai Shodown: Edge of Destiny's.
 
+- **Arcana Heart 3 loads faster:** the pause at the start of a fight went from about 3.6 s to
+  2.6 s on the test tablet, and the other scene loads from 0.8-1.6 s to 0.2-0.65 s. The game's
+  own decompressor now runs as native code, and the runtime keeps each folder's file list
+  instead of reading it again for every file (games with large folders open files faster on
+  Android). Rebuild the game in the launcher when it asks.
+
 - **Samurai Shodown: Edge of Destiny no longer stops at startup now and then** ("guest trap at
   00485f30: divide by zero", about one start in four with OpenGL). A race between two of the
   game's own threads could make it take a blank settings record when `sv\CONFIG.BIN` is missing,

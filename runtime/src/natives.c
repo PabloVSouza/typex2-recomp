@@ -220,3 +220,35 @@ static void bb_rle(X2Cpu *c, bool ct) {
 }
 void x2n_bb_rle(X2Cpu *c) { bb_rle(c, false); }
 void x2n_bbct_rle(X2Cpu *c) { bb_rle(c, true); }
+
+/* Arcana Heart 3's LZ decompressor (0x416c50, unoptimised), cdecl (dst, src, n), returns 0.
+ * src holds n 16-bit words: a flag word, then the 16 words it covers, top flag bit first. A
+ * clear flag copies the word; a set one is a back-reference into dst, length (w >> 12) + 2,
+ * distance (w & 0xfff) + 1, copied forwards one word at a time (so short distances repeat).
+ * Most of the game's scene loads were spent here. */
+void x2n_ah3_lz(X2Cpu *c) {
+    u32 dst = g32(c->esp + 4), src = g32(c->esp + 8);
+    s32 n = (s32)g32(c->esp + 12), i = 0, o = 0;
+    u32 flags = 0, bits = 0;
+    u8 *d = X2P(dst);
+    while (i < n) {
+        if (bits == 0) {
+            flags = (u32)g16(src + 2 * (u32)i++) << 1;
+            bits = 15;
+        } else {
+            flags <<= 1;
+            bits--;
+        }
+        u16 w = g16(src + 2 * (u32)i++);
+        if (!(flags & 0x10000)) {
+            memcpy(d + 2 * (u32)o++, &w, 2);
+            continue;
+        }
+        s32 len = ((w >> 12) & 0xf) + 2;
+        u8 *to = d + 2 * (u32)o, *from = d + 2 * (u32)(o - 1 - (w & 0xfff));
+        for (s32 k = 0; k < len; k++) memcpy(to + 2 * k, from + 2 * k, 2);
+        o += len;
+    }
+    c->eax = 0;
+    c->esp += 4; /* ret */
+}

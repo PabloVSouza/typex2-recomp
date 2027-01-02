@@ -46,6 +46,80 @@ static struct {
     char *from, *to;
 } ci_cache[256];
 static unsigned ci_next;
+
+/* Folder listings, sorted without case, so a component is a binary search: Arcana Heart 3
+ * opens its images from flashrom/bmp (3351 files) by names whose case differs from the files',
+ * and reading the folder for each one took seconds per scene on Android's shared storage (FUSE).
+ * A listing is reused while the folder's modification time is unchanged and the listing was read
+ * in a later second (a file created in the same second as the read would not be in it). Called
+ * with ci_lock held. */
+typedef struct {
+    char *path;
+    time_t mtime, read_at;
+    char **names;
+    size_t n;
+} DirList;
+static DirList ci_dirs[32];
+static unsigned ci_dir_next;
+static int ci_name_cmp(const void *a, const void *b) { return strcasecmp(*(char *const *)a, *(char *const *)b); }
+static void dir_list_free(DirList *l) {
+    for (size_t i = 0; i < l->n; i++) free(l->names[i]);
+    free(l->names);
+    free(l->path);
+    memset(l, 0, sizeof *l);
+}
+static const DirList *dir_list(const char *dir) {
+    struct stat st;
+    if (stat(dir, &st) != 0) return NULL;
+    DirList *l = NULL;
+    for (unsigned i = 0; i < 32 && !l; i++)
+        if (ci_dirs[i].path && !strcmp(ci_dirs[i].path, dir)) l = &ci_dirs[i];
+    if (l && l->mtime == st.st_mtime && l->read_at > st.st_mtime) return l;
+    if (l)
+        dir_list_free(l);
+    else {
+        l = &ci_dirs[ci_dir_next];
+        ci_dir_next = (ci_dir_next + 1) % 32;
+        dir_list_free(l);
+    }
+    DIR *d = opendir(dir);
+    if (!d) return NULL;
+    size_t cap = 0;
+    struct dirent *e;
+    while ((e = readdir(d))) {
+        if (l->n == cap) {
+            cap = cap ? cap * 2 : 64;
+            char **grown = realloc(l->names, cap * sizeof *grown);
+            if (!grown) break;
+            l->names = grown;
+        }
+        if (!(l->names[l->n] = strdup(e->d_name))) break;
+        l->n++;
+    }
+    closedir(d);
+    qsort(l->names, l->n, sizeof *l->names, ci_name_cmp);
+    l->path = strdup(dir);
+    l->mtime = st.st_mtime;
+    l->read_at = time(NULL);
+    return l;
+}
+/* the folder entry matching `name` without case, or NULL */
+static const char *dir_find(const char *dir, const char *name) {
+    const DirList *l = dir_list(dir);
+    if (!l) return NULL;
+    size_t lo = 0, hi = l->n;
+    while (lo < hi) {
+        size_t mid = (lo + hi) / 2;
+        int r = strcasecmp(l->names[mid], name);
+        if (!r) return l->names[mid];
+        if (r < 0)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return NULL;
+}
+
 static void resolve_case(char *path, size_t n, size_t base) {
     if (access(path, F_OK) == 0) return;
     pthread_mutex_lock(&ci_lock);
@@ -65,14 +139,8 @@ static void resolve_case(char *path, size_t n, size_t base) {
         if (access(path, F_OK) != 0) {
             char dir[1024];
             snprintf(dir, sizeof dir, "%.*s", pos > 0 ? (int)(pos - 1) : 0, path);
-            DIR *d = opendir(pos > 0 ? dir : ".");
-            struct dirent *e;
-            while (d && (e = readdir(d)))
-                if (strlen(e->d_name) == end - pos && !strcasecmp(e->d_name, path + pos)) {
-                    memcpy(path + pos, e->d_name, end - pos);
-                    break;
-                }
-            if (d) closedir(d);
+            const char *hit = dir_find(pos > 0 ? dir : ".", path + pos);
+            if (hit && strlen(hit) == end - pos) memcpy(path + pos, hit, end - pos);
         }
         path[end] = save;
         if (!save) break;

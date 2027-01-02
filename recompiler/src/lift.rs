@@ -304,6 +304,26 @@ const NATIVE_SIGS: &[NativeSig] = &[
         )],
         args: &[],
     },
+    // Arcana Heart 3's LZ decompressor over 16-bit words (0x416c50, unoptimised): most of
+    // its scene loads. The whole routine, which has no relocated operands.
+    NativeSig {
+        name: "Arcana Heart 3 LZ",
+        call: "x2n_ah3_lz",
+        bytes: &[(
+            0x000,
+            concat!(
+                "558bec83ec2456c745e400000000c745f000000000c745ec00000000c745f4000000008b45ec3b45100f8d04",
+                "010000837df00075218b4dec8b550c0fb7044ad1e08945e48b4dec83c101894decc745f00f000000eb118b55",
+                "e4d1e28955e48b45f083e8018945f08b4dec8b550c668b044a668945e08b4dec83c101894dec8b55e481e200",
+                "000100751c8b45f48b4d08668b55e0668914418b45f483c0018945f4e9890000000fb74de0c1f90c83e10f83",
+                "c102894de88b55f48b45088d0c50894ddc8b55f483ea010fb745e025ff0f00002bd08b4d088d14518955fc8b",
+                "45dc8b4dfc668b116689108b45dc8b4dfc668b510266895002c745f802000000eb098b45f883c0018945f88b",
+                "4df83b4de87d168b55f88b45dc8b4df88b75fc668b0c4e66890c50ebd98b55f40355e88955f4e9f0feffff33",
+                "c05e8be55dc3"
+            ),
+        )],
+        args: &[],
+    },
 ];
 
 // ---- byte patches ----------------------------------------------------------------
